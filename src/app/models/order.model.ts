@@ -76,6 +76,9 @@ export interface OrderPayment {
   status: PaymentStatus;
   amount: number;
   paid_at: string | null;
+  is_sandbox: boolean;
+  merchant_reference: string | null;
+  qr_payload: string | null;
 }
 
 export interface Order {
@@ -84,6 +87,7 @@ export interface Order {
   status: OrderStatus;
   payment_method: PaymentMethod;
   payment_status: PaymentStatus;
+  payment_expires_at: string | null;
   can_cancel: boolean;
   subtotal: number;
   delivery_fee: number;
@@ -110,4 +114,10 @@ export interface CheckoutRequest {
 export interface OrderResponse {
   message: string;
   data: Order;
+}
+
+// Returned by GET /payments/methods
+export interface PaymentMethodsInfo {
+  sandbox: boolean;           // true = test mode, no real money
+  methods: PaymentMethod[];   // the methods that work right now
 }

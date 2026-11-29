@@ -441,7 +441,7 @@ var require_sweetalert2_all = __commonJS({
         const transDuration = parseFloat(style.getPropertyValue("transition-duration") || "0");
         return animDuration > 0 || transDuration > 0;
       };
-      const animateTimerProgressBar = (timer, reset = false) => {
+      const animateTimerProgressBar = (timer2, reset = false) => {
         const timerProgressBar = getTimerProgressBar();
         if (!timerProgressBar) {
           return;
@@ -452,7 +452,7 @@ var require_sweetalert2_all = __commonJS({
             timerProgressBar.style.width = "100%";
           }
           setTimeout(() => {
-            timerProgressBar.style.transition = `width ${timer / 1e3}s linear`;
+            timerProgressBar.style.transition = `width ${timer2 / 1e3}s linear`;
             timerProgressBar.style.width = "0%";
           }, 10);
         }
@@ -2387,8 +2387,8 @@ var require_sweetalert2_all = __commonJS({
         }
       };
       const toggleTimer = () => {
-        const timer = globalState.timeout;
-        return timer && (timer.running ? stopTimer() : resumeTimer());
+        const timer2 = globalState.timeout;
+        return timer2 && (timer2.running ? stopTimer() : resumeTimer());
       };
       const increaseTimer = (ms) => {
         if (globalState.timeout) {
@@ -3139,6 +3139,2111 @@ var require_sweetalert2_all = __commonJS({
         n.innerText = t;
       }
     }(document, ':root{--swal2-outline: 0 0 0 3px rgba(100, 150, 200, 0.5);--swal2-container-padding: 0.625em;--swal2-backdrop: rgba(0, 0, 0, 0.4);--swal2-backdrop-transition: background-color 0.1s;--swal2-width: 32em;--swal2-padding: 0 0 1.25em;--swal2-border: none;--swal2-border-radius: 0.3125rem;--swal2-background: white;--swal2-color: #545454;--swal2-show-animation: swal2-show 0.3s;--swal2-hide-animation: swal2-hide 0.15s forwards;--swal2-icon-zoom: 1;--swal2-icon-animations: true;--swal2-title-padding: 0.8em 1em 0;--swal2-html-container-padding: 1em 1.6em 0.3em;--swal2-input-border: 1px solid #d9d9d9;--swal2-input-border-radius: 0.1875em;--swal2-input-box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.06), 0 0 0 3px transparent;--swal2-input-background: transparent;--swal2-input-transition: border-color 0.2s, box-shadow 0.2s;--swal2-input-hover-box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.06), 0 0 0 3px transparent;--swal2-input-focus-border: 1px solid #b4dbed;--swal2-input-focus-box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.06), 0 0 0 3px $swal2-outline-color;--swal2-progress-step-background: #add8e6;--swal2-validation-message-background: #f0f0f0;--swal2-validation-message-color: #666;--swal2-footer-border-color: #eee;--swal2-footer-background: transparent;--swal2-footer-color: inherit;--swal2-timer-progress-bar-background: rgba(0, 0, 0, 0.3);--swal2-close-button-position: initial;--swal2-close-button-inset: auto;--swal2-close-button-font-size: 2.5em;--swal2-close-button-color: #ccc;--swal2-close-button-transition: color 0.2s, box-shadow 0.2s;--swal2-close-button-outline: initial;--swal2-close-button-box-shadow: inset 0 0 0 3px transparent;--swal2-close-button-focus-box-shadow: inset var(--swal2-outline);--swal2-close-button-hover-transform: none;--swal2-actions-justify-content: center;--swal2-actions-width: auto;--swal2-actions-margin: 1.25em auto 0;--swal2-actions-padding: 0;--swal2-actions-border-radius: 0;--swal2-actions-background: transparent;--swal2-action-button-transition: background-color 0.2s, box-shadow 0.2s;--swal2-action-button-hover: black 10%;--swal2-action-button-active: black 10%;--swal2-confirm-button-box-shadow: none;--swal2-confirm-button-border-radius: 0.25em;--swal2-confirm-button-background-color: #7066e0;--swal2-confirm-button-color: #fff;--swal2-deny-button-box-shadow: none;--swal2-deny-button-border-radius: 0.25em;--swal2-deny-button-background-color: #dc3741;--swal2-deny-button-color: #fff;--swal2-cancel-button-box-shadow: none;--swal2-cancel-button-border-radius: 0.25em;--swal2-cancel-button-background-color: #6e7881;--swal2-cancel-button-color: #fff;--swal2-toast-show-animation: swal2-toast-show 0.5s;--swal2-toast-hide-animation: swal2-toast-hide 0.1s forwards;--swal2-toast-border: none;--swal2-toast-box-shadow: 0 0 1px hsl(0deg 0% 0% / 0.075), 0 1px 2px hsl(0deg 0% 0% / 0.075), 1px 2px 4px hsl(0deg 0% 0% / 0.075), 1px 3px 8px hsl(0deg 0% 0% / 0.075), 2px 4px 16px hsl(0deg 0% 0% / 0.075)}[data-swal2-theme=dark]{--swal2-dark-theme-black: #19191a;--swal2-dark-theme-white: #e1e1e1;--swal2-background: var(--swal2-dark-theme-black);--swal2-color: var(--swal2-dark-theme-white);--swal2-footer-border-color: #555;--swal2-input-background: color-mix(in srgb, var(--swal2-dark-theme-black), var(--swal2-dark-theme-white) 10%);--swal2-validation-message-background: color-mix( in srgb, var(--swal2-dark-theme-black), var(--swal2-dark-theme-white) 10% );--swal2-validation-message-color: var(--swal2-dark-theme-white);--swal2-timer-progress-bar-background: rgba(255, 255, 255, 0.7)}@media(prefers-color-scheme: dark){[data-swal2-theme=auto]{--swal2-dark-theme-black: #19191a;--swal2-dark-theme-white: #e1e1e1;--swal2-background: var(--swal2-dark-theme-black);--swal2-color: var(--swal2-dark-theme-white);--swal2-footer-border-color: #555;--swal2-input-background: color-mix(in srgb, var(--swal2-dark-theme-black), var(--swal2-dark-theme-white) 10%);--swal2-validation-message-background: color-mix( in srgb, var(--swal2-dark-theme-black), var(--swal2-dark-theme-white) 10% );--swal2-validation-message-color: var(--swal2-dark-theme-white);--swal2-timer-progress-bar-background: rgba(255, 255, 255, 0.7)}}body.swal2-shown:not(.swal2-no-backdrop,.swal2-toast-shown){overflow:hidden}body.swal2-height-auto{height:auto !important}body.swal2-no-backdrop .swal2-container{background-color:rgba(0,0,0,0) !important;pointer-events:none}body.swal2-no-backdrop .swal2-container .swal2-popup{pointer-events:all}body.swal2-no-backdrop .swal2-container .swal2-modal{box-shadow:0 0 10px var(--swal2-backdrop)}body.swal2-toast-shown .swal2-container{box-sizing:border-box;width:360px;max-width:100%;background-color:rgba(0,0,0,0);pointer-events:none}body.swal2-toast-shown .swal2-container.swal2-top{inset:0 auto auto 50%;transform:translateX(-50%)}body.swal2-toast-shown .swal2-container.swal2-top-end,body.swal2-toast-shown .swal2-container.swal2-top-right{inset:0 0 auto auto}body.swal2-toast-shown .swal2-container.swal2-top-start,body.swal2-toast-shown .swal2-container.swal2-top-left{inset:0 auto auto 0}body.swal2-toast-shown .swal2-container.swal2-center-start,body.swal2-toast-shown .swal2-container.swal2-center-left{inset:50% auto auto 0;transform:translateY(-50%)}body.swal2-toast-shown .swal2-container.swal2-center{inset:50% auto auto 50%;transform:translate(-50%, -50%)}body.swal2-toast-shown .swal2-container.swal2-center-end,body.swal2-toast-shown .swal2-container.swal2-center-right{inset:50% 0 auto auto;transform:translateY(-50%)}body.swal2-toast-shown .swal2-container.swal2-bottom-start,body.swal2-toast-shown .swal2-container.swal2-bottom-left{inset:auto auto 0 0}body.swal2-toast-shown .swal2-container.swal2-bottom{inset:auto auto 0 50%;transform:translateX(-50%)}body.swal2-toast-shown .swal2-container.swal2-bottom-end,body.swal2-toast-shown .swal2-container.swal2-bottom-right{inset:auto 0 0 auto}@media print{body.swal2-shown:not(.swal2-no-backdrop,.swal2-toast-shown){overflow-y:scroll !important}body.swal2-shown:not(.swal2-no-backdrop,.swal2-toast-shown)>[aria-hidden=true]{display:none}body.swal2-shown:not(.swal2-no-backdrop,.swal2-toast-shown) .swal2-container{position:static !important}}div:where(.swal2-container){display:grid;position:fixed;z-index:1060;inset:0;box-sizing:border-box;grid-template-areas:"top-start     top            top-end" "center-start  center         center-end" "bottom-start  bottom-center  bottom-end";grid-template-rows:minmax(min-content, auto) minmax(min-content, auto) minmax(min-content, auto);height:100%;padding:var(--swal2-container-padding);overflow-x:hidden;transition:var(--swal2-backdrop-transition);-webkit-overflow-scrolling:touch}div:where(.swal2-container).swal2-backdrop-show,div:where(.swal2-container).swal2-noanimation{background:var(--swal2-backdrop)}div:where(.swal2-container).swal2-backdrop-hide{background:rgba(0,0,0,0) !important}div:where(.swal2-container).swal2-top-start,div:where(.swal2-container).swal2-center-start,div:where(.swal2-container).swal2-bottom-start{grid-template-columns:minmax(0, 1fr) auto auto}div:where(.swal2-container).swal2-top,div:where(.swal2-container).swal2-center,div:where(.swal2-container).swal2-bottom{grid-template-columns:auto minmax(0, 1fr) auto}div:where(.swal2-container).swal2-top-end,div:where(.swal2-container).swal2-center-end,div:where(.swal2-container).swal2-bottom-end{grid-template-columns:auto auto minmax(0, 1fr)}div:where(.swal2-container).swal2-top-start>.swal2-popup{align-self:start}div:where(.swal2-container).swal2-top>.swal2-popup{grid-column:2;place-self:start center}div:where(.swal2-container).swal2-top-end>.swal2-popup,div:where(.swal2-container).swal2-top-right>.swal2-popup{grid-column:3;place-self:start end}div:where(.swal2-container).swal2-center-start>.swal2-popup,div:where(.swal2-container).swal2-center-left>.swal2-popup{grid-row:2;align-self:center}div:where(.swal2-container).swal2-center>.swal2-popup{grid-column:2;grid-row:2;place-self:center center}div:where(.swal2-container).swal2-center-end>.swal2-popup,div:where(.swal2-container).swal2-center-right>.swal2-popup{grid-column:3;grid-row:2;place-self:center end}div:where(.swal2-container).swal2-bottom-start>.swal2-popup,div:where(.swal2-container).swal2-bottom-left>.swal2-popup{grid-column:1;grid-row:3;align-self:end}div:where(.swal2-container).swal2-bottom>.swal2-popup{grid-column:2;grid-row:3;place-self:end center}div:where(.swal2-container).swal2-bottom-end>.swal2-popup,div:where(.swal2-container).swal2-bottom-right>.swal2-popup{grid-column:3;grid-row:3;place-self:end end}div:where(.swal2-container).swal2-grow-row>.swal2-popup,div:where(.swal2-container).swal2-grow-fullscreen>.swal2-popup{grid-column:1/4;width:100%}div:where(.swal2-container).swal2-grow-column>.swal2-popup,div:where(.swal2-container).swal2-grow-fullscreen>.swal2-popup{grid-row:1/4;align-self:stretch}div:where(.swal2-container).swal2-no-transition{transition:none !important}div:where(.swal2-container)[popover]{width:auto;border:0}div:where(.swal2-container) div:where(.swal2-popup){display:none;position:relative;box-sizing:border-box;grid-template-columns:minmax(0, 100%);width:var(--swal2-width);max-width:100%;padding:var(--swal2-padding);border:var(--swal2-border);border-radius:var(--swal2-border-radius);background:var(--swal2-background);color:var(--swal2-color);font-family:inherit;font-size:1rem;container-name:swal2-popup}div:where(.swal2-container) div:where(.swal2-popup):focus{outline:none}div:where(.swal2-container) div:where(.swal2-popup).swal2-loading{overflow-y:hidden}div:where(.swal2-container) div:where(.swal2-popup).swal2-draggable{cursor:grab}div:where(.swal2-container) div:where(.swal2-popup).swal2-draggable div:where(.swal2-icon){cursor:grab}div:where(.swal2-container) div:where(.swal2-popup).swal2-dragging{cursor:grabbing}div:where(.swal2-container) div:where(.swal2-popup).swal2-dragging div:where(.swal2-icon){cursor:grabbing}div:where(.swal2-container) h2:where(.swal2-title){position:relative;max-width:100%;margin:0;padding:var(--swal2-title-padding);color:inherit;font-size:1.875em;font-weight:600;text-align:center;text-transform:none;word-wrap:break-word;cursor:initial}div:where(.swal2-container) div:where(.swal2-actions){display:flex;z-index:1;box-sizing:border-box;flex-wrap:wrap;align-items:center;justify-content:var(--swal2-actions-justify-content);width:var(--swal2-actions-width);margin:var(--swal2-actions-margin);padding:var(--swal2-actions-padding);border-radius:var(--swal2-actions-border-radius);background:var(--swal2-actions-background)}div:where(.swal2-container) div:where(.swal2-loader){display:none;align-items:center;justify-content:center;width:2.2em;height:2.2em;margin:0 1.875em;animation:swal2-rotate-loading 1.5s linear 0s infinite normal;border-width:.25em;border-style:solid;border-radius:100%;border-color:#2778c4 rgba(0,0,0,0) #2778c4 rgba(0,0,0,0)}div:where(.swal2-container) button:where(.swal2-styled){margin:.3125em;padding:.625em 1.1em;transition:var(--swal2-action-button-transition);border:none;box-shadow:0 0 0 3px rgba(0,0,0,0);font-weight:500}div:where(.swal2-container) button:where(.swal2-styled):not([disabled]){cursor:pointer}div:where(.swal2-container) button:where(.swal2-styled):where(.swal2-confirm){border-radius:var(--swal2-confirm-button-border-radius);background:initial;background-color:var(--swal2-confirm-button-background-color);box-shadow:var(--swal2-confirm-button-box-shadow);color:var(--swal2-confirm-button-color);font-size:1em}div:where(.swal2-container) button:where(.swal2-styled):where(.swal2-confirm):hover{background-color:color-mix(in srgb, var(--swal2-confirm-button-background-color), var(--swal2-action-button-hover))}div:where(.swal2-container) button:where(.swal2-styled):where(.swal2-confirm):active{background-color:color-mix(in srgb, var(--swal2-confirm-button-background-color), var(--swal2-action-button-active))}div:where(.swal2-container) button:where(.swal2-styled):where(.swal2-deny){border-radius:var(--swal2-deny-button-border-radius);background:initial;background-color:var(--swal2-deny-button-background-color);box-shadow:var(--swal2-deny-button-box-shadow);color:var(--swal2-deny-button-color);font-size:1em}div:where(.swal2-container) button:where(.swal2-styled):where(.swal2-deny):hover{background-color:color-mix(in srgb, var(--swal2-deny-button-background-color), var(--swal2-action-button-hover))}div:where(.swal2-container) button:where(.swal2-styled):where(.swal2-deny):active{background-color:color-mix(in srgb, var(--swal2-deny-button-background-color), var(--swal2-action-button-active))}div:where(.swal2-container) button:where(.swal2-styled):where(.swal2-cancel){border-radius:var(--swal2-cancel-button-border-radius);background:initial;background-color:var(--swal2-cancel-button-background-color);box-shadow:var(--swal2-cancel-button-box-shadow);color:var(--swal2-cancel-button-color);font-size:1em}div:where(.swal2-container) button:where(.swal2-styled):where(.swal2-cancel):hover{background-color:color-mix(in srgb, var(--swal2-cancel-button-background-color), var(--swal2-action-button-hover))}div:where(.swal2-container) button:where(.swal2-styled):where(.swal2-cancel):active{background-color:color-mix(in srgb, var(--swal2-cancel-button-background-color), var(--swal2-action-button-active))}div:where(.swal2-container) button:where(.swal2-styled):focus-visible{outline:none;box-shadow:var(--swal2-action-button-focus-box-shadow)}div:where(.swal2-container) button:where(.swal2-styled)[disabled]:not(.swal2-loading){opacity:.4}div:where(.swal2-container) button:where(.swal2-styled)::-moz-focus-inner{border:0}div:where(.swal2-container) div:where(.swal2-footer){margin:1em 0 0;padding:1em 1em 0;border-top:1px solid var(--swal2-footer-border-color);background:var(--swal2-footer-background);color:var(--swal2-footer-color);font-size:1em;text-align:center;cursor:initial}div:where(.swal2-container) .swal2-timer-progress-bar-container{position:absolute;right:0;bottom:0;left:0;grid-column:auto !important;overflow:hidden;border-bottom-right-radius:var(--swal2-border-radius);border-bottom-left-radius:var(--swal2-border-radius)}div:where(.swal2-container) div:where(.swal2-timer-progress-bar){width:100%;height:.25em;background:var(--swal2-timer-progress-bar-background)}div:where(.swal2-container) img:where(.swal2-image){max-width:100%;margin:2em auto 1em;cursor:initial}div:where(.swal2-container) button:where(.swal2-close){position:var(--swal2-close-button-position);inset:var(--swal2-close-button-inset);z-index:2;align-items:center;justify-content:center;width:1.2em;height:1.2em;margin-top:0;margin-right:0;margin-bottom:-1.2em;padding:0;overflow:hidden;transition:var(--swal2-close-button-transition);border:none;border-radius:var(--swal2-border-radius);outline:var(--swal2-close-button-outline);background:rgba(0,0,0,0);color:var(--swal2-close-button-color);font-family:monospace;font-size:var(--swal2-close-button-font-size);cursor:pointer;justify-self:end}div:where(.swal2-container) button:where(.swal2-close):hover{transform:var(--swal2-close-button-hover-transform);background:rgba(0,0,0,0);color:#f27474}div:where(.swal2-container) button:where(.swal2-close):focus-visible{outline:none;box-shadow:var(--swal2-close-button-focus-box-shadow)}div:where(.swal2-container) button:where(.swal2-close)::-moz-focus-inner{border:0}div:where(.swal2-container) div:where(.swal2-html-container){z-index:1;justify-content:center;margin:0;padding:var(--swal2-html-container-padding);overflow:auto;color:inherit;font-size:1.125em;font-weight:normal;line-height:normal;text-align:center;word-wrap:break-word;word-break:break-word;cursor:initial}div:where(.swal2-container) input:where(.swal2-input),div:where(.swal2-container) input:where(.swal2-file),div:where(.swal2-container) textarea:where(.swal2-textarea),div:where(.swal2-container) select:where(.swal2-select),div:where(.swal2-container) div:where(.swal2-radio),div:where(.swal2-container) label:where(.swal2-checkbox){margin:1em 2em 3px}div:where(.swal2-container) input:where(.swal2-input),div:where(.swal2-container) input:where(.swal2-file),div:where(.swal2-container) textarea:where(.swal2-textarea){box-sizing:border-box;width:auto;transition:var(--swal2-input-transition);border:var(--swal2-input-border);border-radius:var(--swal2-input-border-radius);background:var(--swal2-input-background);box-shadow:var(--swal2-input-box-shadow);color:inherit;font-size:1.125em}div:where(.swal2-container) input:where(.swal2-input).swal2-inputerror,div:where(.swal2-container) input:where(.swal2-file).swal2-inputerror,div:where(.swal2-container) textarea:where(.swal2-textarea).swal2-inputerror{border-color:#f27474 !important;box-shadow:0 0 2px #f27474 !important}div:where(.swal2-container) input:where(.swal2-input):hover,div:where(.swal2-container) input:where(.swal2-file):hover,div:where(.swal2-container) textarea:where(.swal2-textarea):hover{box-shadow:var(--swal2-input-hover-box-shadow)}div:where(.swal2-container) input:where(.swal2-input):focus,div:where(.swal2-container) input:where(.swal2-file):focus,div:where(.swal2-container) textarea:where(.swal2-textarea):focus{border:var(--swal2-input-focus-border);outline:none;box-shadow:var(--swal2-input-focus-box-shadow)}div:where(.swal2-container) input:where(.swal2-input)::placeholder,div:where(.swal2-container) input:where(.swal2-file)::placeholder,div:where(.swal2-container) textarea:where(.swal2-textarea)::placeholder{color:#ccc}div:where(.swal2-container) .swal2-range{margin:1em 2em 3px;background:var(--swal2-background)}div:where(.swal2-container) .swal2-range input{width:80%}div:where(.swal2-container) .swal2-range output{width:20%;color:inherit;font-weight:600;text-align:center}div:where(.swal2-container) .swal2-range input,div:where(.swal2-container) .swal2-range output{height:2.625em;padding:0;font-size:1.125em;line-height:2.625em}div:where(.swal2-container) .swal2-input{height:2.625em;padding:0 .75em}div:where(.swal2-container) .swal2-file{width:75%;margin-right:auto;margin-left:auto;background:var(--swal2-input-background);font-size:1.125em}div:where(.swal2-container) .swal2-textarea{height:6.75em;padding:.75em}div:where(.swal2-container) .swal2-select{min-width:50%;max-width:100%;padding:.375em .625em;background:var(--swal2-input-background);color:inherit;font-size:1.125em}div:where(.swal2-container) .swal2-radio,div:where(.swal2-container) .swal2-checkbox{align-items:center;justify-content:center;background:var(--swal2-background);color:inherit}div:where(.swal2-container) .swal2-radio label,div:where(.swal2-container) .swal2-checkbox label{margin:0 .6em;font-size:1.125em}div:where(.swal2-container) .swal2-radio input,div:where(.swal2-container) .swal2-checkbox input{flex-shrink:0;margin:0 .4em}div:where(.swal2-container) label:where(.swal2-input-label){display:flex;justify-content:center;margin:1em auto 0}div:where(.swal2-container) div:where(.swal2-validation-message){align-items:center;justify-content:center;margin:1em 0 0;padding:.625em;overflow:hidden;background:var(--swal2-validation-message-background);color:var(--swal2-validation-message-color);font-size:1em;font-weight:300}div:where(.swal2-container) div:where(.swal2-validation-message)::before{content:"!";display:inline-block;width:1.5em;min-width:1.5em;height:1.5em;margin:0 .625em;border-radius:50%;background-color:#f27474;color:#fff;font-weight:600;line-height:1.5em;text-align:center}div:where(.swal2-container) .swal2-progress-steps{flex-wrap:wrap;align-items:center;max-width:100%;margin:1.25em auto;padding:0;background:rgba(0,0,0,0);font-weight:600}div:where(.swal2-container) .swal2-progress-steps li{display:inline-block;position:relative}div:where(.swal2-container) .swal2-progress-steps .swal2-progress-step{z-index:20;flex-shrink:0;width:2em;height:2em;border-radius:2em;background:#2778c4;color:#fff;line-height:2em;text-align:center}div:where(.swal2-container) .swal2-progress-steps .swal2-progress-step.swal2-active-progress-step{background:#2778c4}div:where(.swal2-container) .swal2-progress-steps .swal2-progress-step.swal2-active-progress-step~.swal2-progress-step{background:var(--swal2-progress-step-background);color:#fff}div:where(.swal2-container) .swal2-progress-steps .swal2-progress-step.swal2-active-progress-step~.swal2-progress-step-line{background:var(--swal2-progress-step-background)}div:where(.swal2-container) .swal2-progress-steps .swal2-progress-step-line{z-index:10;flex-shrink:0;width:2.5em;height:.4em;margin:0 -1px;background:#2778c4}div:where(.swal2-icon){position:relative;box-sizing:content-box;justify-content:center;width:5em;height:5em;margin:2.5em auto .6em;zoom:var(--swal2-icon-zoom);border:.25em solid rgba(0,0,0,0);border-radius:50%;border-color:#000;font-family:inherit;line-height:5em;cursor:default;user-select:none}div:where(.swal2-icon) .swal2-icon-content{display:flex;align-items:center;font-size:3.75em}div:where(.swal2-icon).swal2-error{border-color:#f27474;color:#f27474}div:where(.swal2-icon).swal2-error .swal2-x-mark{position:relative;flex-grow:1}div:where(.swal2-icon).swal2-error [class^=swal2-x-mark-line]{display:block;position:absolute;top:2.3125em;width:2.9375em;height:.3125em;border-radius:.125em;background-color:#f27474}div:where(.swal2-icon).swal2-error [class^=swal2-x-mark-line][class$=left]{left:1.0625em;transform:rotate(45deg)}div:where(.swal2-icon).swal2-error [class^=swal2-x-mark-line][class$=right]{right:1em;transform:rotate(-45deg)}@container swal2-popup style(--swal2-icon-animations:true){div:where(.swal2-icon).swal2-error.swal2-icon-show{animation:swal2-animate-error-icon .5s}div:where(.swal2-icon).swal2-error.swal2-icon-show .swal2-x-mark{animation:swal2-animate-error-x-mark .5s}}div:where(.swal2-icon).swal2-warning{border-color:#f8bb86;color:#f8bb86}@container swal2-popup style(--swal2-icon-animations:true){div:where(.swal2-icon).swal2-warning.swal2-icon-show{animation:swal2-animate-error-icon .5s}div:where(.swal2-icon).swal2-warning.swal2-icon-show .swal2-icon-content{animation:swal2-animate-i-mark .5s}}div:where(.swal2-icon).swal2-info{border-color:#3fc3ee;color:#3fc3ee}@container swal2-popup style(--swal2-icon-animations:true){div:where(.swal2-icon).swal2-info.swal2-icon-show{animation:swal2-animate-error-icon .5s}div:where(.swal2-icon).swal2-info.swal2-icon-show .swal2-icon-content{animation:swal2-animate-i-mark .8s}}div:where(.swal2-icon).swal2-question{border-color:#87adbd;color:#87adbd}@container swal2-popup style(--swal2-icon-animations:true){div:where(.swal2-icon).swal2-question.swal2-icon-show{animation:swal2-animate-error-icon .5s}div:where(.swal2-icon).swal2-question.swal2-icon-show .swal2-icon-content{animation:swal2-animate-question-mark .8s}}div:where(.swal2-icon).swal2-success{border-color:#a5dc86;color:#a5dc86}div:where(.swal2-icon).swal2-success [class^=swal2-success-circular-line]{position:absolute;width:3.75em;height:7.5em;border-radius:50%}div:where(.swal2-icon).swal2-success [class^=swal2-success-circular-line][class$=left]{top:-0.4375em;left:-2.0635em;transform:rotate(-45deg);transform-origin:3.75em 3.75em;border-radius:7.5em 0 0 7.5em}div:where(.swal2-icon).swal2-success [class^=swal2-success-circular-line][class$=right]{top:-0.6875em;left:1.875em;transform:rotate(-45deg);transform-origin:0 3.75em;border-radius:0 7.5em 7.5em 0}div:where(.swal2-icon).swal2-success .swal2-success-ring{position:absolute;z-index:2;top:-0.25em;left:-0.25em;box-sizing:content-box;width:100%;height:100%;border:.25em solid rgba(165,220,134,.3);border-radius:50%}div:where(.swal2-icon).swal2-success .swal2-success-fix{position:absolute;z-index:1;top:.5em;left:1.625em;width:.4375em;height:5.625em;transform:rotate(-45deg)}div:where(.swal2-icon).swal2-success [class^=swal2-success-line]{display:block;position:absolute;z-index:2;height:.3125em;border-radius:.125em;background-color:#a5dc86}div:where(.swal2-icon).swal2-success [class^=swal2-success-line][class$=tip]{top:2.875em;left:.8125em;width:1.5625em;transform:rotate(45deg)}div:where(.swal2-icon).swal2-success [class^=swal2-success-line][class$=long]{top:2.375em;right:.5em;width:2.9375em;transform:rotate(-45deg)}@container swal2-popup style(--swal2-icon-animations:true){div:where(.swal2-icon).swal2-success.swal2-icon-show .swal2-success-line-tip{animation:swal2-animate-success-line-tip .75s}div:where(.swal2-icon).swal2-success.swal2-icon-show .swal2-success-line-long{animation:swal2-animate-success-line-long .75s}div:where(.swal2-icon).swal2-success.swal2-icon-show .swal2-success-circular-line-right{animation:swal2-rotate-success-circular-line 4.25s ease-in}}[class^=swal2]{-webkit-tap-highlight-color:rgba(0,0,0,0)}.swal2-show{animation:var(--swal2-show-animation)}.swal2-hide{animation:var(--swal2-hide-animation)}.swal2-noanimation{transition:none}.swal2-scrollbar-measure{position:absolute;top:-9999px;width:50px;height:50px;overflow:scroll}.swal2-rtl .swal2-close{margin-right:initial;margin-left:0}.swal2-rtl .swal2-timer-progress-bar{right:0;left:auto}.swal2-toast{box-sizing:border-box;grid-column:1/4 !important;grid-row:1/4 !important;grid-template-columns:min-content auto min-content;padding:1em;overflow-y:hidden;border:var(--swal2-toast-border);background:var(--swal2-background);box-shadow:var(--swal2-toast-box-shadow);pointer-events:all}.swal2-toast>*{grid-column:2}.swal2-toast h2:where(.swal2-title){margin:.5em 1em;padding:0;font-size:1em;text-align:initial}.swal2-toast .swal2-loading{justify-content:center}.swal2-toast input:where(.swal2-input){height:2em;margin:.5em;font-size:1em}.swal2-toast .swal2-validation-message{font-size:1em}.swal2-toast div:where(.swal2-footer){margin:.5em 0 0;padding:.5em 0 0;font-size:.8em}.swal2-toast button:where(.swal2-close){grid-column:3/3;grid-row:1/99;align-self:center;width:.8em;height:.8em;margin:0;font-size:2em}.swal2-toast div:where(.swal2-html-container){margin:.5em 1em;padding:0;overflow:initial;font-size:1em;text-align:initial}.swal2-toast div:where(.swal2-html-container):empty{padding:0}.swal2-toast .swal2-loader{grid-column:1;grid-row:1/99;align-self:center;width:2em;height:2em;margin:.25em}.swal2-toast .swal2-icon{grid-column:1;grid-row:1/99;align-self:center;width:2em;min-width:2em;height:2em;margin:0 .5em 0 0}.swal2-toast .swal2-icon .swal2-icon-content{display:flex;align-items:center;font-size:1.8em;font-weight:bold}.swal2-toast .swal2-icon.swal2-success .swal2-success-ring{width:2em;height:2em}.swal2-toast .swal2-icon.swal2-error [class^=swal2-x-mark-line]{top:.875em;width:1.375em}.swal2-toast .swal2-icon.swal2-error [class^=swal2-x-mark-line][class$=left]{left:.3125em}.swal2-toast .swal2-icon.swal2-error [class^=swal2-x-mark-line][class$=right]{right:.3125em}.swal2-toast div:where(.swal2-actions){justify-content:flex-start;height:auto;margin:0;margin-top:.5em;padding:0 .5em}.swal2-toast button:where(.swal2-styled){margin:.25em .5em;padding:.4em .6em;font-size:1em}.swal2-toast .swal2-success{border-color:#a5dc86}.swal2-toast .swal2-success [class^=swal2-success-circular-line]{position:absolute;width:1.6em;height:3em;border-radius:50%}.swal2-toast .swal2-success [class^=swal2-success-circular-line][class$=left]{top:-0.8em;left:-0.5em;transform:rotate(-45deg);transform-origin:2em 2em;border-radius:4em 0 0 4em}.swal2-toast .swal2-success [class^=swal2-success-circular-line][class$=right]{top:-0.25em;left:.9375em;transform-origin:0 1.5em;border-radius:0 4em 4em 0}.swal2-toast .swal2-success .swal2-success-ring{width:2em;height:2em}.swal2-toast .swal2-success .swal2-success-fix{top:0;left:.4375em;width:.4375em;height:2.6875em}.swal2-toast .swal2-success [class^=swal2-success-line]{height:.3125em}.swal2-toast .swal2-success [class^=swal2-success-line][class$=tip]{top:1.125em;left:.1875em;width:.75em}.swal2-toast .swal2-success [class^=swal2-success-line][class$=long]{top:.9375em;right:.1875em;width:1.375em}@container swal2-popup style(--swal2-icon-animations:true){.swal2-toast .swal2-success.swal2-icon-show .swal2-success-line-tip{animation:swal2-toast-animate-success-line-tip .75s}.swal2-toast .swal2-success.swal2-icon-show .swal2-success-line-long{animation:swal2-toast-animate-success-line-long .75s}}.swal2-toast.swal2-show{animation:var(--swal2-toast-show-animation)}.swal2-toast.swal2-hide{animation:var(--swal2-toast-hide-animation)}@keyframes swal2-show{0%{transform:scale(0.7)}45%{transform:scale(1.05)}80%{transform:scale(0.95)}100%{transform:scale(1)}}@keyframes swal2-hide{0%{transform:scale(1);opacity:1}100%{transform:scale(0.5);opacity:0}}@keyframes swal2-animate-success-line-tip{0%{top:1.1875em;left:.0625em;width:0}54%{top:1.0625em;left:.125em;width:0}70%{top:2.1875em;left:-0.375em;width:3.125em}84%{top:3em;left:1.3125em;width:1.0625em}100%{top:2.8125em;left:.8125em;width:1.5625em}}@keyframes swal2-animate-success-line-long{0%{top:3.375em;right:2.875em;width:0}65%{top:3.375em;right:2.875em;width:0}84%{top:2.1875em;right:0;width:3.4375em}100%{top:2.375em;right:.5em;width:2.9375em}}@keyframes swal2-rotate-success-circular-line{0%{transform:rotate(-45deg)}5%{transform:rotate(-45deg)}12%{transform:rotate(-405deg)}100%{transform:rotate(-405deg)}}@keyframes swal2-animate-error-x-mark{0%{margin-top:1.625em;transform:scale(0.4);opacity:0}50%{margin-top:1.625em;transform:scale(0.4);opacity:0}80%{margin-top:-0.375em;transform:scale(1.15)}100%{margin-top:0;transform:scale(1);opacity:1}}@keyframes swal2-animate-error-icon{0%{transform:rotateX(100deg);opacity:0}100%{transform:rotateX(0deg);opacity:1}}@keyframes swal2-rotate-loading{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}@keyframes swal2-animate-question-mark{0%{transform:rotateY(-360deg)}100%{transform:rotateY(0)}}@keyframes swal2-animate-i-mark{0%{transform:rotateZ(45deg);opacity:0}25%{transform:rotateZ(-25deg);opacity:.4}50%{transform:rotateZ(15deg);opacity:.8}75%{transform:rotateZ(-5deg);opacity:1}100%{transform:rotateX(0);opacity:1}}@keyframes swal2-toast-show{0%{transform:translateY(-0.625em) rotateZ(2deg)}33%{transform:translateY(0) rotateZ(-2deg)}66%{transform:translateY(0.3125em) rotateZ(2deg)}100%{transform:translateY(0) rotateZ(0deg)}}@keyframes swal2-toast-hide{100%{transform:rotateZ(1deg);opacity:0}}@keyframes swal2-toast-animate-success-line-tip{0%{top:.5625em;left:.0625em;width:0}54%{top:.125em;left:.125em;width:0}70%{top:.625em;left:-0.25em;width:1.625em}84%{top:1.0625em;left:.75em;width:.5em}100%{top:1.125em;left:.1875em;width:.75em}}@keyframes swal2-toast-animate-success-line-long{0%{top:1.625em;right:1.375em;width:0}65%{top:1.25em;right:.9375em;width:0}84%{top:.9375em;right:0;width:1.125em}100%{top:.9375em;right:.1875em;width:1.375em}}');
+  }
+});
+
+// node_modules/qrcode/lib/can-promise.js
+var require_can_promise = __commonJS({
+  "node_modules/qrcode/lib/can-promise.js"(exports, module) {
+    "use strict";
+    module.exports = function() {
+      return typeof Promise === "function" && Promise.prototype && Promise.prototype.then;
+    };
+  }
+});
+
+// node_modules/qrcode/lib/core/utils.js
+var require_utils = __commonJS({
+  "node_modules/qrcode/lib/core/utils.js"(exports) {
+    "use strict";
+    var toSJISFunction;
+    var CODEWORDS_COUNT = [
+      0,
+      // Not used
+      26,
+      44,
+      70,
+      100,
+      134,
+      172,
+      196,
+      242,
+      292,
+      346,
+      404,
+      466,
+      532,
+      581,
+      655,
+      733,
+      815,
+      901,
+      991,
+      1085,
+      1156,
+      1258,
+      1364,
+      1474,
+      1588,
+      1706,
+      1828,
+      1921,
+      2051,
+      2185,
+      2323,
+      2465,
+      2611,
+      2761,
+      2876,
+      3034,
+      3196,
+      3362,
+      3532,
+      3706
+    ];
+    exports.getSymbolSize = function getSymbolSize(version) {
+      if (!version) throw new Error('"version" cannot be null or undefined');
+      if (version < 1 || version > 40) throw new Error('"version" should be in range from 1 to 40');
+      return version * 4 + 17;
+    };
+    exports.getSymbolTotalCodewords = function getSymbolTotalCodewords(version) {
+      return CODEWORDS_COUNT[version];
+    };
+    exports.getBCHDigit = function(data) {
+      let digit = 0;
+      while (data !== 0) {
+        digit++;
+        data >>>= 1;
+      }
+      return digit;
+    };
+    exports.setToSJISFunction = function setToSJISFunction(f) {
+      if (typeof f !== "function") {
+        throw new Error('"toSJISFunc" is not a valid function.');
+      }
+      toSJISFunction = f;
+    };
+    exports.isKanjiModeEnabled = function() {
+      return typeof toSJISFunction !== "undefined";
+    };
+    exports.toSJIS = function toSJIS(kanji) {
+      return toSJISFunction(kanji);
+    };
+  }
+});
+
+// node_modules/qrcode/lib/core/error-correction-level.js
+var require_error_correction_level = __commonJS({
+  "node_modules/qrcode/lib/core/error-correction-level.js"(exports) {
+    "use strict";
+    exports.L = { bit: 1 };
+    exports.M = { bit: 0 };
+    exports.Q = { bit: 3 };
+    exports.H = { bit: 2 };
+    function fromString(string) {
+      if (typeof string !== "string") {
+        throw new Error("Param is not a string");
+      }
+      const lcStr = string.toLowerCase();
+      switch (lcStr) {
+        case "l":
+        case "low":
+          return exports.L;
+        case "m":
+        case "medium":
+          return exports.M;
+        case "q":
+        case "quartile":
+          return exports.Q;
+        case "h":
+        case "high":
+          return exports.H;
+        default:
+          throw new Error("Unknown EC Level: " + string);
+      }
+    }
+    exports.isValid = function isValid(level) {
+      return level && typeof level.bit !== "undefined" && level.bit >= 0 && level.bit < 4;
+    };
+    exports.from = function from2(value, defaultValue) {
+      if (exports.isValid(value)) {
+        return value;
+      }
+      try {
+        return fromString(value);
+      } catch (e) {
+        return defaultValue;
+      }
+    };
+  }
+});
+
+// node_modules/qrcode/lib/core/bit-buffer.js
+var require_bit_buffer = __commonJS({
+  "node_modules/qrcode/lib/core/bit-buffer.js"(exports, module) {
+    "use strict";
+    function BitBuffer() {
+      this.buffer = [];
+      this.length = 0;
+    }
+    BitBuffer.prototype = {
+      get: function(index) {
+        const bufIndex = Math.floor(index / 8);
+        return (this.buffer[bufIndex] >>> 7 - index % 8 & 1) === 1;
+      },
+      put: function(num, length) {
+        for (let i = 0; i < length; i++) {
+          this.putBit((num >>> length - i - 1 & 1) === 1);
+        }
+      },
+      getLengthInBits: function() {
+        return this.length;
+      },
+      putBit: function(bit) {
+        const bufIndex = Math.floor(this.length / 8);
+        if (this.buffer.length <= bufIndex) {
+          this.buffer.push(0);
+        }
+        if (bit) {
+          this.buffer[bufIndex] |= 128 >>> this.length % 8;
+        }
+        this.length++;
+      }
+    };
+    module.exports = BitBuffer;
+  }
+});
+
+// node_modules/qrcode/lib/core/bit-matrix.js
+var require_bit_matrix = __commonJS({
+  "node_modules/qrcode/lib/core/bit-matrix.js"(exports, module) {
+    "use strict";
+    function BitMatrix(size) {
+      if (!size || size < 1) {
+        throw new Error("BitMatrix size must be defined and greater than 0");
+      }
+      this.size = size;
+      this.data = new Uint8Array(size * size);
+      this.reservedBit = new Uint8Array(size * size);
+    }
+    BitMatrix.prototype.set = function(row, col, value, reserved) {
+      const index = row * this.size + col;
+      this.data[index] = value;
+      if (reserved) this.reservedBit[index] = true;
+    };
+    BitMatrix.prototype.get = function(row, col) {
+      return this.data[row * this.size + col];
+    };
+    BitMatrix.prototype.xor = function(row, col, value) {
+      this.data[row * this.size + col] ^= value;
+    };
+    BitMatrix.prototype.isReserved = function(row, col) {
+      return this.reservedBit[row * this.size + col];
+    };
+    module.exports = BitMatrix;
+  }
+});
+
+// node_modules/qrcode/lib/core/alignment-pattern.js
+var require_alignment_pattern = __commonJS({
+  "node_modules/qrcode/lib/core/alignment-pattern.js"(exports) {
+    "use strict";
+    var getSymbolSize = require_utils().getSymbolSize;
+    exports.getRowColCoords = function getRowColCoords(version) {
+      if (version === 1) return [];
+      const posCount = Math.floor(version / 7) + 2;
+      const size = getSymbolSize(version);
+      const intervals = size === 145 ? 26 : Math.ceil((size - 13) / (2 * posCount - 2)) * 2;
+      const positions = [size - 7];
+      for (let i = 1; i < posCount - 1; i++) {
+        positions[i] = positions[i - 1] - intervals;
+      }
+      positions.push(6);
+      return positions.reverse();
+    };
+    exports.getPositions = function getPositions(version) {
+      const coords = [];
+      const pos = exports.getRowColCoords(version);
+      const posLength = pos.length;
+      for (let i = 0; i < posLength; i++) {
+        for (let j = 0; j < posLength; j++) {
+          if (i === 0 && j === 0 || // top-left
+          i === 0 && j === posLength - 1 || // bottom-left
+          i === posLength - 1 && j === 0) {
+            continue;
+          }
+          coords.push([pos[i], pos[j]]);
+        }
+      }
+      return coords;
+    };
+  }
+});
+
+// node_modules/qrcode/lib/core/finder-pattern.js
+var require_finder_pattern = __commonJS({
+  "node_modules/qrcode/lib/core/finder-pattern.js"(exports) {
+    "use strict";
+    var getSymbolSize = require_utils().getSymbolSize;
+    var FINDER_PATTERN_SIZE = 7;
+    exports.getPositions = function getPositions(version) {
+      const size = getSymbolSize(version);
+      return [
+        // top-left
+        [0, 0],
+        // top-right
+        [size - FINDER_PATTERN_SIZE, 0],
+        // bottom-left
+        [0, size - FINDER_PATTERN_SIZE]
+      ];
+    };
+  }
+});
+
+// node_modules/qrcode/lib/core/mask-pattern.js
+var require_mask_pattern = __commonJS({
+  "node_modules/qrcode/lib/core/mask-pattern.js"(exports) {
+    "use strict";
+    exports.Patterns = {
+      PATTERN000: 0,
+      PATTERN001: 1,
+      PATTERN010: 2,
+      PATTERN011: 3,
+      PATTERN100: 4,
+      PATTERN101: 5,
+      PATTERN110: 6,
+      PATTERN111: 7
+    };
+    var PenaltyScores = {
+      N1: 3,
+      N2: 3,
+      N3: 40,
+      N4: 10
+    };
+    exports.isValid = function isValid(mask) {
+      return mask != null && mask !== "" && !isNaN(mask) && mask >= 0 && mask <= 7;
+    };
+    exports.from = function from2(value) {
+      return exports.isValid(value) ? parseInt(value, 10) : void 0;
+    };
+    exports.getPenaltyN1 = function getPenaltyN1(data) {
+      const size = data.size;
+      let points = 0;
+      let sameCountCol = 0;
+      let sameCountRow = 0;
+      let lastCol = null;
+      let lastRow = null;
+      for (let row = 0; row < size; row++) {
+        sameCountCol = sameCountRow = 0;
+        lastCol = lastRow = null;
+        for (let col = 0; col < size; col++) {
+          let module2 = data.get(row, col);
+          if (module2 === lastCol) {
+            sameCountCol++;
+          } else {
+            if (sameCountCol >= 5) points += PenaltyScores.N1 + (sameCountCol - 5);
+            lastCol = module2;
+            sameCountCol = 1;
+          }
+          module2 = data.get(col, row);
+          if (module2 === lastRow) {
+            sameCountRow++;
+          } else {
+            if (sameCountRow >= 5) points += PenaltyScores.N1 + (sameCountRow - 5);
+            lastRow = module2;
+            sameCountRow = 1;
+          }
+        }
+        if (sameCountCol >= 5) points += PenaltyScores.N1 + (sameCountCol - 5);
+        if (sameCountRow >= 5) points += PenaltyScores.N1 + (sameCountRow - 5);
+      }
+      return points;
+    };
+    exports.getPenaltyN2 = function getPenaltyN2(data) {
+      const size = data.size;
+      let points = 0;
+      for (let row = 0; row < size - 1; row++) {
+        for (let col = 0; col < size - 1; col++) {
+          const last4 = data.get(row, col) + data.get(row, col + 1) + data.get(row + 1, col) + data.get(row + 1, col + 1);
+          if (last4 === 4 || last4 === 0) points++;
+        }
+      }
+      return points * PenaltyScores.N2;
+    };
+    exports.getPenaltyN3 = function getPenaltyN3(data) {
+      const size = data.size;
+      let points = 0;
+      let bitsCol = 0;
+      let bitsRow = 0;
+      for (let row = 0; row < size; row++) {
+        bitsCol = bitsRow = 0;
+        for (let col = 0; col < size; col++) {
+          bitsCol = bitsCol << 1 & 2047 | data.get(row, col);
+          if (col >= 10 && (bitsCol === 1488 || bitsCol === 93)) points++;
+          bitsRow = bitsRow << 1 & 2047 | data.get(col, row);
+          if (col >= 10 && (bitsRow === 1488 || bitsRow === 93)) points++;
+        }
+      }
+      return points * PenaltyScores.N3;
+    };
+    exports.getPenaltyN4 = function getPenaltyN4(data) {
+      let darkCount = 0;
+      const modulesCount = data.data.length;
+      for (let i = 0; i < modulesCount; i++) darkCount += data.data[i];
+      const k = Math.abs(Math.ceil(darkCount * 100 / modulesCount / 5) - 10);
+      return k * PenaltyScores.N4;
+    };
+    function getMaskAt(maskPattern, i, j) {
+      switch (maskPattern) {
+        case exports.Patterns.PATTERN000:
+          return (i + j) % 2 === 0;
+        case exports.Patterns.PATTERN001:
+          return i % 2 === 0;
+        case exports.Patterns.PATTERN010:
+          return j % 3 === 0;
+        case exports.Patterns.PATTERN011:
+          return (i + j) % 3 === 0;
+        case exports.Patterns.PATTERN100:
+          return (Math.floor(i / 2) + Math.floor(j / 3)) % 2 === 0;
+        case exports.Patterns.PATTERN101:
+          return i * j % 2 + i * j % 3 === 0;
+        case exports.Patterns.PATTERN110:
+          return (i * j % 2 + i * j % 3) % 2 === 0;
+        case exports.Patterns.PATTERN111:
+          return (i * j % 3 + (i + j) % 2) % 2 === 0;
+        default:
+          throw new Error("bad maskPattern:" + maskPattern);
+      }
+    }
+    exports.applyMask = function applyMask(pattern, data) {
+      const size = data.size;
+      for (let col = 0; col < size; col++) {
+        for (let row = 0; row < size; row++) {
+          if (data.isReserved(row, col)) continue;
+          data.xor(row, col, getMaskAt(pattern, row, col));
+        }
+      }
+    };
+    exports.getBestMask = function getBestMask(data, setupFormatFunc) {
+      const numPatterns = Object.keys(exports.Patterns).length;
+      let bestPattern = 0;
+      let lowerPenalty = Infinity;
+      for (let p = 0; p < numPatterns; p++) {
+        setupFormatFunc(p);
+        exports.applyMask(p, data);
+        const penalty = exports.getPenaltyN1(data) + exports.getPenaltyN2(data) + exports.getPenaltyN3(data) + exports.getPenaltyN4(data);
+        exports.applyMask(p, data);
+        if (penalty < lowerPenalty) {
+          lowerPenalty = penalty;
+          bestPattern = p;
+        }
+      }
+      return bestPattern;
+    };
+  }
+});
+
+// node_modules/qrcode/lib/core/error-correction-code.js
+var require_error_correction_code = __commonJS({
+  "node_modules/qrcode/lib/core/error-correction-code.js"(exports) {
+    "use strict";
+    var ECLevel = require_error_correction_level();
+    var EC_BLOCKS_TABLE = [
+      // L  M  Q  H
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      2,
+      2,
+      4,
+      1,
+      2,
+      4,
+      4,
+      2,
+      4,
+      4,
+      4,
+      2,
+      4,
+      6,
+      5,
+      2,
+      4,
+      6,
+      6,
+      2,
+      5,
+      8,
+      8,
+      4,
+      5,
+      8,
+      8,
+      4,
+      5,
+      8,
+      11,
+      4,
+      8,
+      10,
+      11,
+      4,
+      9,
+      12,
+      16,
+      4,
+      9,
+      16,
+      16,
+      6,
+      10,
+      12,
+      18,
+      6,
+      10,
+      17,
+      16,
+      6,
+      11,
+      16,
+      19,
+      6,
+      13,
+      18,
+      21,
+      7,
+      14,
+      21,
+      25,
+      8,
+      16,
+      20,
+      25,
+      8,
+      17,
+      23,
+      25,
+      9,
+      17,
+      23,
+      34,
+      9,
+      18,
+      25,
+      30,
+      10,
+      20,
+      27,
+      32,
+      12,
+      21,
+      29,
+      35,
+      12,
+      23,
+      34,
+      37,
+      12,
+      25,
+      34,
+      40,
+      13,
+      26,
+      35,
+      42,
+      14,
+      28,
+      38,
+      45,
+      15,
+      29,
+      40,
+      48,
+      16,
+      31,
+      43,
+      51,
+      17,
+      33,
+      45,
+      54,
+      18,
+      35,
+      48,
+      57,
+      19,
+      37,
+      51,
+      60,
+      19,
+      38,
+      53,
+      63,
+      20,
+      40,
+      56,
+      66,
+      21,
+      43,
+      59,
+      70,
+      22,
+      45,
+      62,
+      74,
+      24,
+      47,
+      65,
+      77,
+      25,
+      49,
+      68,
+      81
+    ];
+    var EC_CODEWORDS_TABLE = [
+      // L  M  Q  H
+      7,
+      10,
+      13,
+      17,
+      10,
+      16,
+      22,
+      28,
+      15,
+      26,
+      36,
+      44,
+      20,
+      36,
+      52,
+      64,
+      26,
+      48,
+      72,
+      88,
+      36,
+      64,
+      96,
+      112,
+      40,
+      72,
+      108,
+      130,
+      48,
+      88,
+      132,
+      156,
+      60,
+      110,
+      160,
+      192,
+      72,
+      130,
+      192,
+      224,
+      80,
+      150,
+      224,
+      264,
+      96,
+      176,
+      260,
+      308,
+      104,
+      198,
+      288,
+      352,
+      120,
+      216,
+      320,
+      384,
+      132,
+      240,
+      360,
+      432,
+      144,
+      280,
+      408,
+      480,
+      168,
+      308,
+      448,
+      532,
+      180,
+      338,
+      504,
+      588,
+      196,
+      364,
+      546,
+      650,
+      224,
+      416,
+      600,
+      700,
+      224,
+      442,
+      644,
+      750,
+      252,
+      476,
+      690,
+      816,
+      270,
+      504,
+      750,
+      900,
+      300,
+      560,
+      810,
+      960,
+      312,
+      588,
+      870,
+      1050,
+      336,
+      644,
+      952,
+      1110,
+      360,
+      700,
+      1020,
+      1200,
+      390,
+      728,
+      1050,
+      1260,
+      420,
+      784,
+      1140,
+      1350,
+      450,
+      812,
+      1200,
+      1440,
+      480,
+      868,
+      1290,
+      1530,
+      510,
+      924,
+      1350,
+      1620,
+      540,
+      980,
+      1440,
+      1710,
+      570,
+      1036,
+      1530,
+      1800,
+      570,
+      1064,
+      1590,
+      1890,
+      600,
+      1120,
+      1680,
+      1980,
+      630,
+      1204,
+      1770,
+      2100,
+      660,
+      1260,
+      1860,
+      2220,
+      720,
+      1316,
+      1950,
+      2310,
+      750,
+      1372,
+      2040,
+      2430
+    ];
+    exports.getBlocksCount = function getBlocksCount(version, errorCorrectionLevel) {
+      switch (errorCorrectionLevel) {
+        case ECLevel.L:
+          return EC_BLOCKS_TABLE[(version - 1) * 4 + 0];
+        case ECLevel.M:
+          return EC_BLOCKS_TABLE[(version - 1) * 4 + 1];
+        case ECLevel.Q:
+          return EC_BLOCKS_TABLE[(version - 1) * 4 + 2];
+        case ECLevel.H:
+          return EC_BLOCKS_TABLE[(version - 1) * 4 + 3];
+        default:
+          return void 0;
+      }
+    };
+    exports.getTotalCodewordsCount = function getTotalCodewordsCount(version, errorCorrectionLevel) {
+      switch (errorCorrectionLevel) {
+        case ECLevel.L:
+          return EC_CODEWORDS_TABLE[(version - 1) * 4 + 0];
+        case ECLevel.M:
+          return EC_CODEWORDS_TABLE[(version - 1) * 4 + 1];
+        case ECLevel.Q:
+          return EC_CODEWORDS_TABLE[(version - 1) * 4 + 2];
+        case ECLevel.H:
+          return EC_CODEWORDS_TABLE[(version - 1) * 4 + 3];
+        default:
+          return void 0;
+      }
+    };
+  }
+});
+
+// node_modules/qrcode/lib/core/galois-field.js
+var require_galois_field = __commonJS({
+  "node_modules/qrcode/lib/core/galois-field.js"(exports) {
+    "use strict";
+    var EXP_TABLE = new Uint8Array(512);
+    var LOG_TABLE = new Uint8Array(256);
+    (function initTables() {
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP_TABLE[i] = x;
+        LOG_TABLE[x] = i;
+        x <<= 1;
+        if (x & 256) {
+          x ^= 285;
+        }
+      }
+      for (let i = 255; i < 512; i++) {
+        EXP_TABLE[i] = EXP_TABLE[i - 255];
+      }
+    })();
+    exports.log = function log(n) {
+      if (n < 1) throw new Error("log(" + n + ")");
+      return LOG_TABLE[n];
+    };
+    exports.exp = function exp(n) {
+      return EXP_TABLE[n];
+    };
+    exports.mul = function mul(x, y) {
+      if (x === 0 || y === 0) return 0;
+      return EXP_TABLE[LOG_TABLE[x] + LOG_TABLE[y]];
+    };
+  }
+});
+
+// node_modules/qrcode/lib/core/polynomial.js
+var require_polynomial = __commonJS({
+  "node_modules/qrcode/lib/core/polynomial.js"(exports) {
+    "use strict";
+    var GF = require_galois_field();
+    exports.mul = function mul(p1, p2) {
+      const coeff = new Uint8Array(p1.length + p2.length - 1);
+      for (let i = 0; i < p1.length; i++) {
+        for (let j = 0; j < p2.length; j++) {
+          coeff[i + j] ^= GF.mul(p1[i], p2[j]);
+        }
+      }
+      return coeff;
+    };
+    exports.mod = function mod(divident, divisor) {
+      let result = new Uint8Array(divident);
+      while (result.length - divisor.length >= 0) {
+        const coeff = result[0];
+        for (let i = 0; i < divisor.length; i++) {
+          result[i] ^= GF.mul(divisor[i], coeff);
+        }
+        let offset = 0;
+        while (offset < result.length && result[offset] === 0) offset++;
+        result = result.slice(offset);
+      }
+      return result;
+    };
+    exports.generateECPolynomial = function generateECPolynomial(degree) {
+      let poly = new Uint8Array([1]);
+      for (let i = 0; i < degree; i++) {
+        poly = exports.mul(poly, new Uint8Array([1, GF.exp(i)]));
+      }
+      return poly;
+    };
+  }
+});
+
+// node_modules/qrcode/lib/core/reed-solomon-encoder.js
+var require_reed_solomon_encoder = __commonJS({
+  "node_modules/qrcode/lib/core/reed-solomon-encoder.js"(exports, module) {
+    "use strict";
+    var Polynomial = require_polynomial();
+    function ReedSolomonEncoder(degree) {
+      this.genPoly = void 0;
+      this.degree = degree;
+      if (this.degree) this.initialize(this.degree);
+    }
+    ReedSolomonEncoder.prototype.initialize = function initialize(degree) {
+      this.degree = degree;
+      this.genPoly = Polynomial.generateECPolynomial(this.degree);
+    };
+    ReedSolomonEncoder.prototype.encode = function encode(data) {
+      if (!this.genPoly) {
+        throw new Error("Encoder not initialized");
+      }
+      const paddedData = new Uint8Array(data.length + this.degree);
+      paddedData.set(data);
+      const remainder = Polynomial.mod(paddedData, this.genPoly);
+      const start = this.degree - remainder.length;
+      if (start > 0) {
+        const buff = new Uint8Array(this.degree);
+        buff.set(remainder, start);
+        return buff;
+      }
+      return remainder;
+    };
+    module.exports = ReedSolomonEncoder;
+  }
+});
+
+// node_modules/qrcode/lib/core/version-check.js
+var require_version_check = __commonJS({
+  "node_modules/qrcode/lib/core/version-check.js"(exports) {
+    "use strict";
+    exports.isValid = function isValid(version) {
+      return !isNaN(version) && version >= 1 && version <= 40;
+    };
+  }
+});
+
+// node_modules/qrcode/lib/core/regex.js
+var require_regex = __commonJS({
+  "node_modules/qrcode/lib/core/regex.js"(exports) {
+    "use strict";
+    var numeric = "[0-9]+";
+    var alphanumeric = "[A-Z $%*+\\-./:]+";
+    var kanji = "(?:[u3000-u303F]|[u3040-u309F]|[u30A0-u30FF]|[uFF00-uFFEF]|[u4E00-u9FAF]|[u2605-u2606]|[u2190-u2195]|u203B|[u2010u2015u2018u2019u2025u2026u201Cu201Du2225u2260]|[u0391-u0451]|[u00A7u00A8u00B1u00B4u00D7u00F7])+";
+    kanji = kanji.replace(/u/g, "\\u");
+    var byte = "(?:(?![A-Z0-9 $%*+\\-./:]|" + kanji + ")(?:.|[\r\n]))+";
+    exports.KANJI = new RegExp(kanji, "g");
+    exports.BYTE_KANJI = new RegExp("[^A-Z0-9 $%*+\\-./:]+", "g");
+    exports.BYTE = new RegExp(byte, "g");
+    exports.NUMERIC = new RegExp(numeric, "g");
+    exports.ALPHANUMERIC = new RegExp(alphanumeric, "g");
+    var TEST_KANJI = new RegExp("^" + kanji + "$");
+    var TEST_NUMERIC = new RegExp("^" + numeric + "$");
+    var TEST_ALPHANUMERIC = new RegExp("^[A-Z0-9 $%*+\\-./:]+$");
+    exports.testKanji = function testKanji(str) {
+      return TEST_KANJI.test(str);
+    };
+    exports.testNumeric = function testNumeric(str) {
+      return TEST_NUMERIC.test(str);
+    };
+    exports.testAlphanumeric = function testAlphanumeric(str) {
+      return TEST_ALPHANUMERIC.test(str);
+    };
+  }
+});
+
+// node_modules/qrcode/lib/core/mode.js
+var require_mode = __commonJS({
+  "node_modules/qrcode/lib/core/mode.js"(exports) {
+    "use strict";
+    var VersionCheck = require_version_check();
+    var Regex = require_regex();
+    exports.NUMERIC = {
+      id: "Numeric",
+      bit: 1 << 0,
+      ccBits: [10, 12, 14]
+    };
+    exports.ALPHANUMERIC = {
+      id: "Alphanumeric",
+      bit: 1 << 1,
+      ccBits: [9, 11, 13]
+    };
+    exports.BYTE = {
+      id: "Byte",
+      bit: 1 << 2,
+      ccBits: [8, 16, 16]
+    };
+    exports.KANJI = {
+      id: "Kanji",
+      bit: 1 << 3,
+      ccBits: [8, 10, 12]
+    };
+    exports.MIXED = {
+      bit: -1
+    };
+    exports.getCharCountIndicator = function getCharCountIndicator(mode, version) {
+      if (!mode.ccBits) throw new Error("Invalid mode: " + mode);
+      if (!VersionCheck.isValid(version)) {
+        throw new Error("Invalid version: " + version);
+      }
+      if (version >= 1 && version < 10) return mode.ccBits[0];
+      else if (version < 27) return mode.ccBits[1];
+      return mode.ccBits[2];
+    };
+    exports.getBestModeForData = function getBestModeForData(dataStr) {
+      if (Regex.testNumeric(dataStr)) return exports.NUMERIC;
+      else if (Regex.testAlphanumeric(dataStr)) return exports.ALPHANUMERIC;
+      else if (Regex.testKanji(dataStr)) return exports.KANJI;
+      else return exports.BYTE;
+    };
+    exports.toString = function toString(mode) {
+      if (mode && mode.id) return mode.id;
+      throw new Error("Invalid mode");
+    };
+    exports.isValid = function isValid(mode) {
+      return mode && mode.bit && mode.ccBits;
+    };
+    function fromString(string) {
+      if (typeof string !== "string") {
+        throw new Error("Param is not a string");
+      }
+      const lcStr = string.toLowerCase();
+      switch (lcStr) {
+        case "numeric":
+          return exports.NUMERIC;
+        case "alphanumeric":
+          return exports.ALPHANUMERIC;
+        case "kanji":
+          return exports.KANJI;
+        case "byte":
+          return exports.BYTE;
+        default:
+          throw new Error("Unknown mode: " + string);
+      }
+    }
+    exports.from = function from2(value, defaultValue) {
+      if (exports.isValid(value)) {
+        return value;
+      }
+      try {
+        return fromString(value);
+      } catch (e) {
+        return defaultValue;
+      }
+    };
+  }
+});
+
+// node_modules/qrcode/lib/core/version.js
+var require_version = __commonJS({
+  "node_modules/qrcode/lib/core/version.js"(exports) {
+    "use strict";
+    var Utils = require_utils();
+    var ECCode = require_error_correction_code();
+    var ECLevel = require_error_correction_level();
+    var Mode = require_mode();
+    var VersionCheck = require_version_check();
+    var G18 = 1 << 12 | 1 << 11 | 1 << 10 | 1 << 9 | 1 << 8 | 1 << 5 | 1 << 2 | 1 << 0;
+    var G18_BCH = Utils.getBCHDigit(G18);
+    function getBestVersionForDataLength(mode, length, errorCorrectionLevel) {
+      for (let currentVersion = 1; currentVersion <= 40; currentVersion++) {
+        if (length <= exports.getCapacity(currentVersion, errorCorrectionLevel, mode)) {
+          return currentVersion;
+        }
+      }
+      return void 0;
+    }
+    function getReservedBitsCount(mode, version) {
+      return Mode.getCharCountIndicator(mode, version) + 4;
+    }
+    function getTotalBitsFromDataArray(segments, version) {
+      let totalBits = 0;
+      segments.forEach(function(data) {
+        const reservedBits = getReservedBitsCount(data.mode, version);
+        totalBits += reservedBits + data.getBitsLength();
+      });
+      return totalBits;
+    }
+    function getBestVersionForMixedData(segments, errorCorrectionLevel) {
+      for (let currentVersion = 1; currentVersion <= 40; currentVersion++) {
+        const length = getTotalBitsFromDataArray(segments, currentVersion);
+        if (length <= exports.getCapacity(currentVersion, errorCorrectionLevel, Mode.MIXED)) {
+          return currentVersion;
+        }
+      }
+      return void 0;
+    }
+    exports.from = function from2(value, defaultValue) {
+      if (VersionCheck.isValid(value)) {
+        return parseInt(value, 10);
+      }
+      return defaultValue;
+    };
+    exports.getCapacity = function getCapacity(version, errorCorrectionLevel, mode) {
+      if (!VersionCheck.isValid(version)) {
+        throw new Error("Invalid QR Code version");
+      }
+      if (typeof mode === "undefined") mode = Mode.BYTE;
+      const totalCodewords = Utils.getSymbolTotalCodewords(version);
+      const ecTotalCodewords = ECCode.getTotalCodewordsCount(version, errorCorrectionLevel);
+      const dataTotalCodewordsBits = (totalCodewords - ecTotalCodewords) * 8;
+      if (mode === Mode.MIXED) return dataTotalCodewordsBits;
+      const usableBits = dataTotalCodewordsBits - getReservedBitsCount(mode, version);
+      switch (mode) {
+        case Mode.NUMERIC:
+          return Math.floor(usableBits / 10 * 3);
+        case Mode.ALPHANUMERIC:
+          return Math.floor(usableBits / 11 * 2);
+        case Mode.KANJI:
+          return Math.floor(usableBits / 13);
+        case Mode.BYTE:
+        default:
+          return Math.floor(usableBits / 8);
+      }
+    };
+    exports.getBestVersionForData = function getBestVersionForData(data, errorCorrectionLevel) {
+      let seg;
+      const ecl = ECLevel.from(errorCorrectionLevel, ECLevel.M);
+      if (Array.isArray(data)) {
+        if (data.length > 1) {
+          return getBestVersionForMixedData(data, ecl);
+        }
+        if (data.length === 0) {
+          return 1;
+        }
+        seg = data[0];
+      } else {
+        seg = data;
+      }
+      return getBestVersionForDataLength(seg.mode, seg.getLength(), ecl);
+    };
+    exports.getEncodedBits = function getEncodedBits(version) {
+      if (!VersionCheck.isValid(version) || version < 7) {
+        throw new Error("Invalid QR Code version");
+      }
+      let d = version << 12;
+      while (Utils.getBCHDigit(d) - G18_BCH >= 0) {
+        d ^= G18 << Utils.getBCHDigit(d) - G18_BCH;
+      }
+      return version << 12 | d;
+    };
+  }
+});
+
+// node_modules/qrcode/lib/core/format-info.js
+var require_format_info = __commonJS({
+  "node_modules/qrcode/lib/core/format-info.js"(exports) {
+    "use strict";
+    var Utils = require_utils();
+    var G15 = 1 << 10 | 1 << 8 | 1 << 5 | 1 << 4 | 1 << 2 | 1 << 1 | 1 << 0;
+    var G15_MASK = 1 << 14 | 1 << 12 | 1 << 10 | 1 << 4 | 1 << 1;
+    var G15_BCH = Utils.getBCHDigit(G15);
+    exports.getEncodedBits = function getEncodedBits(errorCorrectionLevel, mask) {
+      const data = errorCorrectionLevel.bit << 3 | mask;
+      let d = data << 10;
+      while (Utils.getBCHDigit(d) - G15_BCH >= 0) {
+        d ^= G15 << Utils.getBCHDigit(d) - G15_BCH;
+      }
+      return (data << 10 | d) ^ G15_MASK;
+    };
+  }
+});
+
+// node_modules/qrcode/lib/core/numeric-data.js
+var require_numeric_data = __commonJS({
+  "node_modules/qrcode/lib/core/numeric-data.js"(exports, module) {
+    "use strict";
+    var Mode = require_mode();
+    function NumericData(data) {
+      this.mode = Mode.NUMERIC;
+      this.data = data.toString();
+    }
+    NumericData.getBitsLength = function getBitsLength(length) {
+      return 10 * Math.floor(length / 3) + (length % 3 ? length % 3 * 3 + 1 : 0);
+    };
+    NumericData.prototype.getLength = function getLength() {
+      return this.data.length;
+    };
+    NumericData.prototype.getBitsLength = function getBitsLength() {
+      return NumericData.getBitsLength(this.data.length);
+    };
+    NumericData.prototype.write = function write(bitBuffer) {
+      let i, group, value;
+      for (i = 0; i + 3 <= this.data.length; i += 3) {
+        group = this.data.substr(i, 3);
+        value = parseInt(group, 10);
+        bitBuffer.put(value, 10);
+      }
+      const remainingNum = this.data.length - i;
+      if (remainingNum > 0) {
+        group = this.data.substr(i);
+        value = parseInt(group, 10);
+        bitBuffer.put(value, remainingNum * 3 + 1);
+      }
+    };
+    module.exports = NumericData;
+  }
+});
+
+// node_modules/qrcode/lib/core/alphanumeric-data.js
+var require_alphanumeric_data = __commonJS({
+  "node_modules/qrcode/lib/core/alphanumeric-data.js"(exports, module) {
+    "use strict";
+    var Mode = require_mode();
+    var ALPHA_NUM_CHARS = [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K",
+      "L",
+      "M",
+      "N",
+      "O",
+      "P",
+      "Q",
+      "R",
+      "S",
+      "T",
+      "U",
+      "V",
+      "W",
+      "X",
+      "Y",
+      "Z",
+      " ",
+      "$",
+      "%",
+      "*",
+      "+",
+      "-",
+      ".",
+      "/",
+      ":"
+    ];
+    function AlphanumericData(data) {
+      this.mode = Mode.ALPHANUMERIC;
+      this.data = data;
+    }
+    AlphanumericData.getBitsLength = function getBitsLength(length) {
+      return 11 * Math.floor(length / 2) + 6 * (length % 2);
+    };
+    AlphanumericData.prototype.getLength = function getLength() {
+      return this.data.length;
+    };
+    AlphanumericData.prototype.getBitsLength = function getBitsLength() {
+      return AlphanumericData.getBitsLength(this.data.length);
+    };
+    AlphanumericData.prototype.write = function write(bitBuffer) {
+      let i;
+      for (i = 0; i + 2 <= this.data.length; i += 2) {
+        let value = ALPHA_NUM_CHARS.indexOf(this.data[i]) * 45;
+        value += ALPHA_NUM_CHARS.indexOf(this.data[i + 1]);
+        bitBuffer.put(value, 11);
+      }
+      if (this.data.length % 2) {
+        bitBuffer.put(ALPHA_NUM_CHARS.indexOf(this.data[i]), 6);
+      }
+    };
+    module.exports = AlphanumericData;
+  }
+});
+
+// node_modules/qrcode/lib/core/byte-data.js
+var require_byte_data = __commonJS({
+  "node_modules/qrcode/lib/core/byte-data.js"(exports, module) {
+    "use strict";
+    var Mode = require_mode();
+    function ByteData(data) {
+      this.mode = Mode.BYTE;
+      if (typeof data === "string") {
+        this.data = new TextEncoder().encode(data);
+      } else {
+        this.data = new Uint8Array(data);
+      }
+    }
+    ByteData.getBitsLength = function getBitsLength(length) {
+      return length * 8;
+    };
+    ByteData.prototype.getLength = function getLength() {
+      return this.data.length;
+    };
+    ByteData.prototype.getBitsLength = function getBitsLength() {
+      return ByteData.getBitsLength(this.data.length);
+    };
+    ByteData.prototype.write = function(bitBuffer) {
+      for (let i = 0, l = this.data.length; i < l; i++) {
+        bitBuffer.put(this.data[i], 8);
+      }
+    };
+    module.exports = ByteData;
+  }
+});
+
+// node_modules/qrcode/lib/core/kanji-data.js
+var require_kanji_data = __commonJS({
+  "node_modules/qrcode/lib/core/kanji-data.js"(exports, module) {
+    "use strict";
+    var Mode = require_mode();
+    var Utils = require_utils();
+    function KanjiData(data) {
+      this.mode = Mode.KANJI;
+      this.data = data;
+    }
+    KanjiData.getBitsLength = function getBitsLength(length) {
+      return length * 13;
+    };
+    KanjiData.prototype.getLength = function getLength() {
+      return this.data.length;
+    };
+    KanjiData.prototype.getBitsLength = function getBitsLength() {
+      return KanjiData.getBitsLength(this.data.length);
+    };
+    KanjiData.prototype.write = function(bitBuffer) {
+      let i;
+      for (i = 0; i < this.data.length; i++) {
+        let value = Utils.toSJIS(this.data[i]);
+        if (value >= 33088 && value <= 40956) {
+          value -= 33088;
+        } else if (value >= 57408 && value <= 60351) {
+          value -= 49472;
+        } else {
+          throw new Error(
+            "Invalid SJIS character: " + this.data[i] + "\nMake sure your charset is UTF-8"
+          );
+        }
+        value = (value >>> 8 & 255) * 192 + (value & 255);
+        bitBuffer.put(value, 13);
+      }
+    };
+    module.exports = KanjiData;
+  }
+});
+
+// node_modules/dijkstrajs/dijkstra.js
+var require_dijkstra = __commonJS({
+  "node_modules/dijkstrajs/dijkstra.js"(exports, module) {
+    "use strict";
+    var dijkstra = {
+      single_source_shortest_paths: function(graph, s, d) {
+        var predecessors = {};
+        var costs = {};
+        costs[s] = 0;
+        var open = dijkstra.PriorityQueue.make();
+        open.push(s, 0);
+        var closest, u2, v, cost_of_s_to_u, adjacent_nodes, cost_of_e, cost_of_s_to_u_plus_cost_of_e, cost_of_s_to_v, first_visit;
+        while (!open.empty()) {
+          closest = open.pop();
+          u2 = closest.value;
+          cost_of_s_to_u = closest.cost;
+          adjacent_nodes = graph[u2] || {};
+          for (v in adjacent_nodes) {
+            if (adjacent_nodes.hasOwnProperty(v)) {
+              cost_of_e = adjacent_nodes[v];
+              cost_of_s_to_u_plus_cost_of_e = cost_of_s_to_u + cost_of_e;
+              cost_of_s_to_v = costs[v];
+              first_visit = typeof costs[v] === "undefined";
+              if (first_visit || cost_of_s_to_v > cost_of_s_to_u_plus_cost_of_e) {
+                costs[v] = cost_of_s_to_u_plus_cost_of_e;
+                open.push(v, cost_of_s_to_u_plus_cost_of_e);
+                predecessors[v] = u2;
+              }
+            }
+          }
+        }
+        if (typeof d !== "undefined" && typeof costs[d] === "undefined") {
+          var msg = ["Could not find a path from ", s, " to ", d, "."].join("");
+          throw new Error(msg);
+        }
+        return predecessors;
+      },
+      extract_shortest_path_from_predecessor_list: function(predecessors, d) {
+        var nodes = [];
+        var u2 = d;
+        var predecessor;
+        while (u2) {
+          nodes.push(u2);
+          predecessor = predecessors[u2];
+          u2 = predecessors[u2];
+        }
+        nodes.reverse();
+        return nodes;
+      },
+      find_path: function(graph, s, d) {
+        var predecessors = dijkstra.single_source_shortest_paths(graph, s, d);
+        return dijkstra.extract_shortest_path_from_predecessor_list(
+          predecessors,
+          d
+        );
+      },
+      /**
+       * A very naive priority queue implementation.
+       */
+      PriorityQueue: {
+        make: function(opts) {
+          var T = dijkstra.PriorityQueue, t = {}, key;
+          opts = opts || {};
+          for (key in T) {
+            if (T.hasOwnProperty(key)) {
+              t[key] = T[key];
+            }
+          }
+          t.queue = [];
+          t.sorter = opts.sorter || T.default_sorter;
+          return t;
+        },
+        default_sorter: function(a, b) {
+          return a.cost - b.cost;
+        },
+        /**
+         * Add a new item to the queue and ensure the highest priority element
+         * is at the front of the queue.
+         */
+        push: function(value, cost) {
+          var item = { value, cost };
+          this.queue.push(item);
+          this.queue.sort(this.sorter);
+        },
+        /**
+         * Return the highest priority element in the queue.
+         */
+        pop: function() {
+          return this.queue.shift();
+        },
+        empty: function() {
+          return this.queue.length === 0;
+        }
+      }
+    };
+    if (typeof module !== "undefined") {
+      module.exports = dijkstra;
+    }
+  }
+});
+
+// node_modules/qrcode/lib/core/segments.js
+var require_segments = __commonJS({
+  "node_modules/qrcode/lib/core/segments.js"(exports) {
+    "use strict";
+    var Mode = require_mode();
+    var NumericData = require_numeric_data();
+    var AlphanumericData = require_alphanumeric_data();
+    var ByteData = require_byte_data();
+    var KanjiData = require_kanji_data();
+    var Regex = require_regex();
+    var Utils = require_utils();
+    var dijkstra = require_dijkstra();
+    function getStringByteLength(str) {
+      return unescape(encodeURIComponent(str)).length;
+    }
+    function getSegments(regex, mode, str) {
+      const segments = [];
+      let result;
+      while ((result = regex.exec(str)) !== null) {
+        segments.push({
+          data: result[0],
+          index: result.index,
+          mode,
+          length: result[0].length
+        });
+      }
+      return segments;
+    }
+    function getSegmentsFromString(dataStr) {
+      const numSegs = getSegments(Regex.NUMERIC, Mode.NUMERIC, dataStr);
+      const alphaNumSegs = getSegments(Regex.ALPHANUMERIC, Mode.ALPHANUMERIC, dataStr);
+      let byteSegs;
+      let kanjiSegs;
+      if (Utils.isKanjiModeEnabled()) {
+        byteSegs = getSegments(Regex.BYTE, Mode.BYTE, dataStr);
+        kanjiSegs = getSegments(Regex.KANJI, Mode.KANJI, dataStr);
+      } else {
+        byteSegs = getSegments(Regex.BYTE_KANJI, Mode.BYTE, dataStr);
+        kanjiSegs = [];
+      }
+      const segs = numSegs.concat(alphaNumSegs, byteSegs, kanjiSegs);
+      return segs.sort(function(s1, s2) {
+        return s1.index - s2.index;
+      }).map(function(obj) {
+        return {
+          data: obj.data,
+          mode: obj.mode,
+          length: obj.length
+        };
+      });
+    }
+    function getSegmentBitsLength(length, mode) {
+      switch (mode) {
+        case Mode.NUMERIC:
+          return NumericData.getBitsLength(length);
+        case Mode.ALPHANUMERIC:
+          return AlphanumericData.getBitsLength(length);
+        case Mode.KANJI:
+          return KanjiData.getBitsLength(length);
+        case Mode.BYTE:
+          return ByteData.getBitsLength(length);
+      }
+    }
+    function mergeSegments(segs) {
+      return segs.reduce(function(acc, curr) {
+        const prevSeg = acc.length - 1 >= 0 ? acc[acc.length - 1] : null;
+        if (prevSeg && prevSeg.mode === curr.mode) {
+          acc[acc.length - 1].data += curr.data;
+          return acc;
+        }
+        acc.push(curr);
+        return acc;
+      }, []);
+    }
+    function buildNodes(segs) {
+      const nodes = [];
+      for (let i = 0; i < segs.length; i++) {
+        const seg = segs[i];
+        switch (seg.mode) {
+          case Mode.NUMERIC:
+            nodes.push([
+              seg,
+              { data: seg.data, mode: Mode.ALPHANUMERIC, length: seg.length },
+              { data: seg.data, mode: Mode.BYTE, length: seg.length }
+            ]);
+            break;
+          case Mode.ALPHANUMERIC:
+            nodes.push([
+              seg,
+              { data: seg.data, mode: Mode.BYTE, length: seg.length }
+            ]);
+            break;
+          case Mode.KANJI:
+            nodes.push([
+              seg,
+              { data: seg.data, mode: Mode.BYTE, length: getStringByteLength(seg.data) }
+            ]);
+            break;
+          case Mode.BYTE:
+            nodes.push([
+              { data: seg.data, mode: Mode.BYTE, length: getStringByteLength(seg.data) }
+            ]);
+        }
+      }
+      return nodes;
+    }
+    function buildGraph(nodes, version) {
+      const table = {};
+      const graph = { start: {} };
+      let prevNodeIds = ["start"];
+      for (let i = 0; i < nodes.length; i++) {
+        const nodeGroup = nodes[i];
+        const currentNodeIds = [];
+        for (let j = 0; j < nodeGroup.length; j++) {
+          const node = nodeGroup[j];
+          const key = "" + i + j;
+          currentNodeIds.push(key);
+          table[key] = { node, lastCount: 0 };
+          graph[key] = {};
+          for (let n = 0; n < prevNodeIds.length; n++) {
+            const prevNodeId = prevNodeIds[n];
+            if (table[prevNodeId] && table[prevNodeId].node.mode === node.mode) {
+              graph[prevNodeId][key] = getSegmentBitsLength(table[prevNodeId].lastCount + node.length, node.mode) - getSegmentBitsLength(table[prevNodeId].lastCount, node.mode);
+              table[prevNodeId].lastCount += node.length;
+            } else {
+              if (table[prevNodeId]) table[prevNodeId].lastCount = node.length;
+              graph[prevNodeId][key] = getSegmentBitsLength(node.length, node.mode) + 4 + Mode.getCharCountIndicator(node.mode, version);
+            }
+          }
+        }
+        prevNodeIds = currentNodeIds;
+      }
+      for (let n = 0; n < prevNodeIds.length; n++) {
+        graph[prevNodeIds[n]].end = 0;
+      }
+      return { map: graph, table };
+    }
+    function buildSingleSegment(data, modesHint) {
+      let mode;
+      const bestMode = Mode.getBestModeForData(data);
+      mode = Mode.from(modesHint, bestMode);
+      if (mode !== Mode.BYTE && mode.bit < bestMode.bit) {
+        throw new Error('"' + data + '" cannot be encoded with mode ' + Mode.toString(mode) + ".\n Suggested mode is: " + Mode.toString(bestMode));
+      }
+      if (mode === Mode.KANJI && !Utils.isKanjiModeEnabled()) {
+        mode = Mode.BYTE;
+      }
+      switch (mode) {
+        case Mode.NUMERIC:
+          return new NumericData(data);
+        case Mode.ALPHANUMERIC:
+          return new AlphanumericData(data);
+        case Mode.KANJI:
+          return new KanjiData(data);
+        case Mode.BYTE:
+          return new ByteData(data);
+      }
+    }
+    exports.fromArray = function fromArray(array) {
+      return array.reduce(function(acc, seg) {
+        if (typeof seg === "string") {
+          acc.push(buildSingleSegment(seg, null));
+        } else if (seg.data) {
+          acc.push(buildSingleSegment(seg.data, seg.mode));
+        }
+        return acc;
+      }, []);
+    };
+    exports.fromString = function fromString(data, version) {
+      const segs = getSegmentsFromString(data, Utils.isKanjiModeEnabled());
+      const nodes = buildNodes(segs);
+      const graph = buildGraph(nodes, version);
+      const path = dijkstra.find_path(graph.map, "start", "end");
+      const optimizedSegs = [];
+      for (let i = 1; i < path.length - 1; i++) {
+        optimizedSegs.push(graph.table[path[i]].node);
+      }
+      return exports.fromArray(mergeSegments(optimizedSegs));
+    };
+    exports.rawSplit = function rawSplit(data) {
+      return exports.fromArray(
+        getSegmentsFromString(data, Utils.isKanjiModeEnabled())
+      );
+    };
+  }
+});
+
+// node_modules/qrcode/lib/core/qrcode.js
+var require_qrcode = __commonJS({
+  "node_modules/qrcode/lib/core/qrcode.js"(exports) {
+    "use strict";
+    var Utils = require_utils();
+    var ECLevel = require_error_correction_level();
+    var BitBuffer = require_bit_buffer();
+    var BitMatrix = require_bit_matrix();
+    var AlignmentPattern = require_alignment_pattern();
+    var FinderPattern = require_finder_pattern();
+    var MaskPattern = require_mask_pattern();
+    var ECCode = require_error_correction_code();
+    var ReedSolomonEncoder = require_reed_solomon_encoder();
+    var Version2 = require_version();
+    var FormatInfo = require_format_info();
+    var Mode = require_mode();
+    var Segments = require_segments();
+    function setupFinderPattern(matrix, version) {
+      const size = matrix.size;
+      const pos = FinderPattern.getPositions(version);
+      for (let i = 0; i < pos.length; i++) {
+        const row = pos[i][0];
+        const col = pos[i][1];
+        for (let r = -1; r <= 7; r++) {
+          if (row + r <= -1 || size <= row + r) continue;
+          for (let c = -1; c <= 7; c++) {
+            if (col + c <= -1 || size <= col + c) continue;
+            if (r >= 0 && r <= 6 && (c === 0 || c === 6) || c >= 0 && c <= 6 && (r === 0 || r === 6) || r >= 2 && r <= 4 && c >= 2 && c <= 4) {
+              matrix.set(row + r, col + c, true, true);
+            } else {
+              matrix.set(row + r, col + c, false, true);
+            }
+          }
+        }
+      }
+    }
+    function setupTimingPattern(matrix) {
+      const size = matrix.size;
+      for (let r = 8; r < size - 8; r++) {
+        const value = r % 2 === 0;
+        matrix.set(r, 6, value, true);
+        matrix.set(6, r, value, true);
+      }
+    }
+    function setupAlignmentPattern(matrix, version) {
+      const pos = AlignmentPattern.getPositions(version);
+      for (let i = 0; i < pos.length; i++) {
+        const row = pos[i][0];
+        const col = pos[i][1];
+        for (let r = -2; r <= 2; r++) {
+          for (let c = -2; c <= 2; c++) {
+            if (r === -2 || r === 2 || c === -2 || c === 2 || r === 0 && c === 0) {
+              matrix.set(row + r, col + c, true, true);
+            } else {
+              matrix.set(row + r, col + c, false, true);
+            }
+          }
+        }
+      }
+    }
+    function setupVersionInfo(matrix, version) {
+      const size = matrix.size;
+      const bits = Version2.getEncodedBits(version);
+      let row, col, mod;
+      for (let i = 0; i < 18; i++) {
+        row = Math.floor(i / 3);
+        col = i % 3 + size - 8 - 3;
+        mod = (bits >> i & 1) === 1;
+        matrix.set(row, col, mod, true);
+        matrix.set(col, row, mod, true);
+      }
+    }
+    function setupFormatInfo(matrix, errorCorrectionLevel, maskPattern) {
+      const size = matrix.size;
+      const bits = FormatInfo.getEncodedBits(errorCorrectionLevel, maskPattern);
+      let i, mod;
+      for (i = 0; i < 15; i++) {
+        mod = (bits >> i & 1) === 1;
+        if (i < 6) {
+          matrix.set(i, 8, mod, true);
+        } else if (i < 8) {
+          matrix.set(i + 1, 8, mod, true);
+        } else {
+          matrix.set(size - 15 + i, 8, mod, true);
+        }
+        if (i < 8) {
+          matrix.set(8, size - i - 1, mod, true);
+        } else if (i < 9) {
+          matrix.set(8, 15 - i - 1 + 1, mod, true);
+        } else {
+          matrix.set(8, 15 - i - 1, mod, true);
+        }
+      }
+      matrix.set(size - 8, 8, 1, true);
+    }
+    function setupData(matrix, data) {
+      const size = matrix.size;
+      let inc = -1;
+      let row = size - 1;
+      let bitIndex = 7;
+      let byteIndex = 0;
+      for (let col = size - 1; col > 0; col -= 2) {
+        if (col === 6) col--;
+        while (true) {
+          for (let c = 0; c < 2; c++) {
+            if (!matrix.isReserved(row, col - c)) {
+              let dark = false;
+              if (byteIndex < data.length) {
+                dark = (data[byteIndex] >>> bitIndex & 1) === 1;
+              }
+              matrix.set(row, col - c, dark);
+              bitIndex--;
+              if (bitIndex === -1) {
+                byteIndex++;
+                bitIndex = 7;
+              }
+            }
+          }
+          row += inc;
+          if (row < 0 || size <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    }
+    function createData(version, errorCorrectionLevel, segments) {
+      const buffer = new BitBuffer();
+      segments.forEach(function(data) {
+        buffer.put(data.mode.bit, 4);
+        buffer.put(data.getLength(), Mode.getCharCountIndicator(data.mode, version));
+        data.write(buffer);
+      });
+      const totalCodewords = Utils.getSymbolTotalCodewords(version);
+      const ecTotalCodewords = ECCode.getTotalCodewordsCount(version, errorCorrectionLevel);
+      const dataTotalCodewordsBits = (totalCodewords - ecTotalCodewords) * 8;
+      if (buffer.getLengthInBits() + 4 <= dataTotalCodewordsBits) {
+        buffer.put(0, 4);
+      }
+      while (buffer.getLengthInBits() % 8 !== 0) {
+        buffer.putBit(0);
+      }
+      const remainingByte = (dataTotalCodewordsBits - buffer.getLengthInBits()) / 8;
+      for (let i = 0; i < remainingByte; i++) {
+        buffer.put(i % 2 ? 17 : 236, 8);
+      }
+      return createCodewords(buffer, version, errorCorrectionLevel);
+    }
+    function createCodewords(bitBuffer, version, errorCorrectionLevel) {
+      const totalCodewords = Utils.getSymbolTotalCodewords(version);
+      const ecTotalCodewords = ECCode.getTotalCodewordsCount(version, errorCorrectionLevel);
+      const dataTotalCodewords = totalCodewords - ecTotalCodewords;
+      const ecTotalBlocks = ECCode.getBlocksCount(version, errorCorrectionLevel);
+      const blocksInGroup2 = totalCodewords % ecTotalBlocks;
+      const blocksInGroup1 = ecTotalBlocks - blocksInGroup2;
+      const totalCodewordsInGroup1 = Math.floor(totalCodewords / ecTotalBlocks);
+      const dataCodewordsInGroup1 = Math.floor(dataTotalCodewords / ecTotalBlocks);
+      const dataCodewordsInGroup2 = dataCodewordsInGroup1 + 1;
+      const ecCount = totalCodewordsInGroup1 - dataCodewordsInGroup1;
+      const rs = new ReedSolomonEncoder(ecCount);
+      let offset = 0;
+      const dcData = new Array(ecTotalBlocks);
+      const ecData = new Array(ecTotalBlocks);
+      let maxDataSize = 0;
+      const buffer = new Uint8Array(bitBuffer.buffer);
+      for (let b = 0; b < ecTotalBlocks; b++) {
+        const dataSize = b < blocksInGroup1 ? dataCodewordsInGroup1 : dataCodewordsInGroup2;
+        dcData[b] = buffer.slice(offset, offset + dataSize);
+        ecData[b] = rs.encode(dcData[b]);
+        offset += dataSize;
+        maxDataSize = Math.max(maxDataSize, dataSize);
+      }
+      const data = new Uint8Array(totalCodewords);
+      let index = 0;
+      let i, r;
+      for (i = 0; i < maxDataSize; i++) {
+        for (r = 0; r < ecTotalBlocks; r++) {
+          if (i < dcData[r].length) {
+            data[index++] = dcData[r][i];
+          }
+        }
+      }
+      for (i = 0; i < ecCount; i++) {
+        for (r = 0; r < ecTotalBlocks; r++) {
+          data[index++] = ecData[r][i];
+        }
+      }
+      return data;
+    }
+    function createSymbol(data, version, errorCorrectionLevel, maskPattern) {
+      let segments;
+      if (Array.isArray(data)) {
+        segments = Segments.fromArray(data);
+      } else if (typeof data === "string") {
+        let estimatedVersion = version;
+        if (!estimatedVersion) {
+          const rawSegments = Segments.rawSplit(data);
+          estimatedVersion = Version2.getBestVersionForData(rawSegments, errorCorrectionLevel);
+        }
+        segments = Segments.fromString(data, estimatedVersion || 40);
+      } else {
+        throw new Error("Invalid data");
+      }
+      const bestVersion = Version2.getBestVersionForData(segments, errorCorrectionLevel);
+      if (!bestVersion) {
+        throw new Error("The amount of data is too big to be stored in a QR Code");
+      }
+      if (!version) {
+        version = bestVersion;
+      } else if (version < bestVersion) {
+        throw new Error(
+          "\nThe chosen QR Code version cannot contain this amount of data.\nMinimum version required to store current data is: " + bestVersion + ".\n"
+        );
+      }
+      const dataBits = createData(version, errorCorrectionLevel, segments);
+      const moduleCount = Utils.getSymbolSize(version);
+      const modules2 = new BitMatrix(moduleCount);
+      setupFinderPattern(modules2, version);
+      setupTimingPattern(modules2);
+      setupAlignmentPattern(modules2, version);
+      setupFormatInfo(modules2, errorCorrectionLevel, 0);
+      if (version >= 7) {
+        setupVersionInfo(modules2, version);
+      }
+      setupData(modules2, dataBits);
+      if (isNaN(maskPattern)) {
+        maskPattern = MaskPattern.getBestMask(
+          modules2,
+          setupFormatInfo.bind(null, modules2, errorCorrectionLevel)
+        );
+      }
+      MaskPattern.applyMask(maskPattern, modules2);
+      setupFormatInfo(modules2, errorCorrectionLevel, maskPattern);
+      return {
+        modules: modules2,
+        version,
+        errorCorrectionLevel,
+        maskPattern,
+        segments
+      };
+    }
+    exports.create = function create(data, options) {
+      if (typeof data === "undefined" || data === "") {
+        throw new Error("No input text");
+      }
+      let errorCorrectionLevel = ECLevel.M;
+      let version;
+      let mask;
+      if (typeof options !== "undefined") {
+        errorCorrectionLevel = ECLevel.from(options.errorCorrectionLevel, ECLevel.M);
+        version = Version2.from(options.version);
+        mask = MaskPattern.from(options.maskPattern);
+        if (options.toSJISFunc) {
+          Utils.setToSJISFunction(options.toSJISFunc);
+        }
+      }
+      return createSymbol(data, version, errorCorrectionLevel, mask);
+    };
+  }
+});
+
+// node_modules/qrcode/lib/renderer/utils.js
+var require_utils2 = __commonJS({
+  "node_modules/qrcode/lib/renderer/utils.js"(exports) {
+    "use strict";
+    function hex2rgba(hex) {
+      if (typeof hex === "number") {
+        hex = hex.toString();
+      }
+      if (typeof hex !== "string") {
+        throw new Error("Color should be defined as hex string");
+      }
+      let hexCode = hex.slice().replace("#", "").split("");
+      if (hexCode.length < 3 || hexCode.length === 5 || hexCode.length > 8) {
+        throw new Error("Invalid hex color: " + hex);
+      }
+      if (hexCode.length === 3 || hexCode.length === 4) {
+        hexCode = Array.prototype.concat.apply([], hexCode.map(function(c) {
+          return [c, c];
+        }));
+      }
+      if (hexCode.length === 6) hexCode.push("F", "F");
+      const hexValue = parseInt(hexCode.join(""), 16);
+      return {
+        r: hexValue >> 24 & 255,
+        g: hexValue >> 16 & 255,
+        b: hexValue >> 8 & 255,
+        a: hexValue & 255,
+        hex: "#" + hexCode.slice(0, 6).join("")
+      };
+    }
+    exports.getOptions = function getOptions(options) {
+      if (!options) options = {};
+      if (!options.color) options.color = {};
+      const margin = typeof options.margin === "undefined" || options.margin === null || options.margin < 0 ? 4 : options.margin;
+      const width = options.width && options.width >= 21 ? options.width : void 0;
+      const scale = options.scale || 4;
+      return {
+        width,
+        scale: width ? 4 : scale,
+        margin,
+        color: {
+          dark: hex2rgba(options.color.dark || "#000000ff"),
+          light: hex2rgba(options.color.light || "#ffffffff")
+        },
+        type: options.type,
+        rendererOpts: options.rendererOpts || {}
+      };
+    };
+    exports.getScale = function getScale(qrSize, opts) {
+      return opts.width && opts.width >= qrSize + opts.margin * 2 ? opts.width / (qrSize + opts.margin * 2) : opts.scale;
+    };
+    exports.getImageWidth = function getImageWidth(qrSize, opts) {
+      const scale = exports.getScale(qrSize, opts);
+      return Math.floor((qrSize + opts.margin * 2) * scale);
+    };
+    exports.qrToImageData = function qrToImageData(imgData, qr, opts) {
+      const size = qr.modules.size;
+      const data = qr.modules.data;
+      const scale = exports.getScale(size, opts);
+      const symbolSize = Math.floor((size + opts.margin * 2) * scale);
+      const scaledMargin = opts.margin * scale;
+      const palette = [opts.color.light, opts.color.dark];
+      for (let i = 0; i < symbolSize; i++) {
+        for (let j = 0; j < symbolSize; j++) {
+          let posDst = (i * symbolSize + j) * 4;
+          let pxColor = opts.color.light;
+          if (i >= scaledMargin && j >= scaledMargin && i < symbolSize - scaledMargin && j < symbolSize - scaledMargin) {
+            const iSrc = Math.floor((i - scaledMargin) / scale);
+            const jSrc = Math.floor((j - scaledMargin) / scale);
+            pxColor = palette[data[iSrc * size + jSrc] ? 1 : 0];
+          }
+          imgData[posDst++] = pxColor.r;
+          imgData[posDst++] = pxColor.g;
+          imgData[posDst++] = pxColor.b;
+          imgData[posDst] = pxColor.a;
+        }
+      }
+    };
+  }
+});
+
+// node_modules/qrcode/lib/renderer/canvas.js
+var require_canvas = __commonJS({
+  "node_modules/qrcode/lib/renderer/canvas.js"(exports) {
+    "use strict";
+    var Utils = require_utils2();
+    function clearCanvas(ctx, canvas, size) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!canvas.style) canvas.style = {};
+      canvas.height = size;
+      canvas.width = size;
+      canvas.style.height = size + "px";
+      canvas.style.width = size + "px";
+    }
+    function getCanvasElement() {
+      try {
+        return document.createElement("canvas");
+      } catch (e) {
+        throw new Error("You need to specify a canvas element");
+      }
+    }
+    exports.render = function render(qrData, canvas, options) {
+      let opts = options;
+      let canvasEl = canvas;
+      if (typeof opts === "undefined" && (!canvas || !canvas.getContext)) {
+        opts = canvas;
+        canvas = void 0;
+      }
+      if (!canvas) {
+        canvasEl = getCanvasElement();
+      }
+      opts = Utils.getOptions(opts);
+      const size = Utils.getImageWidth(qrData.modules.size, opts);
+      const ctx = canvasEl.getContext("2d");
+      const image = ctx.createImageData(size, size);
+      Utils.qrToImageData(image.data, qrData, opts);
+      clearCanvas(ctx, canvasEl, size);
+      ctx.putImageData(image, 0, 0);
+      return canvasEl;
+    };
+    exports.renderToDataURL = function renderToDataURL(qrData, canvas, options) {
+      let opts = options;
+      if (typeof opts === "undefined" && (!canvas || !canvas.getContext)) {
+        opts = canvas;
+        canvas = void 0;
+      }
+      if (!opts) opts = {};
+      const canvasEl = exports.render(qrData, canvas, opts);
+      const type = opts.type || "image/png";
+      const rendererOpts = opts.rendererOpts || {};
+      return canvasEl.toDataURL(type, rendererOpts.quality);
+    };
+  }
+});
+
+// node_modules/qrcode/lib/renderer/svg-tag.js
+var require_svg_tag = __commonJS({
+  "node_modules/qrcode/lib/renderer/svg-tag.js"(exports) {
+    "use strict";
+    var Utils = require_utils2();
+    function getColorAttrib(color, attrib) {
+      const alpha = color.a / 255;
+      const str = attrib + '="' + color.hex + '"';
+      return alpha < 1 ? str + " " + attrib + '-opacity="' + alpha.toFixed(2).slice(1) + '"' : str;
+    }
+    function svgCmd(cmd, x, y) {
+      let str = cmd + x;
+      if (typeof y !== "undefined") str += " " + y;
+      return str;
+    }
+    function qrToPath(data, size, margin) {
+      let path = "";
+      let moveBy = 0;
+      let newRow = false;
+      let lineLength = 0;
+      for (let i = 0; i < data.length; i++) {
+        const col = Math.floor(i % size);
+        const row = Math.floor(i / size);
+        if (!col && !newRow) newRow = true;
+        if (data[i]) {
+          lineLength++;
+          if (!(i > 0 && col > 0 && data[i - 1])) {
+            path += newRow ? svgCmd("M", col + margin, 0.5 + row + margin) : svgCmd("m", moveBy, 0);
+            moveBy = 0;
+            newRow = false;
+          }
+          if (!(col + 1 < size && data[i + 1])) {
+            path += svgCmd("h", lineLength);
+            lineLength = 0;
+          }
+        } else {
+          moveBy++;
+        }
+      }
+      return path;
+    }
+    exports.render = function render(qrData, options, cb) {
+      const opts = Utils.getOptions(options);
+      const size = qrData.modules.size;
+      const data = qrData.modules.data;
+      const qrcodesize = size + opts.margin * 2;
+      const bg = !opts.color.light.a ? "" : "<path " + getColorAttrib(opts.color.light, "fill") + ' d="M0 0h' + qrcodesize + "v" + qrcodesize + 'H0z"/>';
+      const path = "<path " + getColorAttrib(opts.color.dark, "stroke") + ' d="' + qrToPath(data, size, opts.margin) + '"/>';
+      const viewBox = 'viewBox="0 0 ' + qrcodesize + " " + qrcodesize + '"';
+      const width = !opts.width ? "" : 'width="' + opts.width + '" height="' + opts.width + '" ';
+      const svgTag = '<svg xmlns="http://www.w3.org/2000/svg" ' + width + viewBox + ' shape-rendering="crispEdges">' + bg + path + "</svg>\n";
+      if (typeof cb === "function") {
+        cb(null, svgTag);
+      }
+      return svgTag;
+    };
+  }
+});
+
+// node_modules/qrcode/lib/browser.js
+var require_browser = __commonJS({
+  "node_modules/qrcode/lib/browser.js"(exports) {
+    "use strict";
+    var canPromise = require_can_promise();
+    var QRCode2 = require_qrcode();
+    var CanvasRenderer = require_canvas();
+    var SvgRenderer = require_svg_tag();
+    function renderCanvas(renderFunc, canvas, text, opts, cb) {
+      const args = [].slice.call(arguments, 1);
+      const argsNum = args.length;
+      const isLastArgCb = typeof args[argsNum - 1] === "function";
+      if (!isLastArgCb && !canPromise()) {
+        throw new Error("Callback required as last argument");
+      }
+      if (isLastArgCb) {
+        if (argsNum < 2) {
+          throw new Error("Too few arguments provided");
+        }
+        if (argsNum === 2) {
+          cb = text;
+          text = canvas;
+          canvas = opts = void 0;
+        } else if (argsNum === 3) {
+          if (canvas.getContext && typeof cb === "undefined") {
+            cb = opts;
+            opts = void 0;
+          } else {
+            cb = opts;
+            opts = text;
+            text = canvas;
+            canvas = void 0;
+          }
+        }
+      } else {
+        if (argsNum < 1) {
+          throw new Error("Too few arguments provided");
+        }
+        if (argsNum === 1) {
+          text = canvas;
+          canvas = opts = void 0;
+        } else if (argsNum === 2 && !canvas.getContext) {
+          opts = text;
+          text = canvas;
+          canvas = void 0;
+        }
+        return new Promise(function(resolve, reject) {
+          try {
+            const data = QRCode2.create(text, opts);
+            resolve(renderFunc(data, canvas, opts));
+          } catch (e) {
+            reject(e);
+          }
+        });
+      }
+      try {
+        const data = QRCode2.create(text, opts);
+        cb(null, renderFunc(data, canvas, opts));
+      } catch (e) {
+        cb(e);
+      }
+    }
+    exports.create = QRCode2.create;
+    exports.toCanvas = renderCanvas.bind(null, CanvasRenderer.render);
+    exports.toDataURL = renderCanvas.bind(null, CanvasRenderer.renderToDataURL);
+    exports.toString = renderCanvas.bind(null, function(data, _, opts) {
+      return SvgRenderer.render(data, opts);
+    });
   }
 });
 
@@ -4274,6 +6379,164 @@ var BehaviorSubject = class extends Subject {
   }
 };
 
+// node_modules/rxjs/dist/esm/internal/scheduler/dateTimestampProvider.js
+var dateTimestampProvider = {
+  now() {
+    return (dateTimestampProvider.delegate || Date).now();
+  },
+  delegate: void 0
+};
+
+// node_modules/rxjs/dist/esm/internal/scheduler/Action.js
+var Action = class extends Subscription {
+  constructor(scheduler, work) {
+    super();
+  }
+  schedule(state, delay = 0) {
+    return this;
+  }
+};
+
+// node_modules/rxjs/dist/esm/internal/scheduler/intervalProvider.js
+var intervalProvider = {
+  setInterval(handler, timeout, ...args) {
+    const { delegate } = intervalProvider;
+    if (delegate === null || delegate === void 0 ? void 0 : delegate.setInterval) {
+      return delegate.setInterval(handler, timeout, ...args);
+    }
+    return setInterval(handler, timeout, ...args);
+  },
+  clearInterval(handle) {
+    const { delegate } = intervalProvider;
+    return ((delegate === null || delegate === void 0 ? void 0 : delegate.clearInterval) || clearInterval)(handle);
+  },
+  delegate: void 0
+};
+
+// node_modules/rxjs/dist/esm/internal/scheduler/AsyncAction.js
+var AsyncAction = class extends Action {
+  constructor(scheduler, work) {
+    super(scheduler, work);
+    this.scheduler = scheduler;
+    this.work = work;
+    this.pending = false;
+  }
+  schedule(state, delay = 0) {
+    var _a;
+    if (this.closed) {
+      return this;
+    }
+    this.state = state;
+    const id = this.id;
+    const scheduler = this.scheduler;
+    if (id != null) {
+      this.id = this.recycleAsyncId(scheduler, id, delay);
+    }
+    this.pending = true;
+    this.delay = delay;
+    this.id = (_a = this.id) !== null && _a !== void 0 ? _a : this.requestAsyncId(scheduler, this.id, delay);
+    return this;
+  }
+  requestAsyncId(scheduler, _id, delay = 0) {
+    return intervalProvider.setInterval(scheduler.flush.bind(scheduler, this), delay);
+  }
+  recycleAsyncId(_scheduler, id, delay = 0) {
+    if (delay != null && this.delay === delay && this.pending === false) {
+      return id;
+    }
+    if (id != null) {
+      intervalProvider.clearInterval(id);
+    }
+    return void 0;
+  }
+  execute(state, delay) {
+    if (this.closed) {
+      return new Error("executing a cancelled action");
+    }
+    this.pending = false;
+    const error = this._execute(state, delay);
+    if (error) {
+      return error;
+    } else if (this.pending === false && this.id != null) {
+      this.id = this.recycleAsyncId(this.scheduler, this.id, null);
+    }
+  }
+  _execute(state, _delay) {
+    let errored = false;
+    let errorValue;
+    try {
+      this.work(state);
+    } catch (e) {
+      errored = true;
+      errorValue = e ? e : new Error("Scheduled action threw falsy error");
+    }
+    if (errored) {
+      this.unsubscribe();
+      return errorValue;
+    }
+  }
+  unsubscribe() {
+    if (!this.closed) {
+      const { id, scheduler } = this;
+      const { actions } = scheduler;
+      this.work = this.state = this.scheduler = null;
+      this.pending = false;
+      arrRemove(actions, this);
+      if (id != null) {
+        this.id = this.recycleAsyncId(scheduler, id, null);
+      }
+      this.delay = null;
+      super.unsubscribe();
+    }
+  }
+};
+
+// node_modules/rxjs/dist/esm/internal/Scheduler.js
+var Scheduler = class _Scheduler {
+  constructor(schedulerActionCtor, now = _Scheduler.now) {
+    this.schedulerActionCtor = schedulerActionCtor;
+    this.now = now;
+  }
+  schedule(work, delay = 0, state) {
+    return new this.schedulerActionCtor(this, work).schedule(state, delay);
+  }
+};
+Scheduler.now = dateTimestampProvider.now;
+
+// node_modules/rxjs/dist/esm/internal/scheduler/AsyncScheduler.js
+var AsyncScheduler = class extends Scheduler {
+  constructor(SchedulerAction, now = Scheduler.now) {
+    super(SchedulerAction, now);
+    this.actions = [];
+    this._active = false;
+  }
+  flush(action) {
+    const { actions } = this;
+    if (this._active) {
+      actions.push(action);
+      return;
+    }
+    let error;
+    this._active = true;
+    do {
+      if (error = action.execute(action.state, action.delay)) {
+        break;
+      }
+    } while (action = actions.shift());
+    this._active = false;
+    if (error) {
+      while (action = actions.shift()) {
+        action.unsubscribe();
+      }
+      throw error;
+    }
+  }
+};
+
+// node_modules/rxjs/dist/esm/internal/scheduler/async.js
+var asyncScheduler = new AsyncScheduler(AsyncAction);
+var async = asyncScheduler;
+
 // node_modules/rxjs/dist/esm/internal/observable/empty.js
 var EMPTY = new Observable((subscriber) => subscriber.complete());
 
@@ -4716,6 +6979,11 @@ var EmptyError = createErrorClass((_super) => function EmptyErrorImpl() {
   this.message = "no elements in sequence";
 });
 
+// node_modules/rxjs/dist/esm/internal/util/isDate.js
+function isValidDate(value) {
+  return value instanceof Date && !isNaN(value);
+}
+
 // node_modules/rxjs/dist/esm/internal/operators/map.js
 function map(project, thisArg) {
   return operate((source, subscriber) => {
@@ -4931,6 +7199,43 @@ function forkJoin(...args) {
   return resultSelector ? result.pipe(mapOneOrManyArgs(resultSelector)) : result;
 }
 
+// node_modules/rxjs/dist/esm/internal/observable/timer.js
+function timer(dueTime = 0, intervalOrScheduler, scheduler = async) {
+  let intervalDuration = -1;
+  if (intervalOrScheduler != null) {
+    if (isScheduler(intervalOrScheduler)) {
+      scheduler = intervalOrScheduler;
+    } else {
+      intervalDuration = intervalOrScheduler;
+    }
+  }
+  return new Observable((subscriber) => {
+    let due = isValidDate(dueTime) ? +dueTime - scheduler.now() : dueTime;
+    if (due < 0) {
+      due = 0;
+    }
+    let n = 0;
+    return scheduler.schedule(function() {
+      if (!subscriber.closed) {
+        subscriber.next(n++);
+        if (0 <= intervalDuration) {
+          this.schedule(void 0, intervalDuration);
+        } else {
+          subscriber.complete();
+        }
+      }
+    }, due);
+  });
+}
+
+// node_modules/rxjs/dist/esm/internal/observable/interval.js
+function interval(period = 0, scheduler = asyncScheduler) {
+  if (period < 0) {
+    period = 0;
+  }
+  return timer(period, period, scheduler);
+}
+
 // node_modules/rxjs/dist/esm/internal/operators/filter.js
 function filter(predicate, thisArg) {
   return operate((source, subscriber) => {
@@ -5028,6 +7333,30 @@ function throwIfEmpty(errorFactory = defaultErrorFactory) {
 }
 function defaultErrorFactory() {
   return new EmptyError();
+}
+
+// node_modules/rxjs/dist/esm/internal/operators/exhaustMap.js
+function exhaustMap(project, resultSelector) {
+  if (resultSelector) {
+    return (source) => source.pipe(exhaustMap((a, i) => innerFrom(project(a, i)).pipe(map((b, ii) => resultSelector(a, b, i, ii)))));
+  }
+  return operate((source, subscriber) => {
+    let index = 0;
+    let innerSub = null;
+    let isComplete = false;
+    source.subscribe(createOperatorSubscriber(subscriber, (outerValue) => {
+      if (!innerSub) {
+        innerSub = createOperatorSubscriber(subscriber, void 0, () => {
+          innerSub = null;
+          isComplete && subscriber.complete();
+        });
+        innerFrom(project(outerValue, index++)).subscribe(innerSub);
+      }
+    }, () => {
+      isComplete = true;
+      !innerSub && subscriber.complete();
+    }));
+  });
 }
 
 // node_modules/rxjs/dist/esm/internal/operators/finalize.js
@@ -29805,8 +32134,8 @@ function invalidPipeArgumentError(type, value) {
   return new RuntimeError(2100, ngDevMode && `InvalidPipeArgument: '${value}' for pipe '${stringify(type)}'`);
 }
 var SubscribableStrategy = class {
-  createSubscription(async, updateLatestValue, onError) {
-    return untracked2(() => async.subscribe({
+  createSubscription(async2, updateLatestValue, onError) {
+    return untracked2(() => async2.subscribe({
       next: updateLatestValue,
       error: onError
     }));
@@ -29816,8 +32145,8 @@ var SubscribableStrategy = class {
   }
 };
 var PromiseStrategy = class {
-  createSubscription(async, updateLatestValue, onError) {
-    async.then(
+  createSubscription(async2, updateLatestValue, onError) {
+    async2.then(
       // Using optional chaining because we may have set it to `null`; since the promise
       // is async, the view might be destroyed by the time the promise resolves.
       (v) => updateLatestValue?.(v),
@@ -29891,8 +32220,8 @@ var AsyncPipe = class _AsyncPipe {
     this._subscription = null;
     this._obj = null;
   }
-  _updateLatestValue(async, value) {
-    if (async === this._obj) {
+  _updateLatestValue(async2, value) {
+    if (async2 === this._obj) {
       this._latestValue = value;
       if (this.markForCheckOnValueUpdate) {
         this._ref?.markForCheck();
@@ -52418,9 +54747,6 @@ var authGuard = () => {
   return auth.isLoggedIn() ? true : router.createUrlTree(["/login"]);
 };
 
-// src/app/checkout/checkout.ts
-var import_sweetalert25 = __toESM(require_sweetalert2_all());
-
 // src/app/services/order.service.ts
 var OrderService = class _OrderService {
   http = inject2(HttpClient);
@@ -52452,6 +54778,11 @@ var OrderService = class _OrderService {
   cancel(id) {
     return this.http.post(`${this.apiUrl}/orders/${id}/cancel`, {}).pipe(map((response) => response.data));
   }
+  // POST /payments/sandbox/{reference}/simulate
+  // A demo button: it works only in test mode on a developer machine.
+  simulatePayment(reference) {
+    return this.http.post(`${this.apiUrl}/payments/sandbox/${reference}/simulate`, {});
+  }
   static \u0275fac = function OrderService_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _OrderService)();
   };
@@ -52466,9 +54797,31 @@ var OrderService = class _OrderService {
   }], null, null);
 })();
 
+// src/app/services/payment.service.ts
+var PaymentService = class _PaymentService {
+  http = inject2(HttpClient);
+  apiUrl = environment.apiUrl;
+  // GET /payments/methods (public): which payment methods work right now
+  getMethods() {
+    return this.http.get(`${this.apiUrl}/payments/methods`).pipe(map((response) => response.data));
+  }
+  static \u0275fac = function PaymentService_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _PaymentService)();
+  };
+  static \u0275prov = /* @__PURE__ */ \u0275\u0275defineInjectable({ token: _PaymentService, factory: _PaymentService.\u0275fac, providedIn: "root" });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(PaymentService, [{
+    type: Injectable,
+    args: [{
+      providedIn: "root"
+    }]
+  }], null, null);
+})();
+
 // src/app/checkout/checkout.ts
-var _c04 = () => ["KHQR", "ABA", "ACLEDA"];
-var _forTrack06 = ($index, $item) => $item.id;
+var _forTrack06 = ($index, $item) => $item.value;
+var _forTrack1 = ($index, $item) => $item.id;
 function Checkout_Conditional_6_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementStart(0, "p", 3);
@@ -52505,7 +54858,7 @@ function Checkout_Conditional_9_Conditional_2_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementStart(0, "div", 9);
     \u0275\u0275text(1, " Some items in your cart need attention, so you can't place the order yet. ");
-    \u0275\u0275elementStart(2, "a", 23);
+    \u0275\u0275elementStart(2, "a", 21);
     \u0275\u0275text(3, "Go to your cart");
     \u0275\u0275elementEnd()();
   }
@@ -52536,17 +54889,17 @@ function Checkout_Conditional_9_Conditional_3_Template(rf, ctx) {
 }
 function Checkout_Conditional_9_Conditional_7_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "p", 19);
+    \u0275\u0275elementStart(0, "p", 17);
     \u0275\u0275text(1, "You have no saved address yet.");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(2, "a", 24);
+    \u0275\u0275elementStart(2, "a", 22);
     \u0275\u0275text(3, "Add an address");
     \u0275\u0275elementEnd();
   }
 }
 function Checkout_Conditional_9_Conditional_8_For_2_Conditional_5_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "em", 30);
+    \u0275\u0275elementStart(0, "em", 29);
     \u0275\u0275text(1, "Default");
     \u0275\u0275elementEnd();
   }
@@ -52563,16 +54916,16 @@ function Checkout_Conditional_9_Conditional_8_For_2_Conditional_10_Template(rf, 
 function Checkout_Conditional_9_Conditional_8_For_2_Template(rf, ctx) {
   if (rf & 1) {
     const _r4 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "label", 28)(1, "input", 29);
+    \u0275\u0275elementStart(0, "label", 26)(1, "input", 27);
     \u0275\u0275listener("change", function Checkout_Conditional_9_Conditional_8_For_2_Template_input_change_1_listener() {
       const address_r5 = \u0275\u0275restoreView(_r4).$implicit;
       const ctx_r0 = \u0275\u0275nextContext(3);
       return \u0275\u0275resetView(ctx_r0.selectAddress(address_r5.id));
     });
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(2, "span", 14)(3, "strong");
+    \u0275\u0275elementStart(2, "span", 28)(3, "strong");
     \u0275\u0275text(4);
-    \u0275\u0275conditionalCreate(5, Checkout_Conditional_9_Conditional_8_For_2_Conditional_5_Template, 2, 0, "em", 30);
+    \u0275\u0275conditionalCreate(5, Checkout_Conditional_9_Conditional_8_For_2_Conditional_5_Template, 2, 0, "em", 29);
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(6, "small");
     \u0275\u0275text(7);
@@ -52605,10 +54958,10 @@ function Checkout_Conditional_9_Conditional_8_For_2_Template(rf, ctx) {
 }
 function Checkout_Conditional_9_Conditional_8_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 25);
-    \u0275\u0275repeaterCreate(1, Checkout_Conditional_9_Conditional_8_For_2_Template, 12, 10, "label", 26, _forTrack06);
+    \u0275\u0275elementStart(0, "div", 23);
+    \u0275\u0275repeaterCreate(1, Checkout_Conditional_9_Conditional_8_For_2_Template, 12, 10, "label", 24, _forTrack1);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(3, "a", 27);
+    \u0275\u0275elementStart(3, "a", 25);
     \u0275\u0275text(4, "Manage addresses");
     \u0275\u0275elementEnd();
   }
@@ -52618,25 +54971,55 @@ function Checkout_Conditional_9_Conditional_8_Template(rf, ctx) {
     \u0275\u0275repeater(ctx_r0.addresses());
   }
 }
-function Checkout_Conditional_9_For_20_Template(rf, ctx) {
+function Checkout_Conditional_9_For_13_Conditional_5_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "label", 15);
-    \u0275\u0275element(1, "input", 31);
-    \u0275\u0275elementStart(2, "span", 14)(3, "strong");
-    \u0275\u0275text(4);
-    \u0275\u0275elementStart(5, "em", 32);
-    \u0275\u0275text(6, "Coming soon");
-    \u0275\u0275elementEnd()()()();
-  }
-  if (rf & 2) {
-    const method_r6 = ctx.$implicit;
-    \u0275\u0275advance(4);
-    \u0275\u0275textInterpolate1("", method_r6, " ");
+    \u0275\u0275elementStart(0, "em", 31);
+    \u0275\u0275text(1, "Not available");
+    \u0275\u0275elementEnd();
   }
 }
-function Checkout_Conditional_9_For_29_Template(rf, ctx) {
+function Checkout_Conditional_9_For_13_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 18)(1, "span");
+    const _r6 = \u0275\u0275getCurrentView();
+    \u0275\u0275elementStart(0, "label", 26)(1, "input", 30);
+    \u0275\u0275listener("change", function Checkout_Conditional_9_For_13_Template_input_change_1_listener() {
+      const option_r7 = \u0275\u0275restoreView(_r6).$implicit;
+      const ctx_r0 = \u0275\u0275nextContext(2);
+      return \u0275\u0275resetView(ctx_r0.selectPayment(option_r7.value));
+    });
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(2, "span", 28)(3, "strong");
+    \u0275\u0275text(4);
+    \u0275\u0275conditionalCreate(5, Checkout_Conditional_9_For_13_Conditional_5_Template, 2, 0, "em", 31);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(6, "small");
+    \u0275\u0275text(7);
+    \u0275\u0275elementEnd()()();
+  }
+  if (rf & 2) {
+    const option_r7 = ctx.$implicit;
+    const ctx_r0 = \u0275\u0275nextContext(2);
+    \u0275\u0275classProp("selected", ctx_r0.paymentMethod() === option_r7.value)("disabled", !ctx_r0.availableMethods().includes(option_r7.value));
+    \u0275\u0275advance();
+    \u0275\u0275property("checked", ctx_r0.paymentMethod() === option_r7.value)("disabled", !ctx_r0.availableMethods().includes(option_r7.value));
+    \u0275\u0275advance(3);
+    \u0275\u0275textInterpolate1(" ", option_r7.label, " ");
+    \u0275\u0275advance();
+    \u0275\u0275conditional(!ctx_r0.availableMethods().includes(option_r7.value) ? 5 : -1);
+    \u0275\u0275advance(2);
+    \u0275\u0275textInterpolate(option_r7.hint);
+  }
+}
+function Checkout_Conditional_9_Conditional_14_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "p", 13);
+    \u0275\u0275text(1, " Test mode: no real money is charged. You will see a sample QR code, not a real bank code. ");
+    \u0275\u0275elementEnd();
+  }
+}
+function Checkout_Conditional_9_For_23_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "div", 16)(1, "span");
     \u0275\u0275text(2);
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(3, "strong");
@@ -52645,23 +55028,23 @@ function Checkout_Conditional_9_For_29_Template(rf, ctx) {
     \u0275\u0275elementEnd()();
   }
   if (rf & 2) {
-    const line_r7 = ctx.$implicit;
+    const line_r8 = ctx.$implicit;
     \u0275\u0275advance(2);
-    \u0275\u0275textInterpolate2("", line_r7.product.name, " \xD7 ", line_r7.quantity);
+    \u0275\u0275textInterpolate2("", line_r8.product.name, " \xD7 ", line_r8.quantity);
     \u0275\u0275advance(2);
-    \u0275\u0275textInterpolate(\u0275\u0275pipeBind1(5, 3, line_r7.line_total));
+    \u0275\u0275textInterpolate(\u0275\u0275pipeBind1(5, 3, line_r8.line_total));
   }
 }
-function Checkout_Conditional_9_Conditional_31_Template(rf, ctx) {
+function Checkout_Conditional_9_Conditional_25_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "p", 19);
+    \u0275\u0275elementStart(0, "p", 17);
     \u0275\u0275text(1, "Calculating delivery...");
     \u0275\u0275elementEnd();
   }
 }
-function Checkout_Conditional_9_Conditional_32_Template(rf, ctx) {
+function Checkout_Conditional_9_Conditional_26_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "p", 20);
+    \u0275\u0275elementStart(0, "p", 18);
     \u0275\u0275text(1);
     \u0275\u0275elementEnd();
   }
@@ -52671,51 +55054,51 @@ function Checkout_Conditional_9_Conditional_32_Template(rf, ctx) {
     \u0275\u0275textInterpolate(ctx_r0.quoteError());
   }
 }
-function Checkout_Conditional_9_Conditional_33_Conditional_0_Conditional_10_Template(rf, ctx) {
+function Checkout_Conditional_9_Conditional_27_Conditional_0_Conditional_10_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275text(0, " Free ");
   }
 }
-function Checkout_Conditional_9_Conditional_33_Conditional_0_Conditional_11_Template(rf, ctx) {
+function Checkout_Conditional_9_Conditional_27_Conditional_0_Conditional_11_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275text(0);
     \u0275\u0275pipe(1, "currency");
   }
   if (rf & 2) {
-    const q_r8 = \u0275\u0275nextContext();
-    \u0275\u0275textInterpolate1(" ", \u0275\u0275pipeBind1(1, 1, q_r8.delivery.fee), " ");
+    const q_r9 = \u0275\u0275nextContext();
+    \u0275\u0275textInterpolate1(" ", \u0275\u0275pipeBind1(1, 1, q_r9.delivery.fee), " ");
   }
 }
-function Checkout_Conditional_9_Conditional_33_Conditional_0_Conditional_12_Template(rf, ctx) {
+function Checkout_Conditional_9_Conditional_27_Conditional_0_Conditional_12_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "p", 33);
+    \u0275\u0275elementStart(0, "p", 32);
     \u0275\u0275text(1);
     \u0275\u0275pipe(2, "currency");
     \u0275\u0275elementEnd();
   }
   if (rf & 2) {
-    const q_r8 = \u0275\u0275nextContext();
+    const q_r9 = \u0275\u0275nextContext();
     \u0275\u0275advance();
-    \u0275\u0275textInterpolate1(" Add ", \u0275\u0275pipeBind1(2, 1, q_r8.delivery.amount_to_free_delivery), " more for free delivery. ");
+    \u0275\u0275textInterpolate1(" Add ", \u0275\u0275pipeBind1(2, 1, q_r9.delivery.amount_to_free_delivery), " more for free delivery. ");
   }
 }
-function Checkout_Conditional_9_Conditional_33_Conditional_0_Template(rf, ctx) {
+function Checkout_Conditional_9_Conditional_27_Conditional_0_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 18)(1, "span");
+    \u0275\u0275elementStart(0, "div", 16)(1, "span");
     \u0275\u0275text(2, "Subtotal");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(3, "strong");
     \u0275\u0275text(4);
     \u0275\u0275pipe(5, "currency");
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(6, "div", 18)(7, "span");
+    \u0275\u0275elementStart(6, "div", 16)(7, "span");
     \u0275\u0275text(8);
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(9, "strong");
-    \u0275\u0275conditionalCreate(10, Checkout_Conditional_9_Conditional_33_Conditional_0_Conditional_10_Template, 1, 0)(11, Checkout_Conditional_9_Conditional_33_Conditional_0_Conditional_11_Template, 2, 3);
+    \u0275\u0275conditionalCreate(10, Checkout_Conditional_9_Conditional_27_Conditional_0_Conditional_10_Template, 1, 0)(11, Checkout_Conditional_9_Conditional_27_Conditional_0_Conditional_11_Template, 2, 3);
     \u0275\u0275elementEnd()();
-    \u0275\u0275conditionalCreate(12, Checkout_Conditional_9_Conditional_33_Conditional_0_Conditional_12_Template, 3, 3, "p", 33);
-    \u0275\u0275elementStart(13, "div", 34)(14, "span");
+    \u0275\u0275conditionalCreate(12, Checkout_Conditional_9_Conditional_27_Conditional_0_Conditional_12_Template, 3, 3, "p", 32);
+    \u0275\u0275elementStart(13, "div", 33)(14, "span");
     \u0275\u0275text(15, "Total");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(16, "strong");
@@ -52724,34 +55107,44 @@ function Checkout_Conditional_9_Conditional_33_Conditional_0_Template(rf, ctx) {
     \u0275\u0275elementEnd()();
   }
   if (rf & 2) {
-    const q_r8 = ctx;
+    const q_r9 = ctx;
     \u0275\u0275advance(4);
-    \u0275\u0275textInterpolate(\u0275\u0275pipeBind1(5, 5, q_r8.subtotal));
+    \u0275\u0275textInterpolate(\u0275\u0275pipeBind1(5, 5, q_r9.subtotal));
     \u0275\u0275advance(4);
-    \u0275\u0275textInterpolate1("Delivery (", q_r8.delivery.zone, ")");
+    \u0275\u0275textInterpolate1("Delivery (", q_r9.delivery.zone, ")");
     \u0275\u0275advance(2);
-    \u0275\u0275conditional(q_r8.delivery.is_free ? 10 : 11);
+    \u0275\u0275conditional(q_r9.delivery.is_free ? 10 : 11);
     \u0275\u0275advance(2);
-    \u0275\u0275conditional(q_r8.delivery.amount_to_free_delivery !== null ? 12 : -1);
+    \u0275\u0275conditional(q_r9.delivery.amount_to_free_delivery !== null ? 12 : -1);
     \u0275\u0275advance(5);
-    \u0275\u0275textInterpolate(\u0275\u0275pipeBind1(18, 7, q_r8.total));
+    \u0275\u0275textInterpolate(\u0275\u0275pipeBind1(18, 7, q_r9.total));
   }
 }
-function Checkout_Conditional_9_Conditional_33_Conditional_1_Template(rf, ctx) {
+function Checkout_Conditional_9_Conditional_27_Conditional_1_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "p", 19);
+    \u0275\u0275elementStart(0, "p", 17);
     \u0275\u0275text(1, "Choose an address to see the delivery fee.");
     \u0275\u0275elementEnd();
   }
 }
-function Checkout_Conditional_9_Conditional_33_Template(rf, ctx) {
+function Checkout_Conditional_9_Conditional_27_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275conditionalCreate(0, Checkout_Conditional_9_Conditional_33_Conditional_0_Template, 19, 9)(1, Checkout_Conditional_9_Conditional_33_Conditional_1_Template, 2, 0, "p", 19);
+    \u0275\u0275conditionalCreate(0, Checkout_Conditional_9_Conditional_27_Conditional_0_Template, 19, 9)(1, Checkout_Conditional_9_Conditional_27_Conditional_1_Template, 2, 0, "p", 17);
   }
   if (rf & 2) {
     let tmp_2_0;
     const ctx_r0 = \u0275\u0275nextContext(2);
     \u0275\u0275conditional((tmp_2_0 = ctx_r0.quote()) ? 0 : 1, tmp_2_0);
+  }
+}
+function Checkout_Conditional_9_Conditional_31_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275text(0, " You pay in cash when your order arrives. ");
+  }
+}
+function Checkout_Conditional_9_Conditional_32_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275text(0, " You will pay in the next step. ");
   }
 }
 function Checkout_Conditional_9_Template(rf, ctx) {
@@ -52768,42 +55161,35 @@ function Checkout_Conditional_9_Template(rf, ctx) {
     \u0275\u0275elementStart(9, "section", 11)(10, "h2");
     \u0275\u0275text(11, "2. Payment method");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(12, "label", 12);
-    \u0275\u0275element(13, "input", 13);
-    \u0275\u0275elementStart(14, "span", 14)(15, "strong");
-    \u0275\u0275text(16, "Cash on Delivery");
+    \u0275\u0275repeaterCreate(12, Checkout_Conditional_9_For_13_Template, 8, 9, "label", 12, _forTrack06);
+    \u0275\u0275conditionalCreate(14, Checkout_Conditional_9_Conditional_14_Template, 2, 0, "p", 13);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(17, "small");
-    \u0275\u0275text(18, "Pay in cash when your order arrives.");
-    \u0275\u0275elementEnd()()();
-    \u0275\u0275repeaterCreate(19, Checkout_Conditional_9_For_20_Template, 7, 1, "label", 15, \u0275\u0275repeaterTrackByIdentity);
+    \u0275\u0275elementStart(15, "section", 11)(16, "h2");
+    \u0275\u0275text(17, "3. Note for the courier (optional)");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(21, "section", 11)(22, "h2");
-    \u0275\u0275text(23, "3. Note for the courier (optional)");
-    \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(24, "textarea", 16);
-    \u0275\u0275listener("input", function Checkout_Conditional_9_Template_textarea_input_24_listener($event) {
+    \u0275\u0275elementStart(18, "textarea", 14);
+    \u0275\u0275listener("input", function Checkout_Conditional_9_Template_textarea_input_18_listener($event) {
       \u0275\u0275restoreView(_r2);
       const ctx_r0 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r0.onNoteInput($event));
     });
     \u0275\u0275elementEnd()()();
-    \u0275\u0275elementStart(25, "aside", 17)(26, "h2");
-    \u0275\u0275text(27, "Order summary");
+    \u0275\u0275elementStart(19, "aside", 15)(20, "h2");
+    \u0275\u0275text(21, "Order summary");
     \u0275\u0275elementEnd();
-    \u0275\u0275repeaterCreate(28, Checkout_Conditional_9_For_29_Template, 6, 5, "div", 18, _forTrack06);
-    \u0275\u0275element(30, "hr");
-    \u0275\u0275conditionalCreate(31, Checkout_Conditional_9_Conditional_31_Template, 2, 0, "p", 19)(32, Checkout_Conditional_9_Conditional_32_Template, 2, 1, "p", 20)(33, Checkout_Conditional_9_Conditional_33_Template, 2, 1);
-    \u0275\u0275elementStart(34, "button", 21);
-    \u0275\u0275listener("click", function Checkout_Conditional_9_Template_button_click_34_listener() {
+    \u0275\u0275repeaterCreate(22, Checkout_Conditional_9_For_23_Template, 6, 5, "div", 16, _forTrack1);
+    \u0275\u0275element(24, "hr");
+    \u0275\u0275conditionalCreate(25, Checkout_Conditional_9_Conditional_25_Template, 2, 0, "p", 17)(26, Checkout_Conditional_9_Conditional_26_Template, 2, 1, "p", 18)(27, Checkout_Conditional_9_Conditional_27_Template, 2, 1);
+    \u0275\u0275elementStart(28, "button", 19);
+    \u0275\u0275listener("click", function Checkout_Conditional_9_Template_button_click_28_listener() {
       \u0275\u0275restoreView(_r2);
       const ctx_r0 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r0.placeOrder());
     });
-    \u0275\u0275text(35);
+    \u0275\u0275text(29);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(36, "p", 22);
-    \u0275\u0275text(37, "You pay in cash when your order arrives.");
+    \u0275\u0275elementStart(30, "p", 20);
+    \u0275\u0275conditionalCreate(31, Checkout_Conditional_9_Conditional_31_Template, 1, 0)(32, Checkout_Conditional_9_Conditional_32_Template, 1, 0);
     \u0275\u0275elementEnd()()();
   }
   if (rf & 2) {
@@ -52814,18 +55200,22 @@ function Checkout_Conditional_9_Template(rf, ctx) {
     \u0275\u0275conditional(ctx_r0.errors().length > 0 ? 3 : -1);
     \u0275\u0275advance(4);
     \u0275\u0275conditional(ctx_r0.addresses().length === 0 ? 7 : 8);
-    \u0275\u0275advance(12);
-    \u0275\u0275repeater(\u0275\u0275pureFunction0(7, _c04));
     \u0275\u0275advance(5);
+    \u0275\u0275repeater(ctx_r0.paymentOptions);
+    \u0275\u0275advance(2);
+    \u0275\u0275conditional(ctx_r0.paymentMethod() !== "cod" && ctx_r0.sandboxMode() ? 14 : -1);
+    \u0275\u0275advance(4);
     \u0275\u0275property("value", ctx_r0.note());
     \u0275\u0275advance(4);
     \u0275\u0275repeater(ctx_r0.cart.lines());
     \u0275\u0275advance(3);
-    \u0275\u0275conditional(ctx_r0.quoteLoading() ? 31 : ctx_r0.quoteError() ? 32 : 33);
+    \u0275\u0275conditional(ctx_r0.quoteLoading() ? 25 : ctx_r0.quoteError() ? 26 : 27);
     \u0275\u0275advance(3);
     \u0275\u0275property("disabled", !ctx_r0.canPlaceOrder());
     \u0275\u0275advance();
     \u0275\u0275textInterpolate1(" ", ctx_r0.placing() ? "Placing order..." : "Place order", " ");
+    \u0275\u0275advance(2);
+    \u0275\u0275conditional(ctx_r0.paymentMethod() === "cod" ? 31 : 32);
   }
 }
 var Checkout = class _Checkout {
@@ -52833,6 +55223,25 @@ var Checkout = class _Checkout {
   addressService = inject2(AddressService);
   deliveryService = inject2(DeliveryService);
   orderService = inject2(OrderService);
+  paymentService = inject2(PaymentService);
+  // The payment methods on the page. The server says which of them work right now.
+  paymentOptions = [
+    {
+      value: "cod",
+      label: "Cash on Delivery",
+      hint: "Pay in cash when your order arrives."
+    },
+    {
+      value: "khqr",
+      label: "KHQR",
+      hint: "Scan a QR code with your banking app."
+    },
+    { value: "aba", label: "ABA", hint: "Pay with ABA Mobile." },
+    { value: "acleda", label: "ACLEDA", hint: "Pay with ACLEDA Mobile." }
+  ];
+  availableMethods = signal(["cod"], ...ngDevMode ? [{ debugName: "availableMethods" }] : []);
+  sandboxMode = signal(false, ...ngDevMode ? [{ debugName: "sandboxMode" }] : []);
+  paymentMethod = signal("cod", ...ngDevMode ? [{ debugName: "paymentMethod" }] : []);
   cart = inject2(CartStore);
   // Signals: the template updates automatically when they change
   addresses = signal([], ...ngDevMode ? [{ debugName: "addresses" }] : []);
@@ -52867,10 +55276,23 @@ var Checkout = class _Checkout {
       },
       error: (err) => this.loadError.set(apiErrorMessage(err))
     });
+    this.paymentService.getMethods().subscribe({
+      next: (info) => {
+        this.availableMethods.set(info.methods);
+        this.sandboxMode.set(info.sandbox);
+      },
+      // If we cannot ask, offer only cash
+      error: () => this.availableMethods.set(["cod"])
+    });
   }
   selectAddress(id) {
     this.selectedAddressId.set(id);
     this.loadQuote();
+  }
+  selectPayment(method) {
+    if (this.availableMethods().includes(method)) {
+      this.paymentMethod.set(method);
+    }
   }
   onNoteInput(event) {
     this.note.set(event.target.value);
@@ -52911,19 +55333,15 @@ var Checkout = class _Checkout {
     const note = this.note().trim();
     this.orderService.checkout({
       address_id: addressId,
-      payment_method: "cod",
+      payment_method: this.paymentMethod(),
       customer_note: note || void 0,
       idempotency_key: this.idempotencyKey
     }).pipe(finalize(() => this.placing.set(false))).subscribe({
       next: (response) => {
-        const order = response.data;
         this.cart.refresh().subscribe();
-        import_sweetalert25.default.fire({
-          icon: "success",
-          title: "Order placed!",
-          text: `Your order number is ${order.order_number}. Please have ${this.money(order.total)} ready in cash when it arrives.`,
-          confirmButtonText: "OK"
-        }).then(() => this.router.navigateByUrl("/"));
+        this.router.navigate(["/orders", response.data.id], {
+          queryParams: { placed: 1 }
+        });
       },
       error: (err) => {
         this.errors.set(apiErrorMessages(err));
@@ -52941,7 +55359,7 @@ var Checkout = class _Checkout {
   static \u0275fac = function Checkout_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _Checkout)();
   };
-  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _Checkout, selectors: [["app-checkout"]], decls: 10, vars: 1, consts: [[1, "checkout-page", "container", "py-4", "py-lg-5"], [1, "checkout-heading"], [1, "eyebrow"], [1, "text-center", "py-5"], [1, "text-center", "py-5", "text-danger"], [1, "checkout-card", "checkout-empty"], [1, "checkout-layout"], ["routerLink", "/product-page", 1, "primary-link"], [1, "checkout-main"], [1, "notice-box"], ["role", "alert", 1, "error-box"], [1, "checkout-card"], [1, "address-option", "selected"], ["type", "radio", "name", "payment", "checked", ""], [1, "address-info"], [1, "address-option", "disabled"], ["rows", "3", "maxlength", "500", "placeholder", "For example: please call before delivery", 3, "input", "value"], [1, "summary-card"], [1, "summary-line"], [1, "muted"], [1, "error-text"], ["type", "button", 1, "place-button", 3, "click", "disabled"], [1, "muted", "small-print"], ["routerLink", "/cart"], ["routerLink", "/account/addresses", 1, "primary-link"], [1, "address-options"], [1, "address-option", 3, "selected"], ["routerLink", "/account/addresses", 1, "small-link"], [1, "address-option"], ["type", "radio", "name", "address", 3, "change", "checked"], [1, "default-badge"], ["type", "radio", "name", "payment", "disabled", ""], [1, "soon-badge"], [1, "free-hint"], [1, "summary-total"]], template: function Checkout_Template(rf, ctx) {
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _Checkout, selectors: [["app-checkout"]], decls: 10, vars: 1, consts: [[1, "checkout-page", "container", "py-4", "py-lg-5"], [1, "checkout-heading"], [1, "eyebrow"], [1, "text-center", "py-5"], [1, "text-center", "py-5", "text-danger"], [1, "checkout-card", "checkout-empty"], [1, "checkout-layout"], ["routerLink", "/product-page", 1, "primary-link"], [1, "checkout-main"], [1, "notice-box"], ["role", "alert", 1, "error-box"], [1, "checkout-card"], [1, "address-option", 3, "selected", "disabled"], [1, "sandbox-note"], ["rows", "3", "maxlength", "500", "placeholder", "For example: please call before delivery", 3, "input", "value"], [1, "summary-card"], [1, "summary-line"], [1, "muted"], [1, "error-text"], ["type", "button", 1, "place-button", 3, "click", "disabled"], [1, "muted", "small-print"], ["routerLink", "/cart"], ["routerLink", "/account/addresses", 1, "primary-link"], [1, "address-options"], [1, "address-option", 3, "selected"], ["routerLink", "/account/addresses", 1, "small-link"], [1, "address-option"], ["type", "radio", "name", "address", 3, "change", "checked"], [1, "address-info"], [1, "default-badge"], ["type", "radio", "name", "payment", 3, "change", "checked", "disabled"], [1, "soon-badge"], [1, "free-hint"], [1, "summary-total"]], template: function Checkout_Template(rf, ctx) {
     if (rf & 1) {
       \u0275\u0275elementStart(0, "main", 0)(1, "div", 1)(2, "p", 2);
       \u0275\u0275text(3, "Almost there");
@@ -52949,14 +55367,14 @@ var Checkout = class _Checkout {
       \u0275\u0275elementStart(4, "h1");
       \u0275\u0275text(5, "Checkout");
       \u0275\u0275elementEnd()();
-      \u0275\u0275conditionalCreate(6, Checkout_Conditional_6_Template, 2, 0, "p", 3)(7, Checkout_Conditional_7_Template, 2, 1, "p", 4)(8, Checkout_Conditional_8_Template, 7, 0, "section", 5)(9, Checkout_Conditional_9_Template, 38, 8, "div", 6);
+      \u0275\u0275conditionalCreate(6, Checkout_Conditional_6_Template, 2, 0, "p", 3)(7, Checkout_Conditional_7_Template, 2, 1, "p", 4)(8, Checkout_Conditional_8_Template, 7, 0, "section", 5)(9, Checkout_Conditional_9_Template, 33, 9, "div", 6);
       \u0275\u0275elementEnd();
     }
     if (rf & 2) {
       \u0275\u0275advance(6);
       \u0275\u0275conditional(ctx.pageLoading() ? 6 : ctx.loadError() ? 7 : ctx.cart.lines().length === 0 ? 8 : 9);
     }
-  }, dependencies: [RouterLink, CurrencyPipe], styles: ["\n\n.checkout-heading[_ngcontent-%COMP%]   h1[_ngcontent-%COMP%] {\n  color: var(--ink);\n  margin-bottom: 1.5rem;\n}\n.checkout-layout[_ngcontent-%COMP%] {\n  align-items: start;\n  display: grid;\n  gap: 1.5rem;\n  grid-template-columns: minmax(0, 1fr) 340px;\n}\n.checkout-main[_ngcontent-%COMP%] {\n  display: grid;\n  gap: 1.25rem;\n}\n.checkout-card[_ngcontent-%COMP%], \n.summary-card[_ngcontent-%COMP%] {\n  background: var(--surface);\n  border: 1px solid var(--line);\n  border-radius: 14px;\n  box-shadow: 0 8px 22px rgb(23 32 51 / 0.04);\n  padding: 1.4rem;\n}\n.checkout-card[_ngcontent-%COMP%]   h2[_ngcontent-%COMP%], \n.summary-card[_ngcontent-%COMP%]   h2[_ngcontent-%COMP%] {\n  color: var(--ink);\n  font-size: 1.05rem;\n  margin-bottom: 1rem;\n}\n.checkout-empty[_ngcontent-%COMP%] {\n  text-align: center;\n}\n.muted[_ngcontent-%COMP%] {\n  color: var(--muted);\n  font-size: 0.85rem;\n}\n.small-print[_ngcontent-%COMP%] {\n  margin: 0.75rem 0 0;\n  text-align: center;\n}\n.address-options[_ngcontent-%COMP%] {\n  display: grid;\n  gap: 0.75rem;\n  margin-bottom: 0.75rem;\n}\n.address-option[_ngcontent-%COMP%] {\n  align-items: flex-start;\n  border: 1px solid var(--line);\n  border-radius: 10px;\n  cursor: pointer;\n  display: flex;\n  gap: 0.75rem;\n  margin-bottom: 0.6rem;\n  padding: 0.85rem 1rem;\n}\n.address-option.selected[_ngcontent-%COMP%] {\n  background: #fffaf7;\n  border-color: var(--accent);\n}\n.address-option.disabled[_ngcontent-%COMP%] {\n  cursor: not-allowed;\n  opacity: 0.55;\n}\n.address-option[_ngcontent-%COMP%]   input[_ngcontent-%COMP%] {\n  accent-color: var(--accent);\n  margin-top: 0.25rem;\n}\n.address-info[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  gap: 0.15rem;\n}\n.address-info[_ngcontent-%COMP%]   strong[_ngcontent-%COMP%] {\n  color: var(--ink);\n  font-size: 0.9rem;\n}\n.address-info[_ngcontent-%COMP%]   small[_ngcontent-%COMP%] {\n  color: var(--muted);\n  font-size: 0.8rem;\n}\n.default-badge[_ngcontent-%COMP%], \n.soon-badge[_ngcontent-%COMP%] {\n  background: #fdeee9;\n  border-radius: 999px;\n  color: var(--accent);\n  font-size: 0.62rem;\n  font-style: normal;\n  font-weight: 700;\n  letter-spacing: 0.06em;\n  margin-left: 0.4rem;\n  padding: 0.2rem 0.5rem;\n  text-transform: uppercase;\n}\n.soon-badge[_ngcontent-%COMP%] {\n  background: #eee;\n  color: var(--muted);\n}\n.checkout-card[_ngcontent-%COMP%]   textarea[_ngcontent-%COMP%] {\n  background: var(--surface);\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  color: var(--ink);\n  font-size: 0.9rem;\n  padding: 0.65rem 0.75rem;\n  width: 100%;\n}\n.checkout-card[_ngcontent-%COMP%]   textarea[_ngcontent-%COMP%]:focus {\n  border-color: var(--accent);\n  outline: none;\n}\n.primary-link[_ngcontent-%COMP%] {\n  background: var(--ink);\n  border-radius: 8px;\n  color: white;\n  display: inline-block;\n  font-size: 0.82rem;\n  font-weight: 700;\n  padding: 0.65rem 1rem;\n  text-decoration: none;\n}\n.small-link[_ngcontent-%COMP%] {\n  color: var(--accent);\n  font-size: 0.8rem;\n  font-weight: 700;\n}\n.notice-box[_ngcontent-%COMP%], \n.error-box[_ngcontent-%COMP%] {\n  border-radius: 10px;\n  font-size: 0.85rem;\n  padding: 0.85rem 1rem;\n}\n.notice-box[_ngcontent-%COMP%] {\n  background: #fff6e5;\n  color: #8a5a00;\n}\n.error-box[_ngcontent-%COMP%] {\n  background: #fdecea;\n  color: #c0392b;\n}\n.error-box[_ngcontent-%COMP%]   p[_ngcontent-%COMP%] {\n  margin: 0 0 0.25rem;\n}\n.error-text[_ngcontent-%COMP%] {\n  color: #c0392b;\n  font-size: 0.85rem;\n}\n.summary-card[_ngcontent-%COMP%] {\n  position: sticky;\n  top: 1rem;\n}\n.summary-line[_ngcontent-%COMP%] {\n  color: var(--ink);\n  display: flex;\n  font-size: 0.85rem;\n  gap: 1rem;\n  justify-content: space-between;\n  margin-bottom: 0.5rem;\n}\n.summary-total[_ngcontent-%COMP%] {\n  border-top: 1px solid var(--line);\n  color: var(--ink);\n  display: flex;\n  font-size: 1.05rem;\n  justify-content: space-between;\n  margin-top: 0.75rem;\n  padding-top: 0.75rem;\n}\n.free-hint[_ngcontent-%COMP%] {\n  color: var(--accent);\n  font-size: 0.78rem;\n  margin: 0 0 0.25rem;\n}\n.place-button[_ngcontent-%COMP%] {\n  background: var(--ink);\n  border: 0;\n  border-radius: 8px;\n  color: white;\n  cursor: pointer;\n  font-size: 0.9rem;\n  font-weight: 700;\n  margin-top: 1.1rem;\n  padding: 0.85rem 1rem;\n  width: 100%;\n}\n.place-button[_ngcontent-%COMP%]:hover:not(:disabled) {\n  background: var(--accent);\n}\n.place-button[_ngcontent-%COMP%]:disabled {\n  cursor: not-allowed;\n  opacity: 0.5;\n}\n@media (max-width: 991px) {\n  .checkout-layout[_ngcontent-%COMP%] {\n    grid-template-columns: 1fr;\n  }\n  .summary-card[_ngcontent-%COMP%] {\n    position: static;\n  }\n}\n/*# sourceMappingURL=checkout.css.map */"] });
+  }, dependencies: [RouterLink, CurrencyPipe], styles: ["\n\n.checkout-heading[_ngcontent-%COMP%]   h1[_ngcontent-%COMP%] {\n  color: var(--ink);\n  margin-bottom: 1.5rem;\n}\n.checkout-layout[_ngcontent-%COMP%] {\n  align-items: start;\n  display: grid;\n  gap: 1.5rem;\n  grid-template-columns: minmax(0, 1fr) 340px;\n}\n.checkout-main[_ngcontent-%COMP%] {\n  display: grid;\n  gap: 1.25rem;\n}\n.checkout-card[_ngcontent-%COMP%], \n.summary-card[_ngcontent-%COMP%] {\n  background: var(--surface);\n  border: 1px solid var(--line);\n  border-radius: 14px;\n  box-shadow: 0 8px 22px rgb(23 32 51 / 0.04);\n  padding: 1.4rem;\n}\n.checkout-card[_ngcontent-%COMP%]   h2[_ngcontent-%COMP%], \n.summary-card[_ngcontent-%COMP%]   h2[_ngcontent-%COMP%] {\n  color: var(--ink);\n  font-size: 1.05rem;\n  margin-bottom: 1rem;\n}\n.checkout-empty[_ngcontent-%COMP%] {\n  text-align: center;\n}\n.muted[_ngcontent-%COMP%] {\n  color: var(--muted);\n  font-size: 0.85rem;\n}\n.small-print[_ngcontent-%COMP%] {\n  margin: 0.75rem 0 0;\n  text-align: center;\n}\n.address-options[_ngcontent-%COMP%] {\n  display: grid;\n  gap: 0.75rem;\n  margin-bottom: 0.75rem;\n}\n.address-option[_ngcontent-%COMP%] {\n  align-items: flex-start;\n  border: 1px solid var(--line);\n  border-radius: 10px;\n  cursor: pointer;\n  display: flex;\n  gap: 0.75rem;\n  margin-bottom: 0.6rem;\n  padding: 0.85rem 1rem;\n}\n.address-option.selected[_ngcontent-%COMP%] {\n  background: #fffaf7;\n  border-color: var(--accent);\n}\n.address-option.disabled[_ngcontent-%COMP%] {\n  cursor: not-allowed;\n  opacity: 0.55;\n}\n.address-option[_ngcontent-%COMP%]   input[_ngcontent-%COMP%] {\n  accent-color: var(--accent);\n  margin-top: 0.25rem;\n}\n.address-info[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  gap: 0.15rem;\n}\n.address-info[_ngcontent-%COMP%]   strong[_ngcontent-%COMP%] {\n  color: var(--ink);\n  font-size: 0.9rem;\n}\n.address-info[_ngcontent-%COMP%]   small[_ngcontent-%COMP%] {\n  color: var(--muted);\n  font-size: 0.8rem;\n}\n.default-badge[_ngcontent-%COMP%], \n.soon-badge[_ngcontent-%COMP%] {\n  background: #fdeee9;\n  border-radius: 999px;\n  color: var(--accent);\n  font-size: 0.62rem;\n  font-style: normal;\n  font-weight: 700;\n  letter-spacing: 0.06em;\n  margin-left: 0.4rem;\n  padding: 0.2rem 0.5rem;\n  text-transform: uppercase;\n}\n.soon-badge[_ngcontent-%COMP%] {\n  background: #eee;\n  color: var(--muted);\n}\n.checkout-card[_ngcontent-%COMP%]   textarea[_ngcontent-%COMP%] {\n  background: var(--surface);\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  color: var(--ink);\n  font-size: 0.9rem;\n  padding: 0.65rem 0.75rem;\n  width: 100%;\n}\n.checkout-card[_ngcontent-%COMP%]   textarea[_ngcontent-%COMP%]:focus {\n  border-color: var(--accent);\n  outline: none;\n}\n.primary-link[_ngcontent-%COMP%] {\n  background: var(--ink);\n  border-radius: 8px;\n  color: white;\n  display: inline-block;\n  font-size: 0.82rem;\n  font-weight: 700;\n  padding: 0.65rem 1rem;\n  text-decoration: none;\n}\n.small-link[_ngcontent-%COMP%] {\n  color: var(--accent);\n  font-size: 0.8rem;\n  font-weight: 700;\n}\n.notice-box[_ngcontent-%COMP%], \n.error-box[_ngcontent-%COMP%] {\n  border-radius: 10px;\n  font-size: 0.85rem;\n  padding: 0.85rem 1rem;\n}\n.notice-box[_ngcontent-%COMP%] {\n  background: #fff6e5;\n  color: #8a5a00;\n}\n.error-box[_ngcontent-%COMP%] {\n  background: #fdecea;\n  color: #c0392b;\n}\n.error-box[_ngcontent-%COMP%]   p[_ngcontent-%COMP%] {\n  margin: 0 0 0.25rem;\n}\n.error-text[_ngcontent-%COMP%] {\n  color: #c0392b;\n  font-size: 0.85rem;\n}\n.summary-card[_ngcontent-%COMP%] {\n  position: sticky;\n  top: 1rem;\n}\n.summary-line[_ngcontent-%COMP%] {\n  color: var(--ink);\n  display: flex;\n  font-size: 0.85rem;\n  gap: 1rem;\n  justify-content: space-between;\n  margin-bottom: 0.5rem;\n}\n.summary-total[_ngcontent-%COMP%] {\n  border-top: 1px solid var(--line);\n  color: var(--ink);\n  display: flex;\n  font-size: 1.05rem;\n  justify-content: space-between;\n  margin-top: 0.75rem;\n  padding-top: 0.75rem;\n}\n.free-hint[_ngcontent-%COMP%] {\n  color: var(--accent);\n  font-size: 0.78rem;\n  margin: 0 0 0.25rem;\n}\n.place-button[_ngcontent-%COMP%] {\n  background: var(--ink);\n  border: 0;\n  border-radius: 8px;\n  color: white;\n  cursor: pointer;\n  font-size: 0.9rem;\n  font-weight: 700;\n  margin-top: 1.1rem;\n  padding: 0.85rem 1rem;\n  width: 100%;\n}\n.place-button[_ngcontent-%COMP%]:hover:not(:disabled) {\n  background: var(--accent);\n}\n.place-button[_ngcontent-%COMP%]:disabled {\n  cursor: not-allowed;\n  opacity: 0.5;\n}\n.sandbox-note[_ngcontent-%COMP%] {\n  background: #fff6e5;\n  border-radius: 8px;\n  color: #8a5a00;\n  font-size: 0.8rem;\n  margin: 0.5rem 0 0;\n  padding: 0.65rem 0.85rem;\n}\n@media (max-width: 991px) {\n  .checkout-layout[_ngcontent-%COMP%] {\n    grid-template-columns: 1fr;\n  }\n  .summary-card[_ngcontent-%COMP%] {\n    position: static;\n  }\n}\n/*# sourceMappingURL=checkout.css.map */"] });
 };
 (() => {
   (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(Checkout, [{
@@ -52968,176 +55386,1300 @@ var Checkout = class _Checkout {
   </div>\r
 \r
   @if (pageLoading()) {\r
-    <p class="text-center py-5">Loading your checkout...</p>\r
+  <p class="text-center py-5">Loading your checkout...</p>\r
   } @else if (loadError()) {\r
-    <p class="text-center py-5 text-danger">{{ loadError() }}</p>\r
+  <p class="text-center py-5 text-danger">{{ loadError() }}</p>\r
   } @else if (cart.lines().length === 0) {\r
-    <section class="checkout-card checkout-empty">\r
-      <h2>Your cart is empty</h2>\r
-      <p>Add something to your cart before checking out.</p>\r
-      <a routerLink="/product-page" class="primary-link">Explore products</a>\r
-    </section>\r
+  <section class="checkout-card checkout-empty">\r
+    <h2>Your cart is empty</h2>\r
+    <p>Add something to your cart before checking out.</p>\r
+    <a routerLink="/product-page" class="primary-link">Explore products</a>\r
+  </section>\r
   } @else {\r
-    <div class="checkout-layout">\r
-      <div class="checkout-main">\r
-        @if (cart.hasIssues()) {\r
-          <div class="notice-box">\r
-            Some items in your cart need attention, so you can't place the order yet.\r
-            <a routerLink="/cart">Go to your cart</a>\r
-          </div>\r
+  <div class="checkout-layout">\r
+    <div class="checkout-main">\r
+      @if (cart.hasIssues()) {\r
+      <div class="notice-box">\r
+        Some items in your cart need attention, so you can't place the order\r
+        yet.\r
+        <a routerLink="/cart">Go to your cart</a>\r
+      </div>\r
+      } @if (errors().length > 0) {\r
+      <div class="error-box" role="alert">\r
+        @for (message of errors(); track message) {\r
+        <p>{{ message }}</p>\r
         }\r
+      </div>\r
+      }\r
 \r
-        @if (errors().length > 0) {\r
-          <div class="error-box" role="alert">\r
-            @for (message of errors(); track message) {\r
-              <p>{{ message }}</p>\r
-            }\r
-          </div>\r
-        }\r
+      <section class="checkout-card">\r
+        <h2>1. Delivery address</h2>\r
 \r
-        <section class="checkout-card">\r
-          <h2>1. Delivery address</h2>\r
-\r
-          @if (addresses().length === 0) {\r
-            <p class="muted">You have no saved address yet.</p>\r
-            <a routerLink="/account/addresses" class="primary-link">Add an address</a>\r
-          } @else {\r
-            <div class="address-options">\r
-              @for (address of addresses(); track address.id) {\r
-                <label class="address-option" [class.selected]="selectedAddressId() === address.id">\r
-                  <input\r
-                    type="radio"\r
-                    name="address"\r
-                    [checked]="selectedAddressId() === address.id"\r
-                    (change)="selectAddress(address.id)"\r
-                  />\r
-                  <span class="address-info">\r
-                    <strong>\r
-                      {{ address.label }}\r
-                      @if (address.is_default) {\r
-                        <em class="default-badge">Default</em>\r
-                      }\r
-                    </strong>\r
-                    <small>{{ address.recipient_name }} \xB7 {{ address.phone }}</small>\r
-                    <small>\r
-                      {{ address.address_line }},\r
-                      @if (address.district) { {{ address.district }}, }{{ address.province }}\r
-                    </small>\r
-                  </span>\r
-                </label>\r
-              }\r
-            </div>\r
-            <a routerLink="/account/addresses" class="small-link">Manage addresses</a>\r
-          }\r
-        </section>\r
-\r
-        <section class="checkout-card">\r
-          <h2>2. Payment method</h2>\r
-\r
-          <label class="address-option selected">\r
-            <input type="radio" name="payment" checked />\r
+        @if (addresses().length === 0) {\r
+        <p class="muted">You have no saved address yet.</p>\r
+        <a routerLink="/account/addresses" class="primary-link"\r
+          >Add an address</a\r
+        >\r
+        } @else {\r
+        <div class="address-options">\r
+          @for (address of addresses(); track address.id) {\r
+          <label\r
+            class="address-option"\r
+            [class.selected]="selectedAddressId() === address.id"\r
+          >\r
+            <input\r
+              type="radio"\r
+              name="address"\r
+              [checked]="selectedAddressId() === address.id"\r
+              (change)="selectAddress(address.id)"\r
+            />\r
             <span class="address-info">\r
-              <strong>Cash on Delivery</strong>\r
-              <small>Pay in cash when your order arrives.</small>\r
+              <strong>\r
+                {{ address.label }} @if (address.is_default) {\r
+                <em class="default-badge">Default</em>\r
+                }\r
+              </strong>\r
+              <small>{{ address.recipient_name }} \xB7 {{ address.phone }}</small>\r
+              <small>\r
+                {{ address.address_line }}, @if (address.district) { {{\r
+                address.district }}, }{{ address.province }}\r
+              </small>\r
             </span>\r
           </label>\r
-\r
-          <!-- These are not available yet, so they are switched off and clearly labeled -->\r
-          @for (method of ['KHQR', 'ABA', 'ACLEDA']; track method) {\r
-            <label class="address-option disabled">\r
-              <input type="radio" name="payment" disabled />\r
-              <span class="address-info">\r
-                <strong>{{ method }} <em class="soon-badge">Coming soon</em></strong>\r
-              </span>\r
-            </label>\r
           }\r
-        </section>\r
-\r
-        <section class="checkout-card">\r
-          <h2>3. Note for the courier (optional)</h2>\r
-          <textarea\r
-            rows="3"\r
-            maxlength="500"\r
-            placeholder="For example: please call before delivery"\r
-            [value]="note()"\r
-            (input)="onNoteInput($event)"\r
-          ></textarea>\r
-        </section>\r
-      </div>\r
-\r
-      <aside class="summary-card">\r
-        <h2>Order summary</h2>\r
-\r
-        @for (line of cart.lines(); track line.id) {\r
-          <div class="summary-line">\r
-            <span>{{ line.product.name }} \xD7 {{ line.quantity }}</span>\r
-            <strong>{{ line.line_total | currency }}</strong>\r
-          </div>\r
+        </div>\r
+        <a routerLink="/account/addresses" class="small-link"\r
+          >Manage addresses</a\r
+        >\r
         }\r
+      </section>\r
 \r
-        <hr />\r
+      <section class="checkout-card">\r
+        <h2>2. Payment method</h2>\r
 \r
-                @if (quoteLoading()) {\r
-          <p class="muted">Calculating delivery...</p>\r
-        } @else if (quoteError()) {\r
-          <p class="error-text">{{ quoteError() }}</p>\r
-        } @else {\r
-          @if (quote(); as q) {\r
-            <div class="summary-line">\r
-              <span>Subtotal</span>\r
-              <strong>{{ q.subtotal | currency }}</strong>\r
-            </div>\r
-            <div class="summary-line">\r
-              <span>Delivery ({{ q.delivery.zone }})</span>\r
-              <strong>\r
-                @if (q.delivery.is_free) { Free } @else { {{ q.delivery.fee | currency }} }\r
-              </strong>\r
-            </div>\r
-            @if (q.delivery.amount_to_free_delivery !== null) {\r
-              <p class="free-hint">\r
-                Add {{ q.delivery.amount_to_free_delivery | currency }} more for free delivery.\r
-              </p>\r
-            }\r
-            <div class="summary-total">\r
-              <span>Total</span>\r
-              <strong>{{ q.total | currency }}</strong>\r
-            </div>\r
-          } @else {\r
-            <p class="muted">Choose an address to see the delivery fee.</p>\r
-          }\r
+        @for (option of paymentOptions; track option.value) {\r
+        <label\r
+          class="address-option"\r
+          [class.selected]="paymentMethod() === option.value"\r
+          [class.disabled]="!availableMethods().includes(option.value)"\r
+        >\r
+          <input\r
+            type="radio"\r
+            name="payment"\r
+            [checked]="paymentMethod() === option.value"\r
+            [disabled]="!availableMethods().includes(option.value)"\r
+            (change)="selectPayment(option.value)"\r
+          />\r
+          <span class="address-info">\r
+            <strong>\r
+              {{ option.label }} @if\r
+              (!availableMethods().includes(option.value)) {\r
+              <em class="soon-badge">Not available</em>\r
+              }\r
+            </strong>\r
+            <small>{{ option.hint }}</small>\r
+          </span>\r
+        </label>\r
+        } @if (paymentMethod() !== 'cod' && sandboxMode()) {\r
+        <p class="sandbox-note">\r
+          Test mode: no real money is charged. You will see a sample QR code,\r
+          not a real bank code.\r
+        </p>\r
         }\r
+      </section>\r
 \r
-        <button type="button" class="place-button" (click)="placeOrder()" [disabled]="!canPlaceOrder()">\r
-          {{ placing() ? 'Placing order...' : 'Place order' }}\r
-        </button>\r
-        <p class="muted small-print">You pay in cash when your order arrives.</p>\r
-      </aside>\r
+      <section class="checkout-card">\r
+        <h2>3. Note for the courier (optional)</h2>\r
+        <textarea\r
+          rows="3"\r
+          maxlength="500"\r
+          placeholder="For example: please call before delivery"\r
+          [value]="note()"\r
+          (input)="onNoteInput($event)"\r
+        ></textarea>\r
+      </section>\r
     </div>\r
+\r
+    <aside class="summary-card">\r
+      <h2>Order summary</h2>\r
+\r
+      @for (line of cart.lines(); track line.id) {\r
+      <div class="summary-line">\r
+        <span>{{ line.product.name }} \xD7 {{ line.quantity }}</span>\r
+        <strong>{{ line.line_total | currency }}</strong>\r
+      </div>\r
+      }\r
+\r
+      <hr />\r
+\r
+      @if (quoteLoading()) {\r
+      <p class="muted">Calculating delivery...</p>\r
+      } @else if (quoteError()) {\r
+      <p class="error-text">{{ quoteError() }}</p>\r
+      } @else { @if (quote(); as q) {\r
+      <div class="summary-line">\r
+        <span>Subtotal</span>\r
+        <strong>{{ q.subtotal | currency }}</strong>\r
+      </div>\r
+      <div class="summary-line">\r
+        <span>Delivery ({{ q.delivery.zone }})</span>\r
+        <strong>\r
+          @if (q.delivery.is_free) { Free } @else { {{ q.delivery.fee | currency\r
+          }} }\r
+        </strong>\r
+      </div>\r
+      @if (q.delivery.amount_to_free_delivery !== null) {\r
+      <p class="free-hint">\r
+        Add {{ q.delivery.amount_to_free_delivery | currency }} more for free\r
+        delivery.\r
+      </p>\r
+      }\r
+      <div class="summary-total">\r
+        <span>Total</span>\r
+        <strong>{{ q.total | currency }}</strong>\r
+      </div>\r
+      } @else {\r
+      <p class="muted">Choose an address to see the delivery fee.</p>\r
+      } }\r
+\r
+      <button\r
+        type="button"\r
+        class="place-button"\r
+        (click)="placeOrder()"\r
+        [disabled]="!canPlaceOrder()"\r
+      >\r
+        {{ placing() ? 'Placing order...' : 'Place order' }}\r
+      </button>\r
+      <p class="muted small-print">\r
+        @if (paymentMethod() === 'cod') { You pay in cash when your order\r
+        arrives. } @else { You will pay in the next step. }\r
+      </p>\r
+    </aside>\r
+  </div>\r
   }\r
-</main>`, styles: ["/* src/app/checkout/checkout.css */\n.checkout-heading h1 {\n  color: var(--ink);\n  margin-bottom: 1.5rem;\n}\n.checkout-layout {\n  align-items: start;\n  display: grid;\n  gap: 1.5rem;\n  grid-template-columns: minmax(0, 1fr) 340px;\n}\n.checkout-main {\n  display: grid;\n  gap: 1.25rem;\n}\n.checkout-card,\n.summary-card {\n  background: var(--surface);\n  border: 1px solid var(--line);\n  border-radius: 14px;\n  box-shadow: 0 8px 22px rgb(23 32 51 / 0.04);\n  padding: 1.4rem;\n}\n.checkout-card h2,\n.summary-card h2 {\n  color: var(--ink);\n  font-size: 1.05rem;\n  margin-bottom: 1rem;\n}\n.checkout-empty {\n  text-align: center;\n}\n.muted {\n  color: var(--muted);\n  font-size: 0.85rem;\n}\n.small-print {\n  margin: 0.75rem 0 0;\n  text-align: center;\n}\n.address-options {\n  display: grid;\n  gap: 0.75rem;\n  margin-bottom: 0.75rem;\n}\n.address-option {\n  align-items: flex-start;\n  border: 1px solid var(--line);\n  border-radius: 10px;\n  cursor: pointer;\n  display: flex;\n  gap: 0.75rem;\n  margin-bottom: 0.6rem;\n  padding: 0.85rem 1rem;\n}\n.address-option.selected {\n  background: #fffaf7;\n  border-color: var(--accent);\n}\n.address-option.disabled {\n  cursor: not-allowed;\n  opacity: 0.55;\n}\n.address-option input {\n  accent-color: var(--accent);\n  margin-top: 0.25rem;\n}\n.address-info {\n  display: flex;\n  flex-direction: column;\n  gap: 0.15rem;\n}\n.address-info strong {\n  color: var(--ink);\n  font-size: 0.9rem;\n}\n.address-info small {\n  color: var(--muted);\n  font-size: 0.8rem;\n}\n.default-badge,\n.soon-badge {\n  background: #fdeee9;\n  border-radius: 999px;\n  color: var(--accent);\n  font-size: 0.62rem;\n  font-style: normal;\n  font-weight: 700;\n  letter-spacing: 0.06em;\n  margin-left: 0.4rem;\n  padding: 0.2rem 0.5rem;\n  text-transform: uppercase;\n}\n.soon-badge {\n  background: #eee;\n  color: var(--muted);\n}\n.checkout-card textarea {\n  background: var(--surface);\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  color: var(--ink);\n  font-size: 0.9rem;\n  padding: 0.65rem 0.75rem;\n  width: 100%;\n}\n.checkout-card textarea:focus {\n  border-color: var(--accent);\n  outline: none;\n}\n.primary-link {\n  background: var(--ink);\n  border-radius: 8px;\n  color: white;\n  display: inline-block;\n  font-size: 0.82rem;\n  font-weight: 700;\n  padding: 0.65rem 1rem;\n  text-decoration: none;\n}\n.small-link {\n  color: var(--accent);\n  font-size: 0.8rem;\n  font-weight: 700;\n}\n.notice-box,\n.error-box {\n  border-radius: 10px;\n  font-size: 0.85rem;\n  padding: 0.85rem 1rem;\n}\n.notice-box {\n  background: #fff6e5;\n  color: #8a5a00;\n}\n.error-box {\n  background: #fdecea;\n  color: #c0392b;\n}\n.error-box p {\n  margin: 0 0 0.25rem;\n}\n.error-text {\n  color: #c0392b;\n  font-size: 0.85rem;\n}\n.summary-card {\n  position: sticky;\n  top: 1rem;\n}\n.summary-line {\n  color: var(--ink);\n  display: flex;\n  font-size: 0.85rem;\n  gap: 1rem;\n  justify-content: space-between;\n  margin-bottom: 0.5rem;\n}\n.summary-total {\n  border-top: 1px solid var(--line);\n  color: var(--ink);\n  display: flex;\n  font-size: 1.05rem;\n  justify-content: space-between;\n  margin-top: 0.75rem;\n  padding-top: 0.75rem;\n}\n.free-hint {\n  color: var(--accent);\n  font-size: 0.78rem;\n  margin: 0 0 0.25rem;\n}\n.place-button {\n  background: var(--ink);\n  border: 0;\n  border-radius: 8px;\n  color: white;\n  cursor: pointer;\n  font-size: 0.9rem;\n  font-weight: 700;\n  margin-top: 1.1rem;\n  padding: 0.85rem 1rem;\n  width: 100%;\n}\n.place-button:hover:not(:disabled) {\n  background: var(--accent);\n}\n.place-button:disabled {\n  cursor: not-allowed;\n  opacity: 0.5;\n}\n@media (max-width: 991px) {\n  .checkout-layout {\n    grid-template-columns: 1fr;\n  }\n  .summary-card {\n    position: static;\n  }\n}\n/*# sourceMappingURL=checkout.css.map */\n"] }]
+</main>\r
+`, styles: ["/* src/app/checkout/checkout.css */\n.checkout-heading h1 {\n  color: var(--ink);\n  margin-bottom: 1.5rem;\n}\n.checkout-layout {\n  align-items: start;\n  display: grid;\n  gap: 1.5rem;\n  grid-template-columns: minmax(0, 1fr) 340px;\n}\n.checkout-main {\n  display: grid;\n  gap: 1.25rem;\n}\n.checkout-card,\n.summary-card {\n  background: var(--surface);\n  border: 1px solid var(--line);\n  border-radius: 14px;\n  box-shadow: 0 8px 22px rgb(23 32 51 / 0.04);\n  padding: 1.4rem;\n}\n.checkout-card h2,\n.summary-card h2 {\n  color: var(--ink);\n  font-size: 1.05rem;\n  margin-bottom: 1rem;\n}\n.checkout-empty {\n  text-align: center;\n}\n.muted {\n  color: var(--muted);\n  font-size: 0.85rem;\n}\n.small-print {\n  margin: 0.75rem 0 0;\n  text-align: center;\n}\n.address-options {\n  display: grid;\n  gap: 0.75rem;\n  margin-bottom: 0.75rem;\n}\n.address-option {\n  align-items: flex-start;\n  border: 1px solid var(--line);\n  border-radius: 10px;\n  cursor: pointer;\n  display: flex;\n  gap: 0.75rem;\n  margin-bottom: 0.6rem;\n  padding: 0.85rem 1rem;\n}\n.address-option.selected {\n  background: #fffaf7;\n  border-color: var(--accent);\n}\n.address-option.disabled {\n  cursor: not-allowed;\n  opacity: 0.55;\n}\n.address-option input {\n  accent-color: var(--accent);\n  margin-top: 0.25rem;\n}\n.address-info {\n  display: flex;\n  flex-direction: column;\n  gap: 0.15rem;\n}\n.address-info strong {\n  color: var(--ink);\n  font-size: 0.9rem;\n}\n.address-info small {\n  color: var(--muted);\n  font-size: 0.8rem;\n}\n.default-badge,\n.soon-badge {\n  background: #fdeee9;\n  border-radius: 999px;\n  color: var(--accent);\n  font-size: 0.62rem;\n  font-style: normal;\n  font-weight: 700;\n  letter-spacing: 0.06em;\n  margin-left: 0.4rem;\n  padding: 0.2rem 0.5rem;\n  text-transform: uppercase;\n}\n.soon-badge {\n  background: #eee;\n  color: var(--muted);\n}\n.checkout-card textarea {\n  background: var(--surface);\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  color: var(--ink);\n  font-size: 0.9rem;\n  padding: 0.65rem 0.75rem;\n  width: 100%;\n}\n.checkout-card textarea:focus {\n  border-color: var(--accent);\n  outline: none;\n}\n.primary-link {\n  background: var(--ink);\n  border-radius: 8px;\n  color: white;\n  display: inline-block;\n  font-size: 0.82rem;\n  font-weight: 700;\n  padding: 0.65rem 1rem;\n  text-decoration: none;\n}\n.small-link {\n  color: var(--accent);\n  font-size: 0.8rem;\n  font-weight: 700;\n}\n.notice-box,\n.error-box {\n  border-radius: 10px;\n  font-size: 0.85rem;\n  padding: 0.85rem 1rem;\n}\n.notice-box {\n  background: #fff6e5;\n  color: #8a5a00;\n}\n.error-box {\n  background: #fdecea;\n  color: #c0392b;\n}\n.error-box p {\n  margin: 0 0 0.25rem;\n}\n.error-text {\n  color: #c0392b;\n  font-size: 0.85rem;\n}\n.summary-card {\n  position: sticky;\n  top: 1rem;\n}\n.summary-line {\n  color: var(--ink);\n  display: flex;\n  font-size: 0.85rem;\n  gap: 1rem;\n  justify-content: space-between;\n  margin-bottom: 0.5rem;\n}\n.summary-total {\n  border-top: 1px solid var(--line);\n  color: var(--ink);\n  display: flex;\n  font-size: 1.05rem;\n  justify-content: space-between;\n  margin-top: 0.75rem;\n  padding-top: 0.75rem;\n}\n.free-hint {\n  color: var(--accent);\n  font-size: 0.78rem;\n  margin: 0 0 0.25rem;\n}\n.place-button {\n  background: var(--ink);\n  border: 0;\n  border-radius: 8px;\n  color: white;\n  cursor: pointer;\n  font-size: 0.9rem;\n  font-weight: 700;\n  margin-top: 1.1rem;\n  padding: 0.85rem 1rem;\n  width: 100%;\n}\n.place-button:hover:not(:disabled) {\n  background: var(--accent);\n}\n.place-button:disabled {\n  cursor: not-allowed;\n  opacity: 0.5;\n}\n.sandbox-note {\n  background: #fff6e5;\n  border-radius: 8px;\n  color: #8a5a00;\n  font-size: 0.8rem;\n  margin: 0.5rem 0 0;\n  padding: 0.65rem 0.85rem;\n}\n@media (max-width: 991px) {\n  .checkout-layout {\n    grid-template-columns: 1fr;\n  }\n  .summary-card {\n    position: static;\n  }\n}\n/*# sourceMappingURL=checkout.css.map */\n"] }]
   }], null, null);
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(Checkout, { className: "Checkout", filePath: "src/app/checkout/checkout.ts", lineNumber: 19 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(Checkout, { className: "Checkout", filePath: "src/app/checkout/checkout.ts", lineNumber: 21 });
+})();
+
+// src/app/models/order.model.ts
+var ORDER_STATUS_LABELS = {
+  pending: "Pending",
+  confirmed: "Confirmed",
+  processing: "Processing",
+  ready_to_ship: "Ready to ship",
+  shipped: "Shipped",
+  delivered: "Delivered",
+  cancelled: "Cancelled",
+  returned: "Returned"
+};
+var PAYMENT_STATUS_LABELS = {
+  pending: "Unpaid",
+  processing: "Processing",
+  paid: "Paid",
+  failed: "Failed",
+  cancelled: "Cancelled",
+  refunded: "Refunded"
+};
+var PAYMENT_METHOD_LABELS = {
+  cod: "Cash on Delivery",
+  khqr: "KHQR",
+  aba: "ABA",
+  acleda: "ACLEDA"
+};
+
+// src/app/orders/orders.ts
+var _c04 = (a0) => ["/orders", a0];
+var _forTrack07 = ($index, $item) => $item.id;
+function Orders_Conditional_6_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "p", 3);
+    \u0275\u0275text(1, "Loading your orders...");
+    \u0275\u0275elementEnd();
+  }
+}
+function Orders_Conditional_7_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "p", 4);
+    \u0275\u0275text(1);
+    \u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const ctx_r0 = \u0275\u0275nextContext();
+    \u0275\u0275advance();
+    \u0275\u0275textInterpolate(ctx_r0.errorMessage());
+  }
+}
+function Orders_Conditional_8_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "section", 5)(1, "div", 6);
+    \u0275\u0275element(2, "i", 7);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(3, "h2");
+    \u0275\u0275text(4, "No orders yet");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(5, "p");
+    \u0275\u0275text(6, "When you place an order, it will appear here.");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(7, "a", 8);
+    \u0275\u0275text(8, "Explore products");
+    \u0275\u0275elementEnd()();
+  }
+}
+function Orders_Conditional_9_For_2_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "a", 10)(1, "div", 12)(2, "strong");
+    \u0275\u0275text(3);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(4, "span");
+    \u0275\u0275text(5);
+    \u0275\u0275elementEnd()();
+    \u0275\u0275elementStart(6, "p", 13);
+    \u0275\u0275text(7);
+    \u0275\u0275pipe(8, "date");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(9, "div", 14)(10, "span", 15);
+    \u0275\u0275text(11);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(12, "strong");
+    \u0275\u0275text(13);
+    \u0275\u0275pipe(14, "currency");
+    \u0275\u0275elementEnd()()();
+  }
+  if (rf & 2) {
+    const order_r2 = ctx.$implicit;
+    const ctx_r0 = \u0275\u0275nextContext(2);
+    \u0275\u0275property("routerLink", \u0275\u0275pureFunction1(15, _c04, order_r2.id));
+    \u0275\u0275advance(3);
+    \u0275\u0275textInterpolate(order_r2.order_number);
+    \u0275\u0275advance();
+    \u0275\u0275classMap(\u0275\u0275interpolate1("status-badge status-", order_r2.status));
+    \u0275\u0275advance();
+    \u0275\u0275textInterpolate(ctx_r0.statusLabels[order_r2.status]);
+    \u0275\u0275advance(2);
+    \u0275\u0275textInterpolate2(" ", \u0275\u0275pipeBind2(8, 10, order_r2.created_at, "medium"), " \xB7 ", ctx_r0.itemCount(order_r2), " item(s) ");
+    \u0275\u0275advance(4);
+    \u0275\u0275textInterpolate(ctx_r0.paymentLabels[order_r2.payment_status]);
+    \u0275\u0275advance(2);
+    \u0275\u0275textInterpolate(\u0275\u0275pipeBind1(14, 13, order_r2.total));
+  }
+}
+function Orders_Conditional_9_Conditional_3_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r3 = \u0275\u0275getCurrentView();
+    \u0275\u0275elementStart(0, "nav", 11)(1, "button", 16);
+    \u0275\u0275listener("click", function Orders_Conditional_9_Conditional_3_Template_button_click_1_listener() {
+      \u0275\u0275restoreView(_r3);
+      const ctx_r0 = \u0275\u0275nextContext(2);
+      return \u0275\u0275resetView(ctx_r0.goToPage(ctx_r0.currentPage() - 1));
+    });
+    \u0275\u0275element(2, "i", 17);
+    \u0275\u0275text(3, " Previous ");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(4, "span");
+    \u0275\u0275text(5);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(6, "button", 16);
+    \u0275\u0275listener("click", function Orders_Conditional_9_Conditional_3_Template_button_click_6_listener() {
+      \u0275\u0275restoreView(_r3);
+      const ctx_r0 = \u0275\u0275nextContext(2);
+      return \u0275\u0275resetView(ctx_r0.goToPage(ctx_r0.currentPage() + 1));
+    });
+    \u0275\u0275text(7, " Next ");
+    \u0275\u0275element(8, "i", 18);
+    \u0275\u0275elementEnd()();
+  }
+  if (rf & 2) {
+    const ctx_r0 = \u0275\u0275nextContext(2);
+    \u0275\u0275advance();
+    \u0275\u0275property("disabled", ctx_r0.currentPage() === 1);
+    \u0275\u0275advance(4);
+    \u0275\u0275textInterpolate2("Page ", ctx_r0.currentPage(), " of ", ctx_r0.lastPage());
+    \u0275\u0275advance();
+    \u0275\u0275property("disabled", ctx_r0.currentPage() === ctx_r0.lastPage());
+  }
+}
+function Orders_Conditional_9_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "div", 9);
+    \u0275\u0275repeaterCreate(1, Orders_Conditional_9_For_2_Template, 15, 17, "a", 10, _forTrack07);
+    \u0275\u0275elementEnd();
+    \u0275\u0275conditionalCreate(3, Orders_Conditional_9_Conditional_3_Template, 9, 4, "nav", 11);
+  }
+  if (rf & 2) {
+    const ctx_r0 = \u0275\u0275nextContext();
+    \u0275\u0275advance();
+    \u0275\u0275repeater(ctx_r0.orders());
+    \u0275\u0275advance(2);
+    \u0275\u0275conditional(ctx_r0.lastPage() > 1 ? 3 : -1);
+  }
+}
+var Orders = class _Orders {
+  orderService = inject2(OrderService);
+  // Friendly texts for the screen (never show the raw codes)
+  statusLabels = ORDER_STATUS_LABELS;
+  paymentLabels = PAYMENT_STATUS_LABELS;
+  // Signals: the template updates automatically when they change
+  orders = signal([], ...ngDevMode ? [{ debugName: "orders" }] : []);
+  currentPage = signal(1, ...ngDevMode ? [{ debugName: "currentPage" }] : []);
+  lastPage = signal(1, ...ngDevMode ? [{ debugName: "lastPage" }] : []);
+  total = signal(0, ...ngDevMode ? [{ debugName: "total" }] : []);
+  loading = signal(true, ...ngDevMode ? [{ debugName: "loading" }] : []);
+  errorMessage = signal("", ...ngDevMode ? [{ debugName: "errorMessage" }] : []);
+  ngOnInit() {
+    this.load(1);
+  }
+  load(page) {
+    this.loading.set(true);
+    this.errorMessage.set("");
+    this.orderService.list(page).pipe(finalize(() => this.loading.set(false))).subscribe({
+      next: (response) => {
+        this.orders.set(response.data);
+        this.currentPage.set(response.meta.current_page);
+        this.lastPage.set(response.meta.last_page);
+        this.total.set(response.meta.total);
+      },
+      error: (err) => this.errorMessage.set(apiErrorMessage(err))
+    });
+  }
+  // Used by the Previous / Next buttons
+  goToPage(page) {
+    if (page < 1 || page > this.lastPage()) {
+      return;
+    }
+    this.load(page);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  // How many items (quantities added up) are in an order
+  itemCount(order) {
+    return (order.items ?? []).reduce((count, item) => count + item.quantity, 0);
+  }
+  static \u0275fac = function Orders_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _Orders)();
+  };
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _Orders, selectors: [["app-orders"]], decls: 10, vars: 1, consts: [[1, "orders-page", "container", "py-4", "py-lg-5"], [1, "orders-heading"], [1, "eyebrow"], [1, "text-center", "py-5"], [1, "text-center", "py-5", "text-danger"], [1, "empty-orders"], [1, "empty-icon"], [1, "bi", "bi-receipt"], ["routerLink", "/product-page", 1, "primary-link"], [1, "order-list"], [1, "order-card", 3, "routerLink"], [1, "pagination-bar"], [1, "order-top"], [1, "order-meta"], [1, "order-bottom"], [1, "payment-text"], ["type", "button", 3, "click", "disabled"], [1, "bi", "bi-arrow-left"], [1, "bi", "bi-arrow-right"]], template: function Orders_Template(rf, ctx) {
+    if (rf & 1) {
+      \u0275\u0275elementStart(0, "main", 0)(1, "div", 1)(2, "p", 2);
+      \u0275\u0275text(3, "Your account");
+      \u0275\u0275elementEnd();
+      \u0275\u0275elementStart(4, "h1");
+      \u0275\u0275text(5, "My orders");
+      \u0275\u0275elementEnd()();
+      \u0275\u0275conditionalCreate(6, Orders_Conditional_6_Template, 2, 0, "p", 3)(7, Orders_Conditional_7_Template, 2, 1, "p", 4)(8, Orders_Conditional_8_Template, 9, 0, "section", 5)(9, Orders_Conditional_9_Template, 4, 1);
+      \u0275\u0275elementEnd();
+    }
+    if (rf & 2) {
+      \u0275\u0275advance(6);
+      \u0275\u0275conditional(ctx.loading() ? 6 : ctx.errorMessage() ? 7 : ctx.orders().length === 0 ? 8 : 9);
+    }
+  }, dependencies: [RouterLink, CurrencyPipe, DatePipe], styles: ["\n\n.orders-heading[_ngcontent-%COMP%]   h1[_ngcontent-%COMP%] {\n  color: var(--ink);\n  margin-bottom: 1.5rem;\n}\n.order-list[_ngcontent-%COMP%] {\n  display: grid;\n  gap: 1rem;\n}\n.order-card[_ngcontent-%COMP%], \n.empty-orders[_ngcontent-%COMP%] {\n  background: var(--surface);\n  border: 1px solid var(--line);\n  border-radius: 14px;\n  box-shadow: 0 8px 22px rgb(23 32 51 / 0.04);\n}\n.order-card[_ngcontent-%COMP%] {\n  color: inherit;\n  display: block;\n  padding: 1.15rem 1.3rem;\n  text-decoration: none;\n  transition: box-shadow 0.2s ease, transform 0.2s ease;\n}\n.order-card[_ngcontent-%COMP%]:hover {\n  box-shadow: 0 14px 30px rgb(23 32 51 / 0.1);\n  transform: translateY(-2px);\n}\n.order-top[_ngcontent-%COMP%], \n.order-bottom[_ngcontent-%COMP%] {\n  align-items: center;\n  display: flex;\n  gap: 1rem;\n  justify-content: space-between;\n}\n.order-top[_ngcontent-%COMP%]   strong[_ngcontent-%COMP%], \n.order-bottom[_ngcontent-%COMP%]   strong[_ngcontent-%COMP%] {\n  color: var(--ink);\n}\n.order-meta[_ngcontent-%COMP%] {\n  color: var(--muted);\n  font-size: 0.8rem;\n  margin: 0.35rem 0 0.7rem;\n}\n.payment-text[_ngcontent-%COMP%] {\n  color: var(--muted);\n  font-size: 0.8rem;\n}\n.status-badge[_ngcontent-%COMP%] {\n  background: #eef1f5;\n  border-radius: 999px;\n  color: #3d4a5c;\n  font-size: 0.68rem;\n  font-weight: 700;\n  letter-spacing: 0.05em;\n  padding: 0.25rem 0.65rem;\n  text-transform: uppercase;\n}\n.status-pending[_ngcontent-%COMP%] {\n  background: #fff6e5;\n  color: #8a5a00;\n}\n.status-confirmed[_ngcontent-%COMP%], \n.status-processing[_ngcontent-%COMP%], \n.status-ready_to_ship[_ngcontent-%COMP%] {\n  background: #e8f1ff;\n  color: #1d4f9a;\n}\n.status-shipped[_ngcontent-%COMP%] {\n  background: #efe9ff;\n  color: #5a3fa0;\n}\n.status-delivered[_ngcontent-%COMP%] {\n  background: #e6f6ec;\n  color: #1e7a45;\n}\n.status-cancelled[_ngcontent-%COMP%], \n.status-returned[_ngcontent-%COMP%] {\n  background: #fdecea;\n  color: #c0392b;\n}\n.empty-orders[_ngcontent-%COMP%] {\n  padding: 3rem 1.5rem;\n  text-align: center;\n}\n.empty-icon[_ngcontent-%COMP%] {\n  color: var(--muted);\n  font-size: 2rem;\n  margin-bottom: 0.5rem;\n}\n.primary-link[_ngcontent-%COMP%] {\n  background: var(--ink);\n  border-radius: 8px;\n  color: white;\n  display: inline-block;\n  font-size: 0.82rem;\n  font-weight: 700;\n  padding: 0.65rem 1rem;\n  text-decoration: none;\n}\n.pagination-bar[_ngcontent-%COMP%] {\n  align-items: center;\n  display: flex;\n  gap: 1rem;\n  justify-content: center;\n  margin-top: 2rem;\n}\n.pagination-bar[_ngcontent-%COMP%]   button[_ngcontent-%COMP%] {\n  background: var(--ink);\n  border: 0;\n  border-radius: 8px;\n  color: white;\n  cursor: pointer;\n  font-size: 0.8rem;\n  font-weight: 700;\n  padding: 0.65rem 1rem;\n}\n.pagination-bar[_ngcontent-%COMP%]   button[_ngcontent-%COMP%]:disabled {\n  background: var(--muted);\n  cursor: not-allowed;\n  opacity: 0.6;\n}\n/*# sourceMappingURL=orders.css.map */"] });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(Orders, [{
+    type: Component,
+    args: [{ selector: "app-orders", imports: [CurrencyPipe, DatePipe, RouterLink], template: `<main class="orders-page container py-4 py-lg-5">\r
+  <div class="orders-heading">\r
+    <p class="eyebrow">Your account</p>\r
+    <h1>My orders</h1>\r
+  </div>\r
+\r
+  @if (loading()) {\r
+    <p class="text-center py-5">Loading your orders...</p>\r
+  } @else if (errorMessage()) {\r
+    <p class="text-center py-5 text-danger">{{ errorMessage() }}</p>\r
+  } @else if (orders().length === 0) {\r
+    <section class="empty-orders">\r
+      <div class="empty-icon"><i class="bi bi-receipt"></i></div>\r
+      <h2>No orders yet</h2>\r
+      <p>When you place an order, it will appear here.</p>\r
+      <a routerLink="/product-page" class="primary-link">Explore products</a>\r
+    </section>\r
+  } @else {\r
+    <div class="order-list">\r
+      @for (order of orders(); track order.id) {\r
+        <a class="order-card" [routerLink]="['/orders', order.id]">\r
+          <div class="order-top">\r
+            <strong>{{ order.order_number }}</strong>\r
+            <span class="status-badge status-{{ order.status }}">{{ statusLabels[order.status] }}</span>\r
+          </div>\r
+          <p class="order-meta">\r
+            {{ order.created_at | date: 'medium' }} \xB7 {{ itemCount(order) }} item(s)\r
+          </p>\r
+          <div class="order-bottom">\r
+            <span class="payment-text">{{ paymentLabels[order.payment_status] }}</span>\r
+            <strong>{{ order.total | currency }}</strong>\r
+          </div>\r
+        </a>\r
+      }\r
+    </div>\r
+\r
+    @if (lastPage() > 1) {\r
+      <nav class="pagination-bar">\r
+        <button type="button" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1">\r
+          <i class="bi bi-arrow-left"></i> Previous\r
+        </button>\r
+        <span>Page {{ currentPage() }} of {{ lastPage() }}</span>\r
+        <button type="button" (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === lastPage()">\r
+          Next <i class="bi bi-arrow-right"></i>\r
+        </button>\r
+      </nav>\r
+    }\r
+  }\r
+</main>`, styles: ["/* src/app/orders/orders.css */\n.orders-heading h1 {\n  color: var(--ink);\n  margin-bottom: 1.5rem;\n}\n.order-list {\n  display: grid;\n  gap: 1rem;\n}\n.order-card,\n.empty-orders {\n  background: var(--surface);\n  border: 1px solid var(--line);\n  border-radius: 14px;\n  box-shadow: 0 8px 22px rgb(23 32 51 / 0.04);\n}\n.order-card {\n  color: inherit;\n  display: block;\n  padding: 1.15rem 1.3rem;\n  text-decoration: none;\n  transition: box-shadow 0.2s ease, transform 0.2s ease;\n}\n.order-card:hover {\n  box-shadow: 0 14px 30px rgb(23 32 51 / 0.1);\n  transform: translateY(-2px);\n}\n.order-top,\n.order-bottom {\n  align-items: center;\n  display: flex;\n  gap: 1rem;\n  justify-content: space-between;\n}\n.order-top strong,\n.order-bottom strong {\n  color: var(--ink);\n}\n.order-meta {\n  color: var(--muted);\n  font-size: 0.8rem;\n  margin: 0.35rem 0 0.7rem;\n}\n.payment-text {\n  color: var(--muted);\n  font-size: 0.8rem;\n}\n.status-badge {\n  background: #eef1f5;\n  border-radius: 999px;\n  color: #3d4a5c;\n  font-size: 0.68rem;\n  font-weight: 700;\n  letter-spacing: 0.05em;\n  padding: 0.25rem 0.65rem;\n  text-transform: uppercase;\n}\n.status-pending {\n  background: #fff6e5;\n  color: #8a5a00;\n}\n.status-confirmed,\n.status-processing,\n.status-ready_to_ship {\n  background: #e8f1ff;\n  color: #1d4f9a;\n}\n.status-shipped {\n  background: #efe9ff;\n  color: #5a3fa0;\n}\n.status-delivered {\n  background: #e6f6ec;\n  color: #1e7a45;\n}\n.status-cancelled,\n.status-returned {\n  background: #fdecea;\n  color: #c0392b;\n}\n.empty-orders {\n  padding: 3rem 1.5rem;\n  text-align: center;\n}\n.empty-icon {\n  color: var(--muted);\n  font-size: 2rem;\n  margin-bottom: 0.5rem;\n}\n.primary-link {\n  background: var(--ink);\n  border-radius: 8px;\n  color: white;\n  display: inline-block;\n  font-size: 0.82rem;\n  font-weight: 700;\n  padding: 0.65rem 1rem;\n  text-decoration: none;\n}\n.pagination-bar {\n  align-items: center;\n  display: flex;\n  gap: 1rem;\n  justify-content: center;\n  margin-top: 2rem;\n}\n.pagination-bar button {\n  background: var(--ink);\n  border: 0;\n  border-radius: 8px;\n  color: white;\n  cursor: pointer;\n  font-size: 0.8rem;\n  font-weight: 700;\n  padding: 0.65rem 1rem;\n}\n.pagination-bar button:disabled {\n  background: var(--muted);\n  cursor: not-allowed;\n  opacity: 0.6;\n}\n/*# sourceMappingURL=orders.css.map */\n"] }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(Orders, { className: "Orders", filePath: "src/app/orders/orders.ts", lineNumber: 19 });
+})();
+
+// node_modules/@angular/core/fesm2022/rxjs-interop.mjs
+function takeUntilDestroyed(destroyRef) {
+  if (!destroyRef) {
+    ngDevMode && assertInInjectionContext(takeUntilDestroyed);
+    destroyRef = inject2(DestroyRef);
+  }
+  const destroyed$ = new Observable((subscriber) => {
+    if (destroyRef.destroyed) {
+      subscriber.next();
+      return;
+    }
+    const unregisterFn = destroyRef.onDestroy(subscriber.next.bind(subscriber));
+    return unregisterFn;
+  });
+  return (source) => {
+    return source.pipe(takeUntil(destroyed$));
+  };
+}
+
+// src/app/order-detail/order-detail.ts
+var QRCode = __toESM(require_browser());
+var import_sweetalert25 = __toESM(require_sweetalert2_all());
+var _c05 = () => [];
+var _forTrack08 = ($index, $item) => $item.id;
+function OrderDetail_Conditional_4_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "p", 3);
+    \u0275\u0275text(1, "Loading your order...");
+    \u0275\u0275elementEnd();
+  }
+}
+function OrderDetail_Conditional_5_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "section", 4)(1, "h2");
+    \u0275\u0275text(2, "Order not found");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(3, "p");
+    \u0275\u0275text(4, "This order does not exist or is not yours.");
+    \u0275\u0275elementEnd()();
+  }
+}
+function OrderDetail_Conditional_6_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "p", 5);
+    \u0275\u0275text(1);
+    \u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const ctx_r0 = \u0275\u0275nextContext();
+    \u0275\u0275advance();
+    \u0275\u0275textInterpolate(ctx_r0.errorMessage());
+  }
+}
+function OrderDetail_Conditional_7_Conditional_0_Conditional_0_Conditional_3_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "p");
+    \u0275\u0275text(1);
+    \u0275\u0275pipe(2, "currency");
+    \u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const o_r2 = \u0275\u0275nextContext(2);
+    \u0275\u0275advance();
+    \u0275\u0275textInterpolate1("Please have ", \u0275\u0275pipeBind1(2, 1, o_r2.total), " ready in cash when it arrives.");
+  }
+}
+function OrderDetail_Conditional_7_Conditional_0_Conditional_0_Conditional_4_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "p");
+    \u0275\u0275text(1, "Please complete the payment below before the time runs out.");
+    \u0275\u0275elementEnd();
+  }
+}
+function OrderDetail_Conditional_7_Conditional_0_Conditional_0_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "div", 6)(1, "h2");
+    \u0275\u0275text(2, "Thank you! Your order has been placed.");
+    \u0275\u0275elementEnd();
+    \u0275\u0275conditionalCreate(3, OrderDetail_Conditional_7_Conditional_0_Conditional_0_Conditional_3_Template, 3, 3, "p")(4, OrderDetail_Conditional_7_Conditional_0_Conditional_0_Conditional_4_Template, 2, 0, "p");
+    \u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const o_r2 = \u0275\u0275nextContext();
+    \u0275\u0275advance(3);
+    \u0275\u0275conditional(o_r2.payment_method === "cod" && o_r2.payment_status === "pending" ? 3 : o_r2.payment_method !== "cod" && o_r2.payment_status === "pending" ? 4 : -1);
+  }
+}
+function OrderDetail_Conditional_7_Conditional_0_Conditional_14_Conditional_3_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "div", 22)(1, "strong");
+    \u0275\u0275text(2, "SANDBOX");
+    \u0275\u0275elementEnd();
+    \u0275\u0275text(3, ": this is a test payment. No real money is charged, and this QR code is a sample, not a real bank code. ");
+    \u0275\u0275elementEnd();
+  }
+}
+function OrderDetail_Conditional_7_Conditional_0_Conditional_14_Conditional_10_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275element(0, "img", 24);
+  }
+  if (rf & 2) {
+    const ctx_r0 = \u0275\u0275nextContext(4);
+    \u0275\u0275property("src", ctx_r0.qrImage(), \u0275\u0275sanitizeUrl);
+  }
+}
+function OrderDetail_Conditional_7_Conditional_0_Conditional_14_Conditional_12_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275text(0, " Time left to pay: ");
+    \u0275\u0275elementStart(1, "strong");
+    \u0275\u0275text(2);
+    \u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const ctx_r0 = \u0275\u0275nextContext(4);
+    \u0275\u0275advance(2);
+    \u0275\u0275textInterpolate(ctx_r0.countdown());
+  }
+}
+function OrderDetail_Conditional_7_Conditional_0_Conditional_14_Conditional_13_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275text(0, " The payment time has ended. We are checking your order... ");
+  }
+}
+function OrderDetail_Conditional_7_Conditional_0_Conditional_14_Conditional_16_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r3 = \u0275\u0275getCurrentView();
+    \u0275\u0275elementStart(0, "button", 27);
+    \u0275\u0275listener("click", function OrderDetail_Conditional_7_Conditional_0_Conditional_14_Conditional_16_Template_button_click_0_listener() {
+      \u0275\u0275restoreView(_r3);
+      const ctx_r0 = \u0275\u0275nextContext(4);
+      return \u0275\u0275resetView(ctx_r0.simulatePayment());
+    });
+    \u0275\u0275text(1);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(2, "small", 26);
+    \u0275\u0275text(3, "Developer tool: it only exists in test mode on your computer.");
+    \u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const ctx_r0 = \u0275\u0275nextContext(4);
+    \u0275\u0275property("disabled", ctx_r0.simulating());
+    \u0275\u0275advance();
+    \u0275\u0275textInterpolate1(" ", ctx_r0.simulating() ? "Confirming..." : "Simulate successful payment (sandbox)", " ");
+  }
+}
+function OrderDetail_Conditional_7_Conditional_0_Conditional_14_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "section", 12)(1, "h2");
+    \u0275\u0275text(2, "Pay for your order");
+    \u0275\u0275elementEnd();
+    \u0275\u0275conditionalCreate(3, OrderDetail_Conditional_7_Conditional_0_Conditional_14_Conditional_3_Template, 4, 0, "div", 22);
+    \u0275\u0275elementStart(4, "p", 23);
+    \u0275\u0275text(5, " Amount to pay: ");
+    \u0275\u0275elementStart(6, "strong");
+    \u0275\u0275text(7);
+    \u0275\u0275pipe(8, "currency");
+    \u0275\u0275elementEnd();
+    \u0275\u0275text(9);
+    \u0275\u0275elementEnd();
+    \u0275\u0275conditionalCreate(10, OrderDetail_Conditional_7_Conditional_0_Conditional_14_Conditional_10_Template, 1, 1, "img", 24);
+    \u0275\u0275elementStart(11, "p", 25);
+    \u0275\u0275conditionalCreate(12, OrderDetail_Conditional_7_Conditional_0_Conditional_14_Conditional_12_Template, 3, 1)(13, OrderDetail_Conditional_7_Conditional_0_Conditional_14_Conditional_13_Template, 1, 0);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(14, "p", 26);
+    \u0275\u0275text(15, " This page updates by itself when your payment is confirmed. ");
+    \u0275\u0275elementEnd();
+    \u0275\u0275conditionalCreate(16, OrderDetail_Conditional_7_Conditional_0_Conditional_14_Conditional_16_Template, 4, 2);
+    \u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const pay_r4 = ctx;
+    const ctx_r0 = \u0275\u0275nextContext(3);
+    \u0275\u0275advance(3);
+    \u0275\u0275conditional(pay_r4.is_sandbox ? 3 : -1);
+    \u0275\u0275advance(4);
+    \u0275\u0275textInterpolate(\u0275\u0275pipeBind1(8, 6, pay_r4.amount));
+    \u0275\u0275advance(2);
+    \u0275\u0275textInterpolate1(" with ", ctx_r0.methodLabels[pay_r4.method], " ");
+    \u0275\u0275advance();
+    \u0275\u0275conditional(ctx_r0.qrImage() ? 10 : -1);
+    \u0275\u0275advance(2);
+    \u0275\u0275conditional(ctx_r0.secondsLeft() > 0 ? 12 : 13);
+    \u0275\u0275advance(4);
+    \u0275\u0275conditional(ctx_r0.canSimulate && pay_r4.is_sandbox ? 16 : -1);
+  }
+}
+function OrderDetail_Conditional_7_Conditional_0_For_19_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "div", 14)(1, "div")(2, "strong");
+    \u0275\u0275text(3);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(4, "small");
+    \u0275\u0275text(5);
+    \u0275\u0275pipe(6, "currency");
+    \u0275\u0275elementEnd()();
+    \u0275\u0275elementStart(7, "strong");
+    \u0275\u0275text(8);
+    \u0275\u0275pipe(9, "currency");
+    \u0275\u0275elementEnd()();
+  }
+  if (rf & 2) {
+    const item_r5 = ctx.$implicit;
+    \u0275\u0275advance(3);
+    \u0275\u0275textInterpolate(item_r5.product_name);
+    \u0275\u0275advance(2);
+    \u0275\u0275textInterpolate2("", \u0275\u0275pipeBind1(6, 4, item_r5.unit_price), " \xD7 ", item_r5.quantity);
+    \u0275\u0275advance(3);
+    \u0275\u0275textInterpolate(\u0275\u0275pipeBind1(9, 6, item_r5.line_total));
+  }
+}
+function OrderDetail_Conditional_7_Conditional_0_For_25_Conditional_6_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "small", 28);
+    \u0275\u0275text(1);
+    \u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const entry_r6 = \u0275\u0275nextContext().$implicit;
+    \u0275\u0275advance();
+    \u0275\u0275textInterpolate(entry_r6.note);
+  }
+}
+function OrderDetail_Conditional_7_Conditional_0_For_25_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "li")(1, "strong");
+    \u0275\u0275text(2);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(3, "small");
+    \u0275\u0275text(4);
+    \u0275\u0275pipe(5, "date");
+    \u0275\u0275elementEnd();
+    \u0275\u0275conditionalCreate(6, OrderDetail_Conditional_7_Conditional_0_For_25_Conditional_6_Template, 2, 1, "small", 28);
+    \u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const entry_r6 = ctx.$implicit;
+    const ctx_r0 = \u0275\u0275nextContext(3);
+    \u0275\u0275advance(2);
+    \u0275\u0275textInterpolate(ctx_r0.statusLabels[entry_r6.to_status]);
+    \u0275\u0275advance(2);
+    \u0275\u0275textInterpolate(\u0275\u0275pipeBind2(5, 3, entry_r6.created_at, "medium"));
+    \u0275\u0275advance(2);
+    \u0275\u0275conditional(entry_r6.note ? 6 : -1);
+  }
+}
+function OrderDetail_Conditional_7_Conditional_0_Conditional_40_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275text(0, " Free ");
+  }
+}
+function OrderDetail_Conditional_7_Conditional_0_Conditional_41_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275text(0);
+    \u0275\u0275pipe(1, "currency");
+  }
+  if (rf & 2) {
+    const o_r2 = \u0275\u0275nextContext();
+    \u0275\u0275textInterpolate1(" ", \u0275\u0275pipeBind1(1, 1, o_r2.delivery_fee), " ");
+  }
+}
+function OrderDetail_Conditional_7_Conditional_0_Conditional_42_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "div", 17)(1, "span");
+    \u0275\u0275text(2, "Discount");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(3, "span");
+    \u0275\u0275text(4);
+    \u0275\u0275pipe(5, "currency");
+    \u0275\u0275elementEnd()();
+  }
+  if (rf & 2) {
+    const o_r2 = \u0275\u0275nextContext();
+    \u0275\u0275advance(4);
+    \u0275\u0275textInterpolate1("-", \u0275\u0275pipeBind1(5, 1, o_r2.discount_total));
+  }
+}
+function OrderDetail_Conditional_7_Conditional_0_Conditional_56_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "p", 20);
+    \u0275\u0275text(1, " Test payment: no real money was charged. ");
+    \u0275\u0275elementEnd();
+  }
+}
+function OrderDetail_Conditional_7_Conditional_0_Conditional_65_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275text(0);
+  }
+  if (rf & 2) {
+    const o_r2 = \u0275\u0275nextContext();
+    \u0275\u0275textInterpolate1(" ", o_r2.shipping.district, ", ");
+  }
+}
+function OrderDetail_Conditional_7_Conditional_0_Conditional_67_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "p", 20);
+    \u0275\u0275text(1);
+    \u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const o_r2 = \u0275\u0275nextContext();
+    \u0275\u0275advance();
+    \u0275\u0275textInterpolate1("Your note: ", o_r2.customer_note);
+  }
+}
+function OrderDetail_Conditional_7_Conditional_0_Conditional_68_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r7 = \u0275\u0275getCurrentView();
+    \u0275\u0275elementStart(0, "button", 29);
+    \u0275\u0275listener("click", function OrderDetail_Conditional_7_Conditional_0_Conditional_68_Template_button_click_0_listener() {
+      \u0275\u0275restoreView(_r7);
+      const ctx_r0 = \u0275\u0275nextContext(3);
+      return \u0275\u0275resetView(ctx_r0.cancelOrder());
+    });
+    \u0275\u0275text(1);
+    \u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const ctx_r0 = \u0275\u0275nextContext(3);
+    \u0275\u0275property("disabled", ctx_r0.cancelling());
+    \u0275\u0275advance();
+    \u0275\u0275textInterpolate1(" ", ctx_r0.cancelling() ? "Cancelling..." : "Cancel order", " ");
+  }
+}
+function OrderDetail_Conditional_7_Conditional_0_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275conditionalCreate(0, OrderDetail_Conditional_7_Conditional_0_Conditional_0_Template, 5, 1, "div", 6);
+    \u0275\u0275elementStart(1, "div", 7)(2, "div")(3, "p", 8);
+    \u0275\u0275text(4, "Order");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(5, "h1");
+    \u0275\u0275text(6);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(7, "p", 9);
+    \u0275\u0275text(8);
+    \u0275\u0275pipe(9, "date");
+    \u0275\u0275elementEnd()();
+    \u0275\u0275elementStart(10, "span");
+    \u0275\u0275text(11);
+    \u0275\u0275elementEnd()();
+    \u0275\u0275elementStart(12, "div", 10)(13, "div", 11);
+    \u0275\u0275conditionalCreate(14, OrderDetail_Conditional_7_Conditional_0_Conditional_14_Template, 17, 8, "section", 12);
+    \u0275\u0275elementStart(15, "section", 13)(16, "h2");
+    \u0275\u0275text(17, "Items");
+    \u0275\u0275elementEnd();
+    \u0275\u0275repeaterCreate(18, OrderDetail_Conditional_7_Conditional_0_For_19_Template, 10, 8, "div", 14, _forTrack08);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(20, "section", 13)(21, "h2");
+    \u0275\u0275text(22, "Order progress");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(23, "ol", 15);
+    \u0275\u0275repeaterCreate(24, OrderDetail_Conditional_7_Conditional_0_For_25_Template, 7, 6, "li", null, \u0275\u0275repeaterTrackByIndex);
+    \u0275\u0275elementEnd()()();
+    \u0275\u0275elementStart(26, "aside", 16)(27, "section", 13)(28, "h2");
+    \u0275\u0275text(29, "Summary");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(30, "div", 17)(31, "span");
+    \u0275\u0275text(32, "Subtotal");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(33, "span");
+    \u0275\u0275text(34);
+    \u0275\u0275pipe(35, "currency");
+    \u0275\u0275elementEnd()();
+    \u0275\u0275elementStart(36, "div", 17)(37, "span");
+    \u0275\u0275text(38, "Delivery");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(39, "span");
+    \u0275\u0275conditionalCreate(40, OrderDetail_Conditional_7_Conditional_0_Conditional_40_Template, 1, 0)(41, OrderDetail_Conditional_7_Conditional_0_Conditional_41_Template, 2, 3);
+    \u0275\u0275elementEnd()();
+    \u0275\u0275conditionalCreate(42, OrderDetail_Conditional_7_Conditional_0_Conditional_42_Template, 6, 3, "div", 17);
+    \u0275\u0275elementStart(43, "div", 18)(44, "span");
+    \u0275\u0275text(45, "Total");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(46, "strong");
+    \u0275\u0275text(47);
+    \u0275\u0275pipe(48, "currency");
+    \u0275\u0275elementEnd()()();
+    \u0275\u0275elementStart(49, "section", 13)(50, "h2");
+    \u0275\u0275text(51, "Payment");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(52, "p", 19);
+    \u0275\u0275text(53);
+    \u0275\u0275elementStart(54, "strong");
+    \u0275\u0275text(55);
+    \u0275\u0275elementEnd()();
+    \u0275\u0275conditionalCreate(56, OrderDetail_Conditional_7_Conditional_0_Conditional_56_Template, 2, 0, "p", 20);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(57, "section", 13)(58, "h2");
+    \u0275\u0275text(59, "Delivery address");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(60, "p", 19);
+    \u0275\u0275text(61);
+    \u0275\u0275element(62, "br");
+    \u0275\u0275text(63);
+    \u0275\u0275element(64, "br");
+    \u0275\u0275conditionalCreate(65, OrderDetail_Conditional_7_Conditional_0_Conditional_65_Template, 1, 1);
+    \u0275\u0275text(66);
+    \u0275\u0275elementEnd();
+    \u0275\u0275conditionalCreate(67, OrderDetail_Conditional_7_Conditional_0_Conditional_67_Template, 2, 1, "p", 20);
+    \u0275\u0275elementEnd();
+    \u0275\u0275conditionalCreate(68, OrderDetail_Conditional_7_Conditional_0_Conditional_68_Template, 2, 2, "button", 21);
+    \u0275\u0275elementEnd()();
+  }
+  if (rf & 2) {
+    let tmp_8_0;
+    const o_r2 = ctx;
+    const ctx_r0 = \u0275\u0275nextContext(2);
+    \u0275\u0275conditional(ctx_r0.justPlaced() && o_r2.status === "pending" ? 0 : -1);
+    \u0275\u0275advance(6);
+    \u0275\u0275textInterpolate(o_r2.order_number);
+    \u0275\u0275advance(2);
+    \u0275\u0275textInterpolate1("Placed on ", \u0275\u0275pipeBind2(9, 22, o_r2.created_at, "medium"));
+    \u0275\u0275advance(2);
+    \u0275\u0275classMap(\u0275\u0275interpolate1("status-badge status-", o_r2.status));
+    \u0275\u0275advance();
+    \u0275\u0275textInterpolate(ctx_r0.statusLabels[o_r2.status]);
+    \u0275\u0275advance(3);
+    \u0275\u0275conditional((tmp_8_0 = ctx_r0.pendingOnlinePayment()) ? 14 : -1, tmp_8_0);
+    \u0275\u0275advance(4);
+    \u0275\u0275repeater(o_r2.items ?? \u0275\u0275pureFunction0(29, _c05));
+    \u0275\u0275advance(6);
+    \u0275\u0275repeater(o_r2.status_history ?? \u0275\u0275pureFunction0(30, _c05));
+    \u0275\u0275advance(10);
+    \u0275\u0275textInterpolate(\u0275\u0275pipeBind1(35, 25, o_r2.subtotal));
+    \u0275\u0275advance(6);
+    \u0275\u0275conditional(o_r2.delivery_fee === 0 ? 40 : 41);
+    \u0275\u0275advance(2);
+    \u0275\u0275conditional(o_r2.discount_total > 0 ? 42 : -1);
+    \u0275\u0275advance(5);
+    \u0275\u0275textInterpolate(\u0275\u0275pipeBind1(48, 27, o_r2.total));
+    \u0275\u0275advance(6);
+    \u0275\u0275textInterpolate1(" ", ctx_r0.methodLabels[o_r2.payment_method], " \xB7 ");
+    \u0275\u0275advance(2);
+    \u0275\u0275textInterpolate(ctx_r0.paymentLabels[o_r2.payment_status]);
+    \u0275\u0275advance();
+    \u0275\u0275conditional(ctx_r0.isSandbox(o_r2) ? 56 : -1);
+    \u0275\u0275advance(5);
+    \u0275\u0275textInterpolate2(" ", o_r2.shipping.name, " \xB7 ", o_r2.shipping.phone);
+    \u0275\u0275advance(2);
+    \u0275\u0275textInterpolate1(" ", o_r2.shipping.address_line);
+    \u0275\u0275advance(2);
+    \u0275\u0275conditional(o_r2.shipping.district ? 65 : -1);
+    \u0275\u0275advance();
+    \u0275\u0275textInterpolate1("", o_r2.shipping.province, " ");
+    \u0275\u0275advance();
+    \u0275\u0275conditional(o_r2.customer_note ? 67 : -1);
+    \u0275\u0275advance();
+    \u0275\u0275conditional(o_r2.can_cancel ? 68 : -1);
+  }
+}
+function OrderDetail_Conditional_7_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275conditionalCreate(0, OrderDetail_Conditional_7_Conditional_0_Template, 69, 31);
+  }
+  if (rf & 2) {
+    let tmp_1_0;
+    const ctx_r0 = \u0275\u0275nextContext();
+    \u0275\u0275conditional((tmp_1_0 = ctx_r0.order()) ? 0 : -1, tmp_1_0);
+  }
+}
+var OrderDetail = class _OrderDetail {
+  route = inject2(ActivatedRoute);
+  orderService = inject2(OrderService);
+  destroyRef = inject2(DestroyRef);
+  // Friendly texts for the screen (never show the raw codes)
+  statusLabels = ORDER_STATUS_LABELS;
+  paymentLabels = PAYMENT_STATUS_LABELS;
+  methodLabels = PAYMENT_METHOD_LABELS;
+  // The demo "simulate payment" button exists only outside production builds
+  canSimulate = !environment.production;
+  // Signals: the template updates automatically when they change
+  order = signal(null, ...ngDevMode ? [{ debugName: "order" }] : []);
+  loading = signal(true, ...ngDevMode ? [{ debugName: "loading" }] : []);
+  notFound = signal(false, ...ngDevMode ? [{ debugName: "notFound" }] : []);
+  errorMessage = signal("", ...ngDevMode ? [{ debugName: "errorMessage" }] : []);
+  cancelling = signal(false, ...ngDevMode ? [{ debugName: "cancelling" }] : []);
+  justPlaced = signal(false, ...ngDevMode ? [{ debugName: "justPlaced" }] : []);
+  // true right after checkout, to show the "Thank you" banner
+  simulating = signal(false, ...ngDevMode ? [{ debugName: "simulating" }] : []);
+  qrImage = signal("", ...ngDevMode ? [{ debugName: "qrImage" }] : []);
+  // the QR code drawn as a picture
+  now = signal(Date.now(), ...ngDevMode ? [{ debugName: "now" }] : []);
+  // updated every second, for the countdown
+  lastQrText = "";
+  // The online payment that is still waiting to be paid (null if there is none)
+  pendingOnlinePayment = computed(() => {
+    const order = this.order();
+    if (!order || order.status !== "pending" || order.payment_status !== "pending" || order.payment_method === "cod") {
+      return null;
+    }
+    return (order.payments ?? []).find((payment) => payment.status === "pending" && payment.method !== "cod") ?? null;
+  }, ...ngDevMode ? [{ debugName: "pendingOnlinePayment" }] : []);
+  // Seconds left to pay. This is only for display: the server decides when the time is really up.
+  secondsLeft = computed(() => {
+    const expires = this.order()?.payment_expires_at;
+    if (!expires) {
+      return 0;
+    }
+    return Math.max(0, Math.floor((new Date(expires).getTime() - this.now()) / 1e3));
+  }, ...ngDevMode ? [{ debugName: "secondsLeft" }] : []);
+  // The countdown as minutes:seconds, e.g. 14:05
+  countdown = computed(() => {
+    const total = this.secondsLeft();
+    const minutes = Math.floor(total / 60);
+    const seconds = total % 60;
+    return `${minutes}:${String(seconds).padStart(2, "0")}`;
+  }, ...ngDevMode ? [{ debugName: "countdown" }] : []);
+  ngOnInit() {
+    this.justPlaced.set(this.route.snapshot.queryParamMap.get("placed") === "1");
+    this.route.paramMap.subscribe((params) => {
+      const id = Number(params.get("id"));
+      if (!Number.isInteger(id) || id < 1) {
+        this.notFound.set(true);
+        this.loading.set(false);
+        return;
+      }
+      this.load(id);
+    });
+    interval(1e3).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => this.now.set(Date.now()));
+    interval(4e3).pipe(takeUntilDestroyed(this.destroyRef), filter(() => this.pendingOnlinePayment() !== null), exhaustMap(() => {
+      const id = this.order()?.id;
+      if (!id) {
+        return EMPTY;
+      }
+      return this.orderService.get(id).pipe(catchError(() => EMPTY));
+    })).subscribe((order) => this.applyOrder(order));
+  }
+  load(id) {
+    this.loading.set(true);
+    this.notFound.set(false);
+    this.errorMessage.set("");
+    this.orderService.get(id).pipe(finalize(() => this.loading.set(false))).subscribe({
+      next: (order) => this.applyOrder(order),
+      error: (err) => {
+        if (err instanceof HttpErrorResponse && err.status === 404) {
+          this.notFound.set(true);
+        } else {
+          this.errorMessage.set(apiErrorMessage(err));
+        }
+      }
+    });
+  }
+  // Shows a new version of the order, and tells the customer if something important changed
+  applyOrder(next) {
+    const before = this.order();
+    this.order.set(next);
+    this.updateQrImage();
+    if (before && before.id === next.id) {
+      if (before.payment_status !== "paid" && next.payment_status === "paid") {
+        showToast("success", "Payment received. Thank you!");
+      }
+      if (before.status !== "cancelled" && next.status === "cancelled") {
+        showToast("warning", "This order was cancelled.");
+      }
+    }
+  }
+  // Draws the QR code picture in the browser. The payment text is never sent to another website.
+  updateQrImage() {
+    const text = this.pendingOnlinePayment()?.qr_payload ?? "";
+    if (text === this.lastQrText) {
+      return;
+    }
+    this.lastQrText = text;
+    if (!text) {
+      this.qrImage.set("");
+      return;
+    }
+    QRCode.toDataURL(text, { width: 240, margin: 1 }).then((url) => {
+      if (text === this.lastQrText) {
+        this.qrImage.set(url);
+      }
+    }).catch(() => this.qrImage.set(""));
+  }
+  // True when any payment of this order is a test payment
+  isSandbox(order) {
+    return (order.payments ?? []).some((payment) => payment.is_sandbox);
+  }
+  // Demo only: the sandbox "bank" confirms this customer's own payment
+  simulatePayment() {
+    const payment = this.pendingOnlinePayment();
+    const order = this.order();
+    if (!payment?.merchant_reference || !order || this.simulating()) {
+      return;
+    }
+    this.simulating.set(true);
+    this.orderService.simulatePayment(payment.merchant_reference).pipe(finalize(() => this.simulating.set(false))).subscribe({
+      // Reload the order quietly: the page then shows it as paid
+      next: () => this.orderService.get(order.id).subscribe((fresh) => this.applyOrder(fresh)),
+      error: (err) => showToast("error", apiErrorMessage(err))
+    });
+  }
+  cancelOrder() {
+    const order = this.order();
+    if (!order || !order.can_cancel || this.cancelling()) {
+      return;
+    }
+    import_sweetalert25.default.fire({
+      title: "Cancel this order?",
+      text: `Order ${order.order_number} will be cancelled.`,
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#d33",
+      confirmButtonText: "Yes, cancel it",
+      cancelButtonText: "Keep my order"
+    }).then((result) => {
+      if (!result.isConfirmed) {
+        return;
+      }
+      this.cancelling.set(true);
+      this.orderService.cancel(order.id).pipe(finalize(() => this.cancelling.set(false))).subscribe({
+        next: (updated) => {
+          this.applyOrder(updated);
+          this.justPlaced.set(false);
+          showToast("success", "Order cancelled");
+        },
+        error: (err) => {
+          showToast("error", apiErrorMessage(err));
+          this.load(order.id);
+        }
+      });
+    });
+  }
+  static \u0275fac = function OrderDetail_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _OrderDetail)();
+  };
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _OrderDetail, selectors: [["app-order-detail"]], decls: 8, vars: 1, consts: [[1, "order-page", "container", "py-4", "py-lg-5"], ["routerLink", "/orders", 1, "back-link"], [1, "bi", "bi-arrow-left"], [1, "text-center", "py-5"], [1, "order-card", "text-center"], [1, "text-center", "py-5", "text-danger"], [1, "thanks-banner"], [1, "order-heading"], [1, "eyebrow"], [1, "order-date"], [1, "order-layout"], [1, "order-main"], [1, "order-card", "pay-card"], [1, "order-card"], [1, "item-row"], [1, "timeline"], [1, "order-side"], [1, "summary-line"], [1, "summary-total"], [1, "plain-text"], [1, "plain-text", "note-text"], ["type", "button", 1, "cancel-button", 3, "disabled"], [1, "sandbox-banner"], [1, "pay-amount"], ["alt", "Sample payment QR code", "width", "240", "height", "240", 1, "qr-image", 3, "src"], [1, "pay-timer"], [1, "muted-text"], ["type", "button", 1, "simulate-button", 3, "click", "disabled"], [1, "timeline-note"], ["type", "button", 1, "cancel-button", 3, "click", "disabled"]], template: function OrderDetail_Template(rf, ctx) {
+    if (rf & 1) {
+      \u0275\u0275elementStart(0, "main", 0)(1, "a", 1);
+      \u0275\u0275element(2, "i", 2);
+      \u0275\u0275text(3, " All orders");
+      \u0275\u0275elementEnd();
+      \u0275\u0275conditionalCreate(4, OrderDetail_Conditional_4_Template, 2, 0, "p", 3)(5, OrderDetail_Conditional_5_Template, 5, 0, "section", 4)(6, OrderDetail_Conditional_6_Template, 2, 1, "p", 5)(7, OrderDetail_Conditional_7_Template, 1, 1);
+      \u0275\u0275elementEnd();
+    }
+    if (rf & 2) {
+      \u0275\u0275advance(4);
+      \u0275\u0275conditional(ctx.loading() ? 4 : ctx.notFound() ? 5 : ctx.errorMessage() ? 6 : 7);
+    }
+  }, dependencies: [RouterLink, CurrencyPipe, DatePipe], styles: ['\n\n.back-link[_ngcontent-%COMP%] {\n  color: var(--accent);\n  display: inline-block;\n  font-size: 0.82rem;\n  font-weight: 700;\n  margin-bottom: 1.25rem;\n  text-decoration: none;\n}\n.thanks-banner[_ngcontent-%COMP%] {\n  background: #e6f6ec;\n  border-radius: 12px;\n  color: #1e7a45;\n  margin-bottom: 1.5rem;\n  padding: 1rem 1.25rem;\n}\n.thanks-banner[_ngcontent-%COMP%]   h2[_ngcontent-%COMP%] {\n  font-size: 1.05rem;\n  margin: 0 0 0.25rem;\n}\n.thanks-banner[_ngcontent-%COMP%]   p[_ngcontent-%COMP%] {\n  font-size: 0.88rem;\n  margin: 0;\n}\n.order-heading[_ngcontent-%COMP%] {\n  align-items: flex-start;\n  display: flex;\n  gap: 1rem;\n  justify-content: space-between;\n  margin-bottom: 1.5rem;\n}\n.order-heading[_ngcontent-%COMP%]   h1[_ngcontent-%COMP%] {\n  color: var(--ink);\n  font-size: 1.5rem;\n  margin: 0;\n}\n.order-date[_ngcontent-%COMP%] {\n  color: var(--muted);\n  font-size: 0.82rem;\n  margin: 0.3rem 0 0;\n}\n.order-layout[_ngcontent-%COMP%] {\n  align-items: start;\n  display: grid;\n  gap: 1.5rem;\n  grid-template-columns: minmax(0, 1fr) 320px;\n}\n.order-main[_ngcontent-%COMP%], \n.order-side[_ngcontent-%COMP%] {\n  display: grid;\n  gap: 1.25rem;\n}\n.order-card[_ngcontent-%COMP%] {\n  background: var(--surface);\n  border: 1px solid var(--line);\n  border-radius: 14px;\n  box-shadow: 0 8px 22px rgb(23 32 51 / 0.04);\n  padding: 1.3rem;\n}\n.order-card[_ngcontent-%COMP%]   h2[_ngcontent-%COMP%] {\n  color: var(--ink);\n  font-size: 1rem;\n  margin-bottom: 0.9rem;\n}\n.item-row[_ngcontent-%COMP%] {\n  align-items: center;\n  display: flex;\n  gap: 1rem;\n  justify-content: space-between;\n  padding: 0.6rem 0;\n}\n.item-row[_ngcontent-%COMP%]    + .item-row[_ngcontent-%COMP%] {\n  border-top: 1px solid var(--line);\n}\n.item-row[_ngcontent-%COMP%]   div[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n}\n.item-row[_ngcontent-%COMP%]   small[_ngcontent-%COMP%] {\n  color: var(--muted);\n  font-size: 0.78rem;\n}\n.timeline[_ngcontent-%COMP%] {\n  list-style: none;\n  margin: 0;\n  padding: 0 0 0 1rem;\n}\n.timeline[_ngcontent-%COMP%]   li[_ngcontent-%COMP%] {\n  border-left: 2px solid var(--line);\n  display: flex;\n  flex-direction: column;\n  padding: 0 0 1rem 1rem;\n  position: relative;\n}\n.timeline[_ngcontent-%COMP%]   li[_ngcontent-%COMP%]::before {\n  background: var(--accent);\n  border-radius: 50%;\n  content: "";\n  height: 10px;\n  left: -6px;\n  position: absolute;\n  top: 4px;\n  width: 10px;\n}\n.timeline[_ngcontent-%COMP%]   li[_ngcontent-%COMP%]:last-child {\n  padding-bottom: 0;\n}\n.timeline[_ngcontent-%COMP%]   small[_ngcontent-%COMP%] {\n  color: var(--muted);\n  font-size: 0.78rem;\n}\n.timeline-note[_ngcontent-%COMP%] {\n  color: var(--ink);\n}\n.summary-line[_ngcontent-%COMP%], \n.summary-total[_ngcontent-%COMP%] {\n  color: var(--ink);\n  display: flex;\n  font-size: 0.88rem;\n  justify-content: space-between;\n  margin-bottom: 0.45rem;\n}\n.summary-total[_ngcontent-%COMP%] {\n  border-top: 1px solid var(--line);\n  font-size: 1.05rem;\n  margin-top: 0.6rem;\n  padding-top: 0.7rem;\n}\n.plain-text[_ngcontent-%COMP%] {\n  color: var(--ink);\n  font-size: 0.88rem;\n  margin: 0;\n}\n.note-text[_ngcontent-%COMP%] {\n  color: var(--muted);\n  margin-top: 0.7rem;\n}\n.cancel-button[_ngcontent-%COMP%] {\n  background: transparent;\n  border: 1px solid #c0392b;\n  border-radius: 8px;\n  color: #c0392b;\n  cursor: pointer;\n  font-size: 0.85rem;\n  font-weight: 700;\n  padding: 0.75rem 1rem;\n  width: 100%;\n}\n.cancel-button[_ngcontent-%COMP%]:hover:not(:disabled) {\n  background: #fdecea;\n}\n.cancel-button[_ngcontent-%COMP%]:disabled {\n  cursor: not-allowed;\n  opacity: 0.5;\n}\n.status-badge[_ngcontent-%COMP%] {\n  background: #eef1f5;\n  border-radius: 999px;\n  color: #3d4a5c;\n  font-size: 0.7rem;\n  font-weight: 700;\n  letter-spacing: 0.05em;\n  padding: 0.3rem 0.75rem;\n  text-transform: uppercase;\n  white-space: nowrap;\n}\n.status-pending[_ngcontent-%COMP%] {\n  background: #fff6e5;\n  color: #8a5a00;\n}\n.status-confirmed[_ngcontent-%COMP%], \n.status-processing[_ngcontent-%COMP%], \n.status-ready_to_ship[_ngcontent-%COMP%] {\n  background: #e8f1ff;\n  color: #1d4f9a;\n}\n.status-shipped[_ngcontent-%COMP%] {\n  background: #efe9ff;\n  color: #5a3fa0;\n}\n.status-delivered[_ngcontent-%COMP%] {\n  background: #e6f6ec;\n  color: #1e7a45;\n}\n.status-cancelled[_ngcontent-%COMP%], \n.status-returned[_ngcontent-%COMP%] {\n  background: #fdecea;\n  color: #c0392b;\n}\n.pay-card[_ngcontent-%COMP%] {\n  text-align: center;\n}\n.sandbox-banner[_ngcontent-%COMP%] {\n  background: #fff6e5;\n  border-radius: 8px;\n  color: #8a5a00;\n  font-size: 0.82rem;\n  margin-bottom: 1rem;\n  padding: 0.7rem 0.9rem;\n  text-align: left;\n}\n.pay-amount[_ngcontent-%COMP%] {\n  color: var(--ink);\n  font-size: 0.95rem;\n  margin: 0 0 1rem;\n}\n.qr-image[_ngcontent-%COMP%] {\n  border: 1px solid var(--line);\n  border-radius: 12px;\n  display: block;\n  margin: 0 auto 1rem;\n}\n.pay-timer[_ngcontent-%COMP%] {\n  color: var(--ink);\n  font-size: 1rem;\n  margin: 0 0 0.3rem;\n}\n.muted-text[_ngcontent-%COMP%] {\n  color: var(--muted);\n  display: block;\n  font-size: 0.78rem;\n  margin: 0.3rem 0 0;\n}\n.simulate-button[_ngcontent-%COMP%] {\n  background: transparent;\n  border: 1px dashed var(--accent);\n  border-radius: 8px;\n  color: var(--accent);\n  cursor: pointer;\n  font-size: 0.82rem;\n  font-weight: 700;\n  margin-top: 1rem;\n  padding: 0.7rem 1rem;\n}\n.simulate-button[_ngcontent-%COMP%]:disabled {\n  cursor: not-allowed;\n  opacity: 0.5;\n}\n@media (max-width: 991px) {\n  .order-layout[_ngcontent-%COMP%] {\n    grid-template-columns: 1fr;\n  }\n}\n/*# sourceMappingURL=order-detail.css.map */'] });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(OrderDetail, [{
+    type: Component,
+    args: [{ selector: "app-order-detail", imports: [CurrencyPipe, DatePipe, RouterLink], template: `<main class="order-page container py-4 py-lg-5">\r
+  <a routerLink="/orders" class="back-link"\r
+    ><i class="bi bi-arrow-left"></i> All orders</a\r
+  >\r
+\r
+  @if (loading()) {\r
+  <p class="text-center py-5">Loading your order...</p>\r
+  } @else if (notFound()) {\r
+  <section class="order-card text-center">\r
+    <h2>Order not found</h2>\r
+    <p>This order does not exist or is not yours.</p>\r
+  </section>\r
+  } @else if (errorMessage()) {\r
+  <p class="text-center py-5 text-danger">{{ errorMessage() }}</p>\r
+  } @else { @if (order(); as o) { @if (justPlaced() && o.status === 'pending') {\r
+  <div class="thanks-banner">\r
+    <h2>Thank you! Your order has been placed.</h2>\r
+    @if (o.payment_method === 'cod' && o.payment_status === 'pending') {\r
+    <p>Please have {{ o.total | currency }} ready in cash when it arrives.</p>\r
+    } @else if (o.payment_method !== 'cod' && o.payment_status === 'pending') {\r
+    <p>Please complete the payment below before the time runs out.</p>\r
+    }\r
+  </div>\r
+  }\r
+\r
+  <div class="order-heading">\r
+    <div>\r
+      <p class="eyebrow">Order</p>\r
+      <h1>{{ o.order_number }}</h1>\r
+      <p class="order-date">Placed on {{ o.created_at | date: 'medium' }}</p>\r
+    </div>\r
+    <span class="status-badge status-{{ o.status }}"\r
+      >{{ statusLabels[o.status] }}</span\r
+    >\r
+  </div>\r
+\r
+  <div class="order-layout">\r
+    <div class="order-main">\r
+      @if (pendingOnlinePayment(); as pay) {\r
+      <section class="order-card pay-card">\r
+        <h2>Pay for your order</h2>\r
+\r
+        @if (pay.is_sandbox) {\r
+        <div class="sandbox-banner">\r
+          <strong>SANDBOX</strong>: this is a test payment. No real money is\r
+          charged, and this QR code is a sample, not a real bank code.\r
+        </div>\r
+        }\r
+\r
+        <p class="pay-amount">\r
+          Amount to pay: <strong>{{ pay.amount | currency }}</strong> with {{\r
+          methodLabels[pay.method] }}\r
+        </p>\r
+\r
+        @if (qrImage()) {\r
+        <img\r
+          [src]="qrImage()"\r
+          class="qr-image"\r
+          alt="Sample payment QR code"\r
+          width="240"\r
+          height="240"\r
+        />\r
+        }\r
+\r
+        <p class="pay-timer">\r
+          @if (secondsLeft() > 0) { Time left to pay:\r
+          <strong>{{ countdown() }}</strong>\r
+          } @else { The payment time has ended. We are checking your order... }\r
+        </p>\r
+        <p class="muted-text">\r
+          This page updates by itself when your payment is confirmed.\r
+        </p>\r
+\r
+        @if (canSimulate && pay.is_sandbox) {\r
+        <button\r
+          type="button"\r
+          class="simulate-button"\r
+          (click)="simulatePayment()"\r
+          [disabled]="simulating()"\r
+        >\r
+          {{ simulating() ? 'Confirming...' : 'Simulate successful payment\r
+          (sandbox)' }}\r
+        </button>\r
+        <small class="muted-text"\r
+          >Developer tool: it only exists in test mode on your computer.</small\r
+        >\r
+        }\r
+      </section>\r
+      }\r
+      <section class="order-card">\r
+        <h2>Items</h2>\r
+        @for (item of o.items ?? []; track item.id) {\r
+        <div class="item-row">\r
+          <div>\r
+            <strong>{{ item.product_name }}</strong>\r
+            <small\r
+              >{{ item.unit_price | currency }} \xD7 {{ item.quantity }}</small\r
+            >\r
+          </div>\r
+          <strong>{{ item.line_total | currency }}</strong>\r
+        </div>\r
+        }\r
+      </section>\r
+\r
+      <section class="order-card">\r
+        <h2>Order progress</h2>\r
+        <ol class="timeline">\r
+          @for (entry of o.status_history ?? []; track $index) {\r
+          <li>\r
+            <strong>{{ statusLabels[entry.to_status] }}</strong>\r
+            <small>{{ entry.created_at | date: 'medium' }}</small>\r
+            @if (entry.note) {\r
+            <small class="timeline-note">{{ entry.note }}</small>\r
+            }\r
+          </li>\r
+          }\r
+        </ol>\r
+      </section>\r
+    </div>\r
+\r
+    <aside class="order-side">\r
+      <section class="order-card">\r
+        <h2>Summary</h2>\r
+        <div class="summary-line">\r
+          <span>Subtotal</span><span>{{ o.subtotal | currency }}</span>\r
+        </div>\r
+        <div class="summary-line">\r
+          <span>Delivery</span>\r
+          <span\r
+            >@if (o.delivery_fee === 0) { Free } @else { {{ o.delivery_fee |\r
+            currency }} }</span\r
+          >\r
+        </div>\r
+        @if (o.discount_total > 0) {\r
+        <div class="summary-line">\r
+          <span>Discount</span><span>-{{ o.discount_total | currency }}</span>\r
+        </div>\r
+        }\r
+        <div class="summary-total">\r
+          <span>Total</span><strong>{{ o.total | currency }}</strong>\r
+        </div>\r
+      </section>\r
+\r
+      <section class="order-card">\r
+        <h2>Payment</h2>\r
+        <p class="plain-text">\r
+          {{ methodLabels[o.payment_method] }} \xB7\r
+          <strong>{{ paymentLabels[o.payment_status] }}</strong>\r
+        </p>\r
+        @if (isSandbox(o)) {\r
+        <p class="plain-text note-text">\r
+          Test payment: no real money was charged.\r
+        </p>\r
+        }\r
+      </section>\r
+\r
+      <section class="order-card">\r
+        <h2>Delivery address</h2>\r
+        <p class="plain-text">\r
+          {{ o.shipping.name }} \xB7 {{ o.shipping.phone }}<br />\r
+          {{ o.shipping.address_line }}<br />\r
+          @if (o.shipping.district) { {{ o.shipping.district }}, }{{\r
+          o.shipping.province }}\r
+        </p>\r
+        @if (o.customer_note) {\r
+        <p class="plain-text note-text">Your note: {{ o.customer_note }}</p>\r
+        }\r
+      </section>\r
+\r
+      @if (o.can_cancel) {\r
+      <button\r
+        type="button"\r
+        class="cancel-button"\r
+        (click)="cancelOrder()"\r
+        [disabled]="cancelling()"\r
+      >\r
+        {{ cancelling() ? 'Cancelling...' : 'Cancel order' }}\r
+      </button>\r
+      }\r
+    </aside>\r
+  </div>\r
+  } }\r
+</main>\r
+`, styles: ['/* src/app/order-detail/order-detail.css */\n.back-link {\n  color: var(--accent);\n  display: inline-block;\n  font-size: 0.82rem;\n  font-weight: 700;\n  margin-bottom: 1.25rem;\n  text-decoration: none;\n}\n.thanks-banner {\n  background: #e6f6ec;\n  border-radius: 12px;\n  color: #1e7a45;\n  margin-bottom: 1.5rem;\n  padding: 1rem 1.25rem;\n}\n.thanks-banner h2 {\n  font-size: 1.05rem;\n  margin: 0 0 0.25rem;\n}\n.thanks-banner p {\n  font-size: 0.88rem;\n  margin: 0;\n}\n.order-heading {\n  align-items: flex-start;\n  display: flex;\n  gap: 1rem;\n  justify-content: space-between;\n  margin-bottom: 1.5rem;\n}\n.order-heading h1 {\n  color: var(--ink);\n  font-size: 1.5rem;\n  margin: 0;\n}\n.order-date {\n  color: var(--muted);\n  font-size: 0.82rem;\n  margin: 0.3rem 0 0;\n}\n.order-layout {\n  align-items: start;\n  display: grid;\n  gap: 1.5rem;\n  grid-template-columns: minmax(0, 1fr) 320px;\n}\n.order-main,\n.order-side {\n  display: grid;\n  gap: 1.25rem;\n}\n.order-card {\n  background: var(--surface);\n  border: 1px solid var(--line);\n  border-radius: 14px;\n  box-shadow: 0 8px 22px rgb(23 32 51 / 0.04);\n  padding: 1.3rem;\n}\n.order-card h2 {\n  color: var(--ink);\n  font-size: 1rem;\n  margin-bottom: 0.9rem;\n}\n.item-row {\n  align-items: center;\n  display: flex;\n  gap: 1rem;\n  justify-content: space-between;\n  padding: 0.6rem 0;\n}\n.item-row + .item-row {\n  border-top: 1px solid var(--line);\n}\n.item-row div {\n  display: flex;\n  flex-direction: column;\n}\n.item-row small {\n  color: var(--muted);\n  font-size: 0.78rem;\n}\n.timeline {\n  list-style: none;\n  margin: 0;\n  padding: 0 0 0 1rem;\n}\n.timeline li {\n  border-left: 2px solid var(--line);\n  display: flex;\n  flex-direction: column;\n  padding: 0 0 1rem 1rem;\n  position: relative;\n}\n.timeline li::before {\n  background: var(--accent);\n  border-radius: 50%;\n  content: "";\n  height: 10px;\n  left: -6px;\n  position: absolute;\n  top: 4px;\n  width: 10px;\n}\n.timeline li:last-child {\n  padding-bottom: 0;\n}\n.timeline small {\n  color: var(--muted);\n  font-size: 0.78rem;\n}\n.timeline-note {\n  color: var(--ink);\n}\n.summary-line,\n.summary-total {\n  color: var(--ink);\n  display: flex;\n  font-size: 0.88rem;\n  justify-content: space-between;\n  margin-bottom: 0.45rem;\n}\n.summary-total {\n  border-top: 1px solid var(--line);\n  font-size: 1.05rem;\n  margin-top: 0.6rem;\n  padding-top: 0.7rem;\n}\n.plain-text {\n  color: var(--ink);\n  font-size: 0.88rem;\n  margin: 0;\n}\n.note-text {\n  color: var(--muted);\n  margin-top: 0.7rem;\n}\n.cancel-button {\n  background: transparent;\n  border: 1px solid #c0392b;\n  border-radius: 8px;\n  color: #c0392b;\n  cursor: pointer;\n  font-size: 0.85rem;\n  font-weight: 700;\n  padding: 0.75rem 1rem;\n  width: 100%;\n}\n.cancel-button:hover:not(:disabled) {\n  background: #fdecea;\n}\n.cancel-button:disabled {\n  cursor: not-allowed;\n  opacity: 0.5;\n}\n.status-badge {\n  background: #eef1f5;\n  border-radius: 999px;\n  color: #3d4a5c;\n  font-size: 0.7rem;\n  font-weight: 700;\n  letter-spacing: 0.05em;\n  padding: 0.3rem 0.75rem;\n  text-transform: uppercase;\n  white-space: nowrap;\n}\n.status-pending {\n  background: #fff6e5;\n  color: #8a5a00;\n}\n.status-confirmed,\n.status-processing,\n.status-ready_to_ship {\n  background: #e8f1ff;\n  color: #1d4f9a;\n}\n.status-shipped {\n  background: #efe9ff;\n  color: #5a3fa0;\n}\n.status-delivered {\n  background: #e6f6ec;\n  color: #1e7a45;\n}\n.status-cancelled,\n.status-returned {\n  background: #fdecea;\n  color: #c0392b;\n}\n.pay-card {\n  text-align: center;\n}\n.sandbox-banner {\n  background: #fff6e5;\n  border-radius: 8px;\n  color: #8a5a00;\n  font-size: 0.82rem;\n  margin-bottom: 1rem;\n  padding: 0.7rem 0.9rem;\n  text-align: left;\n}\n.pay-amount {\n  color: var(--ink);\n  font-size: 0.95rem;\n  margin: 0 0 1rem;\n}\n.qr-image {\n  border: 1px solid var(--line);\n  border-radius: 12px;\n  display: block;\n  margin: 0 auto 1rem;\n}\n.pay-timer {\n  color: var(--ink);\n  font-size: 1rem;\n  margin: 0 0 0.3rem;\n}\n.muted-text {\n  color: var(--muted);\n  display: block;\n  font-size: 0.78rem;\n  margin: 0.3rem 0 0;\n}\n.simulate-button {\n  background: transparent;\n  border: 1px dashed var(--accent);\n  border-radius: 8px;\n  color: var(--accent);\n  cursor: pointer;\n  font-size: 0.82rem;\n  font-weight: 700;\n  margin-top: 1rem;\n  padding: 0.7rem 1rem;\n}\n.simulate-button:disabled {\n  cursor: not-allowed;\n  opacity: 0.5;\n}\n@media (max-width: 991px) {\n  .order-layout {\n    grid-template-columns: 1fr;\n  }\n}\n/*# sourceMappingURL=order-detail.css.map */\n'] }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(OrderDetail, { className: "OrderDetail", filePath: "src/app/order-detail/order-detail.ts", lineNumber: 33 });
 })();
 
 // src/app/app.routes.ts
 var routes = [
-  {
-    path: "cart",
-    component: cart
-  },
-  {
-    path: "",
-    component: Home
-  },
+  { path: "cart", component: cart },
+  { path: "", component: Home },
   { path: "contact", component: Contact },
   { path: "product-page", component: ProductPage },
   { path: "product/:slug", component: ProductDetail },
   { path: "login", component: Login },
   { path: "register", component: Register },
   { path: "account/addresses", component: Addresses, canActivate: [authGuard] },
-  { path: "checkout", component: Checkout, canActivate: [authGuard] }
+  { path: "checkout", component: Checkout, canActivate: [authGuard] },
+  { path: "orders", component: Orders, canActivate: [authGuard] },
+  { path: "orders/:id", component: OrderDetail, canActivate: [authGuard] }
 ];
 
 // src/app/footer/footer.ts
@@ -53241,15 +56783,18 @@ function Navbar_Conditional_33_Template(rf, ctx) {
     \u0275\u0275text(2);
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(3, "a", 26);
-    \u0275\u0275text(4, "Addresses");
+    \u0275\u0275text(4, "My orders");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(5, "button", 27);
-    \u0275\u0275listener("click", function Navbar_Conditional_33_Template_button_click_5_listener() {
+    \u0275\u0275elementStart(5, "a", 27);
+    \u0275\u0275text(6, "Addresses");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(7, "button", 28);
+    \u0275\u0275listener("click", function Navbar_Conditional_33_Template_button_click_7_listener() {
       \u0275\u0275restoreView(_r3);
       const ctx_r1 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r1.logout());
     });
-    \u0275\u0275text(6, "Logout");
+    \u0275\u0275text(8, " Logout ");
     \u0275\u0275elementEnd();
   }
   if (rf & 2) {
@@ -53261,10 +56806,10 @@ function Navbar_Conditional_33_Template(rf, ctx) {
 }
 function Navbar_Conditional_34_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "a", 28);
+    \u0275\u0275elementStart(0, "a", 29);
     \u0275\u0275text(1, "Login");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(2, "a", 29);
+    \u0275\u0275elementStart(2, "a", 30);
     \u0275\u0275text(3, "Register");
     \u0275\u0275elementEnd();
   }
@@ -53298,7 +56843,7 @@ var Navbar = class _Navbar {
   static \u0275fac = function Navbar_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _Navbar)();
   };
-  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _Navbar, selectors: [["app-navbar"]], decls: 35, vars: 4, consts: [[1, "navbar", "navbar-expand-lg", "shop-nav"], [1, "container"], ["routerLink", "/", 1, "navbar-brand"], [1, "brand-mark"], [1, "brand-dot"], ["type", "button", "data-bs-toggle", "collapse", "data-bs-target", "#navbarContent", 1, "navbar-toggler"], [1, "navbar-toggler-icon"], ["id", "navbarContent", 1, "collapse", "navbar-collapse"], [1, "navbar-nav", "mx-auto", "mb-2", "mb-lg-0"], [1, "nav-item"], ["routerLink", "/", 1, "nav-link", "menu-link"], ["routerLink", "/product-page", 1, "nav-link", "menu-link"], ["routerLink", "/contact", 1, "nav-link", "menu-link"], [1, "nav-actions", "d-flex", "align-items-center", 3, "submit"], [1, "search-box"], ["aria-hidden", "true", 1, "bi", "bi-search"], ["type", "search", "name", "search", "placeholder", "Search products...", "aria-label", "Search products", 3, "ngModelChange", "ngModel"], ["type", "button", "aria-label", "Clear search", 1, "clear-search"], ["routerLink", "/cart", 1, "cart-button"], [1, "bi", "bi-bag", "me-2"], [1, "cart-count"], [1, "auth-actions"], ["type", "button", "aria-label", "Clear search", 1, "clear-search", 3, "click"], [1, "bi", "bi-x"], [1, "user-name"], [1, "bi", "bi-person-circle", "me-1"], ["routerLink", "/account/addresses", 1, "auth-button"], ["type", "button", 1, "auth-button", 3, "click"], ["routerLink", "/login", 1, "auth-button"], ["routerLink", "/register", 1, "auth-button", "auth-button-primary"]], template: function Navbar_Template(rf, ctx) {
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _Navbar, selectors: [["app-navbar"]], decls: 35, vars: 4, consts: [[1, "navbar", "navbar-expand-lg", "shop-nav"], [1, "container"], ["routerLink", "/", 1, "navbar-brand"], [1, "brand-mark"], [1, "brand-dot"], ["type", "button", "data-bs-toggle", "collapse", "data-bs-target", "#navbarContent", 1, "navbar-toggler"], [1, "navbar-toggler-icon"], ["id", "navbarContent", 1, "collapse", "navbar-collapse"], [1, "navbar-nav", "mx-auto", "mb-2", "mb-lg-0"], [1, "nav-item"], ["routerLink", "/", 1, "nav-link", "menu-link"], ["routerLink", "/product-page", 1, "nav-link", "menu-link"], ["routerLink", "/contact", 1, "nav-link", "menu-link"], [1, "nav-actions", "d-flex", "align-items-center", 3, "submit"], [1, "search-box"], ["aria-hidden", "true", 1, "bi", "bi-search"], ["type", "search", "name", "search", "placeholder", "Search products...", "aria-label", "Search products", 3, "ngModelChange", "ngModel"], ["type", "button", "aria-label", "Clear search", 1, "clear-search"], ["routerLink", "/cart", 1, "cart-button"], [1, "bi", "bi-bag", "me-2"], [1, "cart-count"], [1, "auth-actions"], ["type", "button", "aria-label", "Clear search", 1, "clear-search", 3, "click"], [1, "bi", "bi-x"], [1, "user-name"], [1, "bi", "bi-person-circle", "me-1"], ["routerLink", "/orders", 1, "auth-button"], ["routerLink", "/account/addresses", 1, "auth-button"], ["type", "button", 1, "auth-button", 3, "click"], ["routerLink", "/login", 1, "auth-button"], ["routerLink", "/register", 1, "auth-button", "auth-button-primary"]], template: function Navbar_Template(rf, ctx) {
     if (rf & 1) {
       \u0275\u0275elementStart(0, "nav", 0)(1, "div", 1)(2, "a", 2)(3, "span", 3);
       \u0275\u0275text(4, "S");
@@ -53340,7 +56885,7 @@ var Navbar = class _Navbar {
       \u0275\u0275text(31);
       \u0275\u0275elementEnd()()();
       \u0275\u0275elementStart(32, "div", 21);
-      \u0275\u0275conditionalCreate(33, Navbar_Conditional_33_Template, 7, 1)(34, Navbar_Conditional_34_Template, 4, 0);
+      \u0275\u0275conditionalCreate(33, Navbar_Conditional_33_Template, 9, 1)(34, Navbar_Conditional_34_Template, 4, 0);
       \u0275\u0275elementEnd()()()();
     }
     if (rf & 2) {
@@ -53360,65 +56905,79 @@ var Navbar = class _Navbar {
     type: Component,
     args: [{ selector: "app-navbar", standalone: true, imports: [RouterModule, FormsModule], template: `<nav class="navbar navbar-expand-lg shop-nav">\r
   <div class="container">\r
-  <a class="navbar-brand" routerLink="/">\r
-    <span class="brand-mark">S</span>\r
-    <span>Scott Shop<span class="brand-dot">.</span></span>\r
-  </a>\r
-  <button\r
-    class="navbar-toggler"\r
-    type="button"\r
-    data-bs-toggle="collapse"\r
-    data-bs-target="#navbarContent"\r
-  >\r
-    <span class="navbar-toggler-icon"></span>\r
-  </button>\r
-  <div class="collapse navbar-collapse" id="navbarContent">\r
-    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">\r
-      <li class="nav-item">\r
-        <a class="nav-link menu-link" routerLink="/">Home</a>\r
-      </li>\r
-      <li class="nav-item">\r
-        <a class="nav-link menu-link" routerLink="/product-page">Products</a>\r
-      </li>\r
-      <li class="nav-item">\r
-        <a class="nav-link menu-link" routerLink="/contact">Contact</a>\r
-      </li>\r
-    </ul>\r
-    <form class="nav-actions d-flex align-items-center" (submit)="$event.preventDefault()">\r
-      <label class="search-box">\r
-        <i class="bi bi-search" aria-hidden="true"></i>\r
-        <input\r
-          type="search"\r
-          [ngModel]="searchTerm"\r
-          (ngModelChange)="search($event)"\r
-          name="search"\r
-          placeholder="Search products..."\r
-          aria-label="Search products"\r
-        />\r
-        @if (searchTerm) {\r
-          <button type="button" class="clear-search" (click)="search('')" aria-label="Clear search">\r
+    <a class="navbar-brand" routerLink="/">\r
+      <span class="brand-mark">S</span>\r
+      <span>Scott Shop<span class="brand-dot">.</span></span>\r
+    </a>\r
+    <button\r
+      class="navbar-toggler"\r
+      type="button"\r
+      data-bs-toggle="collapse"\r
+      data-bs-target="#navbarContent"\r
+    >\r
+      <span class="navbar-toggler-icon"></span>\r
+    </button>\r
+    <div class="collapse navbar-collapse" id="navbarContent">\r
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">\r
+        <li class="nav-item">\r
+          <a class="nav-link menu-link" routerLink="/">Home</a>\r
+        </li>\r
+        <li class="nav-item">\r
+          <a class="nav-link menu-link" routerLink="/product-page">Products</a>\r
+        </li>\r
+        <li class="nav-item">\r
+          <a class="nav-link menu-link" routerLink="/contact">Contact</a>\r
+        </li>\r
+      </ul>\r
+      <form\r
+        class="nav-actions d-flex align-items-center"\r
+        (submit)="$event.preventDefault()"\r
+      >\r
+        <label class="search-box">\r
+          <i class="bi bi-search" aria-hidden="true"></i>\r
+          <input\r
+            type="search"\r
+            [ngModel]="searchTerm"\r
+            (ngModelChange)="search($event)"\r
+            name="search"\r
+            placeholder="Search products..."\r
+            aria-label="Search products"\r
+          />\r
+          @if (searchTerm) {\r
+          <button\r
+            type="button"\r
+            class="clear-search"\r
+            (click)="search('')"\r
+            aria-label="Clear search"\r
+          >\r
             <i class="bi bi-x"></i>\r
           </button>\r
-        }\r
-      </label>\r
-      <a routerLink="/cart" class="cart-button">\r
-        <i class="bi bi-bag me-2"></i>Cart\r
-        <span class="cart-count">{{ cartCount() }}</span>\r
-      </a>\r
-    </form>\r
-        <div class="auth-actions">\r
-      @if (auth.isLoggedIn()) {\r
+          }\r
+        </label>\r
+        <a routerLink="/cart" class="cart-button">\r
+          <i class="bi bi-bag me-2"></i>Cart\r
+          <span class="cart-count">{{ cartCount() }}</span>\r
+        </a>\r
+      </form>\r
+      <div class="auth-actions">\r
+        @if (auth.isLoggedIn()) {\r
         <span class="user-name">\r
-          <i class="bi bi-person-circle me-1"></i>{{ auth.user()?.name ?? 'Account' }}\r
+          <i class="bi bi-person-circle me-1"></i>{{ auth.user()?.name ??\r
+          'Account' }}\r
         </span>\r
+        <a routerLink="/orders" class="auth-button">My orders</a>\r
         <a routerLink="/account/addresses" class="auth-button">Addresses</a>\r
-        <button type="button" class="auth-button" (click)="logout()">Logout</button>\r
-      } @else {\r
+        <button type="button" class="auth-button" (click)="logout()">\r
+          Logout\r
+        </button>\r
+        } @else {\r
         <a routerLink="/login" class="auth-button">Login</a>\r
-        <a routerLink="/register" class="auth-button auth-button-primary">Register</a>\r
-      }\r
+        <a routerLink="/register" class="auth-button auth-button-primary"\r
+          >Register</a\r
+        >\r
+        }\r
+      </div>\r
     </div>\r
-  </div>\r
   </div>\r
 </nav>\r
 `, styles: ['/* src/app/navbar/navbar.css */\n.shop-nav {\n  position: sticky;\n  top: 0;\n  z-index: 1030;\n  min-height: 78px;\n  background: rgba(255, 255, 255, 0.94);\n  border-bottom: 1px solid var(--line);\n  -webkit-backdrop-filter: blur(12px);\n  backdrop-filter: blur(12px);\n  animation: nav-drop 0.55s ease-out both;\n  transition: box-shadow 0.25s ease, background 0.25s ease;\n}\n.shop-nav:hover {\n  background: rgba(255, 255, 255, 0.98);\n  box-shadow: 0 8px 24px rgb(23 32 51 / 0.06);\n}\n@keyframes nav-drop {\n  from {\n    opacity: 0;\n    transform: translateY(-100%);\n  }\n  to {\n    opacity: 1;\n    transform: translateY(0);\n  }\n}\n.nav-link {\n  color: var(--muted);\n  font-size: 0.9rem;\n  font-weight: 600;\n  letter-spacing: 0.02em;\n}\n.navbar-brand {\n  align-items: center;\n  display: flex;\n  font-family: "Playfair Display", serif;\n  font-size: 1.65rem;\n  font-weight: 700;\n  gap: 0.55rem;\n  text-decoration: none;\n  transition: color 0.2s ease, transform 0.2s ease;\n}\n.navbar-brand:hover {\n  color: var(--accent);\n  transform: translateY(-1px);\n}\n.brand-mark {\n  align-items: center;\n  background: var(--accent);\n  border-radius: 12px 12px 12px 3px;\n  color: white;\n  display: inline-flex;\n  font-family: "DM Sans", sans-serif;\n  font-size: 1rem;\n  height: 34px;\n  justify-content: center;\n  width: 34px;\n}\n.brand-dot {\n  color: var(--accent);\n}\n.menu-link {\n  border-radius: 8px;\n  padding: 0.55rem 1rem !important;\n  transition: background 0.2s ease, color 0.2s ease;\n}\n.menu-link:hover {\n  background: #fff0ec;\n  color: var(--accent) !important;\n}\n.nav-actions {\n  flex: 1;\n  gap: 0.7rem;\n  justify-content: flex-end;\n}\n.search-box {\n  align-items: center;\n  background: #f7f5f0;\n  border: 1px solid transparent;\n  border-radius: 999px;\n  color: var(--muted);\n  display: flex;\n  flex: 1;\n  max-width: 290px;\n  min-width: 190px;\n  padding: 0.55rem 0.9rem;\n  transition:\n    background 0.2s ease,\n    border-color 0.2s ease,\n    box-shadow 0.2s ease;\n}\n.search-box:focus-within {\n  background: white;\n  border-color: #f2b5a5;\n  box-shadow: 0 0 0 4px rgb(231 111 81 / 0.1);\n}\n.search-box input {\n  background: transparent;\n  border: 0;\n  color: var(--ink);\n  font-size: 0.78rem;\n  margin-left: 0.55rem;\n  min-width: 0;\n  outline: 0;\n  width: 100%;\n}\n.search-box input::placeholder {\n  color: #9299a5;\n}\n.search-box input::-webkit-search-cancel-button,\n.search-box input::-webkit-search-decoration {\n  -webkit-appearance: none;\n  appearance: none;\n}\n.search-box input::-ms-clear {\n  display: none;\n}\n.clear-search {\n  background: none;\n  border: 0;\n  color: var(--muted);\n  cursor: pointer;\n  padding: 0;\n}\n.cart-button {\n  align-items: center;\n  background: var(--ink);\n  border-radius: 999px;\n  color: white;\n  display: inline-flex;\n  font-size: 0.85rem;\n  font-weight: 600;\n  padding: 0.65rem 0.9rem 0.65rem 1rem;\n  text-decoration: none;\n  transition: background 0.2s ease, box-shadow 0.2s ease;\n}\n.cart-button:hover {\n  background: var(--accent);\n  box-shadow: 0 6px 14px rgb(231 111 81 / 0.25);\n  color: white;\n}\n.cart-count {\n  align-items: center;\n  background: var(--accent);\n  border-radius: 50%;\n  display: inline-flex;\n  font-size: 0.7rem;\n  height: 22px;\n  justify-content: center;\n  margin-left: 0.45rem;\n  width: 22px;\n}\n@media (max-width: 991px) {\n  .nav-actions {\n    align-items: stretch !important;\n    flex-direction: column;\n    margin-bottom: 0.75rem;\n  }\n  .search-box {\n    max-width: none;\n    width: 100%;\n  }\n  .cart-button {\n    justify-content: center;\n  }\n}\n.auth-actions {\n  align-items: center;\n  display: flex;\n  gap: 0.6rem;\n  margin-left: 0.75rem;\n}\n.user-name {\n  color: var(--ink);\n  font-size: 0.85rem;\n  font-weight: 700;\n  max-width: 140px;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.auth-button {\n  background: transparent;\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  color: var(--ink);\n  cursor: pointer;\n  font-size: 0.8rem;\n  font-weight: 700;\n  padding: 0.5rem 0.85rem;\n  text-decoration: none;\n}\n.auth-button:hover {\n  border-color: var(--accent);\n  color: var(--accent);\n}\n.auth-button-primary {\n  background: var(--ink);\n  border-color: var(--ink);\n  color: white;\n}\n.auth-button-primary:hover {\n  background: var(--accent);\n  border-color: var(--accent);\n  color: white;\n}\n/*# sourceMappingURL=navbar.css.map */\n'] }]
@@ -53532,6 +57091,7 @@ sweetalert2/dist/sweetalert2.all.js:
 @angular/router/fesm2022/router_module.mjs:
 @angular/router/fesm2022/router.mjs:
 @angular/forms/fesm2022/forms.mjs:
+@angular/core/fesm2022/rxjs-interop.mjs:
   (**
    * @license Angular v20.1.2
    * (c) 2010-2025 Google LLC. https://angular.io/

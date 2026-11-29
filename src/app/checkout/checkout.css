@@ -225,7 +225,15 @@
   cursor: not-allowed;
   opacity: 0.5;
 }
-
+/* Shown when an online method is chosen in test mode */
+.sandbox-note {
+  background: #fff6e5;
+  border-radius: 8px;
+  color: #8a5a00;
+  font-size: 0.8rem;
+  margin: 0.5rem 0 0;
+  padding: 0.65rem 0.85rem;
+}
 @media (max-width: 991px) {
   .checkout-layout {
     grid-template-columns: 1fr;

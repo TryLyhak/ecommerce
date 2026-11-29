@@ -48,4 +48,13 @@ export class OrderService {
       .post<{ data: Order }>(`${this.apiUrl}/orders/${id}/cancel`, {})
       .pipe(map((response) => response.data));
   }
+
+  // POST /payments/sandbox/{reference}/simulate
+  // A demo button: it works only in test mode on a developer machine.
+  simulatePayment(reference: string): Observable<unknown> {
+    return this.http.post(
+      `${this.apiUrl}/payments/sandbox/${reference}/simulate`,
+      {},
+    );
+  }
 }

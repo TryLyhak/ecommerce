@@ -9,6 +9,8 @@ import { CartStore } from '../services/cart-store.service';
 import { DeliveryService } from '../services/delivery.service';
 import { OrderService } from '../services/order.service';
 import { apiErrorMessage, apiErrorMessages } from '../utils/api-error';
+import { PaymentMethod } from '../models/order.model';
+import { PaymentService } from '../services/payment.service';
 
 @Component({
   selector: 'app-checkout',
@@ -21,6 +23,31 @@ export class Checkout {
   private addressService = inject(AddressService);
   private deliveryService = inject(DeliveryService);
   private orderService = inject(OrderService);
+  private paymentService = inject(PaymentService);
+
+  // The payment methods on the page. The server says which of them work right now.
+  readonly paymentOptions: {
+    value: PaymentMethod;
+    label: string;
+    hint: string;
+  }[] = [
+    {
+      value: 'cod',
+      label: 'Cash on Delivery',
+      hint: 'Pay in cash when your order arrives.',
+    },
+    {
+      value: 'khqr',
+      label: 'KHQR',
+      hint: 'Scan a QR code with your banking app.',
+    },
+    { value: 'aba', label: 'ABA', hint: 'Pay with ABA Mobile.' },
+    { value: 'acleda', label: 'ACLEDA', hint: 'Pay with ACLEDA Mobile.' },
+  ];
+  availableMethods = signal<PaymentMethod[]>(['cod']);
+  sandboxMode = signal(false);
+  paymentMethod = signal<PaymentMethod>('cod');
+
   readonly cart = inject(CartStore);
 
   // Signals: the template updates automatically when they change
@@ -73,11 +100,26 @@ export class Checkout {
         },
         error: (err) => this.loadError.set(apiErrorMessage(err)),
       });
+    // Ask the server which payment methods work right now
+    this.paymentService.getMethods().subscribe({
+      next: (info) => {
+        this.availableMethods.set(info.methods);
+        this.sandboxMode.set(info.sandbox);
+      },
+      // If we cannot ask, offer only cash
+      error: () => this.availableMethods.set(['cod']),
+    });
   }
 
   selectAddress(id: number): void {
     this.selectedAddressId.set(id);
     this.loadQuote();
+  }
+
+  selectPayment(method: PaymentMethod): void {
+    if (this.availableMethods().includes(method)) {
+      this.paymentMethod.set(method);
+    }
   }
 
   onNoteInput(event: Event): void {
@@ -130,7 +172,7 @@ export class Checkout {
     this.orderService
       .checkout({
         address_id: addressId,
-        payment_method: 'cod',
+        payment_method: this.paymentMethod(),
         customer_note: note || undefined,
         idempotency_key: this.idempotencyKey,
       })
