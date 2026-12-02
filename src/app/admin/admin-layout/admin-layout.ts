@@ -1,0 +1,90 @@
+import { Component, computed, inject } from '@angular/core';
+import {
+  Router,
+  RouterLink,
+  RouterLinkActive,
+  RouterOutlet,
+} from '@angular/router';
+import { AuthService } from '../../services/auth.service';
+import { CartStore } from '../../services/cart-store.service';
+
+// The friendly names of the roles
+const ROLE_LABELS: Record<string, string> = {
+  super_admin: 'Super Administrator',
+  store_manager: 'Store Manager',
+  product_manager: 'Product Manager',
+  order_staff: 'Order Staff',
+  customer_support: 'Customer Support',
+};
+
+@Component({
+  selector: 'app-admin-layout',
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  templateUrl: './admin-layout.html',
+  styleUrl: './admin-layout.css',
+})
+export class AdminLayout {
+  readonly auth = inject(AuthService);
+  private router = inject(Router);
+  private cartStore = inject(CartStore);
+
+  // Every menu item. "ready" is false until its page is built in a later step.
+  private menu = [
+    {
+      label: 'Dashboard',
+      path: '/admin',
+      icon: 'bi-speedometer2',
+      permission: null,
+      exact: true,
+      ready: true,
+    },
+    {
+      label: 'Orders',
+      path: '/admin/orders',
+      icon: 'bi-receipt',
+      permission: 'orders.view',
+      exact: false,
+      ready: true,
+    },
+    {
+      label: 'Products',
+      path: '/admin/products',
+      icon: 'bi-box-seam',
+      permission: 'products.view',
+      exact: false,
+      ready: true,
+    },
+    {
+      label: 'Delivery fees',
+      path: '/admin/delivery',
+      icon: 'bi-truck',
+      permission: 'settings.manage',
+      exact: false,
+      ready: true,
+    },
+  ];
+
+  // Only the items this person's permissions allow
+  visibleMenu = computed(() =>
+    this.menu.filter(
+      (item) =>
+        item.permission === null || this.auth.hasPermission(item.permission),
+    ),
+  );
+
+  roleLabel = computed(() =>
+    this.auth
+      .roles()
+      .map((role) => ROLE_LABELS[role] ?? role)
+      .join(', '),
+  );
+
+  logout(): void {
+    const finish = () => {
+      this.cartStore.reset();
+      this.router.navigateByUrl('/');
+    };
+    // The session is cleared even if the request fails, so we leave the page either way
+    this.auth.logout().subscribe({ next: finish, error: finish });
+  }
+}

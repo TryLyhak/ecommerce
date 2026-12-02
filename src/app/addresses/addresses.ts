@@ -1,6 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
+import { Location } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
 import Swal from 'sweetalert2';
 import { Address } from '../models/address.model';
@@ -19,6 +21,8 @@ export class Addresses {
   private fb = inject(FormBuilder);
   private addressService = inject(AddressService);
   private deliveryService = inject(DeliveryService);
+  private location = inject(Location);
+  private router = inject(Router);
 
   // The most addresses one customer can save (same limit as the API)
   readonly maxAddresses = 10;
@@ -56,6 +60,17 @@ export class Addresses {
       next: (provinces) => this.provinces.set(provinces),
       error: (err) => console.error('Error loading provinces:', err),
     });
+  }
+
+  goBack(): void {
+    const navigationId = history.state?.navigationId;
+
+    if (typeof navigationId === 'number' && navigationId > 1) {
+      this.location.back();
+      return;
+    }
+
+    this.router.navigateByUrl('/account');
   }
 
   loadAddresses(): void {

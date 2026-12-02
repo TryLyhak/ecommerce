@@ -12,17 +12,24 @@ import { authGuard } from './guards/auth.guard';
 import { Checkout } from './checkout/checkout';
 import { Orders } from './orders/orders';
 import { OrderDetail } from './order-detail/order-detail';
+import { Account } from './account/account';
 
 export const routes: Routes = [
-  {path: 'cart',component: cart,},
-  {path: '',component: Home,},
+  { path: 'cart', component: cart },
+  { path: '', component: Home },
   { path: 'contact', component: Contact },
   { path: 'product-page', component: ProductPage },
   { path: 'product/:slug', component: ProductDetail },
   { path: 'login', component: Login },
   { path: 'register', component: Register },
+  { path: 'account', component: Account, canActivate: [authGuard] },
   { path: 'account/addresses', component: Addresses, canActivate: [authGuard] },
   { path: 'checkout', component: Checkout, canActivate: [authGuard] },
   { path: 'orders', component: Orders, canActivate: [authGuard] },
   { path: 'orders/:id', component: OrderDetail, canActivate: [authGuard] },
+  {
+    path: 'admin',
+    loadChildren: () =>
+      import('./admin/admin.routes').then((m) => m.ADMIN_ROUTES),
+  },
 ];

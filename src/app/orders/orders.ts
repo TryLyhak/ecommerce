@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
-import { CurrencyPipe, DatePipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { CurrencyPipe, DatePipe, Location } from '@angular/common';
+import { Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import {
   Order,
@@ -18,6 +18,8 @@ import { apiErrorMessage } from '../utils/api-error';
 })
 export class Orders {
   private orderService = inject(OrderService);
+  private location = inject(Location);
+  private router = inject(Router);
 
   // Friendly texts for the screen (never show the raw codes)
   readonly statusLabels = ORDER_STATUS_LABELS;
@@ -33,6 +35,22 @@ export class Orders {
 
   ngOnInit(): void {
     this.load(1);
+  }
+
+  goBack(): void {
+    if (history.state?.fromOrderDetail === true) {
+      this.router.navigateByUrl('/product-page', { replaceUrl: true });
+      return;
+    }
+
+    const navigationId = history.state?.navigationId;
+
+    if (typeof navigationId === 'number' && navigationId > 1) {
+      this.location.back();
+      return;
+    }
+
+    this.router.navigateByUrl('/product-page', { replaceUrl: true });
   }
 
   load(page: number): void {

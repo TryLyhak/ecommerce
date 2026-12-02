@@ -21,7 +21,7 @@
 }
 
 h1 {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 3rem);
   margin: 0;
 }
@@ -74,6 +74,70 @@ h1 em {
   animation-delay: 0.24s;
 }
 
+.home-state {
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  display: flex;
+  flex-direction: column;
+  margin: 2rem auto;
+  max-width: 520px;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+.home-state > i {
+  align-items: center;
+  background: var(--color-surface-subtle);
+  border-radius: 50%;
+  color: var(--accent);
+  display: flex;
+  font-size: 1.4rem;
+  height: 3.5rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+  width: 3.5rem;
+}
+
+.home-state h2 {
+  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.home-state p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0 0 1.25rem;
+}
+
+.state-button {
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-control);
+  color: white;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 0.85rem;
+  font-weight: 700;
+  justify-content: center;
+  padding: 0.7rem 1rem;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.state-button:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.state-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
 @media (max-width: 991px) {
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -87,6 +151,12 @@ h1 em {
     gap: 0.8rem;
   }
 
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 380px) {
   .product-grid {
     grid-template-columns: 1fr;
   }

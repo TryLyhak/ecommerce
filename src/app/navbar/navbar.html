@@ -9,6 +9,8 @@
       type="button"
       data-bs-toggle="collapse"
       data-bs-target="#navbarContent"
+      aria-controls="navbarContent"
+      aria-label="Toggle navigation"
     >
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -56,12 +58,26 @@
       </form>
       <div class="auth-actions">
         @if (auth.isLoggedIn()) {
-        <span class="user-name">
-          <i class="bi bi-person-circle me-1"></i>{{ auth.user()?.name ??
-          'Account' }}
-        </span>
-        <a routerLink="/orders" class="auth-button">My orders</a>
-        <a routerLink="/account/addresses" class="auth-button">Addresses</a>
+        <a
+          routerLink="/account"
+          routerLinkActive="active"
+          class="auth-button account-button"
+        >
+          @if (auth.user(); as user) {
+            @if (user.avatar) {
+              <img class="account-avatar" [src]="user.avatar" [alt]="user.name" />
+            } @else {
+              <i class="bi bi-person-circle account-icon" aria-hidden="true"></i>
+            }
+            <span>{{ user.name }}</span>
+          } @else {
+            <i class="bi bi-person-circle account-icon" aria-hidden="true"></i>
+            <span>Account</span>
+          }
+        </a>
+        @if (auth.isStaff()) {
+          <a routerLink="/admin" class="auth-button">Admin</a>
+        }
         <button type="button" class="auth-button" (click)="logout()">
           Logout
         </button>

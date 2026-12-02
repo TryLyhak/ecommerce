@@ -1,0 +1,465 @@
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, inject, signal } from '@angular/core';
+import {
+  AbstractControl,
+  FormControl,
+  ReactiveFormsModule,
+  ValidationErrors,
+  Validators,
+  FormBuilder,
+} from '@angular/forms';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { finalize, forkJoin, of, switchMap } from 'rxjs';
+import {
+  AdminProduct,
+  AdminProductInput,
+  PRODUCT_STATUS_LABELS,
+  ProductStatus,
+} from '../../models/admin-product.model';
+import { AdminProductService } from '../../services/admin-product.service';
+import { CatalogService } from '../../services/catalog.service';
+import { apiErrorMessage } from '../../utils/api-error';
+import { showToast } from '../../utils/toast';
+import Swal from 'sweetalert2';
+import { ProductImage } from '../../models/product.model';
+
+// The stock numbers must be whole numbers
+function wholeNumber(control: AbstractControl): ValidationErrors | null {
+  const value = control.value;
+  return value === null || value === '' || Number.isInteger(value)
+    ? null
+    : { whole: true };
+}
+
+// The sale price must be lower than the normal price
+function salePriceBelowPrice(group: AbstractControl): ValidationErrors | null {
+  const price = group.get('price')?.value;
+  const sale = group.get('sale_price')?.value;
+  return price !== null && sale !== null && sale >= price
+    ? { salePriceTooHigh: true }
+    : null;
+}
+
+@Component({
+  selector: 'app-admin-product-form',
+  imports: [ReactiveFormsModule, RouterLink],
+  templateUrl: './admin-product-form.html',
+  styleUrl: './admin-product-form.css',
+})
+export class AdminProductForm {
+  private fb = inject(FormBuilder);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private productService = inject(AdminProductService);
+  private catalog = inject(CatalogService);
+
+  readonly statusLabels = PRODUCT_STATUS_LABELS;
+  readonly statuses = Object.keys(PRODUCT_STATUS_LABELS) as ProductStatus[];
+
+  // The form and its rules (checked in the browser before anything is sent)
+  form = this.fb.group(
+    {
+      name: this.fb.nonNullable.control('', [
+        Validators.required,
+        Validators.maxLength(255),
+      ]),
+      name_km: this.fb.nonNullable.control('', [Validators.maxLength(255)]),
+      slug: this.fb.nonNullable.control('', [
+        Validators.maxLength(255),
+        Validators.pattern(/^[A-Za-z0-9_-]*$/),
+      ]),
+      category_id: new FormControl<number | null>(null, [Validators.required]),
+      brand: this.fb.nonNullable.control('', [Validators.maxLength(255)]),
+      sku: this.fb.nonNullable.control('', [Validators.maxLength(255)]),
+      description: this.fb.nonNullable.control(''),
+      description_km: this.fb.nonNullable.control(''),
+      price: new FormControl<number | null>(null, [
+        Validators.required,
+        Validators.min(0),
+        Validators.max(99999999.99),
+      ]),
+      sale_price: new FormControl<number | null>(null, [Validators.min(0)]),
+      stock_quantity: new FormControl<number | null>(0, [
+        Validators.required,
+        Validators.min(0),
+        wholeNumber,
+      ]),
+      low_stock_threshold: new FormControl<number | null>(5, [
+        Validators.required,
+        Validators.min(0),
+        wholeNumber,
+      ]),
+      is_featured: this.fb.nonNullable.control(false),
+      status: this.fb.nonNullable.control<ProductStatus>('draft'),
+    },
+    { validators: salePriceBelowPrice },
+  );
+
+  // Signals: the template updates automatically when they change
+  productId = signal<number | null>(null); // null = a new product
+  product = signal<AdminProduct | null>(null); // the product being edited
+  categoryOptions = signal<{ id: number; label: string }[]>([]);
+  loading = signal(true);
+  notFound = signal(false);
+  loadError = signal('');
+  saving = signal(false);
+  submitted = signal(false);
+  formError = signal('');
+  serverErrors = signal<Record<string, string[]>>({});
+  // The pictures, and the limits (the same as the API's)
+  readonly maxImageBytes = 4 * 1024 * 1024; // 4 MB
+  readonly maxFilesPerUpload = 10;
+  readonly allowedImageTypes = ['image/jpeg', 'image/png', 'image/webp'];
+
+  images = signal<ProductImage[]>([]);
+  altText = signal(''); // a description applied to the pictures of one upload
+  imageBusy = signal(false); // true while a picture change is being sent
+  imageError = signal('');
+
+  ngOnInit(): void {
+    // Runs on first load, and again if the address changes to another product
+    this.route.paramMap.subscribe((params) => {
+      const idText = params.get('id');
+      const id = idText === null ? null : Number(idText);
+
+      if (id !== null && (!Number.isInteger(id) || id < 1)) {
+        this.notFound.set(true);
+        this.loading.set(false);
+        return;
+      }
+
+      this.init(id);
+    });
+  }
+
+  private init(id: number | null): void {
+    this.loading.set(true);
+    this.notFound.set(false);
+    this.loadError.set('');
+    this.productId.set(id);
+    this.product.set(null);
+    this.images.set([]);
+    this.imageError.set('');
+    this.clearErrors();
+
+    forkJoin({
+      categories: this.catalog.getCategories(),
+      product: id === null ? of(null) : this.productService.get(id),
+    })
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: ({ categories, product }) => {
+          // The category menu: a parent, then its children indented
+          const options: { id: number; label: string }[] = [];
+          for (const category of categories) {
+            options.push({ id: category.id, label: category.name });
+            for (const child of category.children ?? []) {
+              options.push({ id: child.id, label: `— ${child.name}` });
+            }
+          }
+
+          // A product in a category that is hidden from the shop must still show its category
+          if (
+            product?.category &&
+            !options.some((option) => option.id === product.category_id)
+          ) {
+            options.push({
+              id: product.category_id,
+              label: product.category.name,
+            });
+          }
+          this.categoryOptions.set(options);
+
+          if (product) {
+            this.product.set(product);
+            this.images.set(product.images ?? []);
+            this.fillForm(product);
+          } else {
+            this.resetForm();
+          }
+        },
+        error: (err) => {
+          if (err instanceof HttpErrorResponse && err.status === 404) {
+            this.notFound.set(true);
+          } else {
+            this.loadError.set(apiErrorMessage(err));
+          }
+        },
+      });
+  }
+
+  // The empty form for a new product
+  private resetForm(): void {
+    this.form.reset({
+      name: '',
+      name_km: '',
+      slug: '',
+      category_id: null,
+      brand: '',
+      sku: '',
+      description: '',
+      description_km: '',
+      price: null,
+      sale_price: null,
+      stock_quantity: 0,
+      low_stock_threshold: 5,
+      is_featured: false,
+      status: 'draft',
+    });
+    this.submitted.set(false);
+  }
+
+  // The form filled with a product's current values
+  private fillForm(product: AdminProduct): void {
+    this.form.reset({
+      name: product.name,
+      name_km: product.name_km ?? '',
+      slug: product.slug,
+      category_id: product.category_id,
+      brand: product.brand ?? '',
+      sku: product.sku ?? '',
+      description: product.description ?? '',
+      description_km: product.description_km ?? '',
+      price: product.price,
+      sale_price: product.sale_price,
+      stock_quantity: product.stock_quantity,
+      low_stock_threshold: product.low_stock_threshold,
+      is_featured: product.is_featured,
+      status: product.status,
+    });
+    this.submitted.set(false);
+  }
+
+  // What is sent to the API
+  private buildPayload(): AdminProductInput {
+    const value = this.form.getRawValue();
+    const text = (input: string) => input.trim() || null;
+    const slug = value.slug.trim();
+
+    return {
+      category_id: value.category_id as number,
+      name: value.name.trim(),
+      name_km: text(value.name_km),
+      // An empty slug is left out: the server keeps or builds it
+      ...(slug ? { slug } : {}),
+      description: text(value.description),
+      description_km: text(value.description_km),
+      brand: text(value.brand),
+      price: value.price as number,
+      sale_price: value.sale_price,
+      sku: text(value.sku),
+      stock_quantity: value.stock_quantity as number,
+      low_stock_threshold: value.low_stock_threshold as number,
+      is_featured: value.is_featured,
+      status: value.status,
+    };
+  }
+
+  save(): void {
+    this.submitted.set(true);
+    this.clearErrors();
+
+    if (this.form.invalid) {
+      this.form.markAllAsTouched(); // show every field error at once
+      return;
+    }
+
+    this.saving.set(true);
+
+    const id = this.productId();
+    const payload = this.buildPayload();
+    const request =
+      id === null
+        ? this.productService.create(payload)
+        : this.productService.update(id, payload);
+
+    request.pipe(finalize(() => this.saving.set(false))).subscribe({
+      next: (saved) => {
+        if (id === null) {
+          // A new product: go to its edit page (images are added there in the next step)
+          showToast('success', 'Product created');
+          this.router.navigate(['/admin/products', saved.id, 'edit']);
+        } else {
+          showToast('success', 'Product updated');
+          this.product.set(saved);
+          this.fillForm(saved);
+        }
+      },
+      error: (err) => this.handleSaveError(err),
+    });
+  }
+
+  private handleSaveError(err: unknown): void {
+    if (
+      err instanceof HttpErrorResponse &&
+      err.status === 422 &&
+      err.error?.errors
+    ) {
+      // Validation errors from Laravel, grouped by field name
+      this.serverErrors.set(err.error.errors);
+      this.formError.set('Please check the fields marked in red.');
+    } else {
+      this.formError.set(apiErrorMessage(err));
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  private clearErrors(): void {
+    this.formError.set('');
+    this.serverErrors.set({});
+  }
+
+  // The message to show under a field (the server's message first, then our own checks)
+  errorFor(name: string): string {
+    const server = this.serverErrors()[name]?.[0];
+    if (server) {
+      return server;
+    }
+
+    const control = this.form.get(name);
+    const shown = !!control && (control.touched || this.submitted());
+
+    if (
+      name === 'sale_price' &&
+      shown &&
+      this.form.hasError('salePriceTooHigh')
+    ) {
+      return 'The sale price must be lower than the price.';
+    }
+    if (!control || !shown || !control.errors) {
+      return '';
+    }
+
+    const errors = control.errors;
+    if (errors['required']) return 'This field is required.';
+    if (errors['whole']) return 'Please enter a whole number.';
+    if (errors['min']) return 'The value cannot be negative.';
+    if (errors['max']) return 'The value is too high.';
+    if (errors['maxlength']) return 'This text is too long.';
+    if (errors['pattern'])
+      return 'Use only letters, numbers, dashes and underscores.';
+    return 'Please check this value.';
+  }
+
+  onAltInput(event: Event): void {
+    this.altText.set((event.target as HTMLInputElement).value);
+  }
+
+  // The staff member chose one or more files
+  onFilesSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const files = Array.from(input.files ?? []);
+    input.value = ''; // so the same file can be chosen again later
+
+    const id = this.productId();
+    if (id === null || files.length === 0) {
+      return;
+    }
+
+    // Check the files here first, so a bad file never leaves the browser
+    if (files.length > this.maxFilesPerUpload) {
+      this.imageError.set(
+        `You can add at most ${this.maxFilesPerUpload} pictures at once.`,
+      );
+      return;
+    }
+
+    const problems: string[] = [];
+    for (const file of files) {
+      if (!this.allowedImageTypes.includes(file.type)) {
+        problems.push(
+          `${file.name}: only JPG, PNG or WebP pictures are allowed.`,
+        );
+      } else if (file.size > this.maxImageBytes) {
+        problems.push(`${file.name}: the file is larger than 4 MB.`);
+      }
+    }
+    if (problems.length > 0) {
+      this.imageError.set(problems.join(' '));
+      return;
+    }
+
+    this.imageError.set('');
+    this.imageBusy.set(true);
+
+    this.productService
+      .uploadImages(id, files, this.altText().trim())
+      .pipe(
+        // Reload the product, so the pictures come back in the server's order
+        switchMap(() => this.productService.get(id)),
+        finalize(() => this.imageBusy.set(false)),
+      )
+      .subscribe({
+        next: (product) => {
+          this.images.set(product.images ?? []);
+          this.altText.set('');
+          showToast(
+            'success',
+            files.length === 1 ? 'Picture added' : 'Pictures added',
+          );
+        },
+        error: (err) => this.imageError.set(apiErrorMessage(err)),
+      });
+  }
+
+  setMainImage(image: ProductImage): void {
+    const id = this.productId();
+    if (id === null || this.imageBusy()) {
+      return;
+    }
+
+    this.imageBusy.set(true);
+    this.imageError.set('');
+
+    this.productService
+      .setMainImage(id, image.id)
+      .pipe(finalize(() => this.imageBusy.set(false)))
+      .subscribe({
+        next: (images) => {
+          this.images.set(images);
+          showToast('success', 'Main picture updated');
+        },
+        error: (err) => this.imageError.set(apiErrorMessage(err)),
+      });
+  }
+
+  deleteImage(image: ProductImage): void {
+    const id = this.productId();
+    if (id === null || this.imageBusy()) {
+      return;
+    }
+
+    Swal.fire({
+      title: 'Delete this picture?',
+      text: 'The picture will be removed for good.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      confirmButtonText: 'Yes, delete it',
+      cancelButtonText: 'Keep it',
+    }).then((result) => {
+      if (!result.isConfirmed) {
+        return;
+      }
+
+      this.imageBusy.set(true);
+      this.imageError.set('');
+
+      this.productService
+        .deleteImage(id, image.id)
+        .pipe(
+          // Reload: if the main picture was deleted, the server promoted another one
+          switchMap(() => this.productService.get(id)),
+          finalize(() => this.imageBusy.set(false)),
+        )
+        .subscribe({
+          next: (product) => {
+            this.images.set(product.images ?? []);
+            showToast('success', 'Picture deleted');
+          },
+          error: (err) => this.imageError.set(apiErrorMessage(err)),
+        });
+    });
+  }
+}
+

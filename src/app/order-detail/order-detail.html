@@ -1,7 +1,12 @@
 <main class="order-page container py-4 py-lg-5">
-  <a routerLink="/orders" class="back-link"
-    ><i class="bi bi-arrow-left"></i> All orders</a
+  <a
+    routerLink="/orders"
+    [replaceUrl]="true"
+    [state]="{ fromOrderDetail: true }"
+    class="back-link"
   >
+    <i class="bi bi-arrow-left"></i> All orders
+  </a>
 
   @if (loading()) {
   <p class="text-center py-5">Loading your order...</p>

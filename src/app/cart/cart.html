@@ -43,7 +43,7 @@
 
         @for (line of store.lines(); track line.id) {
           <article class="cart-item" [class.has-issue]="line.issue">
-            <a [routerLink]="['/product', line.product.slug]">
+            <a [routerLink]="['/product', line.product.slug]" class="item-image-link">
               @if (line.product.main_image) {
                 <img [src]="line.product.main_image" [alt]="line.product.name" class="item-image" />
               } @else {

@@ -24,12 +24,28 @@
       }
     </div>
   } @else if (errorMessage()) {
-    <p class="text-center py-5 text-danger">{{ errorMessage() }}</p>
+    <section class="home-state" role="alert">
+      <i class="bi bi-cloud-slash" aria-hidden="true"></i>
+      <h2>We couldn't load the products</h2>
+      <p>{{ errorMessage() }}</p>
+      <button type="button" class="state-button" (click)="loadProducts()" [disabled]="loading()">
+        Try again
+      </button>
+    </section>
   } @else {
-    <div class="product-grid">
-      @for (item of products(); track item.id) {
-        <app-product-card [product]="item"></app-product-card>
-      }
-    </div>
+    @if (products().length) {
+      <div class="product-grid">
+        @for (item of products(); track item.id) {
+          <app-product-card [product]="item"></app-product-card>
+        }
+      </div>
+    } @else {
+      <section class="home-state">
+        <i class="bi bi-bag" aria-hidden="true"></i>
+        <h2>New finds are on the way</h2>
+        <p>There are no products to show right now. Browse the full collection soon.</p>
+        <a routerLink="/product-page" class="state-button">Browse products</a>
+      </section>
+    }
   }
   </main>

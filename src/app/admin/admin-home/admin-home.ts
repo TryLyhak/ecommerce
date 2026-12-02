@@ -1,0 +1,76 @@
+import { Component, computed, inject, signal } from '@angular/core';
+import { CurrencyPipe, DatePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { finalize } from 'rxjs';
+import { Dashboard } from '../../models/admin-dashboard.model';
+import { ORDER_STATUS_LABELS } from '../../models/order.model';
+import { AdminDashboardService } from '../../services/admin-dashboard.service';
+import { AuthService } from '../../services/auth.service';
+import { apiErrorMessage } from '../../utils/api-error';
+
+@Component({
+  selector: 'app-admin-home',
+  imports: [CurrencyPipe, DatePipe, RouterLink],
+  templateUrl: './admin-home.html',
+  styleUrl: './admin-home.css',
+})
+export class AdminHome {
+  readonly auth = inject(AuthService);
+  private dashboardService = inject(AdminDashboardService);
+
+  readonly statusLabels = ORDER_STATUS_LABELS;
+
+  // What this person may see and open (the API checks everything again)
+  readonly canSeeDashboard = computed(() =>
+    this.auth.hasPermission('reports.view'),
+  );
+  readonly canOpenOrders = computed(() =>
+    this.auth.hasPermission('orders.view'),
+  );
+  readonly canEditProducts = computed(() =>
+    this.auth.hasPermission('products.update'),
+  );
+
+  // Signals: the template updates automatically when they change
+  dashboard = signal<Dashboard | null>(null);
+  loading = signal(false);
+  errorMessage = signal('');
+
+  // The highest daily sales: the tallest bar of the chart
+  maxDaySales = computed(() =>
+    Math.max(
+      0,
+      ...(this.dashboard()?.last_7_days.map((day) => day.sales) ?? []),
+    ),
+  );
+
+  ngOnInit(): void {
+    // The permissions are already loaded here: the admin guard waits for them
+    if (this.canSeeDashboard()) {
+      this.load();
+    }
+  }
+
+  load(): void {
+    this.loading.set(true);
+    this.errorMessage.set('');
+
+    this.dashboardService
+      .get()
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: (dashboard) => this.dashboard.set(dashboard),
+        error: (err) => this.errorMessage.set(apiErrorMessage(err)),
+      });
+  }
+
+  // The height of a chart bar, as a percentage of the tallest one
+  barHeight(sales: number): number {
+    const max = this.maxDaySales();
+
+    if (max <= 0 || sales <= 0) {
+      return 0;
+    }
+    return Math.max(3, Math.round((sales / max) * 100)); // a tiny day still shows a small bar
+  }
+}

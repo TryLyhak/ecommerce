@@ -21,6 +21,13 @@ export class Home {
   errorMessage = signal('');
 
   ngOnInit(): void {
+    this.loadProducts();
+  }
+
+  loadProducts(): void {
+    this.loading.set(true);
+    this.errorMessage.set('');
+
     // The home page shows the 8 newest products
     this.catalog.getProducts({ per_page: 8, sort: 'newest' }).subscribe({
       next: (response) => {
@@ -30,7 +37,7 @@ export class Home {
       error: (err) => {
         console.error('Error loading products:', err);
         this.errorMessage.set(
-          'Could not load products. Please try again later.',
+          'Check your connection and try again.',
         );
         this.loading.set(false);
       },

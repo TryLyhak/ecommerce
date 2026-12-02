@@ -1,4 +1,7 @@
-<app-navbar></app-navbar>
+@if (!isAdminArea()) {
+  <app-navbar></app-navbar>
+}
 <router-outlet />
-<!-- <div class="clearfix"></div> -->
-<app-footer></app-footer>
+@if (!isAdminArea()) {
+  <app-footer></app-footer>
+}

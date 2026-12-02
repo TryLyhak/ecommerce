@@ -1,0 +1,173 @@
+<a routerLink="/admin/orders" class="back-link"><i class="bi bi-arrow-left"></i> All orders</a>
+
+@if (loading()) {
+  <p class="state-text">Loading the order...</p>
+} @else if (notFound()) {
+  <section class="card text-center">
+    <h2>Order not found</h2>
+  </section>
+} @else if (errorMessage()) {
+  <p class="state-text error">{{ errorMessage() }}</p>
+} @else {
+  @if (order(); as o) {
+    <div class="order-heading">
+      <div>
+        <h1>{{ o.order_number }}</h1>
+        <p class="order-date">Placed on {{ o.created_at | date: 'medium' }}</p>
+      </div>
+      <div class="badges">
+        <span class="status-badge status-{{ o.status }}">{{ statusLabels[o.status] }}</span>
+        <span class="pay-badge">{{ methodLabels[o.payment_method] }} · {{ paymentLabels[o.payment_status] }}</span>
+      </div>
+    </div>
+
+    <div class="order-layout">
+      <div class="column">
+        <section class="card">
+          <h2>Items</h2>
+          @for (item of o.items ?? []; track item.id) {
+            <div class="item-row">
+              <div>
+                <strong>{{ item.product_name }}</strong>
+                <small>{{ item.product_sku || 'No SKU' }} · {{ item.unit_price | currency }} × {{ item.quantity }}</small>
+              </div>
+              <strong>{{ item.line_total | currency }}</strong>
+            </div>
+          }
+        </section>
+
+        <section class="card">
+          <h2>Progress</h2>
+          <ol class="timeline">
+            @for (entry of o.status_history ?? []; track $index) {
+              <li>
+                <strong>{{ statusLabels[entry.to_status] }}</strong>
+                <small>
+                  {{ entry.created_at | date: 'medium' }}
+                  · {{ entry.changed_by ? 'by ' + entry.changed_by : 'customer or system' }}
+                </small>
+                @if (entry.note) {
+                  <small class="timeline-note">{{ entry.note }}</small>
+                }
+              </li>
+            }
+          </ol>
+        </section>
+
+        <section class="card">
+          <h2>Payments</h2>
+          @for (payment of o.payments ?? []; track payment.id) {
+            <div class="payment-row">
+              <div>
+                <strong>{{ methodLabels[payment.method] }}</strong>
+                @if (payment.is_sandbox) {
+                  <em class="sandbox-tag">Sandbox</em>
+                }
+                <small>
+                  {{ paymentLabels[payment.status] }}
+                  @if (payment.paid_at) { · {{ payment.paid_at | date: 'medium' }} }
+                  @if (payment.confirmed_by) { · recorded by {{ payment.confirmed_by }} }
+                </small>
+                @if (payment.provider_reference) {
+                  <small>Reference: {{ payment.provider_reference }}</small>
+                }
+                @if (payment.note) {
+                  <small>Note: {{ payment.note }}</small>
+                }
+              </div>
+              <strong>{{ payment.amount | currency }}</strong>
+            </div>
+          }
+        </section>
+      </div>
+
+      <div class="column">
+        <section class="card">
+          <h2>Actions</h2>
+
+          @if (canChangeStatus() || canRecordCash()) {
+            @if (canChangeStatus() && (forwardStatuses().length > 0 || canCancel())) {
+              <label class="note-box">
+                <span>Note (optional, saved in the progress list)</span>
+                <textarea rows="2" maxlength="500" [value]="note()" (input)="onNoteInput($event)"></textarea>
+              </label>
+            }
+
+            @for (status of forwardStatuses(); track status) {
+              <button type="button" class="action-button" (click)="changeStatus(status)" [disabled]="busy()">
+                Mark as {{ statusLabels[status] }}
+              </button>
+            }
+
+            @if (waitingForPayment() && canChangeStatus() && o.status === 'pending') {
+              <p class="hint">Waiting for payment. The order can move forward once it is paid.</p>
+            }
+
+            @if (canRecordCash()) {
+              <div class="cash-box">
+                <label>
+                  <span>Cash collected</span>
+                  <input type="number" min="0" step="0.01" [value]="cashAmount()" (input)="onCashInput($event)" />
+                </label>
+                <button type="button" class="action-button" (click)="recordCash()" [disabled]="busy()">
+                  Record cash collected
+                </button>
+              </div>
+            }
+
+            @if (canCancel()) {
+              <button type="button" class="cancel-button" (click)="cancelOrder()" [disabled]="busy()">
+                Cancel order
+              </button>
+            }
+
+            @if (paidNeedsRefund()) {
+              <p class="hint">This order has been paid. It needs a refund before it can be cancelled.</p>
+            }
+
+            @if (forwardStatuses().length === 0 && !canCancel() && !canRecordCash() && !waitingForPayment() && !paidNeedsRefund()) {
+              <p class="hint">No further actions for this order.</p>
+            }
+          } @else {
+            <p class="hint">You can view this order, but your role cannot change it.</p>
+          }
+        </section>
+
+        <section class="card">
+          <h2>Summary</h2>
+          <div class="summary-line"><span>Subtotal</span><span>{{ o.subtotal | currency }}</span></div>
+          <div class="summary-line">
+            <span>Delivery</span>
+            <span>@if (o.delivery_fee === 0) { Free } @else { {{ o.delivery_fee | currency }} }</span>
+          </div>
+          @if (o.discount_total > 0) {
+            <div class="summary-line"><span>Discount</span><span>-{{ o.discount_total | currency }}</span></div>
+          }
+          <div class="summary-total"><span>Total</span><strong>{{ o.total | currency }}</strong></div>
+        </section>
+
+        <section class="card">
+          <h2>Customer</h2>
+          <p class="plain-text">
+            {{ o.customer?.name }}<br />
+            {{ o.customer?.email }}
+            @if (o.customer?.phone) { <br />{{ o.customer?.phone }} }
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>Delivery address</h2>
+          <p class="plain-text">
+            {{ o.shipping.name }} · {{ o.shipping.phone }}<br />
+            {{ o.shipping.address_line }}<br />
+            @if (o.shipping.district) { {{ o.shipping.district }}, }{{ o.shipping.province }}
+            @if (o.shipping.zone) { <br /><small class="muted">Zone: {{ o.shipping.zone }}</small> }
+          </p>
+          @if (o.customer_note) {
+            <p class="plain-text note-text">Customer note: {{ o.customer_note }}</p>
+          }
+        </section>
+      </div>
+    </div>
+  }
+}

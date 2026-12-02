@@ -9,6 +9,9 @@
         @if (item.category) {
           <span class="category-badge">{{ item.category.name }}</span>
         }
+        @if (item.on_sale) {
+          <span class="sale-badge">On sale</span>
+        }
         @if (item.main_image) {
           <img [src]="item.main_image" [alt]="item.name" class="product-image" />
         } @else {
@@ -31,8 +34,13 @@
 
         <p class="description">{{ item.description }}</p>
 
-        <div class="purchase-note">
-          <i class="bi bi-box-seam"></i>
+        <div
+          class="purchase-note"
+          [class.in-stock]="item.stock_status === 'in_stock'"
+          [class.low-stock]="item.stock_status === 'low_stock'"
+          [class.out-stock]="item.stock_status === 'out_of_stock'"
+        >
+          <i class="stock-icon bi bi-box-seam"></i>
           <span>
             @switch (item.stock_status) {
               @case ('in_stock') {

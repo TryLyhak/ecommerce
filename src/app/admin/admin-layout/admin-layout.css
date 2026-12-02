@@ -1,0 +1,147 @@
+.admin-shell {
+  background: #f6f4ef;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.admin-sidebar {
+  align-self: start;
+  background: var(--ink);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 1.5rem 1rem;
+  position: sticky;
+  top: 0;
+}
+
+.admin-brand {
+  color: white;
+  font-size: 1.3rem;
+  font-weight: 700;
+  padding: 0 0.6rem;
+  text-decoration: none;
+}
+
+.admin-brand small {
+  color: var(--accent);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  margin-left: 0.3rem;
+  text-transform: uppercase;
+}
+
+.admin-menu {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 0.25rem;
+}
+
+.sidebar-footer {
+  border-top: 1px solid rgb(255 255 255 / 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-top: 1rem;
+}
+
+.menu-link {
+  align-items: center;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  color: rgb(255 255 255 / 0.8);
+  cursor: pointer;
+  display: flex;
+  font-size: 0.88rem;
+  gap: 0.6rem;
+  padding: 0.65rem 0.8rem;
+  text-align: left;
+  text-decoration: none;
+  width: 100%;
+}
+
+.menu-link:hover:not(.disabled),
+.menu-link.active {
+  background: rgb(255 255 255 / 0.12);
+  color: white;
+}
+
+.menu-link.disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.menu-link em {
+  background: rgb(255 255 255 / 0.15);
+  border-radius: 999px;
+  font-size: 0.6rem;
+  font-style: normal;
+  margin-left: auto;
+  padding: 0.1rem 0.45rem;
+  text-transform: uppercase;
+}
+
+.admin-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.admin-topbar {
+  align-items: baseline;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  padding: 0.9rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.topbar-name {
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.topbar-role {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.admin-main {
+  flex-grow: 1;
+  padding: 1.75rem 1.5rem;
+}
+
+@media (max-width: 767px) {
+  .admin-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-sidebar {
+    gap: 0.75rem;
+    height: auto;
+    overflow: visible;
+    padding: 1rem;
+    position: static;
+  }
+
+  .admin-menu,
+  .sidebar-footer {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .menu-link {
+    width: auto;
+  }
+}

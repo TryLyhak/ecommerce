@@ -1,0 +1,64 @@
+import { Category, ProductImage } from './product.model';
+
+export type ProductStatus = 'draft' | 'active' | 'archived';
+
+// Friendly texts for the screens
+export const PRODUCT_STATUS_LABELS: Record<ProductStatus, string> = {
+  draft: 'Draft',
+  active: 'Active',
+  archived: 'Archived',
+};
+
+// A product as the admin API returns it (staff see everything)
+export interface AdminProduct {
+  id: number;
+  category_id: number;
+  name: string;
+  name_km: string | null;
+  slug: string;
+  description: string | null;
+  description_km: string | null;
+  brand: string | null;
+  price: number;
+  sale_price: number | null;
+  sku: string | null;
+  stock_quantity: number;
+  low_stock_threshold: number;
+  has_variants: boolean;
+  is_featured: boolean;
+  status: ProductStatus;
+  main_image: string | null;
+  images?: ProductImage[];
+  category?: Category;
+  created_at: string;
+  updated_at: string;
+}
+
+// The filters the admin list accepts
+export interface AdminProductFilters {
+  search?: string;
+  status?: string;
+  category_id?: string | number;
+  low_stock?: number; // 1 = only products at or below their warning level
+  sort?: string;
+  page?: number;
+  per_page?: number;
+}
+
+// What the product form sends to the API
+export interface AdminProductInput {
+  category_id: number;
+  name: string;
+  name_km: string | null;
+  slug?: string;              // left out when empty: the server builds it from the name
+  description: string | null;
+  description_km: string | null;
+  brand: string | null;
+  price: number;
+  sale_price: number | null;
+  sku: string | null;
+  stock_quantity: number;
+  low_stock_threshold: number;
+  is_featured: boolean;
+  status: ProductStatus;
+}

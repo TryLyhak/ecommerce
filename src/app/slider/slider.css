@@ -1,11 +1,11 @@
 .shop-hero {
-  border-radius: 18px;
+  border-radius: var(--radius-panel);
   overflow: hidden;
   animation: soft-rise 0.75s 0.08s ease-out both;
 }
 
 .shop-hero .carousel-item {
-  height: clamp(320px, 42vw, 500px);
+  height: clamp(360px, 42vw, 520px);
 }
 
 .shop-hero img {
@@ -20,17 +20,19 @@
 }
 
 .shop-hero .carousel-caption {
-  bottom: 18%;
-  left: 10%;
-  max-width: 520px;
+  bottom: 16%;
+  left: clamp(1.5rem, 9%, 6rem);
+  max-width: min(520px, calc(100% - 3rem));
   right: auto;
   text-align: left;
+  text-shadow: 0 2px 18px rgb(0 0 0 / 0.35);
 }
 
 .shop-hero h5 {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-display);
   font-size: clamp(2.4rem, 5vw, 4.5rem);
-  line-height: 0.98;
+  line-height: 1.02;
+  margin-bottom: 0.75rem;
 }
 
 .shop-hero h5 em {
@@ -41,6 +43,7 @@
 .shop-hero p:not(.hero-kicker) {
   font-size: 1rem;
   max-width: 360px;
+  margin-bottom: 1.25rem;
 }
 
 .hero-kicker {
@@ -49,4 +52,50 @@
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
+}
+
+.hero-cta {
+  align-items: center;
+  background: white;
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  display: inline-flex;
+  font-size: 0.85rem;
+  font-weight: 700;
+  gap: 0.5rem;
+  padding: 0.8rem 1rem;
+  text-decoration: none;
+  text-shadow: none;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.hero-cta:hover {
+  background: var(--accent);
+  color: white;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 767px) {
+  .shop-hero .carousel-item {
+    height: 380px;
+  }
+
+  .shop-hero img {
+    object-position: center;
+  }
+
+  .shop-hero .carousel-caption {
+    bottom: 14%;
+    left: 1.5rem;
+    max-width: calc(100% - 3rem);
+  }
+
+  .shop-hero h5 {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .shop-hero p:not(.hero-kicker) {
+    font-size: 0.9rem;
+    max-width: 300px;
+  }
 }

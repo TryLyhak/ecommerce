@@ -1,0 +1,270 @@
+.page-heading {
+  align-items: baseline;
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.page-heading h1 {
+  color: var(--ink);
+  font-size: 1.6rem;
+  margin: 0;
+}
+
+.count-text {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.filters-bar {
+  align-items: flex-end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.filters-bar label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.filters-bar label span {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.filters-bar input[type='text'],
+.filters-bar select {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 0.85rem;
+  padding: 0.55rem 0.7rem;
+}
+
+.search-box input {
+  min-width: 220px;
+}
+
+.check-filter {
+  align-items: center;
+  flex-direction: row !important;
+  gap: 0.45rem !important;
+  padding-bottom: 0.55rem;
+}
+
+.check-filter span {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.check-filter input {
+  accent-color: var(--accent);
+}
+
+.search-button {
+  background: var(--ink);
+  border: 0;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.62rem 1rem;
+}
+
+.clear-button {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.6rem 0.9rem;
+}
+
+.state-text {
+  color: var(--muted);
+  padding: 2.5rem 0;
+  text-align: center;
+}
+
+.state-text.error {
+  color: #c0392b;
+}
+
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgb(23 32 51 / 0.04);
+  overflow-x: auto;
+}
+
+.products-table {
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  width: 100%;
+}
+
+.products-table th {
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  padding: 0.8rem 1rem;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.products-table td {
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  padding: 0.7rem 1rem;
+  vertical-align: middle;
+}
+
+.products-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.products-table small {
+  color: var(--muted);
+  display: block;
+  font-size: 0.74rem;
+}
+
+.busy-row {
+  opacity: 0.5;
+}
+
+.num {
+  text-align: right !important;
+  white-space: nowrap;
+}
+
+.thumb-cell {
+  width: 56px;
+}
+
+.thumb {
+  background: #f4f1eb;
+  border-radius: 8px;
+  height: 44px;
+  object-fit: cover;
+  width: 44px;
+}
+
+.thumb-empty {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  justify-content: center;
+}
+
+.old-price {
+  text-decoration: line-through;
+}
+
+.stock-out {
+  color: #c0392b !important;
+  font-weight: 700;
+}
+
+.stock-low {
+  color: #b86e00 !important;
+  font-weight: 700;
+}
+
+.actions-col {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.link-button {
+  background: none;
+  border: 0;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-left: 0.8rem;
+  padding: 0;
+}
+
+.link-button.danger {
+  color: #c0392b;
+}
+
+.link-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* The status badge */
+.status-badge {
+  background: #eef1f5;
+  border-radius: 999px;
+  color: #3d4a5c;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.22rem 0.6rem;
+  text-transform: uppercase;
+}
+
+.status-draft { background: #fff6e5; color: #8a5a00; }
+.status-active { background: #e6f6ec; color: #1e7a45; }
+.status-archived { background: #eef1f5; color: #5b6676; }
+
+/* Previous / Next page buttons */
+.pagination-bar {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.pagination-bar button {
+  background: var(--ink);
+  border: 0;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.6rem 1rem;
+}
+
+.pagination-bar button:disabled {
+  background: var(--muted);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.new-button {
+  background: var(--ink);
+  border-radius: 8px;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-left: auto;
+  padding: 0.6rem 1rem;
+  text-decoration: none;
+}
+
+.new-button:hover {
+  background: var(--accent);
+}
+
+a.link-button {
+  text-decoration: none;
+}

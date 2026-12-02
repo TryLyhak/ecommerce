@@ -1,0 +1,78 @@
+<div class="page-heading">
+  <h1>Delivery fees</h1>
+</div>
+<p class="intro">
+  The delivery fee is worked out by the server from the customer's province. Changes apply to new orders at once.
+  Orders that were already placed keep the fee they had.
+</p>
+
+@if (loading()) {
+  <p class="state-text">Loading the zones...</p>
+} @else if (errorMessage()) {
+  <p class="state-text error">{{ errorMessage() }}</p>
+} @else {
+  <div class="zone-list">
+    @for (zone of zones(); track zone.id) {
+      <section class="zone-card" [class.off]="!zone.is_active">
+        <div class="zone-top">
+          <div>
+            <h2>{{ zone.name }}</h2>
+            @if (zone.name_km) {
+              <small class="muted">{{ zone.name_km }}</small>
+            }
+          </div>
+          <span class="state-badge" [class.state-off]="!zone.is_active">
+            {{ zone.is_active ? 'Active' : 'Switched off' }}
+          </span>
+        </div>
+
+        <div class="province-chips">
+          @for (province of zone.provinces ?? []; track province) {
+            <span class="chip">{{ province }}</span>
+          }
+        </div>
+
+        <form [formGroup]="forms()[zone.id]" (ngSubmit)="save(zone)" novalidate>
+          <div class="form-grid">
+            <label>
+              <span>Delivery fee ($)</span>
+              <input type="number" min="0" step="0.01" formControlName="fee" />
+              @if (errorFor(zone, 'fee')) {
+                <small class="field-error">{{ errorFor(zone, 'fee') }}</small>
+              }
+            </label>
+
+            <label>
+              <span>Free delivery from ($)</span>
+              <input type="number" min="0" step="0.01" formControlName="free_delivery_min" placeholder="Never free" />
+              <small class="hint">Leave empty for "never free". 0 means always free.</small>
+              @if (errorFor(zone, 'free_delivery_min')) {
+                <small class="field-error">{{ errorFor(zone, 'free_delivery_min') }}</small>
+              }
+            </label>
+
+            <label class="check-row">
+              <input type="checkbox" formControlName="is_active" />
+              <span>We deliver to this zone</span>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button
+              type="submit"
+              class="save-button"
+              [disabled]="savingId() !== null || forms()[zone.id].pristine"
+            >
+              {{ savingId() === zone.id ? 'Saving...' : 'Save changes' }}
+            </button>
+            @if (forms()[zone.id].dirty) {
+              <button type="button" class="ghost-button" (click)="reset(zone)" [disabled]="savingId() !== null">
+                Undo
+              </button>
+            }
+          </div>
+        </form>
+      </section>
+    }
+  </div>
+}

@@ -1,0 +1,151 @@
+<div class="page-heading">
+  <h1>Welcome back, {{ auth.user()?.name }}</h1>
+  @if (canSeeDashboard()) {
+    <button type="button" class="refresh-button" (click)="load()" [disabled]="loading()">
+      {{ loading() ? 'Refreshing...' : 'Refresh' }}
+    </button>
+  }
+</div>
+
+@if (canSeeDashboard()) {
+  @if (errorMessage()) {
+    <p class="state-text error">{{ errorMessage() }}</p>
+  } @else {
+    @if (dashboard(); as d) {
+      <div class="stat-grid">
+      <div class="stat-card">
+        <span class="stat-label">Revenue</span>
+        <strong class="stat-value">{{ d.revenue | currency }}</strong>
+        <small>Money received (paid orders)</small>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Sales</span>
+        <strong class="stat-value">{{ d.sales | currency }}</strong>
+        <small>All orders except cancelled and returned</small>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Orders</span>
+        <strong class="stat-value">{{ d.orders_total }}</strong>
+        <small>{{ d.orders_pending }} pending</small>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Customers</span>
+        <strong class="stat-value">{{ d.customers_total }}</strong>
+        <small>Registered customers</small>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Products</span>
+        <strong class="stat-value">{{ d.products_active }}</strong>
+        <small>Active, of {{ d.products_total }} in total</small>
+      </div>
+      <div class="stat-card" [class.alert-card]="d.low_stock_count > 0">
+        <span class="stat-label">Low stock</span>
+        <strong class="stat-value">{{ d.low_stock_count }}</strong>
+        <small>Active products to restock</small>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>Last 7 days</h2>
+      <div class="bars">
+        @for (day of d.last_7_days; track day.date) {
+          <div class="bar-col">
+            <span class="bar-value">{{ day.sales | currency }}</span>
+            <div class="bar-track">
+              <div class="bar" [style.height.%]="barHeight(day.sales)"></div>
+            </div>
+            <span class="bar-label">{{ day.date | date: 'EEE d' }}</span>
+            <small>{{ day.orders }} order(s)</small>
+          </div>
+        }
+      </div>
+      <p class="chart-note">Sales per day, without cancelled and returned orders.</p>
+    </section>
+
+    <div class="two-columns">
+      <section class="card">
+        <h2>Recent orders</h2>
+        @if (d.recent_orders.length === 0) {
+          <p class="muted-text">No orders yet.</p>
+        }
+        @for (order of d.recent_orders; track order.id) {
+          <div class="list-row">
+            <div>
+              @if (canOpenOrders()) {
+                <a [routerLink]="['/admin/orders', order.id]" class="row-link">{{ order.order_number }}</a>
+              } @else {
+                <strong>{{ order.order_number }}</strong>
+              }
+              <small>{{ order.customer }} · {{ statusLabels[order.status] }}</small>
+            </div>
+            <strong>{{ order.total | currency }}</strong>
+          </div>
+        }
+      </section>
+
+      <section class="card">
+        <h2>Best sellers</h2>
+        @if (d.best_sellers.length === 0) {
+          <p class="muted-text">No sales yet.</p>
+        }
+        @for (item of d.best_sellers; track item.product_id) {
+          <div class="list-row">
+            <div>
+              <strong>{{ item.name }}</strong>
+              <small>{{ item.units }} sold</small>
+            </div>
+            <strong>{{ item.revenue | currency }}</strong>
+          </div>
+        }
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Low stock</h2>
+      @if (d.low_stock_items.length === 0) {
+        <p class="muted-text">Nothing to restock right now.</p>
+      }
+      @for (product of d.low_stock_items; track product.id) {
+        <div class="list-row">
+          <div>
+            @if (canEditProducts()) {
+              <a [routerLink]="['/admin/products', product.id, 'edit']" class="row-link">{{ product.name }}</a>
+            } @else {
+              <strong>{{ product.name }}</strong>
+            }
+            <small>{{ product.sku || 'No SKU' }}</small>
+          </div>
+          <span class="stock-text" [class.out]="product.stock_quantity === 0">
+            @if (product.stock_quantity === 0) { Out of stock } @else { {{ product.stock_quantity }} left }
+            <small>warns at {{ product.low_stock_threshold }}</small>
+          </span>
+        </div>
+      }
+      @if (d.low_stock_count > d.low_stock_items.length) {
+        <p class="muted-text">and {{ d.low_stock_count - d.low_stock_items.length }} more.</p>
+      }
+    </section>
+
+      <p class="updated-text">Updated {{ d.generated_at | date: 'medium' }}</p>
+    } @else {
+      <p class="state-text">Loading the dashboard...</p>
+    }
+  }
+} @else {
+  <p class="intro">
+    This is the admin area. Pick a page from the menu. The dashboard figures are for roles that can view reports.
+  </p>
+}
+
+<section class="card access-card">
+  <h2>Your access ({{ auth.permissions().length }} permissions)</h2>
+  @if (auth.permissions().length > 0) {
+    <div class="chips">
+      @for (permission of auth.permissions(); track permission) {
+        <span class="chip">{{ permission }}</span>
+      }
+    </div>
+  } @else {
+    <p class="intro">You have no admin permissions.</p>
+  }
+</section>

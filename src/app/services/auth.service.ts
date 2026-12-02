@@ -8,6 +8,8 @@ import {
   AuthUser,
   LoginRequest,
   MeResponse,
+  ProfileUpdateRequest,
+  ProfileUpdateResponse,
   RegisterRequest,
 } from '../models/auth.model';
 
@@ -26,6 +28,7 @@ export class AuthService {
   readonly user = signal<AuthUser | null>(null);
   readonly roles = signal<string[]>([]);
   readonly permissions = signal<string[]>([]);
+  readonly profileLoaded = signal(false);
 
   readonly isLoggedIn = computed(() => this.tokenSignal() !== null);
 
@@ -68,8 +71,16 @@ export class AuthService {
         this.user.set(response.user);
         this.roles.set(response.roles);
         this.permissions.set(response.permissions);
+        this.profileLoaded.set(true);
       }),
     );
+  }
+
+  // PATCH /auth/me: update the signed-in user's profile
+  updateProfile(profile: ProfileUpdateRequest): Observable<ProfileUpdateResponse> {
+    return this.http
+      .patch<ProfileUpdateResponse>(`${this.apiUrl}/auth/me`, profile)
+      .pipe(tap((response) => this.user.set(response.user)));
   }
 
   // POST /auth/logout. The session is cleared even if the request fails.
@@ -86,6 +97,7 @@ export class AuthService {
     this.user.set(null);
     this.roles.set([]);
     this.permissions.set([]);
+    this.profileLoaded.set(false);
   }
 
   private saveToken(token: string): void {

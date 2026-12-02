@@ -1,0 +1,67 @@
+import { Routes } from '@angular/router';
+import { permissionGuard } from '../guards/permission.guard';
+
+export const ADMIN_ROUTES: Routes = [
+  {
+    path: '',
+    // Any staff member may enter. Each page added later asks for its own permission.
+    canActivate: [permissionGuard()],
+    loadComponent: () =>
+      import('./admin-layout/admin-layout').then((m) => m.AdminLayout),
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        loadComponent: () =>
+          import('./admin-home/admin-home').then((m) => m.AdminHome),
+      },
+      // The orders, products and delivery pages are added in the next steps
+      {
+        path: 'orders',
+        canActivate: [permissionGuard('orders.view')],
+        loadComponent: () =>
+          import('./admin-orders/admin-orders').then((m) => m.AdminOrders),
+      },
+      {
+        path: 'orders/:id',
+        canActivate: [permissionGuard('orders.view')],
+        loadComponent: () =>
+          import('./admin-order-detail/admin-order-detail').then(
+            (m) => m.AdminOrderDetail,
+          ),
+      },
+      {
+        path: 'products',
+        canActivate: [permissionGuard('products.view')],
+        loadComponent: () =>
+          import('./admin-products/admin-products').then(
+            (m) => m.AdminProducts,
+          ),
+      },
+      {
+        path: 'products/new',
+        canActivate: [permissionGuard('products.create')],
+        loadComponent: () =>
+          import('./admin-product-form/admin-product-form').then(
+            (m) => m.AdminProductForm,
+          ),
+      },
+      {
+        path: 'products/:id/edit',
+        canActivate: [permissionGuard('products.update')],
+        loadComponent: () =>
+          import('./admin-product-form/admin-product-form').then(
+            (m) => m.AdminProductForm,
+          ),
+      },
+      {
+        path: 'delivery',
+        canActivate: [permissionGuard('settings.manage')],
+        loadComponent: () =>
+          import('./admin-delivery/admin-delivery').then(
+            (m) => m.AdminDelivery,
+          ),
+      },
+    ],
+  },
+];

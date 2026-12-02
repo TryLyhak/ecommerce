@@ -1,8 +1,13 @@
 <main class="orders-page container py-4 py-lg-5">
+  <button type="button" class="back-button" (click)="goBack()">
+    <i class="bi bi-arrow-left" aria-hidden="true"></i>
+    Back
+  </button>
+
   <div class="orders-heading">
     <p class="eyebrow">Your account</p>
     <h1>My orders</h1>
-  </div>
+  </div>  
 
   @if (loading()) {
     <p class="text-center py-5">Loading your orders...</p>

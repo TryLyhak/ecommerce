@@ -1,0 +1,42 @@
+<div class="admin-shell">
+  <aside class="admin-sidebar">
+    <a routerLink="/admin" class="admin-brand">Scott. <small>Admin</small></a>
+
+    <nav class="admin-menu">
+      @for (item of visibleMenu(); track item.path) {
+        @if (item.ready) {
+          <a
+            [routerLink]="item.path"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: item.exact }"
+            class="menu-link"
+          >
+            <i class="bi {{ item.icon }}"></i> {{ item.label }}
+          </a>
+        } @else {
+          <span class="menu-link disabled">
+            <i class="bi {{ item.icon }}"></i> {{ item.label }} <em>Soon</em>
+          </span>
+        }
+      }
+    </nav>
+
+    <div class="sidebar-footer">
+      <a routerLink="/" class="menu-link"><i class="bi bi-shop"></i> Back to shop</a>
+      <button type="button" class="menu-link logout" (click)="logout()">
+        <i class="bi bi-box-arrow-right"></i> Logout
+      </button>
+    </div>
+  </aside>
+
+  <section class="admin-content">
+    <header class="admin-topbar">
+      <span class="topbar-name">{{ auth.user()?.name ?? 'Staff' }}</span>
+      <small class="topbar-role">{{ roleLabel() }}</small>
+    </header>
+
+    <main class="admin-main">
+      <router-outlet />
+    </main>
+  </section>
+</div>

@@ -1,0 +1,121 @@
+<div class="page-heading">
+  <h1>Orders</h1>
+  <span class="count-text">{{ total() }} order(s)</span>
+</div>
+
+<div class="filters-bar">
+  <label class="search-box">
+    <span>Search</span>
+    <input
+      #searchBox
+      type="text"
+      placeholder="Order number, name, email or phone"
+      [value]="search()"
+      (keyup.enter)="applySearch(searchBox.value)"
+    />
+  </label>
+
+  <label>
+    <span>Status</span>
+    <select (change)="setStatus($event)">
+      <option value="" [selected]="status() === ''">All statuses</option>
+      @for (value of statuses; track value) {
+        <option [value]="value" [selected]="status() === value">{{ statusLabels[value] }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    <span>Payment</span>
+    <select (change)="setPaymentStatus($event)">
+      <option value="" [selected]="paymentStatus() === ''">All payments</option>
+      @for (value of paymentStatuses; track value) {
+        <option [value]="value" [selected]="paymentStatus() === value">{{ paymentLabels[value] }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    <span>Method</span>
+    <select (change)="setPaymentMethod($event)">
+      <option value="" [selected]="paymentMethod() === ''">All methods</option>
+      @for (value of methods; track value) {
+        <option [value]="value" [selected]="paymentMethod() === value">{{ methodLabels[value] }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    <span>Sort by</span>
+    <select (change)="setSort($event)">
+      <option value="newest" [selected]="sort() === 'newest'">Newest</option>
+      <option value="oldest" [selected]="sort() === 'oldest'">Oldest</option>
+      <option value="total_desc" [selected]="sort() === 'total_desc'">Total: high to low</option>
+      <option value="total_asc" [selected]="sort() === 'total_asc'">Total: low to high</option>
+    </select>
+  </label>
+
+  <button type="button" class="search-button" (click)="applySearch(searchBox.value)">Search</button>
+  @if (hasFilters()) {
+    <button type="button" class="clear-button" (click)="clearFilters(searchBox)">Clear filters</button>
+  }
+</div>
+
+@if (loading()) {
+  <p class="state-text">Loading orders...</p>
+} @else if (errorMessage()) {
+  <p class="state-text error">{{ errorMessage() }}</p>
+} @else if (orders().length === 0) {
+  <p class="state-text">No orders match these filters.</p>
+} @else {
+  <div class="table-wrap">
+    <table class="orders-table">
+      <thead>
+        <tr>
+          <th>Order</th>
+          <th>Customer</th>
+          <th>Date</th>
+          <th>Items</th>
+          <th>Status</th>
+          <th>Payment</th>
+          <th class="num">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (order of orders(); track order.id) {
+          <tr>
+            <td>
+              <a [routerLink]="['/admin/orders', order.id]" class="order-link">{{ order.order_number }}</a>
+            </td>
+            <td>
+              {{ order.customer?.name }}
+              <small>{{ order.customer?.email }}</small>
+            </td>
+            <td>{{ order.created_at | date: 'medium' }}</td>
+            <td>{{ order.items_count }}</td>
+            <td>
+              <span class="status-badge status-{{ order.status }}">{{ statusLabels[order.status] }}</span>
+            </td>
+            <td>
+              {{ methodLabels[order.payment_method] }}
+              <small>{{ paymentLabels[order.payment_status] }}</small>
+            </td>
+            <td class="num">{{ order.total | currency }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (lastPage() > 1) {
+    <nav class="pagination-bar">
+      <button type="button" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1">
+        <i class="bi bi-arrow-left"></i> Previous
+      </button>
+      <span>Page {{ currentPage() }} of {{ lastPage() }}</span>
+      <button type="button" (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === lastPage()">
+        Next <i class="bi bi-arrow-right"></i>
+      </button>
+    </nav>
+  }
+}

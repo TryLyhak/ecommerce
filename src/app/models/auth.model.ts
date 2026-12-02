@@ -23,6 +23,17 @@ export interface RegisterRequest {
   password_confirmation: string;
 }
 
+export interface ProfileUpdateRequest {
+  name: string;
+  email: string;
+  phone: string | null;
+}
+
+export interface ProfileUpdateResponse {
+  message: string;
+  user: AuthUser;
+}
+
 // Returned by POST /auth/login and POST /auth/register
 export interface AuthResponse {
   message: string;
