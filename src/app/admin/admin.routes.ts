@@ -55,6 +55,14 @@ export const ADMIN_ROUTES: Routes = [
           ),
       },
       {
+        path: 'categories',
+        canActivate: [permissionGuard('categories.view')],
+        loadComponent: () =>
+          import('./admin-categories/admin-categories').then(
+            (m) => m.AdminCategories,
+          ),
+      },
+      {
         path: 'delivery',
         canActivate: [permissionGuard('settings.manage')],
         loadComponent: () =>

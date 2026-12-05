@@ -55,6 +55,14 @@ export class AdminLayout {
       ready: true,
     },
     {
+      label: 'Categories',
+      path: '/admin/categories',
+      icon: 'bi-diagram-3',
+      permission: 'categories.view',
+      exact: false,
+      ready: true,
+    },
+    {
       label: 'Delivery fees',
       path: '/admin/delivery',
       icon: 'bi-truck',

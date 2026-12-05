@@ -1,0 +1,160 @@
+<div class="page-heading">
+  <h1>Categories</h1>
+  @if (canCreate()) {
+    <button type="button" class="new-button" (click)="openAdd(null)">
+      <i class="bi bi-plus-lg"></i> New category
+    </button>
+  }
+</div>
+<p class="intro">
+  Categories have two levels: a top-level category, and sub-categories inside it. Switching a category off removes it
+  from the shop menu, but its products stay in the shop. To hide a product, change its status.
+</p>
+
+@if (showForm()) {
+  <section class="card">
+    <h2>{{ editingId() === null ? 'New category' : 'Edit category' }}</h2>
+
+    @if (formError()) {
+      <div class="error-box" role="alert">{{ formError() }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <div class="form-grid">
+        <label>
+          <span>Name</span>
+          <input type="text" formControlName="name" />
+          @if (errorFor('name')) { <small class="field-error">{{ errorFor('name') }}</small> }
+        </label>
+
+        <label>
+          <span>Name in Khmer (optional)</span>
+          <input type="text" formControlName="name_km" />
+          @if (errorFor('name_km')) { <small class="field-error">{{ errorFor('name_km') }}</small> }
+        </label>
+
+        <label>
+          <span>Parent category</span>
+          <select formControlName="parent_id">
+            <option [ngValue]="null">None (top-level category)</option>
+            @for (option of parentOptions(); track option.id) {
+              <option [ngValue]="option.id">{{ option.name }}</option>
+            }
+          </select>
+          @if (editingHasChildren()) {
+            <small class="hint">This category has sub-categories, so it must stay top-level.</small>
+          }
+          @if (errorFor('parent_id')) { <small class="field-error">{{ errorFor('parent_id') }}</small> }
+        </label>
+
+        <label>
+          <span>Shop address (slug)</span>
+          <input type="text" formControlName="slug" placeholder="Made from the name if left empty" />
+          @if (editingId() !== null) {
+            <small class="hint">Changing it breaks old links to this category.</small>
+          }
+          @if (errorFor('slug')) { <small class="field-error">{{ errorFor('slug') }}</small> }
+        </label>
+
+        <label>
+          <span>Position</span>
+          <input type="number" min="0" step="1" formControlName="sort_order" />
+          <small class="hint">
+            @if (editingId() === null) { Leave empty to put it last. } @else { Lower numbers come first. }
+          </small>
+          @if (errorFor('sort_order')) { <small class="field-error">{{ errorFor('sort_order') }}</small> }
+        </label>
+
+        <label class="check-row">
+          <input type="checkbox" formControlName="is_active" />
+          <span>Show in the shop menu</span>
+        </label>
+
+        <label class="full-row">
+          <span>Description (optional)</span>
+          <textarea rows="3" formControlName="description"></textarea>
+          @if (errorFor('description')) { <small class="field-error">{{ errorFor('description') }}</small> }
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="save-button" [disabled]="saving()">
+          {{ saving() ? 'Saving...' : editingId() === null ? 'Create category' : 'Save changes' }}
+        </button>
+        <button type="button" class="ghost-button" (click)="closeForm()" [disabled]="saving()">Cancel</button>
+      </div>
+    </form>
+  </section>
+}
+
+<!-- One table row, used for top-level categories and for sub-categories -->
+<ng-template #rowTemplate let-category let-isChild="isChild">
+  <tr [class.busy-row]="busyId() === category.id" [class.off-row]="!category.is_active">
+    <td [class.child-cell]="isChild">
+      <strong>{{ category.name }}</strong>
+      @if (category.name_km) { <small>{{ category.name_km }}</small> }
+    </td>
+    <td><code>{{ category.slug }}</code></td>
+    <td class="num">{{ category.products_count }}</td>
+    <td class="num">{{ category.sort_order }}</td>
+    <td>
+      <span class="state-badge" [class.state-off]="!category.is_active">
+        {{ category.is_active ? 'Active' : 'Switched off' }}
+      </span>
+    </td>
+    <td class="actions-col">
+      @if (canCreate() && !isChild) {
+        <button type="button" class="link-button" (click)="openAdd(category.id)" [disabled]="busyId() !== null">
+          Add sub-category
+        </button>
+      }
+      @if (canUpdate()) {
+        <button type="button" class="link-button" (click)="openEdit(category)" [disabled]="busyId() !== null">Edit</button>
+        <button
+          type="button"
+          class="link-button"
+          (click)="setActive(category, !category.is_active)"
+          [disabled]="busyId() !== null"
+        >
+          {{ category.is_active ? 'Switch off' : 'Switch on' }}
+        </button>
+      }
+      @if (canDelete()) {
+        <button type="button" class="link-button danger" (click)="deleteCategory(category)" [disabled]="busyId() !== null">
+          Delete
+        </button>
+      }
+    </td>
+  </tr>
+</ng-template>
+
+@if (loading()) {
+  <p class="state-text">Loading categories...</p>
+} @else if (loadError()) {
+  <p class="state-text error">{{ loadError() }}</p>
+} @else if (categories().length === 0) {
+  <p class="state-text">There are no categories yet.</p>
+} @else {
+  <div class="table-wrap">
+    <table class="categories-table">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Shop address</th>
+          <th class="num">Products</th>
+          <th class="num">Position</th>
+          <th>Status</th>
+          <th class="actions-col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (category of categories(); track category.id) {
+          <ng-container [ngTemplateOutlet]="rowTemplate" [ngTemplateOutletContext]="{ $implicit: category, isChild: false }" />
+          @for (child of category.children ?? []; track child.id) {
+            <ng-container [ngTemplateOutlet]="rowTemplate" [ngTemplateOutletContext]="{ $implicit: child, isChild: true }" />
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+}
