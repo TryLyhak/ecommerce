@@ -1,16 +1,4 @@
 import {
-  AdminProductService,
-  PRODUCT_STATUS_LABELS
-} from "./chunk-RV6MQK44.js";
-import {
-  CatalogService
-} from "./chunk-O2CZFERE.js";
-import {
-  ActivatedRoute,
-  Router,
-  RouterLink
-} from "./chunk-VWPJCICR.js";
-import {
   CheckboxControlValueAccessor,
   DefaultValueAccessor,
   FormBuilder,
@@ -29,12 +17,24 @@ import {
   ɵNgSelectMultipleOption
 } from "./chunk-DGR7VLOJ.js";
 import {
+  AdminProductService,
+  PRODUCT_STATUS_LABELS
+} from "./chunk-RV6MQK44.js";
+import {
+  CatalogService
+} from "./chunk-O2CZFERE.js";
+import {
   require_sweetalert2_all,
   showToast
 } from "./chunk-EE22VPEB.js";
 import {
   apiErrorMessage
 } from "./chunk-K45JDZPZ.js";
+import {
+  ActivatedRoute,
+  Router,
+  RouterLink
+} from "./chunk-VWPJCICR.js";
 import {
   Component,
   HttpErrorResponse,
@@ -1232,4 +1232,4 @@ var AdminProductForm = class _AdminProductForm {
 export {
   AdminProductForm
 };
-//# sourceMappingURL=chunk-E3QGRYSB.js.map
+//# sourceMappingURL=chunk-FUKFUHMZ.js.map

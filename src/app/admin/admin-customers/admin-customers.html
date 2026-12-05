@@ -1,0 +1,105 @@
+<div class="page-heading">
+  <h1>Customers</h1>
+  <span class="count-text">{{ total() }} customer(s)</span>
+</div>
+
+<div class="filters-bar">
+  <label class="search-box">
+    <span>Search</span>
+    <input
+      #searchBox
+      type="text"
+      placeholder="Name, email or phone"
+      [value]="search()"
+      (keyup.enter)="applySearch(searchBox.value)"
+    />
+  </label>
+
+  <label>
+    <span>Account</span>
+    <select (change)="setActiveFilter($event)">
+      <option value="" [selected]="activeFilter() === ''">All accounts</option>
+      <option value="1" [selected]="activeFilter() === '1'">Active</option>
+      <option value="0" [selected]="activeFilter() === '0'">Deactivated</option>
+    </select>
+  </label>
+
+  <label>
+    <span>Sort by</span>
+    <select (change)="setSort($event)">
+      <option value="newest" [selected]="sort() === 'newest'">Newest</option>
+      <option value="oldest" [selected]="sort() === 'oldest'">Oldest</option>
+      <option value="name" [selected]="sort() === 'name'">Name</option>
+      <option value="ordered_desc" [selected]="sort() === 'ordered_desc'">Most ordered</option>
+    </select>
+  </label>
+
+  <button type="button" class="search-button" (click)="applySearch(searchBox.value)">Search</button>
+  @if (hasFilters()) {
+    <button type="button" class="clear-button" (click)="clearFilters(searchBox)">Clear filters</button>
+  }
+</div>
+
+@if (loading()) {
+  <p class="state-text">Loading customers...</p>
+} @else if (errorMessage()) {
+  <p class="state-text error">{{ errorMessage() }}</p>
+} @else if (customers().length === 0) {
+  <p class="state-text">No customers match these filters.</p>
+} @else {
+  <div class="table-wrap">
+    <table class="customers-table">
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Phone</th>
+          <th class="num">Orders</th>
+          <th class="num">Ordered</th>
+          <th>Last order</th>
+          <th>Joined</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (customer of customers(); track customer.id) {
+          <tr [class.off-row]="!customer.is_active">
+            <td>
+              <a [routerLink]="['/admin/customers', customer.id]" class="customer-link">{{ customer.name }}</a>
+              <small>{{ customer.email }}</small>
+            </td>
+            <td>{{ customer.phone || '—' }}</td>
+            <td class="num">{{ customer.orders_count }}</td>
+            <td class="num">{{ customer.total_ordered | currency }}</td>
+            <td>
+              @if (customer.last_order_at) {
+                {{ customer.last_order_at | date: 'mediumDate' }}
+              } @else {
+                —
+              }
+            </td>
+            <td>{{ customer.created_at | date: 'mediumDate' }}</td>
+            <td>
+              <span class="state-badge" [class.state-off]="!customer.is_active">
+                {{ customer.is_active ? 'Active' : 'Deactivated' }}
+              </span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <p class="footnote">"Ordered" is the value of orders without cancelled and returned ones.</p>
+
+  @if (lastPage() > 1) {
+    <nav class="pagination-bar">
+      <button type="button" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1">
+        <i class="bi bi-arrow-left"></i> Previous
+      </button>
+      <span>Page {{ currentPage() }} of {{ lastPage() }}</span>
+      <button type="button" (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === lastPage()">
+        Next <i class="bi bi-arrow-right"></i>
+      </button>
+    </nav>
+  }
+}

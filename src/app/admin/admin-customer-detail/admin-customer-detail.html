@@ -1,0 +1,131 @@
+<a routerLink="/admin/customers" class="back-link"><i class="bi bi-arrow-left"></i> All customers</a>
+
+@if (loading()) {
+  <p class="state-text">Loading the customer...</p>
+} @else if (notFound()) {
+  <section class="card text-center">
+    <h2>Customer not found</h2>
+  </section>
+} @else if (errorMessage()) {
+  <p class="state-text error">{{ errorMessage() }}</p>
+} @else {
+  @if (customer(); as c) {
+    <div class="customer-heading">
+      <div>
+        <h1>{{ c.name }}</h1>
+        <p class="meta">Customer since {{ c.created_at | date: 'mediumDate' }}</p>
+      </div>
+      <div class="heading-actions">
+        <span class="state-badge" [class.state-off]="!c.is_active">
+          {{ c.is_active ? 'Active' : 'Deactivated' }}
+        </span>
+        @if (canChangeStatus()) {
+          @if (c.is_active) {
+            <button type="button" class="danger-button" (click)="changeStatus(false)" [disabled]="busy()">
+              Deactivate account
+            </button>
+          } @else {
+            <button type="button" class="action-button" (click)="changeStatus(true)" [disabled]="busy()">
+              Activate account
+            </button>
+          }
+        }
+      </div>
+    </div>
+
+    @if (!c.is_active) {
+      <div class="notice-box">
+        This account is deactivated. The customer is signed out and cannot sign in. Their orders were not changed.
+      </div>
+    }
+
+    <div class="layout">
+      <div class="column">
+        <section class="card">
+          <h2>Recent orders</h2>
+
+          @if (c.recent_orders.length === 0) {
+            <p class="muted-text">This customer has not placed any orders.</p>
+          }
+
+          @for (order of c.recent_orders; track order.id) {
+            <div class="order-row">
+              <div>
+                @if (canOpenOrders()) {
+                  <a [routerLink]="['/admin/orders', order.id]" class="order-link">{{ order.order_number }}</a>
+                } @else {
+                  <strong>{{ order.order_number }}</strong>
+                }
+                <small>
+                  {{ order.created_at | date: 'medium' }} · {{ methodLabels[order.payment_method] }} ·
+                  {{ paymentLabels[order.payment_status] }}
+                </small>
+              </div>
+              <div class="order-side">
+                <span class="status-badge status-{{ order.status }}">{{ statusLabels[order.status] }}</span>
+                <strong>{{ order.total | currency }}</strong>
+              </div>
+            </div>
+          }
+
+          @if (c.orders_count > c.recent_orders.length) {
+            <p class="muted-text">Showing the {{ c.recent_orders.length }} newest of {{ c.orders_count }} orders.</p>
+          }
+        </section>
+      </div>
+
+      <div class="column">
+        <section class="card">
+          <h2>Profile</h2>
+          <dl class="facts">
+            <dt>Email</dt>
+            <dd>{{ c.email }}</dd>
+            <dt>Phone</dt>
+            <dd>{{ c.phone || '—' }}</dd>
+            <dt>Language</dt>
+            <dd>{{ c.language === 'km' ? 'Khmer' : 'English' }}</dd>
+          </dl>
+        </section>
+
+        <section class="card">
+          <h2>Figures</h2>
+          <dl class="facts">
+            <dt>Orders</dt>
+            <dd>{{ c.orders_count }}</dd>
+            <dt>Ordered</dt>
+            <dd>{{ c.total_ordered | currency }}</dd>
+            <dt>Last order</dt>
+            <dd>
+              @if (c.last_order_at) { {{ c.last_order_at | date: 'medium' }} } @else { — }
+            </dd>
+          </dl>
+          <p class="muted-text">"Ordered" is the value of orders without cancelled and returned ones.</p>
+        </section>
+
+        <section class="card">
+          <h2>Addresses</h2>
+
+          @if (c.addresses.length === 0) {
+            <p class="muted-text">No saved addresses.</p>
+          }
+
+          @for (address of c.addresses; track address.id) {
+            <div class="address-row">
+              <strong>
+                {{ address.label }}
+                @if (address.is_default) {
+                  <em class="default-badge">Default</em>
+                }
+              </strong>
+              <small>{{ address.recipient_name }} · {{ address.phone }}</small>
+              <small>
+                {{ address.address_line }},
+                @if (address.district) { {{ address.district }}, }{{ address.province }}
+              </small>
+            </div>
+          }
+        </section>
+      </div>
+    </div>
+  }
+}

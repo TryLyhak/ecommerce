@@ -6,18 +6,18 @@ import {
   CatalogService
 } from "./chunk-O2CZFERE.js";
 import {
-  RouterLink
-} from "./chunk-VWPJCICR.js";
-import {
-  AuthService
-} from "./chunk-UIITDNV5.js";
-import {
   require_sweetalert2_all,
   showToast
 } from "./chunk-EE22VPEB.js";
 import {
+  AuthService
+} from "./chunk-UIITDNV5.js";
+import {
   apiErrorMessage
 } from "./chunk-K45JDZPZ.js";
+import {
+  RouterLink
+} from "./chunk-VWPJCICR.js";
 import {
   Component,
   CurrencyPipe,
@@ -952,4 +952,4 @@ var AdminProducts = class _AdminProducts {
 export {
   AdminProducts
 };
-//# sourceMappingURL=chunk-VA3D3E3P.js.map
+//# sourceMappingURL=chunk-7RY46DZC.js.map

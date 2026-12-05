@@ -1,29 +1,4 @@
 import {
-  CartStore
-} from "./chunk-A6C3UO57.js";
-import {
-  ORDER_STATUS_LABELS,
-  PAYMENT_METHOD_LABELS,
-  PAYMENT_STATUS_LABELS
-} from "./chunk-42QFKM6W.js";
-import {
-  CatalogService
-} from "./chunk-O2CZFERE.js";
-import {
-  ActivatedRoute,
-  NavigationEnd,
-  Router,
-  RouterLink,
-  RouterLinkActive,
-  RouterModule,
-  RouterOutlet,
-  bootstrapApplication,
-  provideRouter
-} from "./chunk-VWPJCICR.js";
-import {
-  AuthService
-} from "./chunk-UIITDNV5.js";
-import {
   CheckboxControlValueAccessor,
   DefaultValueAccessor,
   FormBuilder,
@@ -42,13 +17,38 @@ import {
   ɵNgSelectMultipleOption
 } from "./chunk-DGR7VLOJ.js";
 import {
+  CartStore
+} from "./chunk-A6C3UO57.js";
+import {
+  ORDER_STATUS_LABELS,
+  PAYMENT_METHOD_LABELS,
+  PAYMENT_STATUS_LABELS
+} from "./chunk-42QFKM6W.js";
+import {
+  CatalogService
+} from "./chunk-O2CZFERE.js";
+import {
   require_sweetalert2_all,
   showToast
 } from "./chunk-EE22VPEB.js";
 import {
+  AuthService
+} from "./chunk-UIITDNV5.js";
+import {
   apiErrorMessage,
   apiErrorMessages
 } from "./chunk-K45JDZPZ.js";
+import {
+  ActivatedRoute,
+  NavigationEnd,
+  Router,
+  RouterLink,
+  RouterLinkActive,
+  RouterModule,
+  RouterOutlet,
+  bootstrapApplication,
+  provideRouter
+} from "./chunk-VWPJCICR.js";
 import {
   Component,
   CurrencyPipe,
@@ -8462,7 +8462,7 @@ var routes = [
   { path: "orders/:id", component: OrderDetail, canActivate: [authGuard] },
   {
     path: "admin",
-    loadChildren: () => import("./chunk-RN2BHXHM.js").then((m) => m.ADMIN_ROUTES)
+    loadChildren: () => import("./chunk-EDYGQLDZ.js").then((m) => m.ADMIN_ROUTES)
   }
 ];
 

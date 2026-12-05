@@ -2,14 +2,14 @@ import {
   ORDER_STATUS_LABELS
 } from "./chunk-42QFKM6W.js";
 import {
-  RouterLink
-} from "./chunk-VWPJCICR.js";
-import {
   AuthService
 } from "./chunk-UIITDNV5.js";
 import {
   apiErrorMessage
 } from "./chunk-K45JDZPZ.js";
+import {
+  RouterLink
+} from "./chunk-VWPJCICR.js";
 import {
   Component,
   CurrencyPipe,
@@ -737,4 +737,4 @@ var AdminHome = class _AdminHome {
 export {
   AdminHome
 };
-//# sourceMappingURL=chunk-TI2XL5TT.js.map
+//# sourceMappingURL=chunk-T2SFMWBM.js.map

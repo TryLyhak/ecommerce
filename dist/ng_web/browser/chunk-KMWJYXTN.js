@@ -2,14 +2,14 @@ import {
   CartStore
 } from "./chunk-A6C3UO57.js";
 import {
+  AuthService
+} from "./chunk-UIITDNV5.js";
+import {
   Router,
   RouterLink,
   RouterLinkActive,
   RouterOutlet
 } from "./chunk-VWPJCICR.js";
-import {
-  AuthService
-} from "./chunk-UIITDNV5.js";
 import {
   Component,
   computed,
@@ -107,6 +107,14 @@ var AdminLayout = class _AdminLayout {
       path: "/admin/orders",
       icon: "bi-receipt",
       permission: "orders.view",
+      exact: false,
+      ready: true
+    },
+    {
+      label: "Customers",
+      path: "/admin/customers",
+      icon: "bi-people",
+      permission: "customers.view",
       exact: false,
       ready: true
     },
@@ -243,4 +251,4 @@ var AdminLayout = class _AdminLayout {
 export {
   AdminLayout
 };
-//# sourceMappingURL=chunk-NPLUQROL.js.map
+//# sourceMappingURL=chunk-KMWJYXTN.js.map

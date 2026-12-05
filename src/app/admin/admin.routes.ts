@@ -31,6 +31,22 @@ export const ADMIN_ROUTES: Routes = [
           ),
       },
       {
+        path: 'customers',
+        canActivate: [permissionGuard('customers.view')],
+        loadComponent: () =>
+          import('./admin-customers/admin-customers').then(
+            (m) => m.AdminCustomers,
+          ),
+      },
+      {
+        path: 'customers/:id',
+        canActivate: [permissionGuard('customers.view')],
+        loadComponent: () =>
+          import('./admin-customer-detail/admin-customer-detail').then(
+            (m) => m.AdminCustomerDetail,
+          ),
+      },
+      {
         path: 'products',
         canActivate: [permissionGuard('products.view')],
         loadComponent: () =>
