@@ -87,6 +87,14 @@ export class AdminLayout {
       ready: true,
     },
     {
+      label: 'Product options',
+      path: '/admin/options',
+      icon: 'bi-sliders',
+      permission: 'products.update',
+      exact: false,
+      ready: true,
+    },
+    {
       label: 'Categories',
       path: '/admin/categories',
       icon: 'bi-diagram-3',

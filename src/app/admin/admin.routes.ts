@@ -89,6 +89,20 @@ export const ADMIN_ROUTES: Routes = [
           ),
       },
       {
+        path: 'products/:id/variants',
+        canActivate: [permissionGuard('products.update')],
+        loadComponent: () =>
+          import('./admin-product-variants/admin-product-variants').then(
+            (m) => m.AdminProductVariants,
+          ),
+      },
+      {
+        path: 'options',
+        canActivate: [permissionGuard('products.update')],
+        loadComponent: () =>
+          import('./admin-options/admin-options').then((m) => m.AdminOptions),
+      },
+      {
         path: 'categories',
         canActivate: [permissionGuard('categories.view')],
         loadComponent: () =>

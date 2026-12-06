@@ -141,40 +141,46 @@
             >{{ statusLabels[product.status] }}</span
           >
         </td>
-                <td class="actions-col">
+        <td class="actions-col">
           @if (canUpdate()) {
-            <a [routerLink]="['/admin/products', product.id, 'edit']" class="link-button">Edit</a>
+          <a
+            [routerLink]="['/admin/products', product.id, 'edit']"
+            class="link-button"
+            >Edit</a
+          >
+          <a
+            [routerLink]="['/admin/products', product.id, 'variants']"
+            class="link-button"
+            >Variants</a
+          >
 
-            @if (product.status !== 'active') {
-              <button
-                type="button"
-                class="link-button"
-                (click)="changeStatus(product, 'active')"
-                [disabled]="busyId() !== null"
-              >
-                Publish
-              </button>
-            }
-            @if (product.status !== 'archived') {
-              <button
-                type="button"
-                class="link-button"
-                (click)="changeStatus(product, 'archived')"
-                [disabled]="busyId() !== null"
-              >
-                Archive
-              </button>
-            }
-          }
-          @if (canDelete()) {
-            <button
-              type="button"
-              class="link-button danger"
-              (click)="deleteProduct(product)"
-              [disabled]="busyId() !== null"
-            >
-              Delete
-            </button>
+          @if (product.status !== 'active') {
+          <button
+            type="button"
+            class="link-button"
+            (click)="changeStatus(product, 'active')"
+            [disabled]="busyId() !== null"
+          >
+            Publish
+          </button>
+          } @if (product.status !== 'archived') {
+          <button
+            type="button"
+            class="link-button"
+            (click)="changeStatus(product, 'archived')"
+            [disabled]="busyId() !== null"
+          >
+            Archive
+          </button>
+          } } @if (canDelete()) {
+          <button
+            type="button"
+            class="link-button danger"
+            (click)="deleteProduct(product)"
+            [disabled]="busyId() !== null"
+          >
+            Delete
+          </button>
           }
         </td>
       </tr>

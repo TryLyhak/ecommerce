@@ -1,15 +1,15 @@
 import {
   StarRating
-} from "./chunk-KIY5WKGD.js";
+} from "./chunk-FCDFFHB7.js";
 import {
   CatalogService
-} from "./chunk-LHEBRPF3.js";
+} from "./chunk-YVP4PYSM.js";
 import {
   CartStore
-} from "./chunk-OH2W2NYZ.js";
+} from "./chunk-HTPEWVPV.js";
 import {
   AuthService
-} from "./chunk-GBT4CWUU.js";
+} from "./chunk-JHWMD45N.js";
 import {
   ORDER_STATUS_LABELS,
   PAYMENT_METHOD_LABELS,
@@ -25,7 +25,7 @@ import {
   RouterOutlet,
   bootstrapApplication,
   provideRouter
-} from "./chunk-KFNREDCE.js";
+} from "./chunk-M3QW3S2N.js";
 import {
   CheckboxControlValueAccessor,
   DefaultValueAccessor,
@@ -44,19 +44,22 @@ import {
   Validators,
   ɵNgNoValidate,
   ɵNgSelectMultipleOption
-} from "./chunk-W5HGVS2U.js";
+} from "./chunk-PMFIJQHV.js";
 import {
   require_sweetalert2_all,
   showToast
-} from "./chunk-YCMC3CSB.js";
+} from "./chunk-AGEWHL7N.js";
 import {
   apiErrorMessage,
   apiErrorMessages
-} from "./chunk-5PGENASA.js";
+} from "./chunk-646IUZ62.js";
 import {
-  Component,
   CurrencyPipe,
   DatePipe,
+  Location
+} from "./chunk-QLX642OA.js";
+import {
+  Component,
   DestroyRef,
   EMPTY,
   HostListener,
@@ -64,7 +67,6 @@ import {
   HttpErrorResponse,
   HttpParams,
   Injectable,
-  Location,
   Observable,
   Pipe,
   RuntimeError,
@@ -137,7 +139,7 @@ import {
   ɵɵtextInterpolate1,
   ɵɵtextInterpolate2,
   ɵɵtrustConstantResourceUrl
-} from "./chunk-JYSCMXH2.js";
+} from "./chunk-VV3H4HI4.js";
 
 // node_modules/qrcode/lib/can-promise.js
 var require_can_promise = __commonJS({
@@ -10113,7 +10115,7 @@ var routes = [
   { path: "wishlist", component: Wishlist, canActivate: [authGuard] },
   {
     path: "admin",
-    loadChildren: () => import("./chunk-T5CHDG7N.js").then((m) => m.ADMIN_ROUTES)
+    loadChildren: () => import("./chunk-PUHP4WMS.js").then((m) => m.ADMIN_ROUTES)
   }
 ];
 

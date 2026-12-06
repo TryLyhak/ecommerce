@@ -24,8 +24,8 @@ export interface AdminProduct {
   sku: string | null;
   stock_quantity: number;
   low_stock_threshold: number;
-  has_variants: boolean;
   is_featured: boolean;
+  has_variants: boolean;
   status: ProductStatus;
   main_image: string | null;
   images?: ProductImage[];
@@ -60,5 +60,6 @@ export interface AdminProductInput {
   stock_quantity: number;
   low_stock_threshold: number;
   is_featured: boolean;
+  has_variants?: boolean;     // only sent by the variants screen when the admin switches variants on or off
   status: ProductStatus;
 }

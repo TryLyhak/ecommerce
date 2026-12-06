@@ -1,0 +1,195 @@
+@if (loading()) {
+  <p class="state-text">Loading...</p>
+} @else if (notFound()) {
+  <p class="state-text">This product does not exist.</p>
+  <p class="state-text"><a routerLink="/admin/products">Back to products</a></p>
+} @else if (loadError()) {
+  <p class="state-text error">{{ loadError() }}</p>
+} @else {
+  @if (product(); as item) {
+  <a routerLink="/admin/products" class="back-link"><i class="bi bi-arrow-left"></i> Back to products</a>
+
+  <div class="page-heading">
+    <h1>Variants</h1>
+    <span class="count-text">{{ item.name }}</span>
+    <a [routerLink]="['/admin/products', item.id, 'edit']" class="edit-link">Edit product details</a>
+  </div>
+
+  <!-- The switch -->
+  <section class="panel">
+    @if (!item.has_variants) {
+      <p>
+        This product is a <strong>simple product</strong>: one price and one stock number. Turn variants on if it comes
+        in different options, such as sizes or colors, each with its own SKU and stock.
+      </p>
+      <button type="button" class="primary-button" (click)="setHasVariants(true)" [disabled]="busy()">
+        Turn on variants
+      </button>
+    } @else {
+      <p>
+        <strong>Variants are on.</strong> Stock is kept per variant, so the product's own stock number is no longer
+        used. A variant without its own price uses the product price of {{ item.price | currency }}.
+      </p>
+      @if (variants().length === 0) {
+        <button type="button" class="secondary-button" (click)="setHasVariants(false)" [disabled]="busy()">
+          Turn off variants
+        </button>
+      }
+    }
+  </section>
+
+  @if (item.has_variants) {
+    <div class="table-head">
+      <h2>{{ variants().length }} variant(s)</h2>
+      @if (!formOpen()) {
+        <button type="button" class="primary-button" (click)="openForm()">
+          <i class="bi bi-plus-lg"></i> Add variant
+        </button>
+      }
+    </div>
+
+    <!-- The add / edit form -->
+    @if (formOpen()) {
+      <form class="variant-form" [formGroup]="form" (ngSubmit)="save()">
+        <h3>{{ editingId() === null ? 'New variant' : 'Edit variant' }}</h3>
+
+        @if (formError()) {
+          <p class="form-error">{{ formError() }}</p>
+        }
+
+        <div class="grid">
+          <label class="field">
+            <span>SKU</span>
+            <input type="text" formControlName="sku" placeholder="For example TSHIRT-M-BLACK" />
+            @if (errorFor('sku')) {
+              <small class="field-error">{{ errorFor('sku') }}</small>
+            }
+          </label>
+
+          <label class="field">
+            <span>Stock</span>
+            <input type="number" formControlName="stock_quantity" min="0" step="1" />
+            @if (errorFor('stock_quantity')) {
+              <small class="field-error">{{ errorFor('stock_quantity') }}</small>
+            }
+          </label>
+
+          <label class="field">
+            <span>Price (empty = product price)</span>
+            <input type="number" formControlName="price" min="0" step="0.01" />
+            @if (errorFor('price')) {
+              <small class="field-error">{{ errorFor('price') }}</small>
+            }
+          </label>
+
+          <label class="field">
+            <span>Sale price (optional)</span>
+            <input type="number" formControlName="sale_price" min="0" step="0.01" />
+            @if (errorFor('sale_price')) {
+              <small class="field-error">{{ errorFor('sale_price') }}</small>
+            }
+          </label>
+        </div>
+
+        <fieldset class="options-box">
+          <legend>Options</legend>
+          @if (pickers().list.length === 0) {
+            <p class="muted">No option types yet. Create them in <a routerLink="/admin/options">Product options</a>.</p>
+          } @else {
+            @if (pickers().required) {
+              <p class="muted">The other variants use these options, so every variant must too.</p>
+            } @else {
+              <p class="muted">Choose at least one. Every variant of this product must then use the same option types.</p>
+            }
+            <div class="grid">
+              @for (attribute of pickers().list; track attribute.id) {
+                <label class="field">
+                  <span>{{ attribute.name }}</span>
+                  <select (change)="setOption(attribute.id, $event)">
+                    <option value="" [selected]="!selected()[attribute.id]">— choose —</option>
+                    @for (value of attribute.values; track value.id) {
+                      <option [value]="value.id" [selected]="selected()[attribute.id] === value.id">
+                        {{ value.value }}
+                      </option>
+                    }
+                  </select>
+                </label>
+              }
+            </div>
+          }
+        </fieldset>
+
+        <label class="check-field">
+          <input type="checkbox" formControlName="is_active" />
+          <span>Active (customers can buy it)</span>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="primary-button" [disabled]="saving()">
+            {{ saving() ? 'Saving...' : 'Save variant' }}
+          </button>
+          <button type="button" class="secondary-button" (click)="cancelForm()" [disabled]="saving()">Cancel</button>
+        </div>
+      </form>
+    }
+
+    <!-- The variants -->
+    @if (variants().length === 0 && !formOpen()) {
+      <p class="state-text">No variants yet. Add the first one, for example Size M, Color Black.</p>
+    } @else if (variants().length > 0) {
+      <div class="table-wrap">
+        <table class="variants-table">
+          <thead>
+            <tr>
+              <th>Options</th>
+              <th>SKU</th>
+              <th class="num">Price</th>
+              <th class="num">Stock</th>
+              <th>Status</th>
+              <th class="actions-col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (variant of variants(); track variant.id) {
+              <tr>
+                <td><strong>{{ optionsText(variant) }}</strong></td>
+                <td>{{ variant.sku }}</td>
+                <td class="num">
+                  @if (variant.on_sale) {
+                    {{ variant.current_price | currency }}
+                    <small class="old-price">{{ variant.effective_price | currency }}</small>
+                  } @else {
+                    {{ variant.effective_price | currency }}
+                  }
+                  @if (variant.price === null) {
+                    <small class="muted">product price</small>
+                  }
+                </td>
+                <td class="num">
+                  {{ variant.stock_quantity }}
+                  @if (variant.stock_quantity === 0) {
+                    <small class="stock-out">Out of stock</small>
+                  } @else if (variant.stock_quantity <= item.low_stock_threshold) {
+                    <small class="stock-low">Low</small>
+                  }
+                </td>
+                <td>
+                  <span class="status-badge" [class.inactive]="!variant.is_active">
+                    {{ variant.is_active ? 'Active' : 'Inactive' }}
+                  </span>
+                </td>
+                <td class="actions-col">
+                  <button type="button" class="link-button" (click)="openForm(variant)" [disabled]="busy()">Edit</button>
+                  <button type="button" class="link-button danger" (click)="deleteVariant(variant)" [disabled]="busy()">
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  }
+  }
+}

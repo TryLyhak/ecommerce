@@ -1,0 +1,158 @@
+.page-heading {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.page-heading h1 {
+  color: var(--ink);
+  font-size: 1.6rem;
+  margin: 0;
+}
+
+.count-text {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.new-button {
+  background: var(--ink);
+  border: 0;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-left: auto;
+  padding: 0.6rem 1rem;
+}
+
+.intro {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin-bottom: 1.5rem;
+  max-width: 680px;
+}
+
+.state-text {
+  color: var(--muted);
+  padding: 2.5rem 0;
+  text-align: center;
+}
+
+.state-text.error {
+  color: #c0392b;
+}
+
+.attribute-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.attribute-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgb(23 32 51 / 0.04);
+  padding: 1.1rem 1.3rem;
+}
+
+.attribute-head {
+  align-items: baseline;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+}
+
+.attribute-head h2 {
+  color: var(--ink);
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.attribute-head h2 small {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+  margin-left: 0.4rem;
+}
+
+.head-actions {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.link-button {
+  background: none;
+  border: 0;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0;
+}
+
+.link-button.danger {
+  color: #c0392b;
+}
+
+.value-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.chip {
+  align-items: center;
+  background: #eef1f5;
+  border-radius: 999px;
+  color: var(--ink);
+  display: inline-flex;
+  font-size: 0.82rem;
+  font-weight: 600;
+  gap: 0.35rem;
+  padding: 0.3rem 0.4rem 0.3rem 0.8rem;
+}
+
+.chip small {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.chip button {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.7rem;
+  padding: 0.15rem 0.25rem;
+}
+
+.chip button:hover {
+  color: var(--ink);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.small-button {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.4rem 0.8rem;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}

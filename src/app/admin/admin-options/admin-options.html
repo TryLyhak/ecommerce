@@ -1,0 +1,61 @@
+<div class="page-heading">
+  <h1>Product options</h1>
+  <span class="count-text">{{ attributes().length }} option type(s)</span>
+  <button type="button" class="new-button" (click)="addAttribute()" [disabled]="busy()">
+    <i class="bi bi-plus-lg"></i> New option type
+  </button>
+</div>
+<p class="intro">
+  The library of options (Size, Color, Storage...) shared by all products. A product's variants pick their values from
+  here, for example Size M and Color Black.
+</p>
+
+@if (loading()) {
+  <p class="state-text">Loading options...</p>
+} @else if (errorMessage()) {
+  <p class="state-text error">{{ errorMessage() }}</p>
+} @else if (attributes().length === 0) {
+  <p class="state-text">No option types yet. Create one, for example "Size".</p>
+} @else {
+  <div class="attribute-list">
+    @for (attribute of attributes(); track attribute.id) {
+      <section class="attribute-card">
+        <div class="attribute-head">
+          <h2>
+            {{ attribute.name }}
+            @if (attribute.name_km) {
+              <small>{{ attribute.name_km }}</small>
+            }
+          </h2>
+          <div class="head-actions">
+            <button type="button" class="link-button" (click)="editAttribute(attribute)" [disabled]="busy()">Rename</button>
+            <button type="button" class="link-button danger" (click)="deleteAttribute(attribute)" [disabled]="busy()">
+              Delete
+            </button>
+          </div>
+        </div>
+
+        <div class="value-chips">
+          @for (value of attribute.values; track value.id) {
+            <span class="chip">
+              {{ value.value }}
+              @if (value.value_km) {
+                <small>{{ value.value_km }}</small>
+              }
+              <button type="button" aria-label="Edit value" (click)="editValue(attribute, value)" [disabled]="busy()">
+                <i class="bi bi-pencil"></i>
+              </button>
+              <button type="button" aria-label="Delete value" (click)="deleteValue(attribute, value)" [disabled]="busy()">
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </span>
+          } @empty {
+            <span class="muted">No values yet.</span>
+          }
+        </div>
+
+        <button type="button" class="small-button" (click)="addValue(attribute)" [disabled]="busy()">+ Add value</button>
+      </section>
+    }
+  </div>
+}
