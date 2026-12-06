@@ -1,0 +1,145 @@
+<div class="page-heading">
+  <h1>Audit trail</h1>
+  <span class="count-text">{{ total() }} entry(ies)</span>
+</div>
+<p class="intro">
+  A record of sensitive actions: who did what, and when. Entries can never be edited or deleted. Passwords are
+  never recorded.
+</p>
+
+<div class="filters-bar">
+  <label class="search-box">
+    <span>Search</span>
+    <input
+      #searchBox
+      type="text"
+      placeholder="Words in the description"
+      [value]="search()"
+      (keyup.enter)="applySearch(searchBox.value)"
+    />
+  </label>
+
+  <label>
+    <span>Action</span>
+    <select (change)="setAction($event)">
+      <option value="" [selected]="actionFilter() === ''">All actions</option>
+      @for (item of actions; track item.value) {
+        <option [value]="item.value" [selected]="actionFilter() === item.value">{{ item.label }}</option>
+      }
+    </select>
+  </label>
+
+  @if (staff().length > 0) {
+    <label>
+      <span>Who did it</span>
+      <select (change)="setActor($event)">
+        <option value="" [selected]="actorFilter() === ''">Everyone</option>
+        @for (member of staff(); track member.id) {
+          <option [value]="member.id" [selected]="actorFilter() === '' + member.id">{{ member.name }}</option>
+        }
+      </select>
+    </label>
+  }
+
+  <label>
+    <span>From</span>
+    <input #fromBox type="date" [value]="dateFrom()" (change)="setDates(fromBox.value, toBox.value)" />
+  </label>
+
+  <label>
+    <span>To</span>
+    <input #toBox type="date" [value]="dateTo()" (change)="setDates(fromBox.value, toBox.value)" />
+  </label>
+
+  <button type="button" class="search-button" (click)="applySearch(searchBox.value)">Search</button>
+  @if (hasFilters()) {
+    <button type="button" class="clear-button" (click)="clearFilters(searchBox, fromBox, toBox)">Clear filters</button>
+  }
+</div>
+
+@if (dateError()) {
+  <p class="date-error">{{ dateError() }}</p>
+}
+
+@if (loading()) {
+  <p class="state-text">Loading the audit trail...</p>
+} @else if (errorMessage()) {
+  <p class="state-text error">{{ errorMessage() }}</p>
+} @else if (entries().length === 0) {
+  <p class="state-text">No entries match these filters.</p>
+} @else {
+  <div class="table-wrap">
+    <table class="audit-table">
+      <thead>
+        <tr>
+          <th>When</th>
+          <th>Who</th>
+          <th>Action</th>
+          <th>What happened</th>
+          <th class="actions-col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (entry of entries(); track entry.id) {
+          <tr>
+            <td class="when">{{ entry.created_at | date: 'medium' }}</td>
+            <td>
+              @if (entry.actor) {
+                <strong>{{ entry.actor.name }}</strong>
+                <small>{{ entry.actor.email }}</small>
+              } @else {
+                <span class="muted">Deleted account</span>
+              }
+            </td>
+            <td><span class="action-badge">{{ actionLabel(entry.action) }}</span></td>
+            <td>{{ entry.description }}</td>
+            <td class="actions-col">
+              <button type="button" class="link-button" (click)="toggle(entry.id)">
+                {{ isOpen(entry.id) ? 'Hide' : 'Details' }}
+              </button>
+            </td>
+          </tr>
+
+          @if (isOpen(entry.id)) {
+            <tr class="detail-row">
+              <td colspan="5">
+                <div class="detail-box">
+                  @for (line of detailLines(entry); track $index) {
+                    <p>{{ line }}</p>
+                  }
+                  <p class="muted">
+                    Entry number {{ entry.id }}
+                    @if (entry.ip_address) { · from IP address {{ entry.ip_address }} }
+                  </p>
+
+                  @if (entry.subject_type === 'user' && entry.action.startsWith('customer.') && entry.subject_id && canOpenCustomers()) {
+                    <a [routerLink]="['/admin/customers', entry.subject_id]" class="detail-link">View this customer</a>
+                  }
+                  @if (entry.subject_type === 'delivery_zone' && canOpenDelivery()) {
+                    <a routerLink="/admin/delivery" class="detail-link">Open Delivery fees</a>
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (lastPage() > 1) {
+    <nav class="pagination-bar">
+      <button type="button" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1">
+        <i class="bi bi-arrow-left"></i> Previous
+      </button>
+      <span>Page {{ currentPage() }} of {{ lastPage() }}</span>
+      <button type="button" (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === lastPage()">
+        Next <i class="bi bi-arrow-right"></i>
+      </button>
+    </nav>
+  }
+
+  <p class="footnote">
+    Times are shown in your browser's time zone. The date filters use the server's day (UTC for now).
+  </p>
+}

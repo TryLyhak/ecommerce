@@ -8462,7 +8462,7 @@ var routes = [
   { path: "orders/:id", component: OrderDetail, canActivate: [authGuard] },
   {
     path: "admin",
-    loadChildren: () => import("./chunk-RF422DYQ.js").then((m) => m.ADMIN_ROUTES)
+    loadChildren: () => import("./chunk-VOADDM5V.js").then((m) => m.ADMIN_ROUTES)
   }
 ];
 

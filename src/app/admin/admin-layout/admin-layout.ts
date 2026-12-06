@@ -63,6 +63,14 @@ export class AdminLayout {
       ready: true,
     },
     {
+      label: 'Audit trail',
+      path: '/admin/audit',
+      icon: 'bi-journal-text',
+      permission: 'audit.view',
+      exact: false,
+      ready: true,
+    },
+    {
       label: 'Products',
       path: '/admin/products',
       icon: 'bi-box-seam',

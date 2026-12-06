@@ -127,6 +127,14 @@ var AdminLayout = class _AdminLayout {
       ready: true
     },
     {
+      label: "Audit trail",
+      path: "/admin/audit",
+      icon: "bi-journal-text",
+      permission: "audit.view",
+      exact: false,
+      ready: true
+    },
+    {
       label: "Products",
       path: "/admin/products",
       icon: "bi-box-seam",
@@ -259,4 +267,4 @@ var AdminLayout = class _AdminLayout {
 export {
   AdminLayout
 };
-//# sourceMappingURL=chunk-KQ64HPCG.js.map
+//# sourceMappingURL=chunk-IZE77OHQ.js.map
