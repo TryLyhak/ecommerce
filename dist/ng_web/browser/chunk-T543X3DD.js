@@ -400,7 +400,9 @@ var ACTION_LABELS = {
   "staff.deactivated": "Staff deactivated",
   "staff.password_reset": "Password reset",
   "delivery_zone.updated": "Delivery zone changed",
-  "product.deleted": "Product deleted"
+  "product.deleted": "Product deleted",
+  "review.status_changed": "Review status changed",
+  "review.deleted": "Review deleted"
 };
 var ROLE_LABELS = {
   super_admin: "Super Administrator",
@@ -563,6 +565,12 @@ var AdminAudit = class _AdminAudit {
       lines.push(`Product: ${this.formatValue("name", metadata["name"])}`);
       lines.push(`SKU: ${this.formatValue("sku", metadata["sku"])}`);
       lines.push(`Product number: ${this.formatValue("id", metadata["product_id"])}`);
+    }
+    if (entry.action === "review.status_changed") {
+      lines.push(`Status: ${metadata["from"]} \u2192 ${metadata["to"]}`);
+    }
+    if (entry.action === "review.deleted") {
+      lines.push(`Rating: ${metadata["rating"]} star(s)`);
     }
     return lines;
   }
@@ -833,9 +841,9 @@ var AdminAudit = class _AdminAudit {
   }], null, null);
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(AdminAudit, { className: "AdminAudit", filePath: "src/app/admin/admin-audit/admin-audit.ts", lineNumber: 51 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(AdminAudit, { className: "AdminAudit", filePath: "src/app/admin/admin-audit/admin-audit.ts", lineNumber: 53 });
 })();
 export {
   AdminAudit
 };
-//# sourceMappingURL=chunk-LQTBPJPL.js.map
+//# sourceMappingURL=chunk-T543X3DD.js.map

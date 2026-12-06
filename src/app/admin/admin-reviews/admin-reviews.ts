@@ -1,0 +1,165 @@
+import { Component, computed, inject, signal } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { finalize } from 'rxjs';
+import Swal from 'sweetalert2';
+import { AdminReview, ReviewCounts } from '../../models/admin-review.model';
+import { ReviewStatus } from '../../models/review.model';
+import { AdminReviewService } from '../../services/admin-review.service';
+import { StarRating } from '../../star-rating/star-rating';
+import { showToast } from '../../utils/toast';
+import { apiErrorMessage } from '../../utils/api-error';
+
+type StatusFilter = ReviewStatus | '';
+
+// Words shown to staff
+const STATUS_LABELS: Record<ReviewStatus, string> = {
+  pending: 'Pending',
+  approved: 'Approved',
+  hidden: 'Hidden',
+};
+
+@Component({
+  selector: 'app-admin-reviews',
+  imports: [DatePipe, RouterLink, StarRating],
+  templateUrl: './admin-reviews.html',
+  styleUrl: './admin-reviews.css',
+})
+export class AdminReviews {
+  private reviewService = inject(AdminReviewService);
+
+  // Signals: the template updates automatically when they change
+  reviews = signal<AdminReview[]>([]);
+  counts = signal<ReviewCounts>({ pending: 0, approved: 0, hidden: 0 });
+  statusFilter = signal<StatusFilter>('pending'); // staff start with the reviews that wait for them
+  search = signal('');
+  currentPage = signal(1);
+  lastPage = signal(1);
+  total = signal(0);
+  loading = signal(true);
+  errorMessage = signal('');
+  busyId = signal<number | null>(null); // the review being changed right now
+
+  // The "All" tab shows the sum of the three statuses
+  allCount = computed(() => {
+    const counts = this.counts();
+    return counts.pending + counts.approved + counts.hidden;
+  });
+
+  // Used to ignore an old answer when the filters change quickly
+  private requestNumber = 0;
+
+  ngOnInit(): void {
+    this.load(1);
+  }
+
+  load(page: number): void {
+    const requestNumber = ++this.requestNumber;
+    this.loading.set(true);
+    this.errorMessage.set('');
+
+    this.reviewService
+      .list({ status: this.statusFilter(), search: this.search(), page })
+      .pipe(
+        finalize(() => {
+          if (requestNumber === this.requestNumber) {
+            this.loading.set(false);
+          }
+        }),
+      )
+      .subscribe({
+        next: (response) => {
+          if (requestNumber !== this.requestNumber) {
+            return;
+          }
+          this.reviews.set(response.data);
+          this.counts.set(response.counts);
+          this.currentPage.set(response.meta.current_page);
+          this.lastPage.set(response.meta.last_page);
+          this.total.set(response.meta.total);
+        },
+        error: (err) => {
+          if (requestNumber === this.requestNumber) {
+            this.errorMessage.set(apiErrorMessage(err));
+          }
+        },
+      });
+  }
+
+  // Any filter change starts again from page 1
+  setStatus(status: StatusFilter): void {
+    this.statusFilter.set(status);
+    this.load(1);
+  }
+
+  applySearch(text: string): void {
+    this.search.set(text.trim());
+    this.load(1);
+  }
+
+  goToPage(page: number): void {
+    if (page >= 1 && page <= this.lastPage()) {
+      this.load(page);
+    }
+  }
+
+  // ---- Actions ----
+
+  changeStatus(review: AdminReview, status: ReviewStatus): void {
+    if (this.busyId() !== null) {
+      return;
+    }
+
+    this.busyId.set(review.id);
+    this.reviewService
+      .updateStatus(review.id, status)
+      .pipe(finalize(() => this.busyId.set(null)))
+      .subscribe({
+        next: () => {
+          showToast('success', `Review ${STATUS_LABELS[status].toLowerCase()}`);
+          // Reload: the review may belong to another tab now, and the counts change
+          this.load(this.currentPage());
+        },
+        error: (err) => showToast('error', apiErrorMessage(err)),
+      });
+  }
+
+  remove(review: AdminReview): void {
+    if (this.busyId() !== null) {
+      return;
+    }
+
+    Swal.fire({
+      title: 'Delete this review?',
+      text: 'The customer will be able to write a new one. This cannot be undone.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Delete',
+    }).then((result) => {
+      if (!result.isConfirmed) {
+        return;
+      }
+
+      this.busyId.set(review.id);
+      this.reviewService
+        .remove(review.id)
+        .pipe(finalize(() => this.busyId.set(null)))
+        .subscribe({
+          next: () => {
+            showToast('success', 'Review deleted');
+            // If this was the last review of the page, go one page back
+            const page =
+              this.reviews().length === 1 && this.currentPage() > 1
+                ? this.currentPage() - 1
+                : this.currentPage();
+            this.load(page);
+          },
+          error: (err) => showToast('error', apiErrorMessage(err)),
+        });
+    });
+  }
+
+  statusLabel(status: ReviewStatus): string {
+    return STATUS_LABELS[status];
+  }
+}

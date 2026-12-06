@@ -71,6 +71,14 @@ export class AdminLayout {
       ready: true,
     },
     {
+      label: 'Reviews',
+      path: '/admin/reviews',
+      icon: 'bi-star',
+      permission: 'reviews.moderate',
+      exact: false,
+      ready: true,
+    },
+    {
       label: 'Products',
       path: '/admin/products',
       icon: 'bi-box-seam',

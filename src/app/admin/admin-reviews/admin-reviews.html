@@ -1,0 +1,136 @@
+<div class="page-heading">
+  <h1>Reviews</h1>
+  <span class="count-text">{{ total() }} in this list</span>
+</div>
+<p class="intro">
+  New and edited reviews wait here. Only approved reviews are visible in the shop, and only they count towards a
+  product's rating.
+</p>
+
+<!-- Tabs with counts -->
+<div class="tabs">
+  <button type="button" class="tab" [class.active]="statusFilter() === 'pending'" (click)="setStatus('pending')">
+    Pending <span class="tab-count">{{ counts().pending }}</span>
+  </button>
+  <button type="button" class="tab" [class.active]="statusFilter() === 'approved'" (click)="setStatus('approved')">
+    Approved <span class="tab-count">{{ counts().approved }}</span>
+  </button>
+  <button type="button" class="tab" [class.active]="statusFilter() === 'hidden'" (click)="setStatus('hidden')">
+    Hidden <span class="tab-count">{{ counts().hidden }}</span>
+  </button>
+  <button type="button" class="tab" [class.active]="statusFilter() === ''" (click)="setStatus('')">
+    All <span class="tab-count">{{ allCount() }}</span>
+  </button>
+</div>
+
+<div class="filters-bar">
+  <label class="search-box">
+    <span>Search</span>
+    <input
+      #searchBox
+      type="text"
+      placeholder="Review text, product or reviewer"
+      [value]="search()"
+      (keyup.enter)="applySearch(searchBox.value)"
+    />
+  </label>
+  <button type="button" class="search-button" (click)="applySearch(searchBox.value)">Search</button>
+</div>
+
+@if (loading()) {
+  <p class="state-text">Loading reviews...</p>
+} @else if (errorMessage()) {
+  <p class="state-text error">{{ errorMessage() }}</p>
+} @else if (reviews().length === 0) {
+  <p class="state-text">
+    @if (statusFilter() === 'pending' && !search()) {
+      No reviews are waiting. 🎉
+    } @else {
+      No reviews match these filters.
+    }
+  </p>
+} @else {
+  <div class="review-list">
+    @for (review of reviews(); track review.id) {
+      <article class="review-card">
+        <div class="review-top">
+          <div>
+            @if (review.product) {
+              <a [routerLink]="['/product', review.product.slug]" target="_blank" class="product-link">
+                {{ review.product.name }}
+              </a>
+            } @else {
+              <span class="muted">Deleted product</span>
+            }
+            <div class="reviewer">
+              @if (review.reviewer) {
+                {{ review.reviewer.name }} <span class="muted">· {{ review.reviewer.email }}</span>
+              } @else {
+                <span class="muted">Deleted account</span>
+              }
+            </div>
+          </div>
+          <div class="review-meta">
+            <span class="status-badge" [class]="'status-' + review.status">{{ statusLabel(review.status) }}</span>
+            <span class="muted">{{ review.created_at | date: 'medium' }}</span>
+          </div>
+        </div>
+
+        <app-star-rating [rating]="review.rating" />
+
+        @if (review.title) {
+          <p class="review-title">{{ review.title }}</p>
+        }
+        @if (review.comment) {
+          <p class="review-comment">{{ review.comment }}</p>
+        }
+        @if (!review.title && !review.comment) {
+          <p class="muted">Stars only, no text.</p>
+        }
+
+        <div class="review-actions">
+          @if (review.status !== 'approved') {
+            <button
+              type="button"
+              class="action-button approve"
+              [disabled]="busyId() !== null"
+              (click)="changeStatus(review, 'approved')"
+            >
+              Approve
+            </button>
+          }
+          @if (review.status !== 'hidden') {
+            <button
+              type="button"
+              class="action-button"
+              [disabled]="busyId() !== null"
+              (click)="changeStatus(review, 'hidden')"
+            >
+              Hide
+            </button>
+          }
+          <button
+            type="button"
+            class="action-button danger"
+            [disabled]="busyId() !== null"
+            (click)="remove(review)"
+          >
+            Delete
+          </button>
+        </div>
+      </article>
+    }
+  </div>
+
+  @if (lastPage() > 1) {
+    <nav class="pagination-bar">
+      <button type="button" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1">
+        <i class="bi bi-arrow-left"></i> Previous
+      </button>
+      <span>Page {{ currentPage() }} of {{ lastPage() }}</span>
+      <button type="button" (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === lastPage()">
+        Next <i class="bi bi-arrow-right"></i>
+      </button>
+    </nav>
+  }
+}

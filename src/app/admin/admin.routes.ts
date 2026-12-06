@@ -59,6 +59,12 @@ export const ADMIN_ROUTES: Routes = [
           import('./admin-audit/admin-audit').then((m) => m.AdminAudit),
       },
       {
+        path: 'reviews',
+        canActivate: [permissionGuard('reviews.moderate')],
+        loadComponent: () =>
+          import('./admin-reviews/admin-reviews').then((m) => m.AdminReviews),
+      },
+      {
         path: 'products',
         canActivate: [permissionGuard('products.view')],
         loadComponent: () =>

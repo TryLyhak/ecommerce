@@ -21,6 +21,8 @@ const ACTION_LABELS: Record<string, string> = {
   'staff.password_reset': 'Password reset',
   'delivery_zone.updated': 'Delivery zone changed',
   'product.deleted': 'Product deleted',
+  'review.status_changed': 'Review status changed',
+  'review.deleted': 'Review deleted',
 };
 
 const ROLE_LABELS: Record<string, string> = {
@@ -253,6 +255,13 @@ export class AdminAudit {
         `Product number: ${this.formatValue('id', metadata['product_id'])}`,
       );
     }
+        if (entry.action === 'review.status_changed') {
+          lines.push(`Status: ${metadata['from']} → ${metadata['to']}`);
+        }
+
+        if (entry.action === 'review.deleted') {
+          lines.push(`Rating: ${metadata['rating']} star(s)`);
+        }
 
     return lines;
   }

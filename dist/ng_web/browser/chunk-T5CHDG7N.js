@@ -36,7 +36,7 @@ var ADMIN_ROUTES = [
     path: "",
     // Any staff member may enter. Each page added later asks for its own permission.
     canActivate: [permissionGuard()],
-    loadComponent: () => import("./chunk-GHDMTKMW.js").then((m) => m.AdminLayout),
+    loadComponent: () => import("./chunk-F2FIPRGT.js").then((m) => m.AdminLayout),
     children: [
       {
         path: "",
@@ -72,7 +72,12 @@ var ADMIN_ROUTES = [
       {
         path: "audit",
         canActivate: [permissionGuard("audit.view")],
-        loadComponent: () => import("./chunk-LQTBPJPL.js").then((m) => m.AdminAudit)
+        loadComponent: () => import("./chunk-T543X3DD.js").then((m) => m.AdminAudit)
+      },
+      {
+        path: "reviews",
+        canActivate: [permissionGuard("reviews.moderate")],
+        loadComponent: () => import("./chunk-E3BHUJMT.js").then((m) => m.AdminReviews)
       },
       {
         path: "products",
@@ -105,4 +110,4 @@ var ADMIN_ROUTES = [
 export {
   ADMIN_ROUTES
 };
-//# sourceMappingURL=chunk-IYDS6FSM.js.map
+//# sourceMappingURL=chunk-T5CHDG7N.js.map

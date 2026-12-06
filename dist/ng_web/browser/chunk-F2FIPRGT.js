@@ -135,6 +135,14 @@ var AdminLayout = class _AdminLayout {
       ready: true
     },
     {
+      label: "Reviews",
+      path: "/admin/reviews",
+      icon: "bi-star",
+      permission: "reviews.moderate",
+      exact: false,
+      ready: true
+    },
+    {
       label: "Products",
       path: "/admin/products",
       icon: "bi-box-seam",
@@ -267,4 +275,4 @@ var AdminLayout = class _AdminLayout {
 export {
   AdminLayout
 };
-//# sourceMappingURL=chunk-GHDMTKMW.js.map
+//# sourceMappingURL=chunk-F2FIPRGT.js.map
