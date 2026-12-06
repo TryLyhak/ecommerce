@@ -1,0 +1,243 @@
+import {
+  Component,
+  effect,
+  inject,
+  input,
+  signal,
+  untracked,
+} from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { finalize } from 'rxjs';
+import Swal from 'sweetalert2';
+import { Product } from '../models/product.model';
+import {
+  Review,
+  ReviewInput,
+  ReviewStatus,
+  ReviewSummary,
+} from '../models/review.model';
+import { ReviewService } from '../services/review.service';
+import { AuthService } from '../services/auth.service';
+import { StarRating } from '../star-rating/star-rating';
+import { showToast } from '../utils/toast';
+import { apiErrorMessage } from '../utils/api-error';
+
+// What a customer sees next to their own review
+const STATUS_LABELS: Record<ReviewStatus, string> = {
+  pending: 'Waiting for approval',
+  approved: 'Published',
+  hidden: 'Hidden by the store',
+};
+
+@Component({
+  selector: 'app-product-reviews',
+  imports: [DatePipe, ReactiveFormsModule, RouterLink, StarRating],
+  templateUrl: './product-reviews.html',
+  styleUrl: './product-reviews.css',
+})
+export class ProductReviews {
+  // The product page passes the product in
+  readonly product = input.required<Product>();
+
+  private reviewService = inject(ReviewService);
+  private fb = inject(FormBuilder);
+  auth = inject(AuthService);
+
+  readonly pickerStars = [1, 2, 3, 4, 5]; // the stars of the form
+  readonly barStars = [5, 4, 3, 2, 1]; // the bars above the list
+
+  // The list of approved reviews
+  reviews = signal<Review[]>([]);
+  summary = signal<ReviewSummary>({ average: 0, count: 0, distribution: {} });
+  currentPage = signal(1);
+  lastPage = signal(1);
+  loading = signal(true);
+  errorMessage = signal('');
+
+  // My own review and whether I may write one
+  mine = signal<Review | null>(null);
+  hasPurchased = signal(false);
+
+  // The form
+  formOpen = signal(false);
+  saving = signal(false);
+  formRating = signal(0);
+  hoverRating = signal(0);
+  ratingError = signal('');
+
+  form = this.fb.nonNullable.group({
+    title: ['', [Validators.maxLength(100)]],
+    comment: ['', [Validators.maxLength(2000)]],
+  });
+
+  constructor() {
+    // Runs again when another product is shown, or when someone signs in or out
+    effect(() => {
+      this.product().slug;
+      const user = this.auth.user();
+
+      untracked(() => {
+        this.formOpen.set(false);
+        this.loadReviews(1);
+        this.loadMine(user !== null);
+      });
+    });
+  }
+
+  // ---- Loading ----
+
+  loadReviews(page: number): void {
+    this.loading.set(true);
+    this.errorMessage.set('');
+
+    this.reviewService
+      .list(this.product().slug, page)
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: (response) => {
+          this.reviews.set(response.data);
+          this.summary.set(response.summary);
+          this.currentPage.set(response.meta.current_page);
+          this.lastPage.set(response.meta.last_page);
+        },
+        error: (err) => this.errorMessage.set(apiErrorMessage(err)),
+      });
+  }
+
+  private loadMine(signedIn: boolean): void {
+    if (!signedIn) {
+      this.mine.set(null);
+      this.hasPurchased.set(false);
+      return;
+    }
+
+    this.reviewService.mine(this.product().id).subscribe({
+      next: (response) => {
+        this.mine.set(response.data);
+        this.hasPurchased.set(response.has_purchased);
+      },
+      error: () => {
+        this.mine.set(null);
+        this.hasPurchased.set(false);
+      },
+    });
+  }
+
+  goToPage(page: number): void {
+    if (page >= 1 && page <= this.lastPage()) {
+      this.loadReviews(page);
+    }
+  }
+
+  // ---- The form ----
+
+  // Open the form empty, or filled with my review when I edit it
+  openForm(): void {
+    const existing = this.mine();
+
+    this.form.reset({
+      title: existing?.title ?? '',
+      comment: existing?.comment ?? '',
+    });
+    this.formRating.set(existing?.rating ?? 0);
+    this.ratingError.set('');
+    this.formOpen.set(true);
+  }
+
+  cancelForm(): void {
+    this.formOpen.set(false);
+  }
+
+  setRating(stars: number): void {
+    this.formRating.set(stars);
+    this.ratingError.set('');
+  }
+
+  submit(): void {
+    if (this.saving()) {
+      return;
+    }
+
+    if (this.formRating() === 0) {
+      this.ratingError.set('Please choose a star rating.');
+      return;
+    }
+
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+
+    const value = this.form.getRawValue();
+    const input: ReviewInput = {
+      rating: this.formRating(),
+      title: value.title.trim() || null,
+      comment: value.comment.trim() || null,
+    };
+
+    const existing = this.mine();
+    const request = existing
+      ? this.reviewService.update(existing.id, input)
+      : this.reviewService.create(this.product().id, input);
+
+    this.saving.set(true);
+    request.pipe(finalize(() => this.saving.set(false))).subscribe({
+      next: (response) => {
+        this.mine.set(response.data);
+        this.formOpen.set(false);
+        showToast('success', response.message);
+        this.loadReviews(1);
+      },
+      error: (err) => showToast('error', apiErrorMessage(err)),
+    });
+  }
+
+  // ---- Deleting my review ----
+
+  remove(): void {
+    const existing = this.mine();
+    if (!existing) {
+      return;
+    }
+
+    Swal.fire({
+      title: 'Delete your review?',
+      text: 'This cannot be undone.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Delete',
+    }).then((result) => {
+      if (!result.isConfirmed) {
+        return;
+      }
+
+      this.reviewService.remove(existing.id).subscribe({
+        next: () => {
+          this.mine.set(null);
+          showToast('success', 'Your review was deleted.');
+          this.loadReviews(1);
+        },
+        error: (err) => showToast('error', apiErrorMessage(err)),
+      });
+    });
+  }
+
+  // ---- Showing things ----
+
+  statusLabel(status: ReviewStatus): string {
+    return STATUS_LABELS[status];
+  }
+
+  // The width of one bar of the 5-to-1 chart, as a percentage
+  percent(stars: number): number {
+    const summary = this.summary();
+    if (summary.count === 0) {
+      return 0;
+    }
+    return Math.round(
+      ((summary.distribution[stars] ?? 0) / summary.count) * 100,
+    );
+  }
+}

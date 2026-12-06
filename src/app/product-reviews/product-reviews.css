@@ -1,0 +1,284 @@
+.reviews-section {
+  margin-top: 3rem;
+}
+
+.reviews-section h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1.2rem;
+}
+
+/* Average and bars */
+.summary-box {
+  align-items: center;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-bottom: 1.2rem;
+  padding: 1.2rem 1.5rem;
+}
+
+.average-box {
+  text-align: center;
+}
+
+.average-number {
+  display: block;
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.average-count {
+  color: #6b7280;
+  font-size: 0.8rem;
+}
+
+.bars {
+  flex: 1;
+  min-width: 220px;
+}
+
+.bar-row {
+  align-items: center;
+  display: flex;
+  font-size: 0.8rem;
+  gap: 0.6rem;
+  margin-bottom: 0.3rem;
+}
+
+.bar-label {
+  color: #6b7280;
+  width: 2.6rem;
+}
+
+.bar-label i {
+  color: #f59e0b;
+  font-size: 0.7rem;
+}
+
+.bar-track {
+  background: #f3f4f6;
+  border-radius: 999px;
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  background: #f59e0b;
+  height: 100%;
+}
+
+.bar-number {
+  color: #6b7280;
+  text-align: right;
+  width: 1.8rem;
+}
+
+/* The box where the customer writes a review */
+.write-box {
+  margin-bottom: 1.5rem;
+}
+
+.write-button {
+  background: #111827;
+  border: 0;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.7rem 1.3rem;
+}
+
+.write-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.small-button {
+  background: transparent;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  color: #374151;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.45rem 0.9rem;
+}
+
+.small-button.danger {
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
+
+.hint {
+  color: #6b7280;
+  font-size: 0.8rem;
+  margin: 0.6rem 0 0;
+}
+
+.my-review {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+}
+
+.my-review-head {
+  align-items: center;
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 0.4rem;
+}
+
+.my-review-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+.status-badge {
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+}
+
+.status-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-approved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-hidden {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* The form */
+.review-form {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  margin-top: 1rem;
+  padding: 1.2rem;
+}
+
+.field {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.field-label {
+  color: #374151;
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.field input,
+.field textarea {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  padding: 0.6rem 0.75rem;
+  width: 100%;
+}
+
+.field-error {
+  color: #c0392b;
+  font-size: 0.78rem;
+  margin: 0.3rem 0 0;
+}
+
+.star-picker {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.star-picker button {
+  background: none;
+  border: 0;
+  color: #f59e0b;
+  cursor: pointer;
+  font-size: 1.6rem;
+  padding: 0 0.1rem;
+}
+
+.form-actions {
+  align-items: center;
+  display: flex;
+  gap: 0.8rem;
+}
+
+/* The list */
+.state-text {
+  color: #6b7280;
+  padding: 1.5rem 0;
+  text-align: center;
+}
+
+.state-text.error {
+  color: #c0392b;
+}
+
+.review-item {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 1rem 0;
+}
+
+.review-head {
+  align-items: baseline;
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 0.2rem;
+}
+
+.review-date {
+  color: #9ca3af;
+  font-size: 0.78rem;
+}
+
+.review-title {
+  font-weight: 700;
+  margin: 0.2rem 0;
+}
+
+.review-comment {
+  color: #374151;
+  margin: 0;
+  white-space: pre-line;
+}
+
+.pagination-bar {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.pagination-bar button {
+  background: #111827;
+  border: 0;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.6rem 1rem;
+}
+
+.pagination-bar button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}

@@ -42,6 +42,9 @@
       <h5 class="card-title product-title">
         {{ product().name }}
       </h5>
+            @if ((product().reviews_count ?? 0) > 0) {
+        <app-star-rating [rating]="product().rating_average ?? 0" [count]="product().reviews_count ?? 0" />
+      }
 
       <div class="price-row">
         <span class="price">

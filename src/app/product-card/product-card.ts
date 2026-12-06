@@ -8,11 +8,13 @@ import { AuthService } from '../services/auth.service';
 import { Product } from '../models/product.model';
 import { showToast } from '../utils/toast';
 import { apiErrorMessage } from '../utils/api-error';
+import { StarRating } from '../star-rating/star-rating';
+
 
 @Component({
   selector: 'app-product-card',
   standalone: true,
-  imports: [CurrencyPipe, toKHRPipe, RouterLink],
+  imports: [CurrencyPipe, toKHRPipe, RouterLink, StarRating],
   templateUrl: './product-card.html',
   styleUrls: ['./product-card.css'],
 })

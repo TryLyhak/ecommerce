@@ -1,0 +1,161 @@
+<section class="reviews-section" id="reviews">
+  <h2>Customer reviews</h2>
+
+  <!-- Average and the 5-to-1 star bars -->
+  @if (summary().count > 0) {
+    <div class="summary-box">
+      <div class="average-box">
+        <strong class="average-number">{{ summary().average }}</strong>
+        <app-star-rating [rating]="summary().average" />
+        <span class="average-count">{{ summary().count }} review(s)</span>
+      </div>
+
+      <div class="bars">
+        @for (stars of barStars; track stars) {
+          <div class="bar-row">
+            <span class="bar-label">{{ stars }} <i class="bi bi-star-fill"></i></span>
+            <div class="bar-track"><div class="bar-fill" [style.width.%]="percent(stars)"></div></div>
+            <span class="bar-number">{{ summary().distribution[stars]}}</span>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+    <!-- Who may write a review -->
+  <div class="write-box">
+    @if (!auth.isLoggedIn()) {
+      <p><a routerLink="/login">Sign in</a> to write a review.</p>
+    } @else {
+      @if (mine(); as myReview) {
+        <div class="my-review">
+          <div class="my-review-head">
+            <strong>Your review</strong>
+            <span class="status-badge" [class]="'status-' + myReview.status">{{ statusLabel(myReview.status) }}</span>
+          </div>
+          <app-star-rating [rating]="myReview.rating" />
+          @if (myReview.title) {
+            <p class="review-title">{{ myReview.title }}</p>
+          }
+          @if (myReview.comment) {
+            <p class="review-comment">{{ myReview.comment }}</p>
+          }
+          @if (!formOpen()) {
+            <div class="my-review-actions">
+              <button type="button" class="small-button" (click)="openForm()">Edit</button>
+              <button type="button" class="small-button danger" (click)="remove()">Delete</button>
+            </div>
+            <p class="hint">
+              Editing a review sends it back for approval, so it disappears from the list until it is approved again.
+            </p>
+          }
+        </div>
+      } @else if (hasPurchased()) {
+        @if (!formOpen()) {
+          <button type="button" class="write-button" (click)="openForm()">Write a review</button>
+        }
+      } @else {
+        <p class="hint">Only customers who received this product can review it.</p>
+      }
+    }
+
+    <!-- The form (new review or edit) -->
+    @if (formOpen()) {
+      <form class="review-form" [formGroup]="form" (ngSubmit)="submit()">
+        <div class="field">
+          <span class="field-label">Your rating</span>
+          <div class="star-picker" role="radiogroup" aria-label="Your rating">
+            @for (stars of pickerStars; track stars) {
+              <button
+                type="button"
+                role="radio"
+                [attr.aria-checked]="formRating() === stars"
+                [attr.aria-label]="stars + (stars === 1 ? ' star' : ' stars')"
+                (click)="setRating(stars)"
+                (mouseenter)="hoverRating.set(stars)"
+                (mouseleave)="hoverRating.set(0)"
+              >
+                <i
+                  class="bi"
+                  [class.bi-star-fill]="stars <= (hoverRating() || formRating())"
+                  [class.bi-star]="stars > (hoverRating() || formRating())"
+                ></i>
+              </button>
+            }
+          </div>
+          @if (ratingError()) {
+            <p class="field-error">{{ ratingError() }}</p>
+          }
+        </div>
+
+        <label class="field">
+          <span class="field-label">Title (optional)</span>
+          <input type="text" formControlName="title" maxlength="100" placeholder="Sum it up in a few words" />
+          @if (form.controls.title.touched && form.controls.title.invalid) {
+            <p class="field-error">The title can have at most 100 characters.</p>
+          }
+        </label>
+
+        <label class="field">
+          <span class="field-label">Your review (optional)</span>
+          <textarea
+            formControlName="comment"
+            rows="4"
+            maxlength="2000"
+            placeholder="What did you like or dislike?"
+          ></textarea>
+          @if (form.controls.comment.touched && form.controls.comment.invalid) {
+            <p class="field-error">The review can have at most 2000 characters.</p>
+          }
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="write-button" [disabled]="saving()">
+            {{ saving() ? 'Saving...' : 'Submit review' }}
+          </button>
+          <button type="button" class="small-button" (click)="cancelForm()" [disabled]="saving()">Cancel</button>
+        </div>
+        <p class="hint">New and edited reviews appear after the store has approved them.</p>
+      </form>
+    }
+  </div>
+
+  <!-- The list -->
+  @if (loading()) {
+    <p class="state-text">Loading reviews...</p>
+  } @else if (errorMessage()) {
+    <p class="state-text error">{{ errorMessage() }}</p>
+  } @else if (reviews().length === 0) {
+    <p class="state-text">No reviews yet. Be the first to share your opinion.</p>
+  } @else {
+    <div class="review-list">
+      @for (review of reviews(); track review.id) {
+        <article class="review-item">
+          <div class="review-head">
+            <strong>{{ review.reviewer }}</strong>
+            <span class="review-date">{{ review.created_at | date: 'mediumDate' }}</span>
+          </div>
+          <app-star-rating [rating]="review.rating" />
+          @if (review.title) {
+            <p class="review-title">{{ review.title }}</p>
+          }
+          @if (review.comment) {
+            <p class="review-comment">{{ review.comment }}</p>
+          }
+        </article>
+      }
+    </div>
+
+    @if (lastPage() > 1) {
+      <nav class="pagination-bar">
+        <button type="button" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1">
+          <i class="bi bi-arrow-left"></i> Previous
+        </button>
+        <span>Page {{ currentPage() }} of {{ lastPage() }}</span>
+        <button type="button" (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === lastPage()">
+          Next <i class="bi bi-arrow-right"></i>
+        </button>
+      </nav>
+    }
+  }
+</section>

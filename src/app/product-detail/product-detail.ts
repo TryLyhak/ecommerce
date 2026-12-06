@@ -16,6 +16,8 @@ import { apiErrorMessage } from '../utils/api-error';
 import { CatalogService } from '../services/catalog.service';
 import { ProductCard } from '../product-card/product-card';
 import { Product } from '../models/product.model';
+import { ProductReviews } from '../product-reviews/product-reviews';
+import { StarRating } from '../star-rating/star-rating';
 
 // One picture of the gallery
 interface GalleryImage {
@@ -26,7 +28,7 @@ interface GalleryImage {
 @Component({
   selector: 'app-product-detail',
   standalone: true,
-  imports: [CurrencyPipe, toKHRPipe, RouterLink, ProductCard],
+  imports: [CurrencyPipe, toKHRPipe, RouterLink, ProductCard, ProductReviews, StarRating],
   templateUrl: './product-detail.html',
   styleUrls: ['./product-detail.css'],
 })

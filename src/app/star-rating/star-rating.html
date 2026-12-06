@@ -1,0 +1,13 @@
+<span class="stars" role="img" [attr.aria-label]="rating() + ' out of 5 stars'">
+  @for (star of stars(); track $index) {
+    <i
+      class="bi"
+      [class.bi-star-fill]="star === 'full'"
+      [class.bi-star-half]="star === 'half'"
+      [class.bi-star]="star === 'empty'"
+    ></i>
+  }
+  @if (count() !== null) {
+    <span class="count">({{ count() }})</span>
+  }
+</span>

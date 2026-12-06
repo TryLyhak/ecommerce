@@ -55,6 +55,13 @@
       <div class="product-info">
         <p class="eyebrow">{{ item.brand || 'Scott. collection' }}</p>
         <h1>{{ item.name }}</h1>
+                @if ((item.reviews_count ?? 0) > 0) {
+          <a href="#reviews" class="rating-link">
+            <app-star-rating [rating]="item.rating_average ?? 0" [count]="item.reviews_count ?? 0" />
+          </a>
+        } @else {
+          <p class="no-reviews">No reviews yet</p>
+        }
 
         <div class="price-block">
           <span class="price">{{ item.current_price | currency }}</span>
@@ -109,6 +116,8 @@
         <p class="secure-note"><i class="bi bi-shield-check"></i> Secure checkout · Easy returns</p>
       </div>
     </section>
+
+        <app-product-reviews [product]="item" />
 
     @if (related().length) {
       <section class="related-section">

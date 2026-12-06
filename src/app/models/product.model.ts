@@ -34,6 +34,8 @@ export interface Product {
   on_sale: boolean;
   stock_status: StockStatus;
   is_featured: boolean;
+  rating_average?: number; // average of the approved reviews (0 when there are none)
+  reviews_count?: number; // how many approved reviews
   main_image: string | null;
   images?: ProductImage[];
   category?: Category;
