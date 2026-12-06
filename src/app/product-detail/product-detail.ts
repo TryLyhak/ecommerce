@@ -1,12 +1,27 @@
-import { Component, inject, signal } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import {
+  Component,
+  HostListener,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CurrencyPipe } from '@angular/common';
 import { toKHRPipe } from '../custom-pipe/to-khr-pipe';
 import { CartStore } from '../services/cart-store.service';
+import { WishlistStore } from '../services/wishlist-store.service';
+import { AuthService } from '../services/auth.service';
 import { showToast } from '../utils/toast';
+import { apiErrorMessage } from '../utils/api-error';
 import { CatalogService } from '../services/catalog.service';
 import { ProductCard } from '../product-card/product-card';
 import { Product } from '../models/product.model';
+
+// One picture of the gallery
+interface GalleryImage {
+  url: string;
+  alt: string;
+}
 
 @Component({
   selector: 'app-product-detail',
@@ -17,14 +32,55 @@ import { Product } from '../models/product.model';
 })
 export class ProductDetail {
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
   private catalog = inject(CatalogService);
   private cart = inject(CartStore);
+  private wishlist = inject(WishlistStore);
+  private auth = inject(AuthService);
 
   // Signals: the template updates automatically when they change
   product = signal<Product | null>(null);
   related = signal<Product[]>([]);
   loading = signal(true);
   notFound = signal(false);
+
+  // ---- Gallery ----
+  selectedIndex = signal(0); // which picture is shown
+  zoomOrigin = signal('50% 50%'); // where the zoom is centered (follows the mouse)
+  zooming = signal(false); // true while the mouse is over the picture
+  lightboxOpen = signal(false); // the full-screen viewer
+
+  // All pictures of the product: the main one first, then the others
+  gallery = computed<GalleryImage[]>(() => {
+    const item = this.product();
+    if (!item) {
+      return [];
+    }
+
+    const images = [...(item.images ?? [])].sort(
+      (a, b) => Number(b.is_main) - Number(a.is_main),
+    );
+
+    if (images.length > 0) {
+      return images.map((image) => ({
+        url: image.url,
+        alt: image.alt_text || item.name,
+      }));
+    }
+
+    // Fallback: a product with only a main image
+    return item.main_image ? [{ url: item.main_image, alt: item.name }] : [];
+  });
+
+  // The picture that is shown right now
+  currentImage = computed(() => this.gallery()[this.selectedIndex()] ?? null);
+
+  // ---- Wishlist ----
+  saving = signal(false);
+  isSaved = computed(() => {
+    const item = this.product();
+    return item ? this.wishlist.has(item.id) : false;
+  });
 
   ngOnInit(): void {
     // Subscribing (instead of reading once) means the page also reloads when
@@ -46,6 +102,12 @@ export class ProductDetail {
         this.product.set(response.data);
         this.related.set(response.related);
         this.loading.set(false);
+
+        // A new product starts at its first picture
+        this.selectedIndex.set(0);
+        this.zooming.set(false);
+        this.lightboxOpen.set(false);
+
         window.scrollTo({ top: 0 });
       },
       error: () => {
@@ -67,5 +129,97 @@ export class ProductDetail {
       next: () => showToast('success', 'Added to cart'),
       error: (err) => showToast('error', this.cart.errorMessage(err)),
     });
+  }
+
+  // The "Save to wishlist" button: save the product, or remove it if it is already saved
+  toggleWishlist(): void {
+    const product = this.product();
+    if (!product) {
+      return;
+    }
+
+    // Visitors need an account, because the wishlist is stored in the database
+    if (!this.auth.isLoggedIn()) {
+      showToast('error', 'Please sign in to save products.');
+      this.router.navigateByUrl('/login');
+      return;
+    }
+
+    if (this.saving()) {
+      return;
+    }
+
+    this.saving.set(true);
+    const request = this.isSaved()
+      ? this.wishlist.remove(product.id)
+      : this.wishlist.add(product.id);
+
+    request.subscribe({
+      next: () => {
+        this.saving.set(false);
+        showToast(
+          'success',
+          this.isSaved()
+            ? 'Saved to your wishlist'
+            : 'Removed from your wishlist',
+        );
+      },
+      error: (err) => {
+        this.saving.set(false);
+        showToast('error', apiErrorMessage(err));
+      },
+    });
+  }
+
+  // ---- Gallery actions ----
+
+  selectImage(index: number): void {
+    this.selectedIndex.set(index);
+  }
+
+  // Move the zoom to the spot under the mouse (as a percentage of the picture)
+  onMouseMove(event: MouseEvent): void {
+    const box = (event.currentTarget as HTMLElement).getBoundingClientRect();
+    const x = ((event.clientX - box.left) / box.width) * 100;
+    const y = ((event.clientY - box.top) / box.height) * 100;
+
+    this.zoomOrigin.set(`${x}% ${y}%`);
+    this.zooming.set(true);
+  }
+
+  openLightbox(): void {
+    if (this.currentImage()) {
+      this.zooming.set(false);
+      this.lightboxOpen.set(true);
+    }
+  }
+
+  closeLightbox(): void {
+    this.lightboxOpen.set(false);
+  }
+
+  // Go to the next (+1) or previous (-1) picture, and wrap around at the ends
+  step(direction: number): void {
+    const total = this.gallery().length;
+    if (total < 2) {
+      return;
+    }
+    this.selectedIndex.update((index) => (index + direction + total) % total);
+  }
+
+  // Keyboard: Esc closes the viewer, the arrow keys change the picture
+  @HostListener('document:keydown', ['$event'])
+  onKeyDown(event: KeyboardEvent): void {
+    if (!this.lightboxOpen()) {
+      return;
+    }
+
+    if (event.key === 'Escape') {
+      this.closeLightbox();
+    } else if (event.key === 'ArrowRight') {
+      this.step(1);
+    } else if (event.key === 'ArrowLeft') {
+      this.step(-1);
+    }
   }
 }

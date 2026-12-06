@@ -1,12 +1,12 @@
 import {
   CatalogService
-} from "./chunk-SBCFBRNV.js";
+} from "./chunk-LHEBRPF3.js";
 import {
   CartStore
-} from "./chunk-RVNKAB2S.js";
+} from "./chunk-OH2W2NYZ.js";
 import {
   AuthService
-} from "./chunk-ASWSU5PK.js";
+} from "./chunk-GBT4CWUU.js";
 import {
   ORDER_STATUS_LABELS,
   PAYMENT_METHOD_LABELS,
@@ -22,7 +22,7 @@ import {
   RouterOutlet,
   bootstrapApplication,
   provideRouter
-} from "./chunk-LQLO2OOT.js";
+} from "./chunk-KFNREDCE.js";
 import {
   CheckboxControlValueAccessor,
   DefaultValueAccessor,
@@ -40,21 +40,22 @@ import {
   Validators,
   ɵNgNoValidate,
   ɵNgSelectMultipleOption
-} from "./chunk-V4W7MY4A.js";
+} from "./chunk-KXUDVJD4.js";
 import {
   require_sweetalert2_all,
   showToast
-} from "./chunk-ZCQM7ODM.js";
+} from "./chunk-YCMC3CSB.js";
 import {
   apiErrorMessage,
   apiErrorMessages
-} from "./chunk-LGB2QTC4.js";
+} from "./chunk-5PGENASA.js";
 import {
   Component,
   CurrencyPipe,
   DatePipe,
   DestroyRef,
   EMPTY,
+  HostListener,
   HttpClient,
   HttpErrorResponse,
   HttpParams,
@@ -123,14 +124,16 @@ import {
   ɵɵrepeaterTrackByIdentity,
   ɵɵrepeaterTrackByIndex,
   ɵɵresetView,
+  ɵɵresolveDocument,
   ɵɵrestoreView,
   ɵɵsanitizeUrl,
+  ɵɵstyleProp,
   ɵɵtext,
   ɵɵtextInterpolate,
   ɵɵtextInterpolate1,
   ɵɵtextInterpolate2,
   ɵɵtrustConstantResourceUrl
-} from "./chunk-LCC4GR2X.js";
+} from "./chunk-JYSCMXH2.js";
 
 // node_modules/qrcode/lib/can-promise.js
 var require_can_promise = __commonJS({
@@ -2787,7 +2790,7 @@ var cart = class _cart {
   }], null, null);
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(cart, { className: "cart", filePath: "src/app/cart/cart.ts", lineNumber: 18 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(cart, { className: "cart", filePath: "cart/cart.ts", lineNumber: 18 });
 })();
 
 // src/app/slider/slider.ts
@@ -2849,7 +2852,7 @@ var Slider = class _Slider {
   }], null, null);
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(Slider, { className: "Slider", filePath: "src/app/slider/slider.ts", lineNumber: 10 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(Slider, { className: "Slider", filePath: "slider/slider.ts", lineNumber: 10 });
 })();
 
 // src/app/custom-pipe/to-khr-pipe.ts
@@ -3199,7 +3202,7 @@ var ProductCard = class _ProductCard {
   }], null, null);
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(ProductCard, { className: "ProductCard", filePath: "src/app/product-card/product-card.ts", lineNumber: 19 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(ProductCard, { className: "ProductCard", filePath: "product-card/product-card.ts", lineNumber: 19 });
 })();
 
 // src/app/home/home.ts
@@ -3409,7 +3412,7 @@ var Home = class _Home {
   }], null, null);
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(Home, { className: "Home", filePath: "src/app/home/home.ts", lineNumber: 14 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(Home, { className: "Home", filePath: "home/home.ts", lineNumber: 14 });
 })();
 
 // src/app/contact/contact.ts
@@ -3525,7 +3528,7 @@ var Contact = class _Contact {
   }], null, null);
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(Contact, { className: "Contact", filePath: "src/app/contact/contact.ts", lineNumber: 9 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(Contact, { className: "Contact", filePath: "contact/contact.ts", lineNumber: 9 });
 })();
 
 // src/app/product-page/product-page.ts
@@ -4261,60 +4264,115 @@ var ProductPage = class _ProductPage {
   }], null, null);
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(ProductPage, { className: "ProductPage", filePath: "src/app/product-page/product-page.ts", lineNumber: 13 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(ProductPage, { className: "ProductPage", filePath: "product-page/product-page.ts", lineNumber: 13 });
 })();
 
 // src/app/product-detail/product-detail.ts
-var _forTrack04 = ($index, $item) => $item.id;
-function ProductDetail_Conditional_0_Conditional_6_Template(rf, ctx) {
+var _forTrack04 = ($index, $item) => $item.url;
+var _forTrack1 = ($index, $item) => $item.id;
+function ProductDetail_Conditional_0_Conditional_7_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "span", 7);
+    \u0275\u0275elementStart(0, "span", 8);
     \u0275\u0275text(1);
     \u0275\u0275elementEnd();
   }
   if (rf & 2) {
-    const item_r1 = \u0275\u0275nextContext();
+    const item_r2 = \u0275\u0275nextContext();
     \u0275\u0275advance();
-    \u0275\u0275textInterpolate(item_r1.category.name);
-  }
-}
-function ProductDetail_Conditional_0_Conditional_7_Template(rf, ctx) {
-  if (rf & 1) {
-    \u0275\u0275elementStart(0, "span", 8);
-    \u0275\u0275text(1, "On sale");
-    \u0275\u0275elementEnd();
+    \u0275\u0275textInterpolate(item_r2.category.name);
   }
 }
 function ProductDetail_Conditional_0_Conditional_8_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275element(0, "img", 9);
-  }
-  if (rf & 2) {
-    const item_r1 = \u0275\u0275nextContext();
-    \u0275\u0275property("src", item_r1.main_image, \u0275\u0275sanitizeUrl)("alt", item_r1.name);
+    \u0275\u0275elementStart(0, "span", 9);
+    \u0275\u0275text(1, "On sale");
+    \u0275\u0275elementEnd();
   }
 }
 function ProductDetail_Conditional_0_Conditional_9_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 10);
+    const _r3 = \u0275\u0275getCurrentView();
+    \u0275\u0275elementStart(0, "div", 31);
+    \u0275\u0275listener("mousemove", function ProductDetail_Conditional_0_Conditional_9_Template_div_mousemove_0_listener($event) {
+      \u0275\u0275restoreView(_r3);
+      const ctx_r3 = \u0275\u0275nextContext(2);
+      return \u0275\u0275resetView(ctx_r3.onMouseMove($event));
+    })("mouseleave", function ProductDetail_Conditional_0_Conditional_9_Template_div_mouseleave_0_listener() {
+      \u0275\u0275restoreView(_r3);
+      const ctx_r3 = \u0275\u0275nextContext(2);
+      return \u0275\u0275resetView(ctx_r3.zooming.set(false));
+    })("click", function ProductDetail_Conditional_0_Conditional_9_Template_div_click_0_listener() {
+      \u0275\u0275restoreView(_r3);
+      const ctx_r3 = \u0275\u0275nextContext(2);
+      return \u0275\u0275resetView(ctx_r3.openLightbox());
+    });
+    \u0275\u0275element(1, "img", 32);
+    \u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const image_r5 = ctx;
+    const ctx_r3 = \u0275\u0275nextContext(2);
+    \u0275\u0275advance();
+    \u0275\u0275styleProp("transform-origin", ctx_r3.zoomOrigin());
+    \u0275\u0275classProp("zoomed", ctx_r3.zooming());
+    \u0275\u0275property("src", image_r5.url, \u0275\u0275sanitizeUrl)("alt", image_r5.alt);
+  }
+}
+function ProductDetail_Conditional_0_Conditional_10_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "div", 11);
     \u0275\u0275text(1, "No image yet");
     \u0275\u0275elementEnd();
   }
 }
-function ProductDetail_Conditional_0_Conditional_20_Template(rf, ctx) {
+function ProductDetail_Conditional_0_Conditional_12_For_2_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "span", 16);
+    const _r6 = \u0275\u0275getCurrentView();
+    \u0275\u0275elementStart(0, "button", 34);
+    \u0275\u0275listener("click", function ProductDetail_Conditional_0_Conditional_12_For_2_Template_button_click_0_listener() {
+      const \u0275$index_37_r7 = \u0275\u0275restoreView(_r6).$index;
+      const ctx_r3 = \u0275\u0275nextContext(3);
+      return \u0275\u0275resetView(ctx_r3.selectImage(\u0275$index_37_r7));
+    });
+    \u0275\u0275element(1, "img", 35);
+    \u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const image_r8 = ctx.$implicit;
+    const \u0275$index_37_r7 = ctx.$index;
+    const ctx_r3 = \u0275\u0275nextContext(3);
+    \u0275\u0275classProp("active", \u0275$index_37_r7 === ctx_r3.selectedIndex());
+    \u0275\u0275attribute("aria-label", "Show picture " + (\u0275$index_37_r7 + 1));
+    \u0275\u0275advance();
+    \u0275\u0275property("src", image_r8.url, \u0275\u0275sanitizeUrl)("alt", image_r8.alt);
+  }
+}
+function ProductDetail_Conditional_0_Conditional_12_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "div", 13);
+    \u0275\u0275repeaterCreate(1, ProductDetail_Conditional_0_Conditional_12_For_2_Template, 2, 5, "button", 33, _forTrack04);
+    \u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const ctx_r3 = \u0275\u0275nextContext(2);
+    \u0275\u0275advance();
+    \u0275\u0275repeater(ctx_r3.gallery());
+  }
+}
+function ProductDetail_Conditional_0_Conditional_22_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "span", 18);
     \u0275\u0275text(1);
     \u0275\u0275pipe(2, "currency");
     \u0275\u0275elementEnd();
   }
   if (rf & 2) {
-    const item_r1 = \u0275\u0275nextContext();
+    const item_r2 = \u0275\u0275nextContext();
     \u0275\u0275advance();
-    \u0275\u0275textInterpolate(\u0275\u0275pipeBind1(2, 1, item_r1.price));
+    \u0275\u0275textInterpolate(\u0275\u0275pipeBind1(2, 1, item_r2.price));
   }
 }
-function ProductDetail_Conditional_0_Case_29_Template(rf, ctx) {
+function ProductDetail_Conditional_0_Case_31_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementStart(0, "strong");
     \u0275\u0275text(1, "In stock");
@@ -4323,7 +4381,7 @@ function ProductDetail_Conditional_0_Case_29_Template(rf, ctx) {
     \u0275\u0275text(3, "Packed with care from Phnom Penh ");
   }
 }
-function ProductDetail_Conditional_0_Case_30_Template(rf, ctx) {
+function ProductDetail_Conditional_0_Case_32_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementStart(0, "strong");
     \u0275\u0275text(1, "Only a few left");
@@ -4332,7 +4390,7 @@ function ProductDetail_Conditional_0_Case_30_Template(rf, ctx) {
     \u0275\u0275text(3, "Order soon before it sells out ");
   }
 }
-function ProductDetail_Conditional_0_Case_31_Template(rf, ctx) {
+function ProductDetail_Conditional_0_Case_33_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementStart(0, "strong");
     \u0275\u0275text(1, "Out of stock");
@@ -4341,124 +4399,218 @@ function ProductDetail_Conditional_0_Case_31_Template(rf, ctx) {
     \u0275\u0275text(3, "This item is not available right now ");
   }
 }
-function ProductDetail_Conditional_0_Conditional_32_Template(rf, ctx) {
+function ProductDetail_Conditional_0_Conditional_34_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "button", 21);
+    \u0275\u0275elementStart(0, "button", 23);
     \u0275\u0275text(1, "Out of stock");
     \u0275\u0275elementEnd();
   }
 }
-function ProductDetail_Conditional_0_Conditional_33_Template(rf, ctx) {
+function ProductDetail_Conditional_0_Conditional_35_Template(rf, ctx) {
   if (rf & 1) {
-    const _r2 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "button", 26);
-    \u0275\u0275listener("click", function ProductDetail_Conditional_0_Conditional_33_Template_button_click_0_listener() {
-      \u0275\u0275restoreView(_r2);
-      const ctx_r2 = \u0275\u0275nextContext(2);
-      return \u0275\u0275resetView(ctx_r2.addProductToCart());
+    const _r9 = \u0275\u0275getCurrentView();
+    \u0275\u0275elementStart(0, "button", 36);
+    \u0275\u0275listener("click", function ProductDetail_Conditional_0_Conditional_35_Template_button_click_0_listener() {
+      \u0275\u0275restoreView(_r9);
+      const ctx_r3 = \u0275\u0275nextContext(2);
+      return \u0275\u0275resetView(ctx_r3.addProductToCart());
     });
     \u0275\u0275text(1, " Add to cart ");
-    \u0275\u0275element(2, "i", 27);
+    \u0275\u0275element(2, "i", 37);
     \u0275\u0275elementEnd();
   }
 }
-function ProductDetail_Conditional_0_Conditional_37_For_5_Template(rf, ctx) {
+function ProductDetail_Conditional_0_Conditional_42_For_5_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275element(0, "app-product-card", 29);
+    \u0275\u0275element(0, "app-product-card", 39);
   }
   if (rf & 2) {
-    const relatedItem_r4 = ctx.$implicit;
-    \u0275\u0275property("product", relatedItem_r4);
+    const relatedItem_r10 = ctx.$implicit;
+    \u0275\u0275property("product", relatedItem_r10);
   }
 }
-function ProductDetail_Conditional_0_Conditional_37_Template(rf, ctx) {
+function ProductDetail_Conditional_0_Conditional_42_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "section", 25)(1, "h2");
+    \u0275\u0275elementStart(0, "section", 29)(1, "h2");
     \u0275\u0275text(2, "You may also like");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(3, "div", 28);
-    \u0275\u0275repeaterCreate(4, ProductDetail_Conditional_0_Conditional_37_For_5_Template, 1, 1, "app-product-card", 29, _forTrack04);
+    \u0275\u0275elementStart(3, "div", 38);
+    \u0275\u0275repeaterCreate(4, ProductDetail_Conditional_0_Conditional_42_For_5_Template, 1, 1, "app-product-card", 39, _forTrack1);
     \u0275\u0275elementEnd()();
   }
   if (rf & 2) {
-    const ctx_r2 = \u0275\u0275nextContext(2);
+    const ctx_r3 = \u0275\u0275nextContext(2);
     \u0275\u0275advance(4);
-    \u0275\u0275repeater(ctx_r2.related());
+    \u0275\u0275repeater(ctx_r3.related());
+  }
+}
+function ProductDetail_Conditional_0_Conditional_43_Conditional_3_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r12 = \u0275\u0275getCurrentView();
+    \u0275\u0275elementStart(0, "button", 44);
+    \u0275\u0275listener("click", function ProductDetail_Conditional_0_Conditional_43_Conditional_3_Template_button_click_0_listener($event) {
+      \u0275\u0275restoreView(_r12);
+      const ctx_r3 = \u0275\u0275nextContext(3);
+      ctx_r3.step(-1);
+      return \u0275\u0275resetView($event.stopPropagation());
+    });
+    \u0275\u0275element(1, "i", 45);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(2, "button", 46);
+    \u0275\u0275listener("click", function ProductDetail_Conditional_0_Conditional_43_Conditional_3_Template_button_click_2_listener($event) {
+      \u0275\u0275restoreView(_r12);
+      const ctx_r3 = \u0275\u0275nextContext(3);
+      ctx_r3.step(1);
+      return \u0275\u0275resetView($event.stopPropagation());
+    });
+    \u0275\u0275element(3, "i", 47);
+    \u0275\u0275elementEnd();
+  }
+}
+function ProductDetail_Conditional_0_Conditional_43_Conditional_4_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r13 = \u0275\u0275getCurrentView();
+    \u0275\u0275elementStart(0, "img", 48);
+    \u0275\u0275listener("click", function ProductDetail_Conditional_0_Conditional_43_Conditional_4_Template_img_click_0_listener($event) {
+      \u0275\u0275restoreView(_r13);
+      return \u0275\u0275resetView($event.stopPropagation());
+    });
+    \u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const image_r14 = ctx;
+    \u0275\u0275property("src", image_r14.url, \u0275\u0275sanitizeUrl)("alt", image_r14.alt);
+  }
+}
+function ProductDetail_Conditional_0_Conditional_43_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r11 = \u0275\u0275getCurrentView();
+    \u0275\u0275elementStart(0, "div", 40);
+    \u0275\u0275listener("click", function ProductDetail_Conditional_0_Conditional_43_Template_div_click_0_listener() {
+      \u0275\u0275restoreView(_r11);
+      const ctx_r3 = \u0275\u0275nextContext(2);
+      return \u0275\u0275resetView(ctx_r3.closeLightbox());
+    });
+    \u0275\u0275elementStart(1, "button", 41);
+    \u0275\u0275listener("click", function ProductDetail_Conditional_0_Conditional_43_Template_button_click_1_listener() {
+      \u0275\u0275restoreView(_r11);
+      const ctx_r3 = \u0275\u0275nextContext(2);
+      return \u0275\u0275resetView(ctx_r3.closeLightbox());
+    });
+    \u0275\u0275element(2, "i", 42);
+    \u0275\u0275elementEnd();
+    \u0275\u0275conditionalCreate(3, ProductDetail_Conditional_0_Conditional_43_Conditional_3_Template, 4, 0);
+    \u0275\u0275conditionalCreate(4, ProductDetail_Conditional_0_Conditional_43_Conditional_4_Template, 1, 2, "img", 43);
+    \u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    let tmp_4_0;
+    const ctx_r3 = \u0275\u0275nextContext(2);
+    \u0275\u0275advance(3);
+    \u0275\u0275conditional(ctx_r3.gallery().length > 1 ? 3 : -1);
+    \u0275\u0275advance();
+    \u0275\u0275conditional((tmp_4_0 = ctx_r3.currentImage()) ? 4 : -1, tmp_4_0);
   }
 }
 function ProductDetail_Conditional_0_Template(rf, ctx) {
   if (rf & 1) {
+    const _r1 = \u0275\u0275getCurrentView();
     \u0275\u0275elementStart(0, "main", 0)(1, "a", 3);
     \u0275\u0275element(2, "i", 4);
     \u0275\u0275text(3, " Back to products ");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(4, "section", 5)(5, "div", 6);
-    \u0275\u0275conditionalCreate(6, ProductDetail_Conditional_0_Conditional_6_Template, 2, 1, "span", 7);
-    \u0275\u0275conditionalCreate(7, ProductDetail_Conditional_0_Conditional_7_Template, 2, 0, "span", 8);
-    \u0275\u0275conditionalCreate(8, ProductDetail_Conditional_0_Conditional_8_Template, 1, 2, "img", 9)(9, ProductDetail_Conditional_0_Conditional_9_Template, 2, 0, "div", 10);
-    \u0275\u0275element(10, "div", 11);
+    \u0275\u0275elementStart(4, "section", 5)(5, "div", 6)(6, "div", 7);
+    \u0275\u0275conditionalCreate(7, ProductDetail_Conditional_0_Conditional_7_Template, 2, 1, "span", 8);
+    \u0275\u0275conditionalCreate(8, ProductDetail_Conditional_0_Conditional_8_Template, 2, 0, "span", 9);
+    \u0275\u0275conditionalCreate(9, ProductDetail_Conditional_0_Conditional_9_Template, 2, 6, "div", 10)(10, ProductDetail_Conditional_0_Conditional_10_Template, 2, 0, "div", 11);
+    \u0275\u0275element(11, "div", 12);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(11, "div", 12)(12, "p", 13);
-    \u0275\u0275text(13);
+    \u0275\u0275conditionalCreate(12, ProductDetail_Conditional_0_Conditional_12_Template, 3, 0, "div", 13);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(14, "h1");
+    \u0275\u0275elementStart(13, "div", 14)(14, "p", 15);
     \u0275\u0275text(15);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(16, "div", 14)(17, "span", 15);
-    \u0275\u0275text(18);
-    \u0275\u0275pipe(19, "currency");
+    \u0275\u0275elementStart(16, "h1");
+    \u0275\u0275text(17);
     \u0275\u0275elementEnd();
-    \u0275\u0275conditionalCreate(20, ProductDetail_Conditional_0_Conditional_20_Template, 3, 3, "span", 16);
-    \u0275\u0275elementStart(21, "span", 17);
-    \u0275\u0275text(22);
-    \u0275\u0275pipe(23, "toKHR");
-    \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(24, "p", 18);
-    \u0275\u0275text(25);
+    \u0275\u0275elementStart(18, "div", 16)(19, "span", 17);
+    \u0275\u0275text(20);
+    \u0275\u0275pipe(21, "currency");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(26, "div", 19);
-    \u0275\u0275element(27, "i", 20);
-    \u0275\u0275elementStart(28, "span");
-    \u0275\u0275conditionalCreate(29, ProductDetail_Conditional_0_Case_29_Template, 4, 0)(30, ProductDetail_Conditional_0_Case_30_Template, 4, 0)(31, ProductDetail_Conditional_0_Case_31_Template, 4, 0);
+    \u0275\u0275conditionalCreate(22, ProductDetail_Conditional_0_Conditional_22_Template, 3, 3, "span", 18);
+    \u0275\u0275elementStart(23, "span", 19);
+    \u0275\u0275text(24);
+    \u0275\u0275pipe(25, "toKHR");
     \u0275\u0275elementEnd()();
-    \u0275\u0275conditionalCreate(32, ProductDetail_Conditional_0_Conditional_32_Template, 2, 0, "button", 21)(33, ProductDetail_Conditional_0_Conditional_33_Template, 3, 0, "button", 22);
-    \u0275\u0275elementStart(34, "p", 23);
-    \u0275\u0275element(35, "i", 24);
-    \u0275\u0275text(36, " Secure checkout \xB7 Easy returns");
+    \u0275\u0275elementStart(26, "p", 20);
+    \u0275\u0275text(27);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(28, "div", 21);
+    \u0275\u0275element(29, "i", 22);
+    \u0275\u0275elementStart(30, "span");
+    \u0275\u0275conditionalCreate(31, ProductDetail_Conditional_0_Case_31_Template, 4, 0)(32, ProductDetail_Conditional_0_Case_32_Template, 4, 0)(33, ProductDetail_Conditional_0_Case_33_Template, 4, 0);
+    \u0275\u0275elementEnd()();
+    \u0275\u0275conditionalCreate(34, ProductDetail_Conditional_0_Conditional_34_Template, 2, 0, "button", 23)(35, ProductDetail_Conditional_0_Conditional_35_Template, 3, 0, "button", 24);
+    \u0275\u0275elementStart(36, "button", 25);
+    \u0275\u0275listener("click", function ProductDetail_Conditional_0_Template_button_click_36_listener() {
+      \u0275\u0275restoreView(_r1);
+      const ctx_r3 = \u0275\u0275nextContext();
+      return \u0275\u0275resetView(ctx_r3.toggleWishlist());
+    });
+    \u0275\u0275element(37, "i", 26);
+    \u0275\u0275text(38);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(39, "p", 27);
+    \u0275\u0275element(40, "i", 28);
+    \u0275\u0275text(41, " Secure checkout \xB7 Easy returns");
     \u0275\u0275elementEnd()()();
-    \u0275\u0275conditionalCreate(37, ProductDetail_Conditional_0_Conditional_37_Template, 6, 0, "section", 25);
+    \u0275\u0275conditionalCreate(42, ProductDetail_Conditional_0_Conditional_42_Template, 6, 0, "section", 29);
+    \u0275\u0275conditionalCreate(43, ProductDetail_Conditional_0_Conditional_43_Template, 5, 2, "div", 30);
     \u0275\u0275elementEnd();
   }
   if (rf & 2) {
-    let tmp_14_0;
-    const item_r1 = ctx;
-    const ctx_r2 = \u0275\u0275nextContext();
-    \u0275\u0275advance(6);
-    \u0275\u0275conditional(item_r1.category ? 6 : -1);
+    let tmp_4_0;
+    let tmp_15_0;
+    const item_r2 = ctx;
+    const ctx_r3 = \u0275\u0275nextContext();
+    \u0275\u0275advance(7);
+    \u0275\u0275conditional(item_r2.category ? 7 : -1);
     \u0275\u0275advance();
-    \u0275\u0275conditional(item_r1.on_sale ? 7 : -1);
+    \u0275\u0275conditional(item_r2.on_sale ? 8 : -1);
     \u0275\u0275advance();
-    \u0275\u0275conditional(item_r1.main_image ? 8 : 9);
-    \u0275\u0275advance(5);
-    \u0275\u0275textInterpolate(item_r1.brand || "Scott. collection");
-    \u0275\u0275advance(2);
-    \u0275\u0275textInterpolate(item_r1.name);
+    \u0275\u0275conditional((tmp_4_0 = ctx_r3.currentImage()) ? 9 : 10, tmp_4_0);
     \u0275\u0275advance(3);
-    \u0275\u0275textInterpolate(\u0275\u0275pipeBind1(19, 18, item_r1.current_price));
-    \u0275\u0275advance(2);
-    \u0275\u0275conditional(item_r1.on_sale ? 20 : -1);
-    \u0275\u0275advance(2);
-    \u0275\u0275textInterpolate(\u0275\u0275pipeBind1(23, 20, item_r1.current_price));
+    \u0275\u0275conditional(ctx_r3.gallery().length > 1 ? 12 : -1);
     \u0275\u0275advance(3);
-    \u0275\u0275textInterpolate(item_r1.description);
+    \u0275\u0275textInterpolate(item_r2.brand || "Scott. collection");
+    \u0275\u0275advance(2);
+    \u0275\u0275textInterpolate(item_r2.name);
+    \u0275\u0275advance(3);
+    \u0275\u0275textInterpolate(\u0275\u0275pipeBind1(21, 29, item_r2.current_price));
+    \u0275\u0275advance(2);
+    \u0275\u0275conditional(item_r2.on_sale ? 22 : -1);
+    \u0275\u0275advance(2);
+    \u0275\u0275textInterpolate(\u0275\u0275pipeBind1(25, 31, item_r2.current_price));
+    \u0275\u0275advance(3);
+    \u0275\u0275textInterpolate(item_r2.description);
     \u0275\u0275advance();
-    \u0275\u0275classProp("in-stock", item_r1.stock_status === "in_stock")("low-stock", item_r1.stock_status === "low_stock")("out-stock", item_r1.stock_status === "out_of_stock");
+    \u0275\u0275classProp("in-stock", item_r2.stock_status === "in_stock")("low-stock", item_r2.stock_status === "low_stock")("out-stock", item_r2.stock_status === "out_of_stock");
     \u0275\u0275advance(3);
-    \u0275\u0275conditional((tmp_14_0 = item_r1.stock_status) === "in_stock" ? 29 : tmp_14_0 === "low_stock" ? 30 : 31);
+    \u0275\u0275conditional((tmp_15_0 = item_r2.stock_status) === "in_stock" ? 31 : tmp_15_0 === "low_stock" ? 32 : 33);
     \u0275\u0275advance(3);
-    \u0275\u0275conditional(item_r1.stock_status === "out_of_stock" ? 32 : 33);
-    \u0275\u0275advance(5);
-    \u0275\u0275conditional(ctx_r2.related().length ? 37 : -1);
+    \u0275\u0275conditional(item_r2.stock_status === "out_of_stock" ? 34 : 35);
+    \u0275\u0275advance(2);
+    \u0275\u0275classProp("saved", ctx_r3.isSaved());
+    \u0275\u0275property("disabled", ctx_r3.saving());
+    \u0275\u0275attribute("aria-pressed", ctx_r3.isSaved());
+    \u0275\u0275advance();
+    \u0275\u0275classProp("bi-heart", !ctx_r3.isSaved())("bi-heart-fill", ctx_r3.isSaved());
+    \u0275\u0275advance();
+    \u0275\u0275textInterpolate1(" ", ctx_r3.isSaved() ? "Saved to wishlist" : "Save to wishlist", " ");
+    \u0275\u0275advance(4);
+    \u0275\u0275conditional(ctx_r3.related().length ? 42 : -1);
+    \u0275\u0275advance();
+    \u0275\u0275conditional(ctx_r3.lightboxOpen() ? 43 : -1);
   }
 }
 function ProductDetail_Conditional_1_Template(rf, ctx) {
@@ -4476,22 +4628,57 @@ function ProductDetail_Conditional_1_Template(rf, ctx) {
 }
 function ProductDetail_Conditional_2_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "main", 2)(1, "div", 30);
-    \u0275\u0275element(2, "div", 31);
-    \u0275\u0275elementStart(3, "div", 32);
+    \u0275\u0275elementStart(0, "main", 2)(1, "div", 49);
+    \u0275\u0275element(2, "div", 50);
+    \u0275\u0275elementStart(3, "div", 51);
     \u0275\u0275element(4, "span")(5, "span")(6, "span");
     \u0275\u0275elementEnd()()();
   }
 }
 var ProductDetail = class _ProductDetail {
   route = inject(ActivatedRoute);
+  router = inject(Router);
   catalog = inject(CatalogService);
   cart = inject(CartStore);
+  wishlist = inject(WishlistStore);
+  auth = inject(AuthService);
   // Signals: the template updates automatically when they change
   product = signal(null, ...ngDevMode ? [{ debugName: "product" }] : []);
   related = signal([], ...ngDevMode ? [{ debugName: "related" }] : []);
   loading = signal(true, ...ngDevMode ? [{ debugName: "loading" }] : []);
   notFound = signal(false, ...ngDevMode ? [{ debugName: "notFound" }] : []);
+  // ---- Gallery ----
+  selectedIndex = signal(0, ...ngDevMode ? [{ debugName: "selectedIndex" }] : []);
+  // which picture is shown
+  zoomOrigin = signal("50% 50%", ...ngDevMode ? [{ debugName: "zoomOrigin" }] : []);
+  // where the zoom is centered (follows the mouse)
+  zooming = signal(false, ...ngDevMode ? [{ debugName: "zooming" }] : []);
+  // true while the mouse is over the picture
+  lightboxOpen = signal(false, ...ngDevMode ? [{ debugName: "lightboxOpen" }] : []);
+  // the full-screen viewer
+  // All pictures of the product: the main one first, then the others
+  gallery = computed(() => {
+    const item = this.product();
+    if (!item) {
+      return [];
+    }
+    const images = [...item.images ?? []].sort((a, b) => Number(b.is_main) - Number(a.is_main));
+    if (images.length > 0) {
+      return images.map((image) => ({
+        url: image.url,
+        alt: image.alt_text || item.name
+      }));
+    }
+    return item.main_image ? [{ url: item.main_image, alt: item.name }] : [];
+  }, ...ngDevMode ? [{ debugName: "gallery" }] : []);
+  // The picture that is shown right now
+  currentImage = computed(() => this.gallery()[this.selectedIndex()] ?? null, ...ngDevMode ? [{ debugName: "currentImage" }] : []);
+  // ---- Wishlist ----
+  saving = signal(false, ...ngDevMode ? [{ debugName: "saving" }] : []);
+  isSaved = computed(() => {
+    const item = this.product();
+    return item ? this.wishlist.has(item.id) : false;
+  }, ...ngDevMode ? [{ debugName: "isSaved" }] : []);
   ngOnInit() {
     this.route.paramMap.subscribe((params) => {
       const slug = params.get("slug");
@@ -4508,6 +4695,9 @@ var ProductDetail = class _ProductDetail {
         this.product.set(response.data);
         this.related.set(response.related);
         this.loading.set(false);
+        this.selectedIndex.set(0);
+        this.zooming.set(false);
+        this.lightboxOpen.set(false);
         window.scrollTo({ top: 0 });
       },
       error: () => {
@@ -4527,18 +4717,93 @@ var ProductDetail = class _ProductDetail {
       error: (err) => showToast("error", this.cart.errorMessage(err))
     });
   }
+  // The "Save to wishlist" button: save the product, or remove it if it is already saved
+  toggleWishlist() {
+    const product = this.product();
+    if (!product) {
+      return;
+    }
+    if (!this.auth.isLoggedIn()) {
+      showToast("error", "Please sign in to save products.");
+      this.router.navigateByUrl("/login");
+      return;
+    }
+    if (this.saving()) {
+      return;
+    }
+    this.saving.set(true);
+    const request = this.isSaved() ? this.wishlist.remove(product.id) : this.wishlist.add(product.id);
+    request.subscribe({
+      next: () => {
+        this.saving.set(false);
+        showToast("success", this.isSaved() ? "Saved to your wishlist" : "Removed from your wishlist");
+      },
+      error: (err) => {
+        this.saving.set(false);
+        showToast("error", apiErrorMessage(err));
+      }
+    });
+  }
+  // ---- Gallery actions ----
+  selectImage(index) {
+    this.selectedIndex.set(index);
+  }
+  // Move the zoom to the spot under the mouse (as a percentage of the picture)
+  onMouseMove(event) {
+    const box = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width * 100;
+    const y = (event.clientY - box.top) / box.height * 100;
+    this.zoomOrigin.set(`${x}% ${y}%`);
+    this.zooming.set(true);
+  }
+  openLightbox() {
+    if (this.currentImage()) {
+      this.zooming.set(false);
+      this.lightboxOpen.set(true);
+    }
+  }
+  closeLightbox() {
+    this.lightboxOpen.set(false);
+  }
+  // Go to the next (+1) or previous (-1) picture, and wrap around at the ends
+  step(direction) {
+    const total = this.gallery().length;
+    if (total < 2) {
+      return;
+    }
+    this.selectedIndex.update((index) => (index + direction + total) % total);
+  }
+  // Keyboard: Esc closes the viewer, the arrow keys change the picture
+  onKeyDown(event) {
+    if (!this.lightboxOpen()) {
+      return;
+    }
+    if (event.key === "Escape") {
+      this.closeLightbox();
+    } else if (event.key === "ArrowRight") {
+      this.step(1);
+    } else if (event.key === "ArrowLeft") {
+      this.step(-1);
+    }
+  }
   static \u0275fac = function ProductDetail_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _ProductDetail)();
   };
-  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _ProductDetail, selectors: [["app-product-detail"]], decls: 3, vars: 1, consts: [[1, "detail-page", "container", "py-4", "py-lg-5"], [1, "detail-page", "container", "py-5", "text-center"], [1, "detail-page", "container", "py-5"], ["routerLink", "/product-page", 1, "back-link"], [1, "bi", "bi-arrow-left"], [1, "detail-card"], [1, "product-visual"], [1, "category-badge"], [1, "sale-badge"], [1, "product-image", 3, "src", "alt"], [1, "no-image"], [1, "image-glow"], [1, "product-info"], [1, "eyebrow"], [1, "price-block"], [1, "price"], [1, "old-price"], [1, "price-khr"], [1, "description"], [1, "purchase-note"], [1, "stock-icon", "bi", "bi-box-seam"], ["disabled", "", 1, "add-button"], [1, "add-button"], [1, "secure-note"], [1, "bi", "bi-shield-check"], [1, "related-section"], [1, "add-button", 3, "click"], [1, "bi", "bi-bag-plus"], [1, "related-grid"], [3, "product"], [1, "loading-card"], [1, "loading-image"], [1, "loading-lines"]], template: function ProductDetail_Template(rf, ctx) {
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _ProductDetail, selectors: [["app-product-detail"]], hostBindings: function ProductDetail_HostBindings(rf, ctx) {
     if (rf & 1) {
-      \u0275\u0275conditionalCreate(0, ProductDetail_Conditional_0_Template, 38, 22, "main", 0)(1, ProductDetail_Conditional_1_Template, 7, 0, "main", 1)(2, ProductDetail_Conditional_2_Template, 7, 0, "main", 2);
+      \u0275\u0275listener("keydown", function ProductDetail_keydown_HostBindingHandler($event) {
+        return ctx.onKeyDown($event);
+      }, \u0275\u0275resolveDocument);
+    }
+  }, decls: 3, vars: 1, consts: [[1, "detail-page", "container", "py-4", "py-lg-5"], [1, "detail-page", "container", "py-5", "text-center"], [1, "detail-page", "container", "py-5"], ["routerLink", "/product-page", 1, "back-link"], [1, "bi", "bi-arrow-left"], [1, "detail-card"], [1, "gallery-column"], [1, "product-visual"], [1, "category-badge"], [1, "sale-badge"], [1, "zoom-frame"], [1, "no-image"], [1, "image-glow"], [1, "thumb-row"], [1, "product-info"], [1, "eyebrow"], [1, "price-block"], [1, "price"], [1, "old-price"], [1, "price-khr"], [1, "description"], [1, "purchase-note"], [1, "stock-icon", "bi", "bi-box-seam"], ["disabled", "", 1, "add-button"], [1, "add-button"], ["type", "button", 1, "wishlist-detail-button", 3, "click", "disabled"], [1, "bi"], [1, "secure-note"], [1, "bi", "bi-shield-check"], [1, "related-section"], [1, "lightbox"], [1, "zoom-frame", 3, "mousemove", "mouseleave", "click"], [1, "product-image", 3, "src", "alt"], ["type", "button", 1, "thumb", 3, "active"], ["type", "button", 1, "thumb", 3, "click"], [3, "src", "alt"], [1, "add-button", 3, "click"], [1, "bi", "bi-bag-plus"], [1, "related-grid"], [3, "product"], [1, "lightbox", 3, "click"], ["type", "button", "aria-label", "Close", 1, "lightbox-close", 3, "click"], [1, "bi", "bi-x-lg"], [1, "lightbox-image", 3, "src", "alt"], ["type", "button", "aria-label", "Previous picture", 1, "lightbox-arrow", "left", 3, "click"], [1, "bi", "bi-chevron-left"], ["type", "button", "aria-label", "Next picture", 1, "lightbox-arrow", "right", 3, "click"], [1, "bi", "bi-chevron-right"], [1, "lightbox-image", 3, "click", "src", "alt"], [1, "loading-card"], [1, "loading-image"], [1, "loading-lines"]], template: function ProductDetail_Template(rf, ctx) {
+    if (rf & 1) {
+      \u0275\u0275conditionalCreate(0, ProductDetail_Conditional_0_Template, 44, 33, "main", 0)(1, ProductDetail_Conditional_1_Template, 7, 0, "main", 1)(2, ProductDetail_Conditional_2_Template, 7, 0, "main", 2);
     }
     if (rf & 2) {
       let tmp_0_0;
       \u0275\u0275conditional((tmp_0_0 = ctx.product()) ? 0 : ctx.notFound() ? 1 : 2, tmp_0_0);
     }
-  }, dependencies: [RouterLink, ProductCard, CurrencyPipe, toKHRPipe], styles: ["\n\n.detail-page[_ngcontent-%COMP%] {\n  padding-bottom: 60px;\n  color: var(--ink);\n}\n.back-link[_ngcontent-%COMP%] {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  margin-bottom: 24px;\n  color: var(--muted);\n  text-decoration: none;\n  font-size: 0.9rem;\n  transition: color 0.2s ease;\n}\n.back-link[_ngcontent-%COMP%]:hover {\n  color: var(--ink);\n}\n.detail-card[_ngcontent-%COMP%] {\n  display: grid;\n  grid-template-columns: 1.05fr 0.95fr;\n  gap: 0;\n  margin-inline: auto;\n  max-width: 1080px;\n  background: var(--surface);\n  border: 1px solid var(--line);\n  border-radius: var(--radius-feature);\n  overflow: hidden;\n}\n.product-visual[_ngcontent-%COMP%] {\n  align-self: start;\n  aspect-ratio: 1 / 1;\n  position: relative;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: var(--color-surface-subtle);\n  overflow: hidden;\n}\n.product-image[_ngcontent-%COMP%] {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  object-fit: contain;\n  padding: clamp(20px, 5vw, 48px);\n  display: block;\n  transition: transform 0.4s ease;\n}\n.product-visual[_ngcontent-%COMP%]:hover   .product-image[_ngcontent-%COMP%] {\n  transform: scale(1.04);\n}\n.no-image[_ngcontent-%COMP%] {\n  width: 100%;\n  height: 100%;\n  position: absolute;\n  inset: 0;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 12px;\n  color: var(--muted);\n  background: var(--color-surface-subtle);\n}\n.no-image[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  font-size: 2.5rem;\n  opacity: 0.5;\n}\n.no-image[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  font-size: 0.9rem;\n}\n.category-badge[_ngcontent-%COMP%] {\n  position: absolute;\n  top: 22px;\n  left: 22px;\n  z-index: 3;\n  padding: 8px 14px;\n  background: rgb(255 255 255 / 0.9);\n  color: var(--ink);\n  border: 1px solid var(--line);\n  border-radius: 30px;\n  font-size: 0.75rem;\n  font-weight: 500;\n  -webkit-backdrop-filter: blur(8px);\n  backdrop-filter: blur(8px);\n}\n.sale-badge[_ngcontent-%COMP%] {\n  position: absolute;\n  top: 22px;\n  right: 22px;\n  z-index: 3;\n  padding: 7px 12px;\n  background: var(--accent);\n  color: white;\n  border-radius: 30px;\n  font-size: 0.75rem;\n  font-weight: 600;\n  text-transform: uppercase;\n  letter-spacing: 0.5px;\n}\n.image-caption[_ngcontent-%COMP%] {\n  position: absolute;\n  bottom: 22px;\n  left: 22px;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  color: var(--muted);\n  font-size: 0.8rem;\n}\n.image-caption[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  color: var(--accent);\n}\n.product-info[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  padding: 36px;\n}\n.product-heading[_ngcontent-%COMP%] {\n  margin-bottom: 25px;\n}\n.eyebrow[_ngcontent-%COMP%] {\n  margin-bottom: 12px;\n  color: var(--muted);\n  font-size: 0.75rem;\n  font-weight: 600;\n  letter-spacing: 2px;\n  text-transform: uppercase;\n}\n.product-info[_ngcontent-%COMP%]   h1[_ngcontent-%COMP%] {\n  font-family: var(--font-display);\n  font-size: clamp(1.7rem, 2.5vw, 2.5rem);\n  font-weight: 650;\n  line-height: 1.25;\n  margin-bottom: 12px;\n  letter-spacing: -0.8px;\n}\n.product-subtitle[_ngcontent-%COMP%] {\n  margin: 0;\n  color: var(--muted, #888);\n  font-size: 0.95rem;\n}\n.price-block[_ngcontent-%COMP%] {\n  margin-bottom: 24px;\n}\n.price-main[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n.price[_ngcontent-%COMP%] {\n  font-size: 1.85rem;\n  font-weight: 700;\n  color: var(--ink);\n}\n.old-price[_ngcontent-%COMP%] {\n  color: var(--muted);\n  font-size: 1rem;\n  text-decoration: line-through;\n}\n.price-khr[_ngcontent-%COMP%] {\n  display: block;\n  margin-top: 5px;\n  color: var(--muted);\n  font-size: 0.95rem;\n}\n.info-divider[_ngcontent-%COMP%] {\n  width: 100%;\n  height: 1px;\n  background: var(--line);\n  margin-bottom: 24px;\n}\n.description-section[_ngcontent-%COMP%] {\n  margin-bottom: 24px;\n}\n.description-section[_ngcontent-%COMP%]   h6[_ngcontent-%COMP%] {\n  font-size: 0.9rem;\n  font-weight: 600;\n  margin-bottom: 10px;\n}\n.description[_ngcontent-%COMP%] {\n  color: var(--muted);\n  font-size: 0.95rem;\n  line-height: 1.8;\n  margin: 0;\n}\n.purchase-note[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 14px;\n  padding: 16px;\n  margin-bottom: 24px;\n  border-radius: 12px;\n  border: 1px solid var(--line);\n  background: var(--color-surface-subtle);\n}\n.stock-icon[_ngcontent-%COMP%] {\n  width: 42px;\n  height: 42px;\n  flex-shrink: 0;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  border-radius: 10px;\n  background: var(--color-surface-subtle);\n  color: var(--ink);\n  font-size: 1.1rem;\n}\n.stock-text[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n.stock-text[_ngcontent-%COMP%]   strong[_ngcontent-%COMP%] {\n  font-size: 0.9rem;\n  font-weight: 600;\n}\n.stock-text[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  font-size: 0.8rem;\n  color: var(--muted);\n}\n.purchase-note.in-stock[_ngcontent-%COMP%]   .stock-icon[_ngcontent-%COMP%] {\n  background: #e8f5ec;\n  color: var(--color-success);\n}\n.purchase-note.low-stock[_ngcontent-%COMP%]   .stock-icon[_ngcontent-%COMP%] {\n  background: #fff3df;\n  color: var(--color-warning);\n}\n.purchase-note.out-stock[_ngcontent-%COMP%]   .stock-icon[_ngcontent-%COMP%] {\n  background: #f1e8e8;\n  color: var(--color-danger);\n}\n.add-button[_ngcontent-%COMP%] {\n  width: 100%;\n  min-height: 54px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 12px;\n  padding: 14px 20px;\n  background: var(--ink);\n  color: #fff;\n  border: 1px solid var(--ink);\n  border-radius: 10px;\n  font-size: 0.95rem;\n  font-weight: 600;\n  cursor: pointer;\n  transition: all 0.25s ease;\n}\n.add-button[_ngcontent-%COMP%]:hover:not(:disabled) {\n  background: var(--accent);\n  border-color: var(--accent);\n  transform: translateY(-2px);\n  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);\n}\n.add-button[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  font-size: 1.1rem;\n}\n.add-button[_ngcontent-%COMP%]:disabled {\n  background: var(--muted);\n  border-color: var(--muted);\n  color: #fff;\n  cursor: not-allowed;\n  transform: none;\n  box-shadow: none;\n}\n.service-benefits[_ngcontent-%COMP%] {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px 18px;\n  margin-top: 22px;\n}\n.benefit[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  color: var(--muted);\n  font-size: 0.75rem;\n}\n.benefit[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  font-size: 0.95rem;\n}\n.related-section[_ngcontent-%COMP%] {\n  margin-top: 70px;\n}\n.related-heading[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  gap: 20px;\n  margin-bottom: 25px;\n}\n.related-heading[_ngcontent-%COMP%]   .eyebrow[_ngcontent-%COMP%] {\n  margin-bottom: 8px;\n}\n.related-heading[_ngcontent-%COMP%]   h2[_ngcontent-%COMP%] {\n  font-size: 1.8rem;\n  font-weight: 650;\n  letter-spacing: -0.5px;\n  margin: 0;\n}\n.view-all-link[_ngcontent-%COMP%] {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  color: var(--ink);\n  text-decoration: none;\n  font-size: 0.9rem;\n  font-weight: 500;\n  transition: gap 0.2s ease;\n}\n.view-all-link[_ngcontent-%COMP%]:hover {\n  gap: 12px;\n}\n.related-grid[_ngcontent-%COMP%] {\n  display: grid;\n  grid-template-columns: repeat(4, minmax(0, 1fr));\n  gap: 20px;\n}\n.empty-state[_ngcontent-%COMP%] {\n  min-height: 400px;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  text-align: center;\n}\n.empty-icon[_ngcontent-%COMP%] {\n  width: 75px;\n  height: 75px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: var(--color-surface-subtle);\n  border-radius: 50%;\n  margin-bottom: 20px;\n}\n.empty-icon[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  font-size: 1.8rem;\n  color: var(--muted);\n}\n.empty-state[_ngcontent-%COMP%]   h2[_ngcontent-%COMP%] {\n  font-size: 1.6rem;\n  margin-bottom: 10px;\n}\n.empty-state[_ngcontent-%COMP%]   p[_ngcontent-%COMP%] {\n  color: var(--muted);\n  margin-bottom: 22px;\n}\n.empty-button[_ngcontent-%COMP%] {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  padding: 12px 18px;\n  background: #222;\n  color: #fff;\n  border-radius: 8px;\n  text-decoration: none;\n  transition: background 0.2s ease;\n}\n.empty-button[_ngcontent-%COMP%]:hover {\n  background: #444;\n}\n.loading-card[_ngcontent-%COMP%] {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 30px;\n  padding: 25px;\n  border: 1px solid var(--line);\n  border-radius: 20px;\n}\n.loading-image[_ngcontent-%COMP%], \n.loading-lines[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  background:\n    linear-gradient(\n      90deg,\n      #f0f0f0 25%,\n      #e7e7e7 50%,\n      #f0f0f0 75%);\n  background-size: 200% 100%;\n  animation: _ngcontent-%COMP%_skeleton-loading 1.5s infinite;\n  border-radius: 10px;\n}\n.loading-image[_ngcontent-%COMP%] {\n  min-height: 400px;\n}\n.loading-lines[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  gap: 18px;\n  padding: 30px 0;\n}\n.loading-lines[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  height: 18px;\n  width: 100%;\n}\n.loading-lines[_ngcontent-%COMP%]   span[_ngcontent-%COMP%]:first-child {\n  height: 35px;\n  width: 70%;\n}\n.loading-lines[_ngcontent-%COMP%]   span[_ngcontent-%COMP%]:last-child {\n  width: 45%;\n}\n@keyframes _ngcontent-%COMP%_skeleton-loading {\n  0% {\n    background-position: 200% 0;\n  }\n  100% {\n    background-position: -200% 0;\n  }\n}\n@media (max-width: 991px) {\n  .detail-card[_ngcontent-%COMP%] {\n    grid-template-columns: 1fr 1fr;\n  }\n  .product-info[_ngcontent-%COMP%] {\n    padding: 30px;\n  }\n  .related-grid[_ngcontent-%COMP%] {\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n  }\n}\n@media (max-width: 767px) {\n  .detail-card[_ngcontent-%COMP%] {\n    grid-template-columns: 1fr;\n    border-radius: 14px;\n  }\n  .product-image[_ngcontent-%COMP%] {\n    padding: 25px;\n  }\n  .product-info[_ngcontent-%COMP%] {\n    padding: 25px 20px;\n  }\n  .product-info[_ngcontent-%COMP%]   h1[_ngcontent-%COMP%] {\n    font-size: 1.7rem;\n  }\n  .price[_ngcontent-%COMP%] {\n    font-size: 1.6rem;\n  }\n  .service-benefits[_ngcontent-%COMP%] {\n    gap: 12px;\n  }\n  .related-section[_ngcontent-%COMP%] {\n    margin-top: 45px;\n  }\n  .related-heading[_ngcontent-%COMP%]   h2[_ngcontent-%COMP%] {\n    font-size: 1.5rem;\n  }\n  .related-grid[_ngcontent-%COMP%] {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n    gap: 14px;\n  }\n  .loading-card[_ngcontent-%COMP%] {\n    grid-template-columns: 1fr;\n  }\n  .loading-image[_ngcontent-%COMP%] {\n    min-height: 300px;\n  }\n}\n@media (max-width: 400px) {\n  .related-grid[_ngcontent-%COMP%] {\n    grid-template-columns: 1fr;\n  }\n  .related-heading[_ngcontent-%COMP%] {\n    align-items: flex-start;\n    flex-direction: column;\n  }\n}\n/*# sourceMappingURL=product-detail.css.map */"] });
+  }, dependencies: [RouterLink, ProductCard, CurrencyPipe, toKHRPipe], styles: ["\n\n.detail-page[_ngcontent-%COMP%] {\n  padding-bottom: 60px;\n  color: var(--ink);\n}\n.back-link[_ngcontent-%COMP%] {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  margin-bottom: 24px;\n  color: var(--muted);\n  text-decoration: none;\n  font-size: 0.9rem;\n  transition: color 0.2s ease;\n}\n.back-link[_ngcontent-%COMP%]:hover {\n  color: var(--ink);\n}\n.detail-card[_ngcontent-%COMP%] {\n  display: grid;\n  grid-template-columns: 1.05fr 0.95fr;\n  gap: 0;\n  margin-inline: auto;\n  max-width: 1080px;\n  background: var(--surface);\n  border: 1px solid var(--line);\n  border-radius: var(--radius-feature);\n  overflow: hidden;\n}\n.product-visual[_ngcontent-%COMP%] {\n  align-self: start;\n  aspect-ratio: 1 / 1;\n  position: relative;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: var(--color-surface-subtle);\n  overflow: hidden;\n}\n.product-image[_ngcontent-%COMP%] {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  object-fit: contain;\n  padding: clamp(20px, 5vw, 48px);\n  display: block;\n  transition: transform 0.4s ease;\n}\n.product-visual[_ngcontent-%COMP%]:hover   .product-image[_ngcontent-%COMP%] {\n  transform: scale(1.04);\n}\n.no-image[_ngcontent-%COMP%] {\n  width: 100%;\n  height: 100%;\n  position: absolute;\n  inset: 0;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 12px;\n  color: var(--muted);\n  background: var(--color-surface-subtle);\n}\n.no-image[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  font-size: 2.5rem;\n  opacity: 0.5;\n}\n.no-image[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  font-size: 0.9rem;\n}\n.category-badge[_ngcontent-%COMP%] {\n  position: absolute;\n  top: 22px;\n  left: 22px;\n  z-index: 3;\n  padding: 8px 14px;\n  background: rgb(255 255 255 / 0.9);\n  color: var(--ink);\n  border: 1px solid var(--line);\n  border-radius: 30px;\n  font-size: 0.75rem;\n  font-weight: 500;\n  -webkit-backdrop-filter: blur(8px);\n  backdrop-filter: blur(8px);\n}\n.sale-badge[_ngcontent-%COMP%] {\n  position: absolute;\n  top: 22px;\n  right: 22px;\n  z-index: 3;\n  padding: 7px 12px;\n  background: var(--accent);\n  color: white;\n  border-radius: 30px;\n  font-size: 0.75rem;\n  font-weight: 600;\n  text-transform: uppercase;\n  letter-spacing: 0.5px;\n}\n.image-caption[_ngcontent-%COMP%] {\n  position: absolute;\n  bottom: 22px;\n  left: 22px;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  color: var(--muted);\n  font-size: 0.8rem;\n}\n.image-caption[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  color: var(--accent);\n}\n.product-info[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  padding: 36px;\n}\n.product-heading[_ngcontent-%COMP%] {\n  margin-bottom: 25px;\n}\n.eyebrow[_ngcontent-%COMP%] {\n  margin-bottom: 12px;\n  color: var(--muted);\n  font-size: 0.75rem;\n  font-weight: 600;\n  letter-spacing: 2px;\n  text-transform: uppercase;\n}\n.product-info[_ngcontent-%COMP%]   h1[_ngcontent-%COMP%] {\n  font-family: var(--font-display);\n  font-size: clamp(1.7rem, 2.5vw, 2.5rem);\n  font-weight: 650;\n  line-height: 1.25;\n  margin-bottom: 12px;\n  letter-spacing: -0.8px;\n}\n.product-subtitle[_ngcontent-%COMP%] {\n  margin: 0;\n  color: var(--muted, #888);\n  font-size: 0.95rem;\n}\n.price-block[_ngcontent-%COMP%] {\n  margin-bottom: 24px;\n}\n.price-main[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n.price[_ngcontent-%COMP%] {\n  font-size: 1.85rem;\n  font-weight: 700;\n  color: var(--ink);\n}\n.old-price[_ngcontent-%COMP%] {\n  color: var(--muted);\n  font-size: 1rem;\n  text-decoration: line-through;\n}\n.price-khr[_ngcontent-%COMP%] {\n  display: block;\n  margin-top: 5px;\n  color: var(--muted);\n  font-size: 0.95rem;\n}\n.info-divider[_ngcontent-%COMP%] {\n  width: 100%;\n  height: 1px;\n  background: var(--line);\n  margin-bottom: 24px;\n}\n.description-section[_ngcontent-%COMP%] {\n  margin-bottom: 24px;\n}\n.description-section[_ngcontent-%COMP%]   h6[_ngcontent-%COMP%] {\n  font-size: 0.9rem;\n  font-weight: 600;\n  margin-bottom: 10px;\n}\n.description[_ngcontent-%COMP%] {\n  color: var(--muted);\n  font-size: 0.95rem;\n  line-height: 1.8;\n  margin: 0;\n}\n.purchase-note[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 14px;\n  padding: 16px;\n  margin-bottom: 24px;\n  border-radius: 12px;\n  border: 1px solid var(--line);\n  background: var(--color-surface-subtle);\n}\n.stock-icon[_ngcontent-%COMP%] {\n  width: 42px;\n  height: 42px;\n  flex-shrink: 0;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  border-radius: 10px;\n  background: var(--color-surface-subtle);\n  color: var(--ink);\n  font-size: 1.1rem;\n}\n.stock-text[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n.stock-text[_ngcontent-%COMP%]   strong[_ngcontent-%COMP%] {\n  font-size: 0.9rem;\n  font-weight: 600;\n}\n.stock-text[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  font-size: 0.8rem;\n  color: var(--muted);\n}\n.purchase-note.in-stock[_ngcontent-%COMP%]   .stock-icon[_ngcontent-%COMP%] {\n  background: #e8f5ec;\n  color: var(--color-success);\n}\n.purchase-note.low-stock[_ngcontent-%COMP%]   .stock-icon[_ngcontent-%COMP%] {\n  background: #fff3df;\n  color: var(--color-warning);\n}\n.purchase-note.out-stock[_ngcontent-%COMP%]   .stock-icon[_ngcontent-%COMP%] {\n  background: #f1e8e8;\n  color: var(--color-danger);\n}\n.add-button[_ngcontent-%COMP%] {\n  width: 100%;\n  min-height: 54px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 12px;\n  padding: 14px 20px;\n  background: var(--ink);\n  color: #fff;\n  border: 1px solid var(--ink);\n  border-radius: 10px;\n  font-size: 0.95rem;\n  font-weight: 600;\n  cursor: pointer;\n  transition: all 0.25s ease;\n}\n.add-button[_ngcontent-%COMP%]:hover:not(:disabled) {\n  background: var(--accent);\n  border-color: var(--accent);\n  transform: translateY(-2px);\n  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);\n}\n.add-button[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  font-size: 1.1rem;\n}\n.add-button[_ngcontent-%COMP%]:disabled {\n  background: var(--muted);\n  border-color: var(--muted);\n  color: #fff;\n  cursor: not-allowed;\n  transform: none;\n  box-shadow: none;\n}\n.service-benefits[_ngcontent-%COMP%] {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px 18px;\n  margin-top: 22px;\n}\n.benefit[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  color: var(--muted);\n  font-size: 0.75rem;\n}\n.benefit[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  font-size: 0.95rem;\n}\n.related-section[_ngcontent-%COMP%] {\n  margin-top: 70px;\n}\n.related-heading[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  gap: 20px;\n  margin-bottom: 25px;\n}\n.related-heading[_ngcontent-%COMP%]   .eyebrow[_ngcontent-%COMP%] {\n  margin-bottom: 8px;\n}\n.related-heading[_ngcontent-%COMP%]   h2[_ngcontent-%COMP%] {\n  font-size: 1.8rem;\n  font-weight: 650;\n  letter-spacing: -0.5px;\n  margin: 0;\n}\n.view-all-link[_ngcontent-%COMP%] {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  color: var(--ink);\n  text-decoration: none;\n  font-size: 0.9rem;\n  font-weight: 500;\n  transition: gap 0.2s ease;\n}\n.view-all-link[_ngcontent-%COMP%]:hover {\n  gap: 12px;\n}\n.related-grid[_ngcontent-%COMP%] {\n  display: grid;\n  grid-template-columns: repeat(4, minmax(0, 1fr));\n  gap: 20px;\n}\n.empty-state[_ngcontent-%COMP%] {\n  min-height: 400px;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  text-align: center;\n}\n.empty-icon[_ngcontent-%COMP%] {\n  width: 75px;\n  height: 75px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: var(--color-surface-subtle);\n  border-radius: 50%;\n  margin-bottom: 20px;\n}\n.empty-icon[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  font-size: 1.8rem;\n  color: var(--muted);\n}\n.empty-state[_ngcontent-%COMP%]   h2[_ngcontent-%COMP%] {\n  font-size: 1.6rem;\n  margin-bottom: 10px;\n}\n.empty-state[_ngcontent-%COMP%]   p[_ngcontent-%COMP%] {\n  color: var(--muted);\n  margin-bottom: 22px;\n}\n.empty-button[_ngcontent-%COMP%] {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  padding: 12px 18px;\n  background: #222;\n  color: #fff;\n  border-radius: 8px;\n  text-decoration: none;\n  transition: background 0.2s ease;\n}\n.empty-button[_ngcontent-%COMP%]:hover {\n  background: #444;\n}\n.loading-card[_ngcontent-%COMP%] {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 30px;\n  padding: 25px;\n  border: 1px solid var(--line);\n  border-radius: 20px;\n}\n.loading-image[_ngcontent-%COMP%], \n.loading-lines[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  background:\n    linear-gradient(\n      90deg,\n      #f0f0f0 25%,\n      #e7e7e7 50%,\n      #f0f0f0 75%);\n  background-size: 200% 100%;\n  animation: _ngcontent-%COMP%_skeleton-loading 1.5s infinite;\n  border-radius: 10px;\n}\n.loading-image[_ngcontent-%COMP%] {\n  min-height: 400px;\n}\n.loading-lines[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  gap: 18px;\n  padding: 30px 0;\n}\n.loading-lines[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  height: 18px;\n  width: 100%;\n}\n.loading-lines[_ngcontent-%COMP%]   span[_ngcontent-%COMP%]:first-child {\n  height: 35px;\n  width: 70%;\n}\n.loading-lines[_ngcontent-%COMP%]   span[_ngcontent-%COMP%]:last-child {\n  width: 45%;\n}\n@keyframes _ngcontent-%COMP%_skeleton-loading {\n  0% {\n    background-position: 200% 0;\n  }\n  100% {\n    background-position: -200% 0;\n  }\n}\n@media (max-width: 991px) {\n  .detail-card[_ngcontent-%COMP%] {\n    grid-template-columns: 1fr 1fr;\n  }\n  .product-info[_ngcontent-%COMP%] {\n    padding: 30px;\n  }\n  .related-grid[_ngcontent-%COMP%] {\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n  }\n}\n@media (max-width: 767px) {\n  .detail-card[_ngcontent-%COMP%] {\n    grid-template-columns: 1fr;\n    border-radius: 14px;\n  }\n  .product-image[_ngcontent-%COMP%] {\n    padding: 25px;\n  }\n  .product-info[_ngcontent-%COMP%] {\n    padding: 25px 20px;\n  }\n  .product-info[_ngcontent-%COMP%]   h1[_ngcontent-%COMP%] {\n    font-size: 1.7rem;\n  }\n  .price[_ngcontent-%COMP%] {\n    font-size: 1.6rem;\n  }\n  .service-benefits[_ngcontent-%COMP%] {\n    gap: 12px;\n  }\n  .related-section[_ngcontent-%COMP%] {\n    margin-top: 45px;\n  }\n  .related-heading[_ngcontent-%COMP%]   h2[_ngcontent-%COMP%] {\n    font-size: 1.5rem;\n  }\n  .related-grid[_ngcontent-%COMP%] {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n    gap: 14px;\n  }\n  .loading-card[_ngcontent-%COMP%] {\n    grid-template-columns: 1fr;\n  }\n  .loading-image[_ngcontent-%COMP%] {\n    min-height: 300px;\n  }\n}\n.gallery-column[_ngcontent-%COMP%] {\n  min-width: 0;\n}\n.zoom-frame[_ngcontent-%COMP%] {\n  border-radius: inherit;\n  cursor: zoom-in;\n  display: block;\n  overflow: hidden;\n}\n.zoom-frame[_ngcontent-%COMP%]   .product-image[_ngcontent-%COMP%] {\n  transition: transform 0.15s ease-out;\n}\n.zoom-frame[_ngcontent-%COMP%]   .product-image.zoomed[_ngcontent-%COMP%] {\n  transform: scale(2);\n}\n.thumb-row[_ngcontent-%COMP%] {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.6rem;\n  margin-top: 0.8rem;\n}\n.thumb[_ngcontent-%COMP%] {\n  background: white;\n  border: 2px solid transparent;\n  border-radius: 10px;\n  cursor: pointer;\n  height: 64px;\n  overflow: hidden;\n  padding: 0;\n  width: 64px;\n}\n.thumb[_ngcontent-%COMP%]   img[_ngcontent-%COMP%] {\n  height: 100%;\n  object-fit: cover;\n  width: 100%;\n}\n.thumb.active[_ngcontent-%COMP%] {\n  border-color: #111827;\n}\n.wishlist-detail-button[_ngcontent-%COMP%] {\n  align-items: center;\n  background: transparent;\n  border: 1px solid #d1d5db;\n  border-radius: 10px;\n  color: #374151;\n  cursor: pointer;\n  display: inline-flex;\n  font-size: 0.9rem;\n  font-weight: 700;\n  gap: 0.5rem;\n  margin-top: 0.8rem;\n  padding: 0.7rem 1.1rem;\n}\n.wishlist-detail-button[_ngcontent-%COMP%]:hover, \n.wishlist-detail-button.saved[_ngcontent-%COMP%] {\n  border-color: #e11d48;\n  color: #e11d48;\n}\n.wishlist-detail-button[_ngcontent-%COMP%]:disabled {\n  cursor: wait;\n  opacity: 0.6;\n}\n.lightbox[_ngcontent-%COMP%] {\n  align-items: center;\n  background: rgb(0 0 0 / 0.88);\n  display: flex;\n  inset: 0;\n  justify-content: center;\n  position: fixed;\n  z-index: 2000;\n}\n.lightbox-image[_ngcontent-%COMP%] {\n  border-radius: 8px;\n  max-height: 90vh;\n  max-width: 90vw;\n  object-fit: contain;\n}\n.lightbox-close[_ngcontent-%COMP%], \n.lightbox-arrow[_ngcontent-%COMP%] {\n  align-items: center;\n  background: rgb(255 255 255 / 0.15);\n  border: 0;\n  border-radius: 50%;\n  color: white;\n  cursor: pointer;\n  display: flex;\n  font-size: 1.2rem;\n  height: 2.8rem;\n  justify-content: center;\n  position: absolute;\n  width: 2.8rem;\n}\n.lightbox-close[_ngcontent-%COMP%] {\n  right: 1.2rem;\n  top: 1.2rem;\n}\n.lightbox-arrow[_ngcontent-%COMP%] {\n  top: 50%;\n  transform: translateY(-50%);\n}\n.lightbox-arrow.left[_ngcontent-%COMP%] {\n  left: 1.2rem;\n}\n.lightbox-arrow.right[_ngcontent-%COMP%] {\n  right: 1.2rem;\n}\n.lightbox-close[_ngcontent-%COMP%]:hover, \n.lightbox-arrow[_ngcontent-%COMP%]:hover {\n  background: rgb(255 255 255 / 0.3);\n}\n@media (max-width: 400px) {\n  .related-grid[_ngcontent-%COMP%] {\n    grid-template-columns: 1fr;\n  }\n  .related-heading[_ngcontent-%COMP%] {\n    align-items: flex-start;\n    flex-direction: column;\n  }\n}\n/*# sourceMappingURL=product-detail.css.map */"] });
 };
 (() => {
   (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(ProductDetail, [{
@@ -4550,21 +4815,53 @@ var ProductDetail = class _ProductDetail {
     </a>\r
 \r
     <section class="detail-card">\r
-      <div class="product-visual">\r
-        @if (item.category) {\r
-          <span class="category-badge">{{ item.category.name }}</span>\r
-        }\r
-        @if (item.on_sale) {\r
-          <span class="sale-badge">On sale</span>\r
-        }\r
-        @if (item.main_image) {\r
-          <img [src]="item.main_image" [alt]="item.name" class="product-image" />\r
-        } @else {\r
-          <div class="no-image">No image yet</div>\r
-        }\r
-        <div class="image-glow"></div>\r
-      </div>\r
+            <div class="gallery-column">\r
+        <div class="product-visual">\r
+          @if (item.category) {\r
+            <span class="category-badge">{{ item.category.name }}</span>\r
+          }\r
+          @if (item.on_sale) {\r
+            <span class="sale-badge">On sale</span>\r
+          }\r
+          @if (currentImage(); as image) {\r
+            <!-- Move the mouse to zoom, click to open the big viewer -->\r
+            <div\r
+              class="zoom-frame"\r
+              (mousemove)="onMouseMove($event)"\r
+              (mouseleave)="zooming.set(false)"\r
+              (click)="openLightbox()"\r
+            >\r
+              <img\r
+                [src]="image.url"\r
+                [alt]="image.alt"\r
+                class="product-image"\r
+                [class.zoomed]="zooming()"\r
+                [style.transform-origin]="zoomOrigin()"\r
+              />\r
+            </div>\r
+          } @else {\r
+            <div class="no-image">No image yet</div>\r
+          }\r
+          <div class="image-glow"></div>\r
+        </div>\r
 \r
+        <!-- Thumbnails (only when there is more than one picture) -->\r
+        @if (gallery().length > 1) {\r
+          <div class="thumb-row">\r
+            @for (image of gallery(); track image.url; let i = $index) {\r
+              <button\r
+                type="button"\r
+                class="thumb"\r
+                [class.active]="i === selectedIndex()"\r
+                (click)="selectImage(i)"\r
+                [attr.aria-label]="'Show picture ' + (i + 1)"\r
+              >\r
+                <img [src]="image.url" [alt]="image.alt" />\r
+              </button>\r
+            }\r
+          </div>\r
+        }\r
+      </div>\r
       <div class="product-info">\r
         <p class="eyebrow">{{ item.brand || 'Scott. collection' }}</p>\r
         <h1>{{ item.name }}</h1>\r
@@ -4608,6 +4905,17 @@ var ProductDetail = class _ProductDetail {
             Add to cart <i class="bi bi-bag-plus"></i>\r
           </button>\r
         }\r
+                <button\r
+          type="button"\r
+          class="wishlist-detail-button"\r
+          [class.saved]="isSaved()"\r
+          [disabled]="saving()"\r
+          (click)="toggleWishlist()"\r
+          [attr.aria-pressed]="isSaved()"\r
+        >\r
+          <i class="bi" [class.bi-heart]="!isSaved()" [class.bi-heart-fill]="isSaved()"></i>\r
+          {{ isSaved() ? 'Saved to wishlist' : 'Save to wishlist' }}\r
+        </button>\r
         <p class="secure-note"><i class="bi bi-shield-check"></i> Secure checkout \xB7 Easy returns</p>\r
       </div>\r
     </section>\r
@@ -4621,6 +4929,37 @@ var ProductDetail = class _ProductDetail {
           }\r
         </div>\r
       </section>\r
+    }\r
+        <!-- Full-screen viewer -->\r
+    @if (lightboxOpen()) {\r
+      <div class="lightbox" (click)="closeLightbox()">\r
+        <button type="button" class="lightbox-close" (click)="closeLightbox()" aria-label="Close">\r
+          <i class="bi bi-x-lg"></i>\r
+        </button>\r
+\r
+        @if (gallery().length > 1) {\r
+          <button\r
+            type="button"\r
+            class="lightbox-arrow left"\r
+            (click)="step(-1); $event.stopPropagation()"\r
+            aria-label="Previous picture"\r
+          >\r
+            <i class="bi bi-chevron-left"></i>\r
+          </button>\r
+          <button\r
+            type="button"\r
+            class="lightbox-arrow right"\r
+            (click)="step(1); $event.stopPropagation()"\r
+            aria-label="Next picture"\r
+          >\r
+            <i class="bi bi-chevron-right"></i>\r
+          </button>\r
+        }\r
+\r
+        @if (currentImage(); as image) {\r
+          <img [src]="image.url" [alt]="image.alt" class="lightbox-image" (click)="$event.stopPropagation()" />\r
+        }\r
+      </div>\r
     }\r
   </main>\r
 } @else if (notFound()) {\r
@@ -4638,11 +4977,14 @@ var ProductDetail = class _ProductDetail {
       </div>\r
     </div>\r
   </main>\r
-}`, styles: ["/* src/app/product-detail/product-detail.css */\n.detail-page {\n  padding-bottom: 60px;\n  color: var(--ink);\n}\n.back-link {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  margin-bottom: 24px;\n  color: var(--muted);\n  text-decoration: none;\n  font-size: 0.9rem;\n  transition: color 0.2s ease;\n}\n.back-link:hover {\n  color: var(--ink);\n}\n.detail-card {\n  display: grid;\n  grid-template-columns: 1.05fr 0.95fr;\n  gap: 0;\n  margin-inline: auto;\n  max-width: 1080px;\n  background: var(--surface);\n  border: 1px solid var(--line);\n  border-radius: var(--radius-feature);\n  overflow: hidden;\n}\n.product-visual {\n  align-self: start;\n  aspect-ratio: 1 / 1;\n  position: relative;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: var(--color-surface-subtle);\n  overflow: hidden;\n}\n.product-image {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  object-fit: contain;\n  padding: clamp(20px, 5vw, 48px);\n  display: block;\n  transition: transform 0.4s ease;\n}\n.product-visual:hover .product-image {\n  transform: scale(1.04);\n}\n.no-image {\n  width: 100%;\n  height: 100%;\n  position: absolute;\n  inset: 0;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 12px;\n  color: var(--muted);\n  background: var(--color-surface-subtle);\n}\n.no-image i {\n  font-size: 2.5rem;\n  opacity: 0.5;\n}\n.no-image span {\n  font-size: 0.9rem;\n}\n.category-badge {\n  position: absolute;\n  top: 22px;\n  left: 22px;\n  z-index: 3;\n  padding: 8px 14px;\n  background: rgb(255 255 255 / 0.9);\n  color: var(--ink);\n  border: 1px solid var(--line);\n  border-radius: 30px;\n  font-size: 0.75rem;\n  font-weight: 500;\n  -webkit-backdrop-filter: blur(8px);\n  backdrop-filter: blur(8px);\n}\n.sale-badge {\n  position: absolute;\n  top: 22px;\n  right: 22px;\n  z-index: 3;\n  padding: 7px 12px;\n  background: var(--accent);\n  color: white;\n  border-radius: 30px;\n  font-size: 0.75rem;\n  font-weight: 600;\n  text-transform: uppercase;\n  letter-spacing: 0.5px;\n}\n.image-caption {\n  position: absolute;\n  bottom: 22px;\n  left: 22px;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  color: var(--muted);\n  font-size: 0.8rem;\n}\n.image-caption i {\n  color: var(--accent);\n}\n.product-info {\n  display: flex;\n  flex-direction: column;\n  padding: 36px;\n}\n.product-heading {\n  margin-bottom: 25px;\n}\n.eyebrow {\n  margin-bottom: 12px;\n  color: var(--muted);\n  font-size: 0.75rem;\n  font-weight: 600;\n  letter-spacing: 2px;\n  text-transform: uppercase;\n}\n.product-info h1 {\n  font-family: var(--font-display);\n  font-size: clamp(1.7rem, 2.5vw, 2.5rem);\n  font-weight: 650;\n  line-height: 1.25;\n  margin-bottom: 12px;\n  letter-spacing: -0.8px;\n}\n.product-subtitle {\n  margin: 0;\n  color: var(--muted, #888);\n  font-size: 0.95rem;\n}\n.price-block {\n  margin-bottom: 24px;\n}\n.price-main {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n.price {\n  font-size: 1.85rem;\n  font-weight: 700;\n  color: var(--ink);\n}\n.old-price {\n  color: var(--muted);\n  font-size: 1rem;\n  text-decoration: line-through;\n}\n.price-khr {\n  display: block;\n  margin-top: 5px;\n  color: var(--muted);\n  font-size: 0.95rem;\n}\n.info-divider {\n  width: 100%;\n  height: 1px;\n  background: var(--line);\n  margin-bottom: 24px;\n}\n.description-section {\n  margin-bottom: 24px;\n}\n.description-section h6 {\n  font-size: 0.9rem;\n  font-weight: 600;\n  margin-bottom: 10px;\n}\n.description {\n  color: var(--muted);\n  font-size: 0.95rem;\n  line-height: 1.8;\n  margin: 0;\n}\n.purchase-note {\n  display: flex;\n  align-items: center;\n  gap: 14px;\n  padding: 16px;\n  margin-bottom: 24px;\n  border-radius: 12px;\n  border: 1px solid var(--line);\n  background: var(--color-surface-subtle);\n}\n.stock-icon {\n  width: 42px;\n  height: 42px;\n  flex-shrink: 0;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  border-radius: 10px;\n  background: var(--color-surface-subtle);\n  color: var(--ink);\n  font-size: 1.1rem;\n}\n.stock-text {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n.stock-text strong {\n  font-size: 0.9rem;\n  font-weight: 600;\n}\n.stock-text span {\n  font-size: 0.8rem;\n  color: var(--muted);\n}\n.purchase-note.in-stock .stock-icon {\n  background: #e8f5ec;\n  color: var(--color-success);\n}\n.purchase-note.low-stock .stock-icon {\n  background: #fff3df;\n  color: var(--color-warning);\n}\n.purchase-note.out-stock .stock-icon {\n  background: #f1e8e8;\n  color: var(--color-danger);\n}\n.add-button {\n  width: 100%;\n  min-height: 54px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 12px;\n  padding: 14px 20px;\n  background: var(--ink);\n  color: #fff;\n  border: 1px solid var(--ink);\n  border-radius: 10px;\n  font-size: 0.95rem;\n  font-weight: 600;\n  cursor: pointer;\n  transition: all 0.25s ease;\n}\n.add-button:hover:not(:disabled) {\n  background: var(--accent);\n  border-color: var(--accent);\n  transform: translateY(-2px);\n  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);\n}\n.add-button i {\n  font-size: 1.1rem;\n}\n.add-button:disabled {\n  background: var(--muted);\n  border-color: var(--muted);\n  color: #fff;\n  cursor: not-allowed;\n  transform: none;\n  box-shadow: none;\n}\n.service-benefits {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px 18px;\n  margin-top: 22px;\n}\n.benefit {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  color: var(--muted);\n  font-size: 0.75rem;\n}\n.benefit i {\n  font-size: 0.95rem;\n}\n.related-section {\n  margin-top: 70px;\n}\n.related-heading {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  gap: 20px;\n  margin-bottom: 25px;\n}\n.related-heading .eyebrow {\n  margin-bottom: 8px;\n}\n.related-heading h2 {\n  font-size: 1.8rem;\n  font-weight: 650;\n  letter-spacing: -0.5px;\n  margin: 0;\n}\n.view-all-link {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  color: var(--ink);\n  text-decoration: none;\n  font-size: 0.9rem;\n  font-weight: 500;\n  transition: gap 0.2s ease;\n}\n.view-all-link:hover {\n  gap: 12px;\n}\n.related-grid {\n  display: grid;\n  grid-template-columns: repeat(4, minmax(0, 1fr));\n  gap: 20px;\n}\n.empty-state {\n  min-height: 400px;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  text-align: center;\n}\n.empty-icon {\n  width: 75px;\n  height: 75px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: var(--color-surface-subtle);\n  border-radius: 50%;\n  margin-bottom: 20px;\n}\n.empty-icon i {\n  font-size: 1.8rem;\n  color: var(--muted);\n}\n.empty-state h2 {\n  font-size: 1.6rem;\n  margin-bottom: 10px;\n}\n.empty-state p {\n  color: var(--muted);\n  margin-bottom: 22px;\n}\n.empty-button {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  padding: 12px 18px;\n  background: #222;\n  color: #fff;\n  border-radius: 8px;\n  text-decoration: none;\n  transition: background 0.2s ease;\n}\n.empty-button:hover {\n  background: #444;\n}\n.loading-card {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 30px;\n  padding: 25px;\n  border: 1px solid var(--line);\n  border-radius: 20px;\n}\n.loading-image,\n.loading-lines span {\n  background:\n    linear-gradient(\n      90deg,\n      #f0f0f0 25%,\n      #e7e7e7 50%,\n      #f0f0f0 75%);\n  background-size: 200% 100%;\n  animation: skeleton-loading 1.5s infinite;\n  border-radius: 10px;\n}\n.loading-image {\n  min-height: 400px;\n}\n.loading-lines {\n  display: flex;\n  flex-direction: column;\n  gap: 18px;\n  padding: 30px 0;\n}\n.loading-lines span {\n  height: 18px;\n  width: 100%;\n}\n.loading-lines span:first-child {\n  height: 35px;\n  width: 70%;\n}\n.loading-lines span:last-child {\n  width: 45%;\n}\n@keyframes skeleton-loading {\n  0% {\n    background-position: 200% 0;\n  }\n  100% {\n    background-position: -200% 0;\n  }\n}\n@media (max-width: 991px) {\n  .detail-card {\n    grid-template-columns: 1fr 1fr;\n  }\n  .product-info {\n    padding: 30px;\n  }\n  .related-grid {\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n  }\n}\n@media (max-width: 767px) {\n  .detail-card {\n    grid-template-columns: 1fr;\n    border-radius: 14px;\n  }\n  .product-image {\n    padding: 25px;\n  }\n  .product-info {\n    padding: 25px 20px;\n  }\n  .product-info h1 {\n    font-size: 1.7rem;\n  }\n  .price {\n    font-size: 1.6rem;\n  }\n  .service-benefits {\n    gap: 12px;\n  }\n  .related-section {\n    margin-top: 45px;\n  }\n  .related-heading h2 {\n    font-size: 1.5rem;\n  }\n  .related-grid {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n    gap: 14px;\n  }\n  .loading-card {\n    grid-template-columns: 1fr;\n  }\n  .loading-image {\n    min-height: 300px;\n  }\n}\n@media (max-width: 400px) {\n  .related-grid {\n    grid-template-columns: 1fr;\n  }\n  .related-heading {\n    align-items: flex-start;\n    flex-direction: column;\n  }\n}\n/*# sourceMappingURL=product-detail.css.map */\n"] }]
-  }], null, null);
+}`, styles: ["/* src/app/product-detail/product-detail.css */\n.detail-page {\n  padding-bottom: 60px;\n  color: var(--ink);\n}\n.back-link {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  margin-bottom: 24px;\n  color: var(--muted);\n  text-decoration: none;\n  font-size: 0.9rem;\n  transition: color 0.2s ease;\n}\n.back-link:hover {\n  color: var(--ink);\n}\n.detail-card {\n  display: grid;\n  grid-template-columns: 1.05fr 0.95fr;\n  gap: 0;\n  margin-inline: auto;\n  max-width: 1080px;\n  background: var(--surface);\n  border: 1px solid var(--line);\n  border-radius: var(--radius-feature);\n  overflow: hidden;\n}\n.product-visual {\n  align-self: start;\n  aspect-ratio: 1 / 1;\n  position: relative;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: var(--color-surface-subtle);\n  overflow: hidden;\n}\n.product-image {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  object-fit: contain;\n  padding: clamp(20px, 5vw, 48px);\n  display: block;\n  transition: transform 0.4s ease;\n}\n.product-visual:hover .product-image {\n  transform: scale(1.04);\n}\n.no-image {\n  width: 100%;\n  height: 100%;\n  position: absolute;\n  inset: 0;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 12px;\n  color: var(--muted);\n  background: var(--color-surface-subtle);\n}\n.no-image i {\n  font-size: 2.5rem;\n  opacity: 0.5;\n}\n.no-image span {\n  font-size: 0.9rem;\n}\n.category-badge {\n  position: absolute;\n  top: 22px;\n  left: 22px;\n  z-index: 3;\n  padding: 8px 14px;\n  background: rgb(255 255 255 / 0.9);\n  color: var(--ink);\n  border: 1px solid var(--line);\n  border-radius: 30px;\n  font-size: 0.75rem;\n  font-weight: 500;\n  -webkit-backdrop-filter: blur(8px);\n  backdrop-filter: blur(8px);\n}\n.sale-badge {\n  position: absolute;\n  top: 22px;\n  right: 22px;\n  z-index: 3;\n  padding: 7px 12px;\n  background: var(--accent);\n  color: white;\n  border-radius: 30px;\n  font-size: 0.75rem;\n  font-weight: 600;\n  text-transform: uppercase;\n  letter-spacing: 0.5px;\n}\n.image-caption {\n  position: absolute;\n  bottom: 22px;\n  left: 22px;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  color: var(--muted);\n  font-size: 0.8rem;\n}\n.image-caption i {\n  color: var(--accent);\n}\n.product-info {\n  display: flex;\n  flex-direction: column;\n  padding: 36px;\n}\n.product-heading {\n  margin-bottom: 25px;\n}\n.eyebrow {\n  margin-bottom: 12px;\n  color: var(--muted);\n  font-size: 0.75rem;\n  font-weight: 600;\n  letter-spacing: 2px;\n  text-transform: uppercase;\n}\n.product-info h1 {\n  font-family: var(--font-display);\n  font-size: clamp(1.7rem, 2.5vw, 2.5rem);\n  font-weight: 650;\n  line-height: 1.25;\n  margin-bottom: 12px;\n  letter-spacing: -0.8px;\n}\n.product-subtitle {\n  margin: 0;\n  color: var(--muted, #888);\n  font-size: 0.95rem;\n}\n.price-block {\n  margin-bottom: 24px;\n}\n.price-main {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n.price {\n  font-size: 1.85rem;\n  font-weight: 700;\n  color: var(--ink);\n}\n.old-price {\n  color: var(--muted);\n  font-size: 1rem;\n  text-decoration: line-through;\n}\n.price-khr {\n  display: block;\n  margin-top: 5px;\n  color: var(--muted);\n  font-size: 0.95rem;\n}\n.info-divider {\n  width: 100%;\n  height: 1px;\n  background: var(--line);\n  margin-bottom: 24px;\n}\n.description-section {\n  margin-bottom: 24px;\n}\n.description-section h6 {\n  font-size: 0.9rem;\n  font-weight: 600;\n  margin-bottom: 10px;\n}\n.description {\n  color: var(--muted);\n  font-size: 0.95rem;\n  line-height: 1.8;\n  margin: 0;\n}\n.purchase-note {\n  display: flex;\n  align-items: center;\n  gap: 14px;\n  padding: 16px;\n  margin-bottom: 24px;\n  border-radius: 12px;\n  border: 1px solid var(--line);\n  background: var(--color-surface-subtle);\n}\n.stock-icon {\n  width: 42px;\n  height: 42px;\n  flex-shrink: 0;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  border-radius: 10px;\n  background: var(--color-surface-subtle);\n  color: var(--ink);\n  font-size: 1.1rem;\n}\n.stock-text {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n.stock-text strong {\n  font-size: 0.9rem;\n  font-weight: 600;\n}\n.stock-text span {\n  font-size: 0.8rem;\n  color: var(--muted);\n}\n.purchase-note.in-stock .stock-icon {\n  background: #e8f5ec;\n  color: var(--color-success);\n}\n.purchase-note.low-stock .stock-icon {\n  background: #fff3df;\n  color: var(--color-warning);\n}\n.purchase-note.out-stock .stock-icon {\n  background: #f1e8e8;\n  color: var(--color-danger);\n}\n.add-button {\n  width: 100%;\n  min-height: 54px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 12px;\n  padding: 14px 20px;\n  background: var(--ink);\n  color: #fff;\n  border: 1px solid var(--ink);\n  border-radius: 10px;\n  font-size: 0.95rem;\n  font-weight: 600;\n  cursor: pointer;\n  transition: all 0.25s ease;\n}\n.add-button:hover:not(:disabled) {\n  background: var(--accent);\n  border-color: var(--accent);\n  transform: translateY(-2px);\n  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);\n}\n.add-button i {\n  font-size: 1.1rem;\n}\n.add-button:disabled {\n  background: var(--muted);\n  border-color: var(--muted);\n  color: #fff;\n  cursor: not-allowed;\n  transform: none;\n  box-shadow: none;\n}\n.service-benefits {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px 18px;\n  margin-top: 22px;\n}\n.benefit {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  color: var(--muted);\n  font-size: 0.75rem;\n}\n.benefit i {\n  font-size: 0.95rem;\n}\n.related-section {\n  margin-top: 70px;\n}\n.related-heading {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  gap: 20px;\n  margin-bottom: 25px;\n}\n.related-heading .eyebrow {\n  margin-bottom: 8px;\n}\n.related-heading h2 {\n  font-size: 1.8rem;\n  font-weight: 650;\n  letter-spacing: -0.5px;\n  margin: 0;\n}\n.view-all-link {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  color: var(--ink);\n  text-decoration: none;\n  font-size: 0.9rem;\n  font-weight: 500;\n  transition: gap 0.2s ease;\n}\n.view-all-link:hover {\n  gap: 12px;\n}\n.related-grid {\n  display: grid;\n  grid-template-columns: repeat(4, minmax(0, 1fr));\n  gap: 20px;\n}\n.empty-state {\n  min-height: 400px;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  text-align: center;\n}\n.empty-icon {\n  width: 75px;\n  height: 75px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: var(--color-surface-subtle);\n  border-radius: 50%;\n  margin-bottom: 20px;\n}\n.empty-icon i {\n  font-size: 1.8rem;\n  color: var(--muted);\n}\n.empty-state h2 {\n  font-size: 1.6rem;\n  margin-bottom: 10px;\n}\n.empty-state p {\n  color: var(--muted);\n  margin-bottom: 22px;\n}\n.empty-button {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  padding: 12px 18px;\n  background: #222;\n  color: #fff;\n  border-radius: 8px;\n  text-decoration: none;\n  transition: background 0.2s ease;\n}\n.empty-button:hover {\n  background: #444;\n}\n.loading-card {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 30px;\n  padding: 25px;\n  border: 1px solid var(--line);\n  border-radius: 20px;\n}\n.loading-image,\n.loading-lines span {\n  background:\n    linear-gradient(\n      90deg,\n      #f0f0f0 25%,\n      #e7e7e7 50%,\n      #f0f0f0 75%);\n  background-size: 200% 100%;\n  animation: skeleton-loading 1.5s infinite;\n  border-radius: 10px;\n}\n.loading-image {\n  min-height: 400px;\n}\n.loading-lines {\n  display: flex;\n  flex-direction: column;\n  gap: 18px;\n  padding: 30px 0;\n}\n.loading-lines span {\n  height: 18px;\n  width: 100%;\n}\n.loading-lines span:first-child {\n  height: 35px;\n  width: 70%;\n}\n.loading-lines span:last-child {\n  width: 45%;\n}\n@keyframes skeleton-loading {\n  0% {\n    background-position: 200% 0;\n  }\n  100% {\n    background-position: -200% 0;\n  }\n}\n@media (max-width: 991px) {\n  .detail-card {\n    grid-template-columns: 1fr 1fr;\n  }\n  .product-info {\n    padding: 30px;\n  }\n  .related-grid {\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n  }\n}\n@media (max-width: 767px) {\n  .detail-card {\n    grid-template-columns: 1fr;\n    border-radius: 14px;\n  }\n  .product-image {\n    padding: 25px;\n  }\n  .product-info {\n    padding: 25px 20px;\n  }\n  .product-info h1 {\n    font-size: 1.7rem;\n  }\n  .price {\n    font-size: 1.6rem;\n  }\n  .service-benefits {\n    gap: 12px;\n  }\n  .related-section {\n    margin-top: 45px;\n  }\n  .related-heading h2 {\n    font-size: 1.5rem;\n  }\n  .related-grid {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n    gap: 14px;\n  }\n  .loading-card {\n    grid-template-columns: 1fr;\n  }\n  .loading-image {\n    min-height: 300px;\n  }\n}\n.gallery-column {\n  min-width: 0;\n}\n.zoom-frame {\n  border-radius: inherit;\n  cursor: zoom-in;\n  display: block;\n  overflow: hidden;\n}\n.zoom-frame .product-image {\n  transition: transform 0.15s ease-out;\n}\n.zoom-frame .product-image.zoomed {\n  transform: scale(2);\n}\n.thumb-row {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.6rem;\n  margin-top: 0.8rem;\n}\n.thumb {\n  background: white;\n  border: 2px solid transparent;\n  border-radius: 10px;\n  cursor: pointer;\n  height: 64px;\n  overflow: hidden;\n  padding: 0;\n  width: 64px;\n}\n.thumb img {\n  height: 100%;\n  object-fit: cover;\n  width: 100%;\n}\n.thumb.active {\n  border-color: #111827;\n}\n.wishlist-detail-button {\n  align-items: center;\n  background: transparent;\n  border: 1px solid #d1d5db;\n  border-radius: 10px;\n  color: #374151;\n  cursor: pointer;\n  display: inline-flex;\n  font-size: 0.9rem;\n  font-weight: 700;\n  gap: 0.5rem;\n  margin-top: 0.8rem;\n  padding: 0.7rem 1.1rem;\n}\n.wishlist-detail-button:hover,\n.wishlist-detail-button.saved {\n  border-color: #e11d48;\n  color: #e11d48;\n}\n.wishlist-detail-button:disabled {\n  cursor: wait;\n  opacity: 0.6;\n}\n.lightbox {\n  align-items: center;\n  background: rgb(0 0 0 / 0.88);\n  display: flex;\n  inset: 0;\n  justify-content: center;\n  position: fixed;\n  z-index: 2000;\n}\n.lightbox-image {\n  border-radius: 8px;\n  max-height: 90vh;\n  max-width: 90vw;\n  object-fit: contain;\n}\n.lightbox-close,\n.lightbox-arrow {\n  align-items: center;\n  background: rgb(255 255 255 / 0.15);\n  border: 0;\n  border-radius: 50%;\n  color: white;\n  cursor: pointer;\n  display: flex;\n  font-size: 1.2rem;\n  height: 2.8rem;\n  justify-content: center;\n  position: absolute;\n  width: 2.8rem;\n}\n.lightbox-close {\n  right: 1.2rem;\n  top: 1.2rem;\n}\n.lightbox-arrow {\n  top: 50%;\n  transform: translateY(-50%);\n}\n.lightbox-arrow.left {\n  left: 1.2rem;\n}\n.lightbox-arrow.right {\n  right: 1.2rem;\n}\n.lightbox-close:hover,\n.lightbox-arrow:hover {\n  background: rgb(255 255 255 / 0.3);\n}\n@media (max-width: 400px) {\n  .related-grid {\n    grid-template-columns: 1fr;\n  }\n  .related-heading {\n    align-items: flex-start;\n    flex-direction: column;\n  }\n}\n/*# sourceMappingURL=product-detail.css.map */\n"] }]
+  }], null, { onKeyDown: [{
+    type: HostListener,
+    args: ["document:keydown", ["$event"]]
+  }] });
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(ProductDetail, { className: "ProductDetail", filePath: "src/app/product-detail/product-detail.ts", lineNumber: 18 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(ProductDetail, { className: "ProductDetail", filePath: "product-detail/product-detail.ts", lineNumber: 33 });
 })();
 
 // src/app/utils/merge-notice.ts
@@ -4863,7 +5205,7 @@ var Login = class _Login {
   }], null, null);
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(Login, { className: "Login", filePath: "src/app/login/login.ts", lineNumber: 16 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(Login, { className: "Login", filePath: "login/login.ts", lineNumber: 16 });
 })();
 
 // src/app/register/register.ts
@@ -5184,7 +5526,7 @@ var Register = class _Register {
   }], null, null);
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(Register, { className: "Register", filePath: "src/app/register/register.ts", lineNumber: 29 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(Register, { className: "Register", filePath: "register/register.ts", lineNumber: 29 });
 })();
 
 // src/app/addresses/addresses.ts
@@ -6043,7 +6385,7 @@ var Addresses = class _Addresses {
   }], null, null);
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(Addresses, { className: "Addresses", filePath: "src/app/addresses/addresses.ts", lineNumber: 20 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(Addresses, { className: "Addresses", filePath: "addresses/addresses.ts", lineNumber: 20 });
 })();
 
 // src/app/guards/auth.guard.ts
@@ -6127,7 +6469,7 @@ var PaymentService = class _PaymentService {
 
 // src/app/checkout/checkout.ts
 var _forTrack06 = ($index, $item) => $item.value;
-var _forTrack1 = ($index, $item) => $item.id;
+var _forTrack12 = ($index, $item) => $item.id;
 function Checkout_Conditional_6_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementStart(0, "p", 3);
@@ -6265,7 +6607,7 @@ function Checkout_Conditional_9_Conditional_8_For_2_Template(rf, ctx) {
 function Checkout_Conditional_9_Conditional_8_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementStart(0, "div", 23);
-    \u0275\u0275repeaterCreate(1, Checkout_Conditional_9_Conditional_8_For_2_Template, 12, 10, "label", 24, _forTrack1);
+    \u0275\u0275repeaterCreate(1, Checkout_Conditional_9_Conditional_8_For_2_Template, 12, 10, "label", 24, _forTrack12);
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(3, "a", 25);
     \u0275\u0275text(4, "Manage addresses");
@@ -6483,7 +6825,7 @@ function Checkout_Conditional_9_Template(rf, ctx) {
     \u0275\u0275elementStart(19, "aside", 15)(20, "h2");
     \u0275\u0275text(21, "Order summary");
     \u0275\u0275elementEnd();
-    \u0275\u0275repeaterCreate(22, Checkout_Conditional_9_For_23_Template, 6, 5, "div", 16, _forTrack1);
+    \u0275\u0275repeaterCreate(22, Checkout_Conditional_9_For_23_Template, 6, 5, "div", 16, _forTrack12);
     \u0275\u0275element(24, "hr");
     \u0275\u0275conditionalCreate(25, Checkout_Conditional_9_Conditional_25_Template, 2, 0, "p", 17)(26, Checkout_Conditional_9_Conditional_26_Template, 2, 1, "p", 18)(27, Checkout_Conditional_9_Conditional_27_Template, 2, 1);
     \u0275\u0275elementStart(28, "button", 19);
@@ -6868,7 +7210,7 @@ var Checkout = class _Checkout {
   }], null, null);
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(Checkout, { className: "Checkout", filePath: "src/app/checkout/checkout.ts", lineNumber: 21 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(Checkout, { className: "Checkout", filePath: "checkout/checkout.ts", lineNumber: 21 });
 })();
 
 // src/app/orders/orders.ts
@@ -7138,7 +7480,7 @@ var Orders = class _Orders {
   }], null, null);
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(Orders, { className: "Orders", filePath: "src/app/orders/orders.ts", lineNumber: 19 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(Orders, { className: "Orders", filePath: "orders/orders.ts", lineNumber: 19 });
 })();
 
 // node_modules/@angular/core/fesm2022/rxjs-interop.mjs
@@ -8027,7 +8369,7 @@ var OrderDetail = class _OrderDetail {
   }], null, null);
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(OrderDetail, { className: "OrderDetail", filePath: "src/app/order-detail/order-detail.ts", lineNumber: 33 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(OrderDetail, { className: "OrderDetail", filePath: "order-detail/order-detail.ts", lineNumber: 33 });
 })();
 
 // src/app/account/account.ts
@@ -8570,7 +8912,304 @@ var Account = class _Account {
   }], null, null);
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(Account, { className: "Account", filePath: "src/app/account/account.ts", lineNumber: 17 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(Account, { className: "Account", filePath: "account/account.ts", lineNumber: 17 });
+})();
+
+// src/app/wishlist/wishlist.ts
+var _c06 = (a0) => ["/product", a0];
+var _forTrack09 = ($index, $item) => $item.id;
+function Wishlist_Conditional_6_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "p", 3);
+    \u0275\u0275text(1, "Loading your wishlist...");
+    \u0275\u0275elementEnd();
+  }
+}
+function Wishlist_Conditional_7_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "p", 4);
+    \u0275\u0275text(1);
+    \u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const ctx_r0 = \u0275\u0275nextContext();
+    \u0275\u0275advance();
+    \u0275\u0275textInterpolate(ctx_r0.errorMessage());
+  }
+}
+function Wishlist_Conditional_8_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "div", 5);
+    \u0275\u0275element(1, "i", 7);
+    \u0275\u0275elementStart(2, "p");
+    \u0275\u0275text(3, "Your wishlist is empty.");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(4, "a", 8);
+    \u0275\u0275text(5, "Browse products");
+    \u0275\u0275elementEnd()();
+  }
+}
+function Wishlist_Conditional_9_For_2_Conditional_2_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275element(0, "img", 11);
+  }
+  if (rf & 2) {
+    const product_r3 = \u0275\u0275nextContext().$implicit;
+    \u0275\u0275property("src", product_r3.main_image, \u0275\u0275sanitizeUrl)("alt", product_r3.name);
+  }
+}
+function Wishlist_Conditional_9_For_2_Conditional_3_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "span", 12);
+    \u0275\u0275text(1, "No image");
+    \u0275\u0275elementEnd();
+  }
+}
+function Wishlist_Conditional_9_For_2_Conditional_11_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "span", 16);
+    \u0275\u0275text(1);
+    \u0275\u0275pipe(2, "currency");
+    \u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const product_r3 = \u0275\u0275nextContext().$implicit;
+    \u0275\u0275advance();
+    \u0275\u0275textInterpolate(\u0275\u0275pipeBind1(2, 1, product_r3.price));
+  }
+}
+function Wishlist_Conditional_9_For_2_Conditional_12_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "span", 17);
+    \u0275\u0275text(1, "Out of stock");
+    \u0275\u0275elementEnd();
+  }
+}
+function Wishlist_Conditional_9_For_2_Conditional_13_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "span", 18);
+    \u0275\u0275text(1, "Low stock");
+    \u0275\u0275elementEnd();
+  }
+}
+function Wishlist_Conditional_9_For_2_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r2 = \u0275\u0275getCurrentView();
+    \u0275\u0275elementStart(0, "div", 9)(1, "a", 10);
+    \u0275\u0275conditionalCreate(2, Wishlist_Conditional_9_For_2_Conditional_2_Template, 1, 2, "img", 11)(3, Wishlist_Conditional_9_For_2_Conditional_3_Template, 2, 0, "span", 12);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(4, "div", 13)(5, "a", 14);
+    \u0275\u0275text(6);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(7, "div", 15)(8, "strong");
+    \u0275\u0275text(9);
+    \u0275\u0275pipe(10, "currency");
+    \u0275\u0275elementEnd();
+    \u0275\u0275conditionalCreate(11, Wishlist_Conditional_9_For_2_Conditional_11_Template, 3, 3, "span", 16);
+    \u0275\u0275elementEnd();
+    \u0275\u0275conditionalCreate(12, Wishlist_Conditional_9_For_2_Conditional_12_Template, 2, 0, "span", 17)(13, Wishlist_Conditional_9_For_2_Conditional_13_Template, 2, 0, "span", 18);
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(14, "div", 19)(15, "button", 20);
+    \u0275\u0275listener("click", function Wishlist_Conditional_9_For_2_Template_button_click_15_listener() {
+      const product_r3 = \u0275\u0275restoreView(_r2).$implicit;
+      const ctx_r0 = \u0275\u0275nextContext(2);
+      return \u0275\u0275resetView(ctx_r0.moveToCart(product_r3));
+    });
+    \u0275\u0275text(16, " Move to cart ");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(17, "button", 21);
+    \u0275\u0275listener("click", function Wishlist_Conditional_9_For_2_Template_button_click_17_listener() {
+      const product_r3 = \u0275\u0275restoreView(_r2).$implicit;
+      const ctx_r0 = \u0275\u0275nextContext(2);
+      return \u0275\u0275resetView(ctx_r0.remove(product_r3));
+    });
+    \u0275\u0275text(18, " Remove ");
+    \u0275\u0275elementEnd()()();
+  }
+  if (rf & 2) {
+    const product_r3 = ctx.$implicit;
+    const ctx_r0 = \u0275\u0275nextContext(2);
+    \u0275\u0275advance();
+    \u0275\u0275property("routerLink", \u0275\u0275pureFunction1(11, _c06, product_r3.slug));
+    \u0275\u0275advance();
+    \u0275\u0275conditional(product_r3.main_image ? 2 : 3);
+    \u0275\u0275advance(3);
+    \u0275\u0275property("routerLink", \u0275\u0275pureFunction1(13, _c06, product_r3.slug));
+    \u0275\u0275advance();
+    \u0275\u0275textInterpolate(product_r3.name);
+    \u0275\u0275advance(3);
+    \u0275\u0275textInterpolate(\u0275\u0275pipeBind1(10, 9, product_r3.current_price));
+    \u0275\u0275advance(2);
+    \u0275\u0275conditional(product_r3.on_sale ? 11 : -1);
+    \u0275\u0275advance();
+    \u0275\u0275conditional(product_r3.stock_status === "out_of_stock" ? 12 : product_r3.stock_status === "low_stock" ? 13 : -1);
+    \u0275\u0275advance(3);
+    \u0275\u0275property("disabled", product_r3.stock_status === "out_of_stock" || ctx_r0.busyId() !== null);
+    \u0275\u0275advance(2);
+    \u0275\u0275property("disabled", ctx_r0.busyId() !== null);
+  }
+}
+function Wishlist_Conditional_9_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "div", 6);
+    \u0275\u0275repeaterCreate(1, Wishlist_Conditional_9_For_2_Template, 19, 15, "div", 9, _forTrack09);
+    \u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const ctx_r0 = \u0275\u0275nextContext();
+    \u0275\u0275advance();
+    \u0275\u0275repeater(ctx_r0.wishlist.products());
+  }
+}
+var Wishlist = class _Wishlist {
+  cart = inject(CartStore);
+  wishlist = inject(WishlistStore);
+  loading = signal(true, ...ngDevMode ? [{ debugName: "loading" }] : []);
+  errorMessage = signal("", ...ngDevMode ? [{ debugName: "errorMessage" }] : []);
+  busyId = signal(null, ...ngDevMode ? [{ debugName: "busyId" }] : []);
+  // the product being moved or removed
+  ngOnInit() {
+    this.wishlist.loadProducts().pipe(finalize(() => this.loading.set(false))).subscribe({
+      error: (err) => this.errorMessage.set(apiErrorMessage(err))
+    });
+  }
+  // Remove one product from the wishlist
+  remove(product) {
+    if (this.busyId() !== null) {
+      return;
+    }
+    this.busyId.set(product.id);
+    this.wishlist.remove(product.id).subscribe({
+      next: () => {
+        this.busyId.set(null);
+        showToast("success", "Removed from your wishlist");
+      },
+      error: (err) => {
+        this.busyId.set(null);
+        showToast("error", apiErrorMessage(err));
+      }
+    });
+  }
+  // Add to the cart, and only then take it off the wishlist
+  moveToCart(product) {
+    if (this.busyId() !== null) {
+      return;
+    }
+    this.busyId.set(product.id);
+    this.cart.add(product).subscribe({
+      next: () => {
+        this.wishlist.remove(product.id).subscribe({
+          next: () => {
+            this.busyId.set(null);
+            showToast("success", "Moved to your cart");
+          },
+          error: () => {
+            this.busyId.set(null);
+            showToast("error", "Added to your cart, but it could not be removed from the wishlist.");
+          }
+        });
+      },
+      error: (err) => {
+        this.busyId.set(null);
+        showToast("error", this.cart.errorMessage(err));
+      }
+    });
+  }
+  static \u0275fac = function Wishlist_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _Wishlist)();
+  };
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _Wishlist, selectors: [["app-wishlist"]], decls: 10, vars: 2, consts: [[1, "container", "wishlist-page"], [1, "wishlist-heading"], [1, "count-text"], [1, "state-text"], [1, "state-text", "error"], [1, "empty-box"], [1, "wishlist-list"], [1, "bi", "bi-heart"], ["routerLink", "/product-page", 1, "shop-link"], [1, "wishlist-row"], [1, "row-image", 3, "routerLink"], [3, "src", "alt"], [1, "no-image"], [1, "row-info"], [1, "row-name", 3, "routerLink"], [1, "row-price"], [1, "old-price"], [1, "stock-badge", "out"], [1, "stock-badge", "low"], [1, "row-actions"], ["type", "button", 1, "move-button", 3, "click", "disabled"], ["type", "button", 1, "remove-button", 3, "click", "disabled"]], template: function Wishlist_Template(rf, ctx) {
+    if (rf & 1) {
+      \u0275\u0275elementStart(0, "div", 0)(1, "div", 1)(2, "h1");
+      \u0275\u0275text(3, "My wishlist");
+      \u0275\u0275elementEnd();
+      \u0275\u0275elementStart(4, "span", 2);
+      \u0275\u0275text(5);
+      \u0275\u0275elementEnd()();
+      \u0275\u0275conditionalCreate(6, Wishlist_Conditional_6_Template, 2, 0, "p", 3)(7, Wishlist_Conditional_7_Template, 2, 1, "p", 4)(8, Wishlist_Conditional_8_Template, 6, 0, "div", 5)(9, Wishlist_Conditional_9_Template, 3, 0, "div", 6);
+      \u0275\u0275elementEnd();
+    }
+    if (rf & 2) {
+      \u0275\u0275advance(5);
+      \u0275\u0275textInterpolate1("", ctx.wishlist.products().length, " product(s)");
+      \u0275\u0275advance();
+      \u0275\u0275conditional(ctx.loading() ? 6 : ctx.errorMessage() ? 7 : ctx.wishlist.products().length === 0 ? 8 : 9);
+    }
+  }, dependencies: [RouterLink, CurrencyPipe], styles: ["\n\n.wishlist-page[_ngcontent-%COMP%] {\n  max-width: 900px;\n  padding-bottom: 3rem;\n  padding-top: 2rem;\n}\n.wishlist-heading[_ngcontent-%COMP%] {\n  align-items: baseline;\n  display: flex;\n  gap: 1rem;\n  margin-bottom: 1.5rem;\n}\n.wishlist-heading[_ngcontent-%COMP%]   h1[_ngcontent-%COMP%] {\n  font-size: 1.7rem;\n  margin: 0;\n}\n.count-text[_ngcontent-%COMP%] {\n  color: #6b7280;\n  font-size: 0.88rem;\n}\n.state-text[_ngcontent-%COMP%] {\n  color: #6b7280;\n  padding: 2.5rem 0;\n  text-align: center;\n}\n.state-text.error[_ngcontent-%COMP%] {\n  color: #c0392b;\n}\n.empty-box[_ngcontent-%COMP%] {\n  color: #6b7280;\n  padding: 3rem 0;\n  text-align: center;\n}\n.empty-box[_ngcontent-%COMP%]   i[_ngcontent-%COMP%] {\n  display: block;\n  font-size: 2.4rem;\n  margin-bottom: 0.6rem;\n}\n.shop-link[_ngcontent-%COMP%] {\n  color: #111827;\n  font-weight: 700;\n}\n.wishlist-list[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  gap: 0.9rem;\n}\n.wishlist-row[_ngcontent-%COMP%] {\n  align-items: center;\n  background: white;\n  border: 1px solid #e5e7eb;\n  border-radius: 14px;\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1rem;\n  padding: 0.9rem;\n}\n.row-image[_ngcontent-%COMP%] {\n  align-items: center;\n  background: #f3f4f6;\n  border-radius: 10px;\n  display: flex;\n  flex-shrink: 0;\n  height: 84px;\n  justify-content: center;\n  overflow: hidden;\n  width: 84px;\n}\n.row-image[_ngcontent-%COMP%]   img[_ngcontent-%COMP%] {\n  height: 100%;\n  object-fit: cover;\n  width: 100%;\n}\n.no-image[_ngcontent-%COMP%] {\n  color: #9ca3af;\n  font-size: 0.7rem;\n}\n.row-info[_ngcontent-%COMP%] {\n  flex: 1;\n  min-width: 160px;\n}\n.row-name[_ngcontent-%COMP%] {\n  color: #111827;\n  display: block;\n  font-weight: 700;\n  margin-bottom: 0.25rem;\n  text-decoration: none;\n}\n.row-price[_ngcontent-%COMP%] {\n  align-items: baseline;\n  display: flex;\n  gap: 0.5rem;\n}\n.old-price[_ngcontent-%COMP%] {\n  color: #9ca3af;\n  font-size: 0.85rem;\n  text-decoration: line-through;\n}\n.stock-badge[_ngcontent-%COMP%] {\n  border-radius: 999px;\n  display: inline-block;\n  font-size: 0.68rem;\n  font-weight: 700;\n  margin-top: 0.4rem;\n  padding: 0.2rem 0.6rem;\n  text-transform: uppercase;\n}\n.stock-badge.out[_ngcontent-%COMP%] {\n  background: #fee2e2;\n  color: #b91c1c;\n}\n.stock-badge.low[_ngcontent-%COMP%] {\n  background: #fef3c7;\n  color: #92400e;\n}\n.row-actions[_ngcontent-%COMP%] {\n  display: flex;\n  gap: 0.6rem;\n}\n.move-button[_ngcontent-%COMP%] {\n  background: #111827;\n  border: 0;\n  border-radius: 8px;\n  color: white;\n  cursor: pointer;\n  font-size: 0.82rem;\n  font-weight: 700;\n  padding: 0.6rem 1rem;\n}\n.remove-button[_ngcontent-%COMP%] {\n  background: transparent;\n  border: 1px solid #d1d5db;\n  border-radius: 8px;\n  color: #374151;\n  cursor: pointer;\n  font-size: 0.82rem;\n  font-weight: 700;\n  padding: 0.6rem 1rem;\n}\n.move-button[_ngcontent-%COMP%]:disabled, \n.remove-button[_ngcontent-%COMP%]:disabled {\n  cursor: not-allowed;\n  opacity: 0.5;\n}\n/*# sourceMappingURL=wishlist.css.map */"] });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(Wishlist, [{
+    type: Component,
+    args: [{ selector: "app-wishlist", imports: [CurrencyPipe, RouterLink], template: `<div class="container wishlist-page">\r
+  <div class="wishlist-heading">\r
+    <h1>My wishlist</h1>\r
+    <span class="count-text">{{ wishlist.products().length }} product(s)</span>\r
+  </div>\r
+\r
+  @if (loading()) {\r
+    <p class="state-text">Loading your wishlist...</p>\r
+  } @else if (errorMessage()) {\r
+    <p class="state-text error">{{ errorMessage() }}</p>\r
+  } @else if (wishlist.products().length === 0) {\r
+    <div class="empty-box">\r
+      <i class="bi bi-heart"></i>\r
+      <p>Your wishlist is empty.</p>\r
+      <a routerLink="/product-page" class="shop-link">Browse products</a>\r
+    </div>\r
+  } @else {\r
+    <div class="wishlist-list">\r
+      @for (product of wishlist.products(); track product.id) {\r
+        <div class="wishlist-row">\r
+          <a [routerLink]="['/product', product.slug]" class="row-image">\r
+            @if (product.main_image) {\r
+              <img [src]="product.main_image" [alt]="product.name" />\r
+            } @else {\r
+              <span class="no-image">No image</span>\r
+            }\r
+          </a>\r
+\r
+          <div class="row-info">\r
+            <a [routerLink]="['/product', product.slug]" class="row-name">{{ product.name }}</a>\r
+            <div class="row-price">\r
+              <strong>{{ product.current_price | currency }}</strong>\r
+              @if (product.on_sale) {\r
+                <span class="old-price">{{ product.price | currency }}</span>\r
+              }\r
+            </div>\r
+            @if (product.stock_status === 'out_of_stock') {\r
+              <span class="stock-badge out">Out of stock</span>\r
+            } @else if (product.stock_status === 'low_stock') {\r
+              <span class="stock-badge low">Low stock</span>\r
+            }\r
+          </div>\r
+\r
+          <div class="row-actions">\r
+            <button\r
+              type="button"\r
+              class="move-button"\r
+              [disabled]="product.stock_status === 'out_of_stock' || busyId() !== null"\r
+              (click)="moveToCart(product)"\r
+            >\r
+              Move to cart\r
+            </button>\r
+            <button\r
+              type="button"\r
+              class="remove-button"\r
+              [disabled]="busyId() !== null"\r
+              (click)="remove(product)"\r
+            >\r
+              Remove\r
+            </button>\r
+          </div>\r
+        </div>\r
+      }\r
+    </div>\r
+  }\r
+</div>`, styles: ["/* src/app/wishlist/wishlist.css */\n.wishlist-page {\n  max-width: 900px;\n  padding-bottom: 3rem;\n  padding-top: 2rem;\n}\n.wishlist-heading {\n  align-items: baseline;\n  display: flex;\n  gap: 1rem;\n  margin-bottom: 1.5rem;\n}\n.wishlist-heading h1 {\n  font-size: 1.7rem;\n  margin: 0;\n}\n.count-text {\n  color: #6b7280;\n  font-size: 0.88rem;\n}\n.state-text {\n  color: #6b7280;\n  padding: 2.5rem 0;\n  text-align: center;\n}\n.state-text.error {\n  color: #c0392b;\n}\n.empty-box {\n  color: #6b7280;\n  padding: 3rem 0;\n  text-align: center;\n}\n.empty-box i {\n  display: block;\n  font-size: 2.4rem;\n  margin-bottom: 0.6rem;\n}\n.shop-link {\n  color: #111827;\n  font-weight: 700;\n}\n.wishlist-list {\n  display: flex;\n  flex-direction: column;\n  gap: 0.9rem;\n}\n.wishlist-row {\n  align-items: center;\n  background: white;\n  border: 1px solid #e5e7eb;\n  border-radius: 14px;\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1rem;\n  padding: 0.9rem;\n}\n.row-image {\n  align-items: center;\n  background: #f3f4f6;\n  border-radius: 10px;\n  display: flex;\n  flex-shrink: 0;\n  height: 84px;\n  justify-content: center;\n  overflow: hidden;\n  width: 84px;\n}\n.row-image img {\n  height: 100%;\n  object-fit: cover;\n  width: 100%;\n}\n.no-image {\n  color: #9ca3af;\n  font-size: 0.7rem;\n}\n.row-info {\n  flex: 1;\n  min-width: 160px;\n}\n.row-name {\n  color: #111827;\n  display: block;\n  font-weight: 700;\n  margin-bottom: 0.25rem;\n  text-decoration: none;\n}\n.row-price {\n  align-items: baseline;\n  display: flex;\n  gap: 0.5rem;\n}\n.old-price {\n  color: #9ca3af;\n  font-size: 0.85rem;\n  text-decoration: line-through;\n}\n.stock-badge {\n  border-radius: 999px;\n  display: inline-block;\n  font-size: 0.68rem;\n  font-weight: 700;\n  margin-top: 0.4rem;\n  padding: 0.2rem 0.6rem;\n  text-transform: uppercase;\n}\n.stock-badge.out {\n  background: #fee2e2;\n  color: #b91c1c;\n}\n.stock-badge.low {\n  background: #fef3c7;\n  color: #92400e;\n}\n.row-actions {\n  display: flex;\n  gap: 0.6rem;\n}\n.move-button {\n  background: #111827;\n  border: 0;\n  border-radius: 8px;\n  color: white;\n  cursor: pointer;\n  font-size: 0.82rem;\n  font-weight: 700;\n  padding: 0.6rem 1rem;\n}\n.remove-button {\n  background: transparent;\n  border: 1px solid #d1d5db;\n  border-radius: 8px;\n  color: #374151;\n  cursor: pointer;\n  font-size: 0.82rem;\n  font-weight: 700;\n  padding: 0.6rem 1rem;\n}\n.move-button:disabled,\n.remove-button:disabled {\n  cursor: not-allowed;\n  opacity: 0.5;\n}\n/*# sourceMappingURL=wishlist.css.map */\n"] }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(Wishlist, { className: "Wishlist", filePath: "wishlist/wishlist.ts", lineNumber: 17 });
 })();
 
 // src/app/app.routes.ts
@@ -8587,9 +9226,10 @@ var routes = [
   { path: "checkout", component: Checkout, canActivate: [authGuard] },
   { path: "orders", component: Orders, canActivate: [authGuard] },
   { path: "orders/:id", component: OrderDetail, canActivate: [authGuard] },
+  { path: "wishlist", component: Wishlist, canActivate: [authGuard] },
   {
     path: "admin",
-    loadChildren: () => import("./chunk-7GAWSLMJ.js").then((m) => m.ADMIN_ROUTES)
+    loadChildren: () => import("./chunk-ZF5J7FK6.js").then((m) => m.ADMIN_ROUTES)
   }
 ];
 
@@ -8660,40 +9300,65 @@ var Footer = class _Footer {
   }], null, null);
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(Footer, { className: "Footer", filePath: "src/app/footer/footer.ts", lineNumber: 10 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(Footer, { className: "Footer", filePath: "footer/footer.ts", lineNumber: 10 });
 })();
 
 // src/app/navbar/navbar.ts
 function Navbar_Conditional_26_Template(rf, ctx) {
   if (rf & 1) {
     const _r1 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "button", 22);
+    \u0275\u0275elementStart(0, "button", 23);
     \u0275\u0275listener("click", function Navbar_Conditional_26_Template_button_click_0_listener() {
       \u0275\u0275restoreView(_r1);
       const ctx_r1 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r1.search(""));
     });
-    \u0275\u0275element(1, "i", 23);
+    \u0275\u0275element(1, "i", 24);
     \u0275\u0275elementEnd();
   }
 }
-function Navbar_Conditional_33_Conditional_1_Conditional_0_Template(rf, ctx) {
+function Navbar_Conditional_27_Conditional_2_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275element(0, "img", 27);
+    \u0275\u0275elementStart(0, "span", 26);
+    \u0275\u0275text(1);
+    \u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const ctx_r1 = \u0275\u0275nextContext(2);
+    \u0275\u0275advance();
+    \u0275\u0275textInterpolate(ctx_r1.wishlistCount());
+  }
+}
+function Navbar_Conditional_27_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "a", 18);
+    \u0275\u0275element(1, "i", 25);
+    \u0275\u0275conditionalCreate(2, Navbar_Conditional_27_Conditional_2_Template, 2, 1, "span", 26);
+    \u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const ctx_r1 = \u0275\u0275nextContext();
+    \u0275\u0275advance(2);
+    \u0275\u0275conditional(ctx_r1.wishlistCount() > 0 ? 2 : -1);
+  }
+}
+function Navbar_Conditional_34_Conditional_1_Conditional_0_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275element(0, "img", 30);
   }
   if (rf & 2) {
     const user_r4 = \u0275\u0275nextContext();
     \u0275\u0275property("src", user_r4.avatar, \u0275\u0275sanitizeUrl)("alt", user_r4.name);
   }
 }
-function Navbar_Conditional_33_Conditional_1_Conditional_1_Template(rf, ctx) {
+function Navbar_Conditional_34_Conditional_1_Conditional_1_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275element(0, "i", 28);
+    \u0275\u0275element(0, "i", 31);
   }
 }
-function Navbar_Conditional_33_Conditional_1_Template(rf, ctx) {
+function Navbar_Conditional_34_Conditional_1_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275conditionalCreate(0, Navbar_Conditional_33_Conditional_1_Conditional_0_Template, 1, 2, "img", 27)(1, Navbar_Conditional_33_Conditional_1_Conditional_1_Template, 1, 0, "i", 28);
+    \u0275\u0275conditionalCreate(0, Navbar_Conditional_34_Conditional_1_Conditional_0_Template, 1, 2, "img", 30)(1, Navbar_Conditional_34_Conditional_1_Conditional_1_Template, 1, 0, "i", 31);
     \u0275\u0275elementStart(2, "span");
     \u0275\u0275text(3);
     \u0275\u0275elementEnd();
@@ -8705,30 +9370,30 @@ function Navbar_Conditional_33_Conditional_1_Template(rf, ctx) {
     \u0275\u0275textInterpolate(user_r4.name);
   }
 }
-function Navbar_Conditional_33_Conditional_2_Template(rf, ctx) {
+function Navbar_Conditional_34_Conditional_2_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275element(0, "i", 28);
+    \u0275\u0275element(0, "i", 31);
     \u0275\u0275elementStart(1, "span");
     \u0275\u0275text(2, "Account");
     \u0275\u0275elementEnd();
   }
 }
-function Navbar_Conditional_33_Conditional_3_Template(rf, ctx) {
+function Navbar_Conditional_34_Conditional_3_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "a", 25);
+    \u0275\u0275elementStart(0, "a", 28);
     \u0275\u0275text(1, "Admin");
     \u0275\u0275elementEnd();
   }
 }
-function Navbar_Conditional_33_Template(rf, ctx) {
+function Navbar_Conditional_34_Template(rf, ctx) {
   if (rf & 1) {
     const _r3 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "a", 24);
-    \u0275\u0275conditionalCreate(1, Navbar_Conditional_33_Conditional_1_Template, 4, 2)(2, Navbar_Conditional_33_Conditional_2_Template, 3, 0);
+    \u0275\u0275elementStart(0, "a", 27);
+    \u0275\u0275conditionalCreate(1, Navbar_Conditional_34_Conditional_1_Template, 4, 2)(2, Navbar_Conditional_34_Conditional_2_Template, 3, 0);
     \u0275\u0275elementEnd();
-    \u0275\u0275conditionalCreate(3, Navbar_Conditional_33_Conditional_3_Template, 2, 0, "a", 25);
-    \u0275\u0275elementStart(4, "button", 26);
-    \u0275\u0275listener("click", function Navbar_Conditional_33_Template_button_click_4_listener() {
+    \u0275\u0275conditionalCreate(3, Navbar_Conditional_34_Conditional_3_Template, 2, 0, "a", 28);
+    \u0275\u0275elementStart(4, "button", 29);
+    \u0275\u0275listener("click", function Navbar_Conditional_34_Template_button_click_4_listener() {
       \u0275\u0275restoreView(_r3);
       const ctx_r1 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r1.logout());
@@ -8745,12 +9410,12 @@ function Navbar_Conditional_33_Template(rf, ctx) {
     \u0275\u0275conditional(ctx_r1.auth.isStaff() ? 3 : -1);
   }
 }
-function Navbar_Conditional_34_Template(rf, ctx) {
+function Navbar_Conditional_35_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "a", 29);
+    \u0275\u0275elementStart(0, "a", 32);
     \u0275\u0275text(1, "Login");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(2, "a", 30);
+    \u0275\u0275elementStart(2, "a", 33);
     \u0275\u0275text(3, "Register");
     \u0275\u0275elementEnd();
   }
@@ -8761,6 +9426,8 @@ var Navbar = class _Navbar {
   route = inject(ActivatedRoute);
   auth = inject(AuthService);
   cartCount = computed(() => this.cartStore.itemsCount(), ...ngDevMode ? [{ debugName: "cartCount" }] : []);
+  wishlistStore = inject(WishlistStore);
+  wishlistCount = computed(() => this.wishlistStore.count(), ...ngDevMode ? [{ debugName: "wishlistCount" }] : []);
   searchTerm = "";
   constructor() {
     this.route.queryParamMap.subscribe((params) => {
@@ -8784,7 +9451,7 @@ var Navbar = class _Navbar {
   static \u0275fac = function Navbar_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _Navbar)();
   };
-  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _Navbar, selectors: [["app-navbar"]], decls: 35, vars: 4, consts: [[1, "navbar", "navbar-expand-lg", "shop-nav"], [1, "container"], ["routerLink", "/", 1, "navbar-brand"], [1, "brand-mark"], [1, "brand-dot"], ["type", "button", "data-bs-toggle", "collapse", "data-bs-target", "#navbarContent", "aria-controls", "navbarContent", "aria-label", "Toggle navigation", 1, "navbar-toggler"], [1, "navbar-toggler-icon"], ["id", "navbarContent", 1, "collapse", "navbar-collapse"], [1, "navbar-nav", "mx-auto", "mb-2", "mb-lg-0"], [1, "nav-item"], ["routerLink", "/", 1, "nav-link", "menu-link"], ["routerLink", "/product-page", 1, "nav-link", "menu-link"], ["routerLink", "/contact", 1, "nav-link", "menu-link"], [1, "nav-actions", "d-flex", "align-items-center", 3, "submit"], [1, "search-box"], ["aria-hidden", "true", 1, "bi", "bi-search"], ["type", "search", "name", "search", "placeholder", "Search products...", "aria-label", "Search products", 3, "ngModelChange", "ngModel"], ["type", "button", "aria-label", "Clear search", 1, "clear-search"], ["routerLink", "/cart", 1, "cart-button"], [1, "bi", "bi-bag", "me-2"], [1, "cart-count"], [1, "auth-actions"], ["type", "button", "aria-label", "Clear search", 1, "clear-search", 3, "click"], [1, "bi", "bi-x"], ["routerLink", "/account", "routerLinkActive", "active", 1, "auth-button", "account-button"], ["routerLink", "/admin", 1, "auth-button"], ["type", "button", 1, "auth-button", 3, "click"], [1, "account-avatar", 3, "src", "alt"], ["aria-hidden", "true", 1, "bi", "bi-person-circle", "account-icon"], ["routerLink", "/login", 1, "auth-button"], ["routerLink", "/register", 1, "auth-button", "auth-button-primary"]], template: function Navbar_Template(rf, ctx) {
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _Navbar, selectors: [["app-navbar"]], decls: 36, vars: 5, consts: [[1, "navbar", "navbar-expand-lg", "shop-nav"], [1, "container"], ["routerLink", "/", 1, "navbar-brand"], [1, "brand-mark"], [1, "brand-dot"], ["type", "button", "data-bs-toggle", "collapse", "data-bs-target", "#navbarContent", "aria-controls", "navbarContent", "aria-label", "Toggle navigation", 1, "navbar-toggler"], [1, "navbar-toggler-icon"], ["id", "navbarContent", 1, "collapse", "navbar-collapse"], [1, "navbar-nav", "mx-auto", "mb-2", "mb-lg-0"], [1, "nav-item"], ["routerLink", "/", 1, "nav-link", "menu-link"], ["routerLink", "/product-page", 1, "nav-link", "menu-link"], ["routerLink", "/contact", 1, "nav-link", "menu-link"], [1, "nav-actions", "d-flex", "align-items-center", 3, "submit"], [1, "search-box"], ["aria-hidden", "true", 1, "bi", "bi-search"], ["type", "search", "name", "search", "placeholder", "Search products...", "aria-label", "Search products", 3, "ngModelChange", "ngModel"], ["type", "button", "aria-label", "Clear search", 1, "clear-search"], ["routerLink", "/wishlist", "aria-label", "My wishlist", 1, "wishlist-button"], ["routerLink", "/cart", 1, "cart-button"], [1, "bi", "bi-bag", "me-2"], [1, "cart-count"], [1, "auth-actions"], ["type", "button", "aria-label", "Clear search", 1, "clear-search", 3, "click"], [1, "bi", "bi-x"], [1, "bi", "bi-heart"], [1, "wishlist-count"], ["routerLink", "/account", "routerLinkActive", "active", 1, "auth-button", "account-button"], ["routerLink", "/admin", 1, "auth-button"], ["type", "button", 1, "auth-button", 3, "click"], [1, "account-avatar", 3, "src", "alt"], ["aria-hidden", "true", 1, "bi", "bi-person-circle", "account-icon"], ["routerLink", "/login", 1, "auth-button"], ["routerLink", "/register", 1, "auth-button", "auth-button-primary"]], template: function Navbar_Template(rf, ctx) {
     if (rf & 1) {
       \u0275\u0275elementStart(0, "nav", 0)(1, "div", 1)(2, "a", 2)(3, "span", 3);
       \u0275\u0275text(4, "S");
@@ -8819,14 +9486,15 @@ var Navbar = class _Navbar {
       \u0275\u0275elementEnd();
       \u0275\u0275conditionalCreate(26, Navbar_Conditional_26_Template, 2, 0, "button", 17);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(27, "a", 18);
-      \u0275\u0275element(28, "i", 19);
-      \u0275\u0275text(29, "Cart ");
-      \u0275\u0275elementStart(30, "span", 20);
-      \u0275\u0275text(31);
+      \u0275\u0275conditionalCreate(27, Navbar_Conditional_27_Template, 3, 1, "a", 18);
+      \u0275\u0275elementStart(28, "a", 19);
+      \u0275\u0275element(29, "i", 20);
+      \u0275\u0275text(30, "Cart ");
+      \u0275\u0275elementStart(31, "span", 21);
+      \u0275\u0275text(32);
       \u0275\u0275elementEnd()()();
-      \u0275\u0275elementStart(32, "div", 21);
-      \u0275\u0275conditionalCreate(33, Navbar_Conditional_33_Template, 6, 2)(34, Navbar_Conditional_34_Template, 4, 0);
+      \u0275\u0275elementStart(33, "div", 22);
+      \u0275\u0275conditionalCreate(34, Navbar_Conditional_34_Template, 6, 2)(35, Navbar_Conditional_35_Template, 4, 0);
       \u0275\u0275elementEnd()()()();
     }
     if (rf & 2) {
@@ -8834,12 +9502,14 @@ var Navbar = class _Navbar {
       \u0275\u0275property("ngModel", ctx.searchTerm);
       \u0275\u0275advance();
       \u0275\u0275conditional(ctx.searchTerm ? 26 : -1);
+      \u0275\u0275advance();
+      \u0275\u0275conditional(ctx.auth.isLoggedIn() ? 27 : -1);
       \u0275\u0275advance(5);
       \u0275\u0275textInterpolate(ctx.cartCount());
       \u0275\u0275advance(2);
-      \u0275\u0275conditional(ctx.auth.isLoggedIn() ? 33 : 34);
+      \u0275\u0275conditional(ctx.auth.isLoggedIn() ? 34 : 35);
     }
-  }, dependencies: [RouterModule, RouterLink, RouterLinkActive, FormsModule, \u0275NgNoValidate, DefaultValueAccessor, NgControlStatus, NgControlStatusGroup, NgModel, NgForm], styles: ["\n\n.shop-nav[_ngcontent-%COMP%] {\n  position: sticky;\n  top: 0;\n  z-index: 1030;\n  min-height: 78px;\n  background: rgba(255, 255, 255, 0.94);\n  border-bottom: 1px solid var(--line);\n  -webkit-backdrop-filter: blur(12px);\n  backdrop-filter: blur(12px);\n  animation: _ngcontent-%COMP%_nav-drop 0.55s ease-out both;\n  transition: box-shadow 0.25s ease, background 0.25s ease;\n}\n.shop-nav[_ngcontent-%COMP%]:hover {\n  background: rgba(255, 255, 255, 0.98);\n  box-shadow: 0 8px 24px rgb(23 32 51 / 0.06);\n}\n@keyframes _ngcontent-%COMP%_nav-drop {\n  from {\n    opacity: 0;\n    transform: translateY(-100%);\n  }\n  to {\n    opacity: 1;\n    transform: translateY(0);\n  }\n}\n.nav-link[_ngcontent-%COMP%] {\n  color: var(--muted);\n  font-size: 0.9rem;\n  font-weight: 600;\n  letter-spacing: 0.02em;\n}\n.navbar-brand[_ngcontent-%COMP%] {\n  align-items: center;\n  display: flex;\n  font-family: var(--font-display);\n  font-size: 1.65rem;\n  font-weight: 700;\n  gap: 0.55rem;\n  text-decoration: none;\n  transition: color 0.2s ease, transform 0.2s ease;\n}\n.navbar-brand[_ngcontent-%COMP%]:hover {\n  color: var(--accent);\n  transform: translateY(-1px);\n}\n.brand-mark[_ngcontent-%COMP%] {\n  align-items: center;\n  background: var(--accent);\n  border-radius: 12px 12px 12px 3px;\n  color: white;\n  display: inline-flex;\n  font-family: var(--font-body);\n  font-size: 1rem;\n  height: 34px;\n  justify-content: center;\n  width: 34px;\n}\n.brand-dot[_ngcontent-%COMP%] {\n  color: var(--accent);\n}\n.menu-link[_ngcontent-%COMP%] {\n  border-radius: 8px;\n  padding: 0.55rem 1rem !important;\n  transition: background 0.2s ease, color 0.2s ease;\n}\n.menu-link[_ngcontent-%COMP%]:hover {\n  background: #fff0ec;\n  color: var(--accent) !important;\n}\n.nav-actions[_ngcontent-%COMP%] {\n  flex: 1;\n  gap: 0.7rem;\n  justify-content: flex-end;\n}\n.search-box[_ngcontent-%COMP%] {\n  align-items: center;\n  background: #f7f5f0;\n  border: 1px solid transparent;\n  border-radius: 999px;\n  color: var(--muted);\n  display: flex;\n  flex: 1;\n  max-width: 290px;\n  min-width: 190px;\n  padding: 0.55rem 0.9rem;\n  transition:\n    background 0.2s ease,\n    border-color 0.2s ease,\n    box-shadow 0.2s ease;\n}\n.search-box[_ngcontent-%COMP%]:focus-within {\n  background: white;\n  border-color: #f2b5a5;\n  box-shadow: 0 0 0 4px rgb(231 111 81 / 0.1);\n}\n.search-box[_ngcontent-%COMP%]   input[_ngcontent-%COMP%] {\n  background: transparent;\n  border: 0;\n  color: var(--ink);\n  font-size: 0.78rem;\n  margin-left: 0.55rem;\n  min-width: 0;\n  outline: 0;\n  width: 100%;\n}\n.search-box[_ngcontent-%COMP%]   input[_ngcontent-%COMP%]::placeholder {\n  color: #9299a5;\n}\n.search-box[_ngcontent-%COMP%]   input[_ngcontent-%COMP%]::-webkit-search-cancel-button, \n.search-box[_ngcontent-%COMP%]   input[_ngcontent-%COMP%]::-webkit-search-decoration {\n  -webkit-appearance: none;\n  appearance: none;\n}\n.search-box[_ngcontent-%COMP%]   input[_ngcontent-%COMP%]::-ms-clear {\n  display: none;\n}\n.clear-search[_ngcontent-%COMP%] {\n  background: none;\n  border: 0;\n  color: var(--muted);\n  cursor: pointer;\n  padding: 0;\n}\n.cart-button[_ngcontent-%COMP%] {\n  align-items: center;\n  background: var(--ink);\n  border-radius: 999px;\n  color: white;\n  display: inline-flex;\n  font-size: 0.85rem;\n  font-weight: 600;\n  padding: 0.65rem 0.9rem 0.65rem 1rem;\n  text-decoration: none;\n  transition: background 0.2s ease, box-shadow 0.2s ease;\n}\n.cart-button[_ngcontent-%COMP%]:hover {\n  background: var(--accent);\n  box-shadow: 0 6px 14px rgb(231 111 81 / 0.25);\n  color: white;\n}\n.cart-count[_ngcontent-%COMP%] {\n  align-items: center;\n  background: var(--accent);\n  border-radius: 50%;\n  display: inline-flex;\n  font-size: 0.7rem;\n  height: 22px;\n  justify-content: center;\n  margin-left: 0.45rem;\n  width: 22px;\n}\n@media (max-width: 991px) {\n  .nav-actions[_ngcontent-%COMP%] {\n    align-items: stretch !important;\n    flex-direction: column;\n    margin-bottom: 0.75rem;\n  }\n  .search-box[_ngcontent-%COMP%] {\n    max-width: none;\n    width: 100%;\n  }\n  .cart-button[_ngcontent-%COMP%] {\n    justify-content: center;\n  }\n}\n.auth-actions[_ngcontent-%COMP%] {\n  align-items: center;\n  display: flex;\n  gap: 0.6rem;\n  margin-left: 0.75rem;\n}\n.auth-button[_ngcontent-%COMP%] {\n  background: transparent;\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  color: var(--ink);\n  cursor: pointer;\n  font-size: 0.8rem;\n  font-weight: 700;\n  padding: 0.5rem 0.85rem;\n  text-decoration: none;\n}\n.account-button[_ngcontent-%COMP%] {\n  align-items: center;\n  display: inline-flex;\n  gap: 0.4rem;\n  max-width: 190px;\n}\n.account-button[_ngcontent-%COMP%]    > span[_ngcontent-%COMP%] {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.account-avatar[_ngcontent-%COMP%] {\n  border-radius: 50%;\n  flex: 0 0 1.35rem;\n  height: 1.35rem;\n  object-fit: cover;\n  width: 1.35rem;\n}\n.account-icon[_ngcontent-%COMP%] {\n  font-size: 1rem;\n}\n.auth-button[_ngcontent-%COMP%]:hover {\n  border-color: var(--accent);\n  color: var(--accent);\n}\n.auth-button.active[_ngcontent-%COMP%] {\n  background: #fff0ec;\n  border-color: var(--accent);\n  color: var(--accent);\n}\n.auth-button-primary[_ngcontent-%COMP%] {\n  background: var(--ink);\n  border-color: var(--ink);\n  color: white;\n}\n.auth-button-primary[_ngcontent-%COMP%]:hover {\n  background: var(--accent);\n  border-color: var(--accent);\n  color: white;\n}\n/*# sourceMappingURL=navbar.css.map */"] });
+  }, dependencies: [RouterModule, RouterLink, RouterLinkActive, FormsModule, \u0275NgNoValidate, DefaultValueAccessor, NgControlStatus, NgControlStatusGroup, NgModel, NgForm], styles: ["\n\n.shop-nav[_ngcontent-%COMP%] {\n  position: sticky;\n  top: 0;\n  z-index: 1030;\n  min-height: 78px;\n  background: rgba(255, 255, 255, 0.94);\n  border-bottom: 1px solid var(--line);\n  -webkit-backdrop-filter: blur(12px);\n  backdrop-filter: blur(12px);\n  animation: _ngcontent-%COMP%_nav-drop 0.55s ease-out both;\n  transition: box-shadow 0.25s ease, background 0.25s ease;\n}\n.shop-nav[_ngcontent-%COMP%]:hover {\n  background: rgba(255, 255, 255, 0.98);\n  box-shadow: 0 8px 24px rgb(23 32 51 / 0.06);\n}\n@keyframes _ngcontent-%COMP%_nav-drop {\n  from {\n    opacity: 0;\n    transform: translateY(-100%);\n  }\n  to {\n    opacity: 1;\n    transform: translateY(0);\n  }\n}\n.nav-link[_ngcontent-%COMP%] {\n  color: var(--muted);\n  font-size: 0.9rem;\n  font-weight: 600;\n  letter-spacing: 0.02em;\n}\n.navbar-brand[_ngcontent-%COMP%] {\n  align-items: center;\n  display: flex;\n  font-family: var(--font-display);\n  font-size: 1.65rem;\n  font-weight: 700;\n  gap: 0.55rem;\n  text-decoration: none;\n  transition: color 0.2s ease, transform 0.2s ease;\n}\n.navbar-brand[_ngcontent-%COMP%]:hover {\n  color: var(--accent);\n  transform: translateY(-1px);\n}\n.brand-mark[_ngcontent-%COMP%] {\n  align-items: center;\n  background: var(--accent);\n  border-radius: 12px 12px 12px 3px;\n  color: white;\n  display: inline-flex;\n  font-family: var(--font-body);\n  font-size: 1rem;\n  height: 34px;\n  justify-content: center;\n  width: 34px;\n}\n.brand-dot[_ngcontent-%COMP%] {\n  color: var(--accent);\n}\n.menu-link[_ngcontent-%COMP%] {\n  border-radius: 8px;\n  padding: 0.55rem 1rem !important;\n  transition: background 0.2s ease, color 0.2s ease;\n}\n.menu-link[_ngcontent-%COMP%]:hover {\n  background: #fff0ec;\n  color: var(--accent) !important;\n}\n.nav-actions[_ngcontent-%COMP%] {\n  flex: 1;\n  gap: 0.7rem;\n  justify-content: flex-end;\n}\n.search-box[_ngcontent-%COMP%] {\n  align-items: center;\n  background: #f7f5f0;\n  border: 1px solid transparent;\n  border-radius: 999px;\n  color: var(--muted);\n  display: flex;\n  flex: 1;\n  max-width: 290px;\n  min-width: 190px;\n  padding: 0.55rem 0.9rem;\n  transition:\n    background 0.2s ease,\n    border-color 0.2s ease,\n    box-shadow 0.2s ease;\n}\n.search-box[_ngcontent-%COMP%]:focus-within {\n  background: white;\n  border-color: #f2b5a5;\n  box-shadow: 0 0 0 4px rgb(231 111 81 / 0.1);\n}\n.search-box[_ngcontent-%COMP%]   input[_ngcontent-%COMP%] {\n  background: transparent;\n  border: 0;\n  color: var(--ink);\n  font-size: 0.78rem;\n  margin-left: 0.55rem;\n  min-width: 0;\n  outline: 0;\n  width: 100%;\n}\n.search-box[_ngcontent-%COMP%]   input[_ngcontent-%COMP%]::placeholder {\n  color: #9299a5;\n}\n.search-box[_ngcontent-%COMP%]   input[_ngcontent-%COMP%]::-webkit-search-cancel-button, \n.search-box[_ngcontent-%COMP%]   input[_ngcontent-%COMP%]::-webkit-search-decoration {\n  -webkit-appearance: none;\n  appearance: none;\n}\n.search-box[_ngcontent-%COMP%]   input[_ngcontent-%COMP%]::-ms-clear {\n  display: none;\n}\n.clear-search[_ngcontent-%COMP%] {\n  background: none;\n  border: 0;\n  color: var(--muted);\n  cursor: pointer;\n  padding: 0;\n}\n.cart-button[_ngcontent-%COMP%] {\n  align-items: center;\n  background: var(--ink);\n  border-radius: 999px;\n  color: white;\n  display: inline-flex;\n  font-size: 0.85rem;\n  font-weight: 600;\n  padding: 0.65rem 0.9rem 0.65rem 1rem;\n  text-decoration: none;\n  transition: background 0.2s ease, box-shadow 0.2s ease;\n}\n.cart-button[_ngcontent-%COMP%]:hover {\n  background: var(--accent);\n  box-shadow: 0 6px 14px rgb(231 111 81 / 0.25);\n  color: white;\n}\n.cart-count[_ngcontent-%COMP%] {\n  align-items: center;\n  background: var(--accent);\n  border-radius: 50%;\n  display: inline-flex;\n  font-size: 0.7rem;\n  height: 22px;\n  justify-content: center;\n  margin-left: 0.45rem;\n  width: 22px;\n}\n@media (max-width: 991px) {\n  .nav-actions[_ngcontent-%COMP%] {\n    align-items: stretch !important;\n    flex-direction: column;\n    margin-bottom: 0.75rem;\n  }\n  .search-box[_ngcontent-%COMP%] {\n    max-width: none;\n    width: 100%;\n  }\n  .cart-button[_ngcontent-%COMP%] {\n    justify-content: center;\n  }\n}\n.auth-actions[_ngcontent-%COMP%] {\n  align-items: center;\n  display: flex;\n  gap: 0.6rem;\n  margin-left: 0.75rem;\n}\n.auth-button[_ngcontent-%COMP%] {\n  background: transparent;\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  color: var(--ink);\n  cursor: pointer;\n  font-size: 0.8rem;\n  font-weight: 700;\n  padding: 0.5rem 0.85rem;\n  text-decoration: none;\n}\n.account-button[_ngcontent-%COMP%] {\n  align-items: center;\n  display: inline-flex;\n  gap: 0.4rem;\n  max-width: 190px;\n}\n.account-button[_ngcontent-%COMP%]    > span[_ngcontent-%COMP%] {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.account-avatar[_ngcontent-%COMP%] {\n  border-radius: 50%;\n  flex: 0 0 1.35rem;\n  height: 1.35rem;\n  object-fit: cover;\n  width: 1.35rem;\n}\n.account-icon[_ngcontent-%COMP%] {\n  font-size: 1rem;\n}\n.auth-button[_ngcontent-%COMP%]:hover {\n  border-color: var(--accent);\n  color: var(--accent);\n}\n.auth-button.active[_ngcontent-%COMP%] {\n  background: #fff0ec;\n  border-color: var(--accent);\n  color: var(--accent);\n}\n.auth-button-primary[_ngcontent-%COMP%] {\n  background: var(--ink);\n  border-color: var(--ink);\n  color: white;\n}\n.auth-button-primary[_ngcontent-%COMP%]:hover {\n  background: var(--accent);\n  border-color: var(--accent);\n  color: white;\n}\n.wishlist-button[_ngcontent-%COMP%] {\n  align-items: center;\n  color: inherit;\n  display: inline-flex;\n  font-size: 1.15rem;\n  gap: 0.25rem;\n  margin-right: 0.8rem;\n  text-decoration: none;\n}\n.wishlist-button[_ngcontent-%COMP%]:hover {\n  color: #e11d48;\n}\n.wishlist-count[_ngcontent-%COMP%] {\n  background: #e11d48;\n  border-radius: 999px;\n  color: white;\n  font-size: 0.68rem;\n  font-weight: 700;\n  min-width: 1.15rem;\n  padding: 0.1rem 0.35rem;\n  text-align: center;\n}\n/*# sourceMappingURL=navbar.css.map */"] });
 };
 (() => {
   (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(Navbar, [{
@@ -8897,6 +9567,14 @@ var Navbar = class _Navbar {
           </button>\r
           }\r
         </label>\r
+                @if (auth.isLoggedIn()) {\r
+        <a routerLink="/wishlist" class="wishlist-button" aria-label="My wishlist">\r
+          <i class="bi bi-heart"></i>\r
+          @if (wishlistCount() > 0) {\r
+            <span class="wishlist-count">{{ wishlistCount() }}</span>\r
+          }\r
+        </a>\r
+        }\r
         <a routerLink="/cart" class="cart-button">\r
           <i class="bi bi-bag me-2"></i>Cart\r
           <span class="cart-count">{{ cartCount() }}</span>\r
@@ -8937,11 +9615,11 @@ var Navbar = class _Navbar {
     </div>\r
   </div>\r
 </nav>\r
-`, styles: ["/* src/app/navbar/navbar.css */\n.shop-nav {\n  position: sticky;\n  top: 0;\n  z-index: 1030;\n  min-height: 78px;\n  background: rgba(255, 255, 255, 0.94);\n  border-bottom: 1px solid var(--line);\n  -webkit-backdrop-filter: blur(12px);\n  backdrop-filter: blur(12px);\n  animation: nav-drop 0.55s ease-out both;\n  transition: box-shadow 0.25s ease, background 0.25s ease;\n}\n.shop-nav:hover {\n  background: rgba(255, 255, 255, 0.98);\n  box-shadow: 0 8px 24px rgb(23 32 51 / 0.06);\n}\n@keyframes nav-drop {\n  from {\n    opacity: 0;\n    transform: translateY(-100%);\n  }\n  to {\n    opacity: 1;\n    transform: translateY(0);\n  }\n}\n.nav-link {\n  color: var(--muted);\n  font-size: 0.9rem;\n  font-weight: 600;\n  letter-spacing: 0.02em;\n}\n.navbar-brand {\n  align-items: center;\n  display: flex;\n  font-family: var(--font-display);\n  font-size: 1.65rem;\n  font-weight: 700;\n  gap: 0.55rem;\n  text-decoration: none;\n  transition: color 0.2s ease, transform 0.2s ease;\n}\n.navbar-brand:hover {\n  color: var(--accent);\n  transform: translateY(-1px);\n}\n.brand-mark {\n  align-items: center;\n  background: var(--accent);\n  border-radius: 12px 12px 12px 3px;\n  color: white;\n  display: inline-flex;\n  font-family: var(--font-body);\n  font-size: 1rem;\n  height: 34px;\n  justify-content: center;\n  width: 34px;\n}\n.brand-dot {\n  color: var(--accent);\n}\n.menu-link {\n  border-radius: 8px;\n  padding: 0.55rem 1rem !important;\n  transition: background 0.2s ease, color 0.2s ease;\n}\n.menu-link:hover {\n  background: #fff0ec;\n  color: var(--accent) !important;\n}\n.nav-actions {\n  flex: 1;\n  gap: 0.7rem;\n  justify-content: flex-end;\n}\n.search-box {\n  align-items: center;\n  background: #f7f5f0;\n  border: 1px solid transparent;\n  border-radius: 999px;\n  color: var(--muted);\n  display: flex;\n  flex: 1;\n  max-width: 290px;\n  min-width: 190px;\n  padding: 0.55rem 0.9rem;\n  transition:\n    background 0.2s ease,\n    border-color 0.2s ease,\n    box-shadow 0.2s ease;\n}\n.search-box:focus-within {\n  background: white;\n  border-color: #f2b5a5;\n  box-shadow: 0 0 0 4px rgb(231 111 81 / 0.1);\n}\n.search-box input {\n  background: transparent;\n  border: 0;\n  color: var(--ink);\n  font-size: 0.78rem;\n  margin-left: 0.55rem;\n  min-width: 0;\n  outline: 0;\n  width: 100%;\n}\n.search-box input::placeholder {\n  color: #9299a5;\n}\n.search-box input::-webkit-search-cancel-button,\n.search-box input::-webkit-search-decoration {\n  -webkit-appearance: none;\n  appearance: none;\n}\n.search-box input::-ms-clear {\n  display: none;\n}\n.clear-search {\n  background: none;\n  border: 0;\n  color: var(--muted);\n  cursor: pointer;\n  padding: 0;\n}\n.cart-button {\n  align-items: center;\n  background: var(--ink);\n  border-radius: 999px;\n  color: white;\n  display: inline-flex;\n  font-size: 0.85rem;\n  font-weight: 600;\n  padding: 0.65rem 0.9rem 0.65rem 1rem;\n  text-decoration: none;\n  transition: background 0.2s ease, box-shadow 0.2s ease;\n}\n.cart-button:hover {\n  background: var(--accent);\n  box-shadow: 0 6px 14px rgb(231 111 81 / 0.25);\n  color: white;\n}\n.cart-count {\n  align-items: center;\n  background: var(--accent);\n  border-radius: 50%;\n  display: inline-flex;\n  font-size: 0.7rem;\n  height: 22px;\n  justify-content: center;\n  margin-left: 0.45rem;\n  width: 22px;\n}\n@media (max-width: 991px) {\n  .nav-actions {\n    align-items: stretch !important;\n    flex-direction: column;\n    margin-bottom: 0.75rem;\n  }\n  .search-box {\n    max-width: none;\n    width: 100%;\n  }\n  .cart-button {\n    justify-content: center;\n  }\n}\n.auth-actions {\n  align-items: center;\n  display: flex;\n  gap: 0.6rem;\n  margin-left: 0.75rem;\n}\n.auth-button {\n  background: transparent;\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  color: var(--ink);\n  cursor: pointer;\n  font-size: 0.8rem;\n  font-weight: 700;\n  padding: 0.5rem 0.85rem;\n  text-decoration: none;\n}\n.account-button {\n  align-items: center;\n  display: inline-flex;\n  gap: 0.4rem;\n  max-width: 190px;\n}\n.account-button > span {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.account-avatar {\n  border-radius: 50%;\n  flex: 0 0 1.35rem;\n  height: 1.35rem;\n  object-fit: cover;\n  width: 1.35rem;\n}\n.account-icon {\n  font-size: 1rem;\n}\n.auth-button:hover {\n  border-color: var(--accent);\n  color: var(--accent);\n}\n.auth-button.active {\n  background: #fff0ec;\n  border-color: var(--accent);\n  color: var(--accent);\n}\n.auth-button-primary {\n  background: var(--ink);\n  border-color: var(--ink);\n  color: white;\n}\n.auth-button-primary:hover {\n  background: var(--accent);\n  border-color: var(--accent);\n  color: white;\n}\n/*# sourceMappingURL=navbar.css.map */\n"] }]
+`, styles: ["/* src/app/navbar/navbar.css */\n.shop-nav {\n  position: sticky;\n  top: 0;\n  z-index: 1030;\n  min-height: 78px;\n  background: rgba(255, 255, 255, 0.94);\n  border-bottom: 1px solid var(--line);\n  -webkit-backdrop-filter: blur(12px);\n  backdrop-filter: blur(12px);\n  animation: nav-drop 0.55s ease-out both;\n  transition: box-shadow 0.25s ease, background 0.25s ease;\n}\n.shop-nav:hover {\n  background: rgba(255, 255, 255, 0.98);\n  box-shadow: 0 8px 24px rgb(23 32 51 / 0.06);\n}\n@keyframes nav-drop {\n  from {\n    opacity: 0;\n    transform: translateY(-100%);\n  }\n  to {\n    opacity: 1;\n    transform: translateY(0);\n  }\n}\n.nav-link {\n  color: var(--muted);\n  font-size: 0.9rem;\n  font-weight: 600;\n  letter-spacing: 0.02em;\n}\n.navbar-brand {\n  align-items: center;\n  display: flex;\n  font-family: var(--font-display);\n  font-size: 1.65rem;\n  font-weight: 700;\n  gap: 0.55rem;\n  text-decoration: none;\n  transition: color 0.2s ease, transform 0.2s ease;\n}\n.navbar-brand:hover {\n  color: var(--accent);\n  transform: translateY(-1px);\n}\n.brand-mark {\n  align-items: center;\n  background: var(--accent);\n  border-radius: 12px 12px 12px 3px;\n  color: white;\n  display: inline-flex;\n  font-family: var(--font-body);\n  font-size: 1rem;\n  height: 34px;\n  justify-content: center;\n  width: 34px;\n}\n.brand-dot {\n  color: var(--accent);\n}\n.menu-link {\n  border-radius: 8px;\n  padding: 0.55rem 1rem !important;\n  transition: background 0.2s ease, color 0.2s ease;\n}\n.menu-link:hover {\n  background: #fff0ec;\n  color: var(--accent) !important;\n}\n.nav-actions {\n  flex: 1;\n  gap: 0.7rem;\n  justify-content: flex-end;\n}\n.search-box {\n  align-items: center;\n  background: #f7f5f0;\n  border: 1px solid transparent;\n  border-radius: 999px;\n  color: var(--muted);\n  display: flex;\n  flex: 1;\n  max-width: 290px;\n  min-width: 190px;\n  padding: 0.55rem 0.9rem;\n  transition:\n    background 0.2s ease,\n    border-color 0.2s ease,\n    box-shadow 0.2s ease;\n}\n.search-box:focus-within {\n  background: white;\n  border-color: #f2b5a5;\n  box-shadow: 0 0 0 4px rgb(231 111 81 / 0.1);\n}\n.search-box input {\n  background: transparent;\n  border: 0;\n  color: var(--ink);\n  font-size: 0.78rem;\n  margin-left: 0.55rem;\n  min-width: 0;\n  outline: 0;\n  width: 100%;\n}\n.search-box input::placeholder {\n  color: #9299a5;\n}\n.search-box input::-webkit-search-cancel-button,\n.search-box input::-webkit-search-decoration {\n  -webkit-appearance: none;\n  appearance: none;\n}\n.search-box input::-ms-clear {\n  display: none;\n}\n.clear-search {\n  background: none;\n  border: 0;\n  color: var(--muted);\n  cursor: pointer;\n  padding: 0;\n}\n.cart-button {\n  align-items: center;\n  background: var(--ink);\n  border-radius: 999px;\n  color: white;\n  display: inline-flex;\n  font-size: 0.85rem;\n  font-weight: 600;\n  padding: 0.65rem 0.9rem 0.65rem 1rem;\n  text-decoration: none;\n  transition: background 0.2s ease, box-shadow 0.2s ease;\n}\n.cart-button:hover {\n  background: var(--accent);\n  box-shadow: 0 6px 14px rgb(231 111 81 / 0.25);\n  color: white;\n}\n.cart-count {\n  align-items: center;\n  background: var(--accent);\n  border-radius: 50%;\n  display: inline-flex;\n  font-size: 0.7rem;\n  height: 22px;\n  justify-content: center;\n  margin-left: 0.45rem;\n  width: 22px;\n}\n@media (max-width: 991px) {\n  .nav-actions {\n    align-items: stretch !important;\n    flex-direction: column;\n    margin-bottom: 0.75rem;\n  }\n  .search-box {\n    max-width: none;\n    width: 100%;\n  }\n  .cart-button {\n    justify-content: center;\n  }\n}\n.auth-actions {\n  align-items: center;\n  display: flex;\n  gap: 0.6rem;\n  margin-left: 0.75rem;\n}\n.auth-button {\n  background: transparent;\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  color: var(--ink);\n  cursor: pointer;\n  font-size: 0.8rem;\n  font-weight: 700;\n  padding: 0.5rem 0.85rem;\n  text-decoration: none;\n}\n.account-button {\n  align-items: center;\n  display: inline-flex;\n  gap: 0.4rem;\n  max-width: 190px;\n}\n.account-button > span {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.account-avatar {\n  border-radius: 50%;\n  flex: 0 0 1.35rem;\n  height: 1.35rem;\n  object-fit: cover;\n  width: 1.35rem;\n}\n.account-icon {\n  font-size: 1rem;\n}\n.auth-button:hover {\n  border-color: var(--accent);\n  color: var(--accent);\n}\n.auth-button.active {\n  background: #fff0ec;\n  border-color: var(--accent);\n  color: var(--accent);\n}\n.auth-button-primary {\n  background: var(--ink);\n  border-color: var(--ink);\n  color: white;\n}\n.auth-button-primary:hover {\n  background: var(--accent);\n  border-color: var(--accent);\n  color: white;\n}\n.wishlist-button {\n  align-items: center;\n  color: inherit;\n  display: inline-flex;\n  font-size: 1.15rem;\n  gap: 0.25rem;\n  margin-right: 0.8rem;\n  text-decoration: none;\n}\n.wishlist-button:hover {\n  color: #e11d48;\n}\n.wishlist-count {\n  background: #e11d48;\n  border-radius: 999px;\n  color: white;\n  font-size: 0.68rem;\n  font-weight: 700;\n  min-width: 1.15rem;\n  padding: 0.1rem 0.35rem;\n  text-align: center;\n}\n/*# sourceMappingURL=navbar.css.map */\n"] }]
   }], () => [], null);
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(Navbar, { className: "Navbar", filePath: "src/app/navbar/navbar.ts", lineNumber: 14 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(Navbar, { className: "Navbar", filePath: "navbar/navbar.ts", lineNumber: 15 });
 })();
 
 // src/app/app.ts
@@ -8994,7 +9672,7 @@ var App = class _App {
   }], null, null);
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(App, { className: "App", filePath: "src/app/app.ts", lineNumber: 16 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(App, { className: "App", filePath: "app.ts", lineNumber: 16 });
 })();
 
 // src/app/interceptors/auth.interceptor.ts

@@ -5,21 +5,53 @@
     </a>
 
     <section class="detail-card">
-      <div class="product-visual">
-        @if (item.category) {
-          <span class="category-badge">{{ item.category.name }}</span>
-        }
-        @if (item.on_sale) {
-          <span class="sale-badge">On sale</span>
-        }
-        @if (item.main_image) {
-          <img [src]="item.main_image" [alt]="item.name" class="product-image" />
-        } @else {
-          <div class="no-image">No image yet</div>
-        }
-        <div class="image-glow"></div>
-      </div>
+            <div class="gallery-column">
+        <div class="product-visual">
+          @if (item.category) {
+            <span class="category-badge">{{ item.category.name }}</span>
+          }
+          @if (item.on_sale) {
+            <span class="sale-badge">On sale</span>
+          }
+          @if (currentImage(); as image) {
+            <!-- Move the mouse to zoom, click to open the big viewer -->
+            <div
+              class="zoom-frame"
+              (mousemove)="onMouseMove($event)"
+              (mouseleave)="zooming.set(false)"
+              (click)="openLightbox()"
+            >
+              <img
+                [src]="image.url"
+                [alt]="image.alt"
+                class="product-image"
+                [class.zoomed]="zooming()"
+                [style.transform-origin]="zoomOrigin()"
+              />
+            </div>
+          } @else {
+            <div class="no-image">No image yet</div>
+          }
+          <div class="image-glow"></div>
+        </div>
 
+        <!-- Thumbnails (only when there is more than one picture) -->
+        @if (gallery().length > 1) {
+          <div class="thumb-row">
+            @for (image of gallery(); track image.url; let i = $index) {
+              <button
+                type="button"
+                class="thumb"
+                [class.active]="i === selectedIndex()"
+                (click)="selectImage(i)"
+                [attr.aria-label]="'Show picture ' + (i + 1)"
+              >
+                <img [src]="image.url" [alt]="image.alt" />
+              </button>
+            }
+          </div>
+        }
+      </div>
       <div class="product-info">
         <p class="eyebrow">{{ item.brand || 'Scott. collection' }}</p>
         <h1>{{ item.name }}</h1>
@@ -63,6 +95,17 @@
             Add to cart <i class="bi bi-bag-plus"></i>
           </button>
         }
+                <button
+          type="button"
+          class="wishlist-detail-button"
+          [class.saved]="isSaved()"
+          [disabled]="saving()"
+          (click)="toggleWishlist()"
+          [attr.aria-pressed]="isSaved()"
+        >
+          <i class="bi" [class.bi-heart]="!isSaved()" [class.bi-heart-fill]="isSaved()"></i>
+          {{ isSaved() ? 'Saved to wishlist' : 'Save to wishlist' }}
+        </button>
         <p class="secure-note"><i class="bi bi-shield-check"></i> Secure checkout · Easy returns</p>
       </div>
     </section>
@@ -76,6 +119,37 @@
           }
         </div>
       </section>
+    }
+        <!-- Full-screen viewer -->
+    @if (lightboxOpen()) {
+      <div class="lightbox" (click)="closeLightbox()">
+        <button type="button" class="lightbox-close" (click)="closeLightbox()" aria-label="Close">
+          <i class="bi bi-x-lg"></i>
+        </button>
+
+        @if (gallery().length > 1) {
+          <button
+            type="button"
+            class="lightbox-arrow left"
+            (click)="step(-1); $event.stopPropagation()"
+            aria-label="Previous picture"
+          >
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          <button
+            type="button"
+            class="lightbox-arrow right"
+            (click)="step(1); $event.stopPropagation()"
+            aria-label="Next picture"
+          >
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        }
+
+        @if (currentImage(); as image) {
+          <img [src]="image.url" [alt]="image.alt" class="lightbox-image" (click)="$event.stopPropagation()" />
+        }
+      </div>
     }
   </main>
 } @else if (notFound()) {
