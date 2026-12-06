@@ -20,6 +20,27 @@ export interface ProductImage {
 
 export type StockStatus = 'in_stock' | 'low_stock' | 'out_of_stock';
 
+// One chosen option of a variant, e.g. Size: M
+export interface VariantOption {
+  attribute_id: number;
+  attribute: string; // "Size"
+  value_id: number;
+  value: string; // "M"
+}
+
+// One variant as the public API returns it (no exact stock number)
+export interface ProductVariant {
+  id: number;
+  sku: string;
+  price: number | null; // null = uses the product price
+  sale_price: number | null;
+  current_price: number; // the price the customer pays right now
+  on_sale: boolean;
+  stock_status: StockStatus;
+  is_active?: boolean;
+  options: VariantOption[];
+}
+
 export interface Product {
   id: number;
   name: string;
@@ -36,6 +57,8 @@ export interface Product {
   is_featured: boolean;
   rating_average?: number; // average of the approved reviews (0 when there are none)
   reviews_count?: number; // how many approved reviews
+  has_variants?: boolean; // true when the product comes in options
+  variants?: ProductVariant[]; // only sent when has_variants is true
   main_image: string | null;
   images?: ProductImage[];
   category?: Category;

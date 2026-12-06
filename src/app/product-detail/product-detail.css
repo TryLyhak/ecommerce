@@ -804,6 +804,62 @@
   font-size: 0.82rem;
   margin: 0 0 0.6rem;
 }
+/* Option pickers (Size, Color...) */
+.option-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 1.4rem 0;
+}
+
+.option-title {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+}
+
+.option-title strong {
+  color: var(--ink);
+}
+
+.option-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.option-chip {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+  min-width: 3rem;
+  padding: 0.55rem 1rem;
+  transition: border-color 0.15s ease;
+}
+
+.option-chip:hover {
+  border-color: var(--ink);
+}
+
+.option-chip.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: white;
+}
+
+/* All variants with this value are out of stock: still clickable, but looks faded and crossed */
+.option-chip.sold-out {
+  color: var(--muted);
+  opacity: 0.6;
+  text-decoration: line-through;
+}
 
 /* Small mobile */
 @media (max-width: 400px) {

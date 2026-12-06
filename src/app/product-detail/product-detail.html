@@ -1,179 +1,217 @@
 @if (product(); as item) {
-  <main class="detail-page container py-4 py-lg-5">
-    <a routerLink="/product-page" class="back-link">
-      <i class="bi bi-arrow-left"></i> Back to products
-    </a>
+<main class="detail-page container py-4 py-lg-5">
+  <a routerLink="/product-page" class="back-link">
+    <i class="bi bi-arrow-left"></i> Back to products
+  </a>
 
-    <section class="detail-card">
-            <div class="gallery-column">
-        <div class="product-visual">
-          @if (item.category) {
-            <span class="category-badge">{{ item.category.name }}</span>
-          }
-          @if (item.on_sale) {
-            <span class="sale-badge">On sale</span>
-          }
-          @if (currentImage(); as image) {
-            <!-- Move the mouse to zoom, click to open the big viewer -->
-            <div
-              class="zoom-frame"
-              (mousemove)="onMouseMove($event)"
-              (mouseleave)="zooming.set(false)"
-              (click)="openLightbox()"
-            >
-              <img
-                [src]="image.url"
-                [alt]="image.alt"
-                class="product-image"
-                [class.zoomed]="zooming()"
-                [style.transform-origin]="zoomOrigin()"
-              />
-            </div>
-          } @else {
-            <div class="no-image">No image yet</div>
-          }
-          <div class="image-glow"></div>
+  <section class="detail-card">
+    <div class="gallery-column">
+      <div class="product-visual">
+        @if (item.category) {
+        <span class="category-badge">{{ item.category.name }}</span>
+        } @if (shownOnSale()) {
+        <span class="sale-badge">On sale</span>
+        } @if (currentImage(); as image) {
+        <!-- Move the mouse to zoom, click to open the big viewer -->
+        <div
+          class="zoom-frame"
+          (mousemove)="onMouseMove($event)"
+          (mouseleave)="zooming.set(false)"
+          (click)="openLightbox()"
+        >
+          <img
+            [src]="image.url"
+            [alt]="image.alt"
+            class="product-image"
+            [class.zoomed]="zooming()"
+            [style.transform-origin]="zoomOrigin()"
+          />
         </div>
+        } @else {
+        <div class="no-image">No image yet</div>
+        }
+        <div class="image-glow"></div>
+      </div>
 
-        <!-- Thumbnails (only when there is more than one picture) -->
-        @if (gallery().length > 1) {
-          <div class="thumb-row">
-            @for (image of gallery(); track image.url; let i = $index) {
-              <button
-                type="button"
-                class="thumb"
-                [class.active]="i === selectedIndex()"
-                (click)="selectImage(i)"
-                [attr.aria-label]="'Show picture ' + (i + 1)"
-              >
-                <img [src]="image.url" [alt]="image.alt" />
-              </button>
+      <!-- Thumbnails (only when there is more than one picture) -->
+      @if (gallery().length > 1) {
+      <div class="thumb-row">
+        @for (image of gallery(); track image.url; let i = $index) {
+        <button
+          type="button"
+          class="thumb"
+          [class.active]="i === selectedIndex()"
+          (click)="selectImage(i)"
+          [attr.aria-label]="'Show picture ' + (i + 1)"
+        >
+          <img [src]="image.url" [alt]="image.alt" />
+        </button>
+        }
+      </div>
+      }
+    </div>
+    <div class="product-info">
+      <p class="eyebrow">{{ item.brand || 'Scott. collection' }}</p>
+      <h1>{{ item.name }}</h1>
+      @if ((item.reviews_count ?? 0) > 0) {
+      <a href="#reviews" class="rating-link">
+        <app-star-rating
+          [rating]="item.rating_average ?? 0"
+          [count]="item.reviews_count ?? 0"
+        />
+      </a>
+      } @else {
+      <p class="no-reviews">No reviews yet</p>
+      }
+
+      <div class="price-block">
+        <span class="price">{{ shownPrice() | currency }}</span>
+        @if (shownOnSale()) {
+        <span class="old-price">{{ shownOldPrice() | currency }}</span>
+        }
+        <span class="price-khr">{{ shownPrice() | toKHR }}</span>
+      </div>
+
+      <p class="description">{{ item.description }}</p>
+
+      <!-- Option pickers (only for products with variants) -->
+      @if (item.has_variants && optionGroups().length > 0) {
+      <div class="option-groups">
+        @for (group of optionGroups(); track group.id) {
+        <div class="option-group">
+          <p class="option-title">
+            {{ group.name }} @if (chosenLabel(group)) { :
+            <strong>{{ chosenLabel(group) }}</strong>
+            }
+          </p>
+          <div class="option-values">
+            @for (value of group.values; track value.id) {
+            <button
+              type="button"
+              class="option-chip"
+              [class.active]="selectedOptions()[group.id] === value.id"
+              [class.sold-out]="isSoldOut(group.id, value.id)"
+              [attr.aria-pressed]="selectedOptions()[group.id] === value.id"
+              (click)="chooseOption(group.id, value.id)"
+            >
+              {{ value.value }}
+            </button>
             }
           </div>
-        }
-      </div>
-      <div class="product-info">
-        <p class="eyebrow">{{ item.brand || 'Scott. collection' }}</p>
-        <h1>{{ item.name }}</h1>
-                @if ((item.reviews_count ?? 0) > 0) {
-          <a href="#reviews" class="rating-link">
-            <app-star-rating [rating]="item.rating_average ?? 0" [count]="item.reviews_count ?? 0" />
-          </a>
-        } @else {
-          <p class="no-reviews">No reviews yet</p>
-        }
-
-        <div class="price-block">
-          <span class="price">{{ item.current_price | currency }}</span>
-          @if (item.on_sale) {
-            <span class="old-price">{{ item.price | currency }}</span>
-          }
-          <span class="price-khr">{{ item.current_price | toKHR }}</span>
         </div>
-
-        <p class="description">{{ item.description }}</p>
-
-        <div
-          class="purchase-note"
-          [class.in-stock]="item.stock_status === 'in_stock'"
-          [class.low-stock]="item.stock_status === 'low_stock'"
-          [class.out-stock]="item.stock_status === 'out_of_stock'"
-        >
-          <i class="stock-icon bi bi-box-seam"></i>
-          <span>
-            @switch (item.stock_status) {
-              @case ('in_stock') {
-                <strong>In stock</strong><br />Packed with care from Phnom Penh
-              }
-              @case ('low_stock') {
-                <strong>Only a few left</strong><br />Order soon before it sells out
-              }
-              @default {
-                <strong>Out of stock</strong><br />This item is not available right now
-              }
-            }
-          </span>
-        </div>
-
-        @if (item.stock_status === 'out_of_stock') {
-          <button class="add-button" disabled>Out of stock</button>
-        } @else {
-          <button class="add-button" (click)="addProductToCart()">
-            Add to cart <i class="bi bi-bag-plus"></i>
-          </button>
-        }
-                <button
-          type="button"
-          class="wishlist-detail-button"
-          [class.saved]="isSaved()"
-          [disabled]="saving()"
-          (click)="toggleWishlist()"
-          [attr.aria-pressed]="isSaved()"
-        >
-          <i class="bi" [class.bi-heart]="!isSaved()" [class.bi-heart-fill]="isSaved()"></i>
-          {{ isSaved() ? 'Saved to wishlist' : 'Save to wishlist' }}
-        </button>
-        <p class="secure-note"><i class="bi bi-shield-check"></i> Secure checkout · Easy returns</p>
-      </div>
-    </section>
-
-        <app-product-reviews [product]="item" />
-
-    @if (related().length) {
-      <section class="related-section">
-        <h2>You may also like</h2>
-        <div class="related-grid">
-          @for (relatedItem of related(); track relatedItem.id) {
-            <app-product-card [product]="relatedItem"></app-product-card>
-          }
-        </div>
-      </section>
-    }
-        <!-- Full-screen viewer -->
-    @if (lightboxOpen()) {
-      <div class="lightbox" (click)="closeLightbox()">
-        <button type="button" class="lightbox-close" (click)="closeLightbox()" aria-label="Close">
-          <i class="bi bi-x-lg"></i>
-        </button>
-
-        @if (gallery().length > 1) {
-          <button
-            type="button"
-            class="lightbox-arrow left"
-            (click)="step(-1); $event.stopPropagation()"
-            aria-label="Previous picture"
-          >
-            <i class="bi bi-chevron-left"></i>
-          </button>
-          <button
-            type="button"
-            class="lightbox-arrow right"
-            (click)="step(1); $event.stopPropagation()"
-            aria-label="Next picture"
-          >
-            <i class="bi bi-chevron-right"></i>
-          </button>
-        }
-
-        @if (currentImage(); as image) {
-          <img [src]="image.url" [alt]="image.alt" class="lightbox-image" (click)="$event.stopPropagation()" />
         }
       </div>
-    }
-  </main>
-} @else if (notFound()) {
-  <main class="detail-page container py-5 text-center">
-    <h2>Product not found</h2>
-    <p>This product does not exist or is no longer available.</p>
-    <a routerLink="/product-page" class="back-link">View all products</a>
-  </main>
-} @else {
-  <main class="detail-page container py-5">
-    <div class="loading-card">
-      <div class="loading-image"></div>
-      <div class="loading-lines">
-        <span></span><span></span><span></span>
+      }
+
+      <div
+        class="purchase-note"
+        [class.in-stock]="shownStock() === 'in_stock'"
+        [class.low-stock]="shownStock() === 'low_stock'"
+        [class.out-stock]="shownStock() === 'out_of_stock'"
+      >
+        <i class="stock-icon bi bi-box-seam"></i>
+        <span>
+          @switch (shownStock()) { @case ('in_stock') {
+          <strong>In stock</strong><br />Packed with care from Phnom Penh }
+          @case ('low_stock') { <strong>Only a few left</strong><br />Order soon
+          before it sells out } @default { <strong>Out of stock</strong
+          ><br />This item is not available right now } }
+        </span>
       </div>
+
+      @if (item.has_variants && !selectedVariant()) {
+      <button class="add-button" disabled>Choose your options</button>
+      } @else if (shownStock() === 'out_of_stock') {
+      <button class="add-button" disabled>Out of stock</button>
+      } @else {
+      <button class="add-button" (click)="addProductToCart()">
+        Add to cart <i class="bi bi-bag-plus"></i>
+      </button>
+      }
+      <button
+        type="button"
+        class="wishlist-detail-button"
+        [class.saved]="isSaved()"
+        [disabled]="saving()"
+        (click)="toggleWishlist()"
+        [attr.aria-pressed]="isSaved()"
+      >
+        <i
+          class="bi"
+          [class.bi-heart]="!isSaved()"
+          [class.bi-heart-fill]="isSaved()"
+        ></i>
+        {{ isSaved() ? 'Saved to wishlist' : 'Save to wishlist' }}
+      </button>
+      <p class="secure-note">
+        <i class="bi bi-shield-check"></i> Secure checkout · Easy returns
+      </p>
     </div>
-  </main>
+  </section>
+
+  <app-product-reviews [product]="item" />
+
+  @if (related().length) {
+  <section class="related-section">
+    <h2>You may also like</h2>
+    <div class="related-grid">
+      @for (relatedItem of related(); track relatedItem.id) {
+      <app-product-card [product]="relatedItem"></app-product-card>
+      }
+    </div>
+  </section>
+  }
+  <!-- Full-screen viewer -->
+  @if (lightboxOpen()) {
+  <div class="lightbox" (click)="closeLightbox()">
+    <button
+      type="button"
+      class="lightbox-close"
+      (click)="closeLightbox()"
+      aria-label="Close"
+    >
+      <i class="bi bi-x-lg"></i>
+    </button>
+
+    @if (gallery().length > 1) {
+    <button
+      type="button"
+      class="lightbox-arrow left"
+      (click)="step(-1); $event.stopPropagation()"
+      aria-label="Previous picture"
+    >
+      <i class="bi bi-chevron-left"></i>
+    </button>
+    <button
+      type="button"
+      class="lightbox-arrow right"
+      (click)="step(1); $event.stopPropagation()"
+      aria-label="Next picture"
+    >
+      <i class="bi bi-chevron-right"></i>
+    </button>
+    } @if (currentImage(); as image) {
+    <img
+      [src]="image.url"
+      [alt]="image.alt"
+      class="lightbox-image"
+      (click)="$event.stopPropagation()"
+    />
+    }
+  </div>
+  }
+</main>
+} @else if (notFound()) {
+<main class="detail-page container py-5 text-center">
+  <h2>Product not found</h2>
+  <p>This product does not exist or is no longer available.</p>
+  <a routerLink="/product-page" class="back-link">View all products</a>
+</main>
+} @else {
+<main class="detail-page container py-5">
+  <div class="loading-card">
+    <div class="loading-image"></div>
+    <div class="loading-lines"><span></span><span></span><span></span></div>
+  </div>
+</main>
 }

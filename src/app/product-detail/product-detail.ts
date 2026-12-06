@@ -15,20 +15,33 @@ import { showToast } from '../utils/toast';
 import { apiErrorMessage } from '../utils/api-error';
 import { CatalogService } from '../services/catalog.service';
 import { ProductCard } from '../product-card/product-card';
-import { Product } from '../models/product.model';
+import { Product, ProductVariant } from '../models/product.model';
 import { ProductReviews } from '../product-reviews/product-reviews';
 import { StarRating } from '../star-rating/star-rating';
+
 
 // One picture of the gallery
 interface GalleryImage {
   url: string;
   alt: string;
 }
-
+// One option type with its values, e.g. Size: S, M, L
+interface OptionGroup {
+  id: number;
+  name: string;
+  values: { id: number; value: string }[];
+}
 @Component({
   selector: 'app-product-detail',
   standalone: true,
-  imports: [CurrencyPipe, toKHRPipe, RouterLink, ProductCard, ProductReviews, StarRating],
+  imports: [
+    CurrencyPipe,
+    toKHRPipe,
+    RouterLink,
+    ProductCard,
+    ProductReviews,
+    StarRating,
+  ],
   templateUrl: './product-detail.html',
   styleUrls: ['./product-detail.css'],
 })
@@ -83,6 +96,74 @@ export class ProductDetail {
     const item = this.product();
     return item ? this.wishlist.has(item.id) : false;
   });
+  // ---- Variants (Size, Color...) ----
+
+  // The customer's choices: option type id -> value id
+  selectedOptions = signal<Record<number, number>>({});
+
+  // The pickers, built from the variants of the product
+  optionGroups = computed<OptionGroup[]>(() => {
+    const groups = new Map<number, OptionGroup>();
+
+    for (const variant of this.product()?.variants ?? []) {
+      if (variant.is_active === false) {
+        continue;
+      }
+
+      for (const option of variant.options) {
+        let group = groups.get(option.attribute_id);
+        if (!group) {
+          group = {
+            id: option.attribute_id,
+            name: option.attribute,
+            values: [],
+          };
+          groups.set(option.attribute_id, group);
+        }
+        if (!group.values.some((value) => value.id === option.value_id)) {
+          group.values.push({ id: option.value_id, value: option.value });
+        }
+      }
+    }
+
+    return [...groups.values()];
+  });
+
+  // The variant that matches ALL the choices (null until everything is chosen)
+  selectedVariant = computed<ProductVariant | null>(() => {
+    const groups = this.optionGroups();
+    const chosen = this.selectedOptions();
+
+    if (groups.length === 0 || groups.some((group) => !chosen[group.id])) {
+      return null;
+    }
+
+    return this.findVariant(chosen);
+  });
+
+  // What the page shows: the variant when one is chosen, otherwise the product
+  shownPrice = computed(
+    () =>
+      this.selectedVariant()?.current_price ??
+      this.product()?.current_price ??
+      0,
+  );
+  shownOnSale = computed(
+    () => this.selectedVariant()?.on_sale ?? this.product()?.on_sale ?? false,
+  );
+  shownOldPrice = computed(() => {
+    const variant = this.selectedVariant();
+    // A variant without its own price uses the product price
+    return variant
+      ? (variant.price ?? this.product()?.price ?? 0)
+      : (this.product()?.price ?? 0);
+  });
+  shownStock = computed(
+    () =>
+      this.selectedVariant()?.stock_status ??
+      this.product()?.stock_status ??
+      'out_of_stock',
+  );
 
   ngOnInit(): void {
     // Subscribing (instead of reading once) means the page also reloads when
@@ -109,6 +190,7 @@ export class ProductDetail {
         this.selectedIndex.set(0);
         this.zooming.set(false);
         this.lightboxOpen.set(false);
+        this.selectedOptions.set({}); // a new product starts with no choices
 
         window.scrollTo({ top: 0 });
       },
@@ -124,6 +206,15 @@ export class ProductDetail {
   addProductToCart(): void {
     const product = this.product();
     if (!product) {
+      return;
+    }
+
+    // The cart does not know about variants yet (step 31d)
+    if (product.has_variants) {
+      showToast(
+        'error',
+        'Adding products with options to the cart comes in the next step.',
+      );
       return;
     }
 
@@ -171,6 +262,75 @@ export class ProductDetail {
         showToast('error', apiErrorMessage(err));
       },
     });
+  }
+  // ---- Variant actions ----
+
+  // Click a value: choose it, or click it again to un-choose it
+  chooseOption(groupId: number, valueId: number): void {
+    const current = this.selectedOptions();
+    let next: Record<number, number>;
+
+    if (current[groupId] === valueId) {
+      next = { ...current };
+      delete next[groupId];
+    } else {
+      next = { ...current, [groupId]: valueId };
+
+      // If this combination does not exist, keep only the value just clicked
+      if (!this.findVariant(next, true)) {
+        next = { [groupId]: valueId };
+      }
+    }
+
+    this.selectedOptions.set(next);
+  }
+
+  // The text after the option name, e.g. "M"
+  chosenLabel(group: OptionGroup): string {
+    const valueId = this.selectedOptions()[group.id];
+    return group.values.find((value) => value.id === valueId)?.value ?? '';
+  }
+
+  // True when this value would give only out-of-stock variants (with the other choices kept)
+  isSoldOut(groupId: number, valueId: number): boolean {
+    const test = { ...this.selectedOptions(), [groupId]: valueId };
+    const matches = this.matchingVariants(test, true);
+    return (
+      matches.length > 0 &&
+      matches.every((variant) => variant.stock_status === 'out_of_stock')
+    );
+  }
+
+  // Active variants that have all the chosen options.
+  // partial = true: not every option type has to be chosen yet.
+  private matchingVariants(
+    chosen: Record<number, number>,
+    partial: boolean,
+  ): ProductVariant[] {
+    const groups = this.optionGroups();
+    const entries = partial
+      ? Object.entries(chosen).map(
+          ([groupId, valueId]) => [Number(groupId), valueId] as const,
+        )
+      : groups.map((group) => [group.id, chosen[group.id]] as const);
+
+    return (this.product()?.variants ?? []).filter(
+      (variant) =>
+        variant.is_active !== false &&
+        entries.every(([groupId, valueId]) =>
+          variant.options.some(
+            (option) =>
+              option.attribute_id === groupId && option.value_id === valueId,
+          ),
+        ),
+    );
+  }
+
+  private findVariant(
+    chosen: Record<number, number>,
+    partial = false,
+  ): ProductVariant | null {
+    return this.matchingVariants(chosen, partial)[0] ?? null;
   }
 
   // ---- Gallery actions ----
