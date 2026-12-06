@@ -55,6 +55,14 @@ export class AdminLayout {
       ready: true,
     },
     {
+      label: 'Staff',
+      path: '/admin/staff',
+      icon: 'bi-person-badge',
+      permission: 'staff.manage',
+      exact: false,
+      ready: true,
+    },
+    {
       label: 'Products',
       path: '/admin/products',
       icon: 'bi-box-seam',

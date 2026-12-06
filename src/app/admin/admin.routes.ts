@@ -47,6 +47,12 @@ export const ADMIN_ROUTES: Routes = [
           ),
       },
       {
+        path: 'staff',
+        canActivate: [permissionGuard('staff.manage')],
+        loadComponent: () =>
+          import('./admin-staff/admin-staff').then((m) => m.AdminStaff),
+      },
+      {
         path: 'products',
         canActivate: [permissionGuard('products.view')],
         loadComponent: () =>

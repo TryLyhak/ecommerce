@@ -1,12 +1,12 @@
 import {
   AdminCustomerService
-} from "./chunk-H4GCNFYY.js";
-import {
-  apiErrorMessage
-} from "./chunk-K45JDZPZ.js";
+} from "./chunk-I3T4TOWM.js";
 import {
   RouterLink
-} from "./chunk-VWPJCICR.js";
+} from "./chunk-V77H3IJO.js";
+import {
+  apiErrorMessage
+} from "./chunk-EZWL6APB.js";
 import {
   Component,
   CurrencyPipe,
@@ -42,7 +42,7 @@ import {
   ɵɵtextInterpolate,
   ɵɵtextInterpolate1,
   ɵɵtextInterpolate2
-} from "./chunk-6U52LOEE.js";
+} from "./chunk-YHKFRNDW.js";
 
 // src/app/admin/admin-customers/admin-customers.ts
 var _c0 = (a0) => ["/admin/customers", a0];
@@ -518,4 +518,4 @@ var AdminCustomers = class _AdminCustomers {
 export {
   AdminCustomers
 };
-//# sourceMappingURL=chunk-ROQSFQMC.js.map
+//# sourceMappingURL=chunk-AGSIG7CU.js.map

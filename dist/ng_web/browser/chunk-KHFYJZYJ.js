@@ -7,7 +7,7 @@ import {
   map,
   setClassMetadata,
   ɵɵdefineInjectable
-} from "./chunk-6U52LOEE.js";
+} from "./chunk-YHKFRNDW.js";
 
 // src/app/services/catalog.service.ts
 var CatalogService = class _CatalogService {
@@ -49,4 +49,4 @@ var CatalogService = class _CatalogService {
 export {
   CatalogService
 };
-//# sourceMappingURL=chunk-O2CZFERE.js.map
+//# sourceMappingURL=chunk-KHFYJZYJ.js.map

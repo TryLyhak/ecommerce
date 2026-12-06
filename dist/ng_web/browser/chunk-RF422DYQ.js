@@ -1,15 +1,15 @@
 import {
   AuthService
-} from "./chunk-UIITDNV5.js";
+} from "./chunk-V4GSSDZQ.js";
 import {
   Router
-} from "./chunk-VWPJCICR.js";
+} from "./chunk-V77H3IJO.js";
 import {
   catchError,
   inject,
   map,
   of
-} from "./chunk-6U52LOEE.js";
+} from "./chunk-YHKFRNDW.js";
 
 // src/app/guards/permission.guard.ts
 var permissionGuard = (permission) => {
@@ -36,58 +36,63 @@ var ADMIN_ROUTES = [
     path: "",
     // Any staff member may enter. Each page added later asks for its own permission.
     canActivate: [permissionGuard()],
-    loadComponent: () => import("./chunk-KMWJYXTN.js").then((m) => m.AdminLayout),
+    loadComponent: () => import("./chunk-KQ64HPCG.js").then((m) => m.AdminLayout),
     children: [
       {
         path: "",
         pathMatch: "full",
-        loadComponent: () => import("./chunk-T2SFMWBM.js").then((m) => m.AdminHome)
+        loadComponent: () => import("./chunk-SKWW573A.js").then((m) => m.AdminHome)
       },
       // The orders, products and delivery pages are added in the next steps
       {
         path: "orders",
         canActivate: [permissionGuard("orders.view")],
-        loadComponent: () => import("./chunk-FHYWULBH.js").then((m) => m.AdminOrders)
+        loadComponent: () => import("./chunk-MRQM3MOP.js").then((m) => m.AdminOrders)
       },
       {
         path: "orders/:id",
         canActivate: [permissionGuard("orders.view")],
-        loadComponent: () => import("./chunk-GCR2ENUC.js").then((m) => m.AdminOrderDetail)
+        loadComponent: () => import("./chunk-N3BMNKEC.js").then((m) => m.AdminOrderDetail)
       },
       {
         path: "customers",
         canActivate: [permissionGuard("customers.view")],
-        loadComponent: () => import("./chunk-ROQSFQMC.js").then((m) => m.AdminCustomers)
+        loadComponent: () => import("./chunk-AGSIG7CU.js").then((m) => m.AdminCustomers)
       },
       {
         path: "customers/:id",
         canActivate: [permissionGuard("customers.view")],
-        loadComponent: () => import("./chunk-L5M5BNON.js").then((m) => m.AdminCustomerDetail)
+        loadComponent: () => import("./chunk-E4QMAQQG.js").then((m) => m.AdminCustomerDetail)
+      },
+      {
+        path: "staff",
+        canActivate: [permissionGuard("staff.manage")],
+        loadComponent: () => import("./chunk-M5VSGPRZ.js").then((m) => m.AdminStaff)
       },
       {
         path: "products",
         canActivate: [permissionGuard("products.view")],
-        loadComponent: () => import("./chunk-7RY46DZC.js").then((m) => m.AdminProducts)
+        loadComponent: () => import("./chunk-4XFSTXDE.js").then((m) => m.AdminProducts)
       },
       {
         path: "products/new",
         canActivate: [permissionGuard("products.create")],
-        loadComponent: () => import("./chunk-FUKFUHMZ.js").then((m) => m.AdminProductForm)
+        loadComponent: () => import("./chunk-ABJJWHOD.js").then((m) => m.AdminProductForm)
       },
       {
         path: "products/:id/edit",
         canActivate: [permissionGuard("products.update")],
-        loadComponent: () => import("./chunk-FUKFUHMZ.js").then((m) => m.AdminProductForm)
+        loadComponent: () => import("./chunk-ABJJWHOD.js").then((m) => m.AdminProductForm)
       },
       {
         path: "categories",
         canActivate: [permissionGuard("categories.view")],
-        loadComponent: () => import("./chunk-AXEVJWCB.js").then((m) => m.AdminCategories)
+        loadComponent: () => import("./chunk-MBY2DZES.js").then((m) => m.AdminCategories)
       },
       {
         path: "delivery",
         canActivate: [permissionGuard("settings.manage")],
-        loadComponent: () => import("./chunk-GU5U35NJ.js").then((m) => m.AdminDelivery)
+        loadComponent: () => import("./chunk-FPUEPEK3.js").then((m) => m.AdminDelivery)
       }
     ]
   }
@@ -95,4 +100,4 @@ var ADMIN_ROUTES = [
 export {
   ADMIN_ROUTES
 };
-//# sourceMappingURL=chunk-EDYGQLDZ.js.map
+//# sourceMappingURL=chunk-RF422DYQ.js.map

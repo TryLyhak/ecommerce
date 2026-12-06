@@ -1,15 +1,15 @@
 import {
   CartStore
-} from "./chunk-A6C3UO57.js";
+} from "./chunk-XVUC2MCR.js";
 import {
   AuthService
-} from "./chunk-UIITDNV5.js";
+} from "./chunk-V4GSSDZQ.js";
 import {
   Router,
   RouterLink,
   RouterLinkActive,
   RouterOutlet
-} from "./chunk-VWPJCICR.js";
+} from "./chunk-V77H3IJO.js";
 import {
   Component,
   computed,
@@ -34,7 +34,7 @@ import {
   ɵɵtext,
   ɵɵtextInterpolate,
   ɵɵtextInterpolate1
-} from "./chunk-6U52LOEE.js";
+} from "./chunk-YHKFRNDW.js";
 
 // src/app/admin/admin-layout/admin-layout.ts
 var _c0 = (a0) => ({ exact: a0 });
@@ -115,6 +115,14 @@ var AdminLayout = class _AdminLayout {
       path: "/admin/customers",
       icon: "bi-people",
       permission: "customers.view",
+      exact: false,
+      ready: true
+    },
+    {
+      label: "Staff",
+      path: "/admin/staff",
+      icon: "bi-person-badge",
+      permission: "staff.manage",
       exact: false,
       ready: true
     },
@@ -251,4 +259,4 @@ var AdminLayout = class _AdminLayout {
 export {
   AdminLayout
 };
-//# sourceMappingURL=chunk-KMWJYXTN.js.map
+//# sourceMappingURL=chunk-KQ64HPCG.js.map

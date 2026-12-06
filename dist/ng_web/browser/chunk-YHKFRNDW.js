@@ -1040,6 +1040,35 @@ function of(...args) {
   return from(args, scheduler);
 }
 
+// node_modules/rxjs/dist/esm/internal/util/EmptyError.js
+var EmptyError = createErrorClass((_super) => function EmptyErrorImpl() {
+  _super(this);
+  this.name = "EmptyError";
+  this.message = "no elements in sequence";
+});
+
+// node_modules/rxjs/dist/esm/internal/firstValueFrom.js
+function firstValueFrom(source, config2) {
+  const hasConfig = typeof config2 === "object";
+  return new Promise((resolve, reject) => {
+    const subscriber = new SafeSubscriber({
+      next: (value) => {
+        resolve(value);
+        subscriber.unsubscribe();
+      },
+      error: reject,
+      complete: () => {
+        if (hasConfig) {
+          resolve(config2.defaultValue);
+        } else {
+          reject(new EmptyError());
+        }
+      }
+    });
+    source.subscribe(subscriber);
+  });
+}
+
 // node_modules/rxjs/dist/esm/internal/util/argsArgArrayOrObject.js
 var { isArray } = Array;
 var { getPrototypeOf, prototype: objectProto, keys: getKeys } = Object;
@@ -1567,13 +1596,6 @@ function throwError(errorOrErrorFactory, scheduler) {
 function isObservable(obj) {
   return !!obj && (obj instanceof Observable || isFunction(obj.lift) && isFunction(obj.subscribe));
 }
-
-// node_modules/rxjs/dist/esm/internal/util/EmptyError.js
-var EmptyError = createErrorClass((_super) => function EmptyErrorImpl() {
-  _super(this);
-  this.name = "EmptyError";
-  this.message = "no elements in sequence";
-});
 
 // node_modules/rxjs/dist/esm/internal/util/isDate.js
 function isValidDate(value) {
@@ -31374,6 +31396,7 @@ export {
   throwError,
   isObservable,
   EmptyError,
+  firstValueFrom,
   map,
   combineLatest,
   mergeMap,
@@ -31612,4 +31635,4 @@ export {
    * found in the LICENSE file at https://angular.dev/license
    *)
 */
-//# sourceMappingURL=chunk-6U52LOEE.js.map
+//# sourceMappingURL=chunk-YHKFRNDW.js.map

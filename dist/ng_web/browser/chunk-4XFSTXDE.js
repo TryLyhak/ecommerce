@@ -1,23 +1,23 @@
 import {
   AdminProductService,
   PRODUCT_STATUS_LABELS
-} from "./chunk-RV6MQK44.js";
+} from "./chunk-T63VUFBA.js";
 import {
   CatalogService
-} from "./chunk-O2CZFERE.js";
+} from "./chunk-KHFYJZYJ.js";
+import {
+  AuthService
+} from "./chunk-V4GSSDZQ.js";
+import {
+  RouterLink
+} from "./chunk-V77H3IJO.js";
 import {
   require_sweetalert2_all,
   showToast
-} from "./chunk-EE22VPEB.js";
-import {
-  AuthService
-} from "./chunk-UIITDNV5.js";
+} from "./chunk-VXO2GUCB.js";
 import {
   apiErrorMessage
-} from "./chunk-K45JDZPZ.js";
-import {
-  RouterLink
-} from "./chunk-VWPJCICR.js";
+} from "./chunk-EZWL6APB.js";
 import {
   Component,
   CurrencyPipe,
@@ -57,7 +57,7 @@ import {
   ɵɵtextInterpolate,
   ɵɵtextInterpolate1,
   ɵɵtextInterpolate2
-} from "./chunk-6U52LOEE.js";
+} from "./chunk-YHKFRNDW.js";
 
 // src/app/admin/admin-products/admin-products.ts
 var import_sweetalert2 = __toESM(require_sweetalert2_all());
@@ -952,4 +952,4 @@ var AdminProducts = class _AdminProducts {
 export {
   AdminProducts
 };
-//# sourceMappingURL=chunk-7RY46DZC.js.map
+//# sourceMappingURL=chunk-4XFSTXDE.js.map

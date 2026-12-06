@@ -1,15 +1,15 @@
 import {
+  AuthService
+} from "./chunk-V4GSSDZQ.js";
+import {
   ORDER_STATUS_LABELS
 } from "./chunk-42QFKM6W.js";
 import {
-  AuthService
-} from "./chunk-UIITDNV5.js";
+  RouterLink
+} from "./chunk-V77H3IJO.js";
 import {
   apiErrorMessage
-} from "./chunk-K45JDZPZ.js";
-import {
-  RouterLink
-} from "./chunk-VWPJCICR.js";
+} from "./chunk-EZWL6APB.js";
 import {
   Component,
   CurrencyPipe,
@@ -51,7 +51,7 @@ import {
   ɵɵtextInterpolate,
   ɵɵtextInterpolate1,
   ɵɵtextInterpolate2
-} from "./chunk-6U52LOEE.js";
+} from "./chunk-YHKFRNDW.js";
 
 // src/app/services/admin-dashboard.service.ts
 var AdminDashboardService = class _AdminDashboardService {
@@ -737,4 +737,4 @@ var AdminHome = class _AdminHome {
 export {
   AdminHome
 };
-//# sourceMappingURL=chunk-T2SFMWBM.js.map
+//# sourceMappingURL=chunk-SKWW573A.js.map

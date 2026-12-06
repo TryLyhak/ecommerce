@@ -7,7 +7,7 @@ import {
   map,
   setClassMetadata,
   ɵɵdefineInjectable
-} from "./chunk-6U52LOEE.js";
+} from "./chunk-YHKFRNDW.js";
 
 // src/app/services/admin-order.service.ts
 var AdminOrderService = class _AdminOrderService {
@@ -58,4 +58,4 @@ var AdminOrderService = class _AdminOrderService {
 export {
   AdminOrderService
 };
-//# sourceMappingURL=chunk-SEWM2UXA.js.map
+//# sourceMappingURL=chunk-YJOBLHUT.js.map

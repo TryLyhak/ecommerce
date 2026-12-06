@@ -1,0 +1,215 @@
+<div class="page-heading">
+  <h1>Staff</h1>
+  <span class="count-text">{{ total() }} staff account(s)</span>
+  <button type="button" class="new-button" (click)="openAdd()">
+    <i class="bi bi-plus-lg"></i> New staff account
+  </button>
+</div>
+
+@if (showForm()) {
+  <section class="card">
+    <h2>{{ editing() === null ? 'New staff account' : 'Edit staff account' }}</h2>
+
+    @if (formError()) {
+      <div class="error-box" role="alert">{{ formError() }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <div class="form-grid">
+        <label>
+          <span>Name</span>
+          <input type="text" formControlName="name" autocomplete="off" />
+          @if (errorFor('name')) { <small class="field-error">{{ errorFor('name') }}</small> }
+        </label>
+
+        <label>
+          <span>Email</span>
+          <input type="email" formControlName="email" autocomplete="off" />
+          @if (errorFor('email')) { <small class="field-error">{{ errorFor('email') }}</small> }
+        </label>
+
+        <label>
+          <span>Phone (optional)</span>
+          <input type="text" formControlName="phone" autocomplete="off" />
+          @if (errorFor('phone')) { <small class="field-error">{{ errorFor('phone') }}</small> }
+        </label>
+
+        @if (editing() === null) {
+          <label>
+            <span>Password</span>
+            <input type="password" formControlName="password" autocomplete="new-password" />
+            <small class="hint">At least 10 characters, with letters and numbers.</small>
+            @if (errorFor('password')) { <small class="field-error">{{ errorFor('password') }}</small> }
+          </label>
+        }
+      </div>
+
+      <fieldset class="roles-box">
+        <legend>Roles</legend>
+
+        @if (rolesLocked()) {
+          <p class="hint">You cannot change your own roles.</p>
+        }
+
+        @for (role of roles(); track role.name) {
+          <label class="role-option" [class.disabled]="rolesLocked()">
+            <input
+              type="checkbox"
+              [checked]="selectedRoles().includes(role.name)"
+              [disabled]="rolesLocked()"
+              (change)="toggleRole(role.name, $event)"
+            />
+            <span>
+              <strong>{{ role.display_name }}</strong>
+              <small>{{ role.description }}</small>
+            </span>
+          </label>
+        }
+
+        @if (rolesProblem()) { <small class="field-error">{{ rolesProblem() }}</small> }
+      </fieldset>
+
+      <div class="form-actions">
+        <button type="submit" class="save-button" [disabled]="saving()">
+          {{ saving() ? 'Saving...' : editing() === null ? 'Create account' : 'Save changes' }}
+        </button>
+        <button type="button" class="ghost-button" (click)="closeForm()" [disabled]="saving()">Cancel</button>
+      </div>
+    </form>
+  </section>
+}
+
+<div class="filters-bar">
+  <label class="search-box">
+    <span>Search</span>
+    <input
+      #searchBox
+      type="text"
+      placeholder="Name, email or phone"
+      [value]="search()"
+      (keyup.enter)="applySearch(searchBox.value)"
+    />
+  </label>
+
+  <label>
+    <span>Role</span>
+    <select (change)="setRoleFilter($event)">
+      <option value="" [selected]="roleFilter() === ''">All roles</option>
+      @for (role of roles(); track role.name) {
+        <option [value]="role.name" [selected]="roleFilter() === role.name">{{ role.display_name }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    <span>Account</span>
+    <select (change)="setActiveFilter($event)">
+      <option value="" [selected]="activeFilter() === ''">All accounts</option>
+      <option value="1" [selected]="activeFilter() === '1'">Active</option>
+      <option value="0" [selected]="activeFilter() === '0'">Deactivated</option>
+    </select>
+  </label>
+
+  <button type="button" class="search-button" (click)="applySearch(searchBox.value)">Search</button>
+  @if (hasFilters()) {
+    <button type="button" class="clear-button" (click)="clearFilters(searchBox)">Clear filters</button>
+  }
+</div>
+
+@if (loading()) {
+  <p class="state-text">Loading staff...</p>
+} @else if (errorMessage()) {
+  <p class="state-text error">{{ errorMessage() }}</p>
+} @else if (staff().length === 0) {
+  <p class="state-text">No staff accounts match these filters.</p>
+} @else {
+  <div class="table-wrap">
+    <table class="staff-table">
+      <thead>
+        <tr>
+          <th>Staff member</th>
+          <th>Phone</th>
+          <th>Roles</th>
+          <th>Joined</th>
+          <th>Status</th>
+          <th class="actions-col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (member of staff(); track member.id) {
+          <tr [class.off-row]="!member.is_active" [class.busy-row]="busyId() === member.id">
+            <td>
+              <strong>{{ member.name }}</strong>
+              @if (member.is_you) { <em class="you-badge">You</em> }
+              <small>{{ member.email }}</small>
+            </td>
+            <td>{{ member.phone || '—' }}</td>
+            <td>
+              <div class="chips">
+                @for (role of member.roles; track role.name) {
+                  <span class="chip">{{ role.display_name }}</span>
+                }
+              </div>
+            </td>
+            <td>{{ member.created_at | date: 'mediumDate' }}</td>
+            <td>
+              <span class="state-badge" [class.state-off]="!member.is_active">
+                {{ member.is_active ? 'Active' : 'Deactivated' }}
+              </span>
+            </td>
+            <td class="actions-col">
+              <button type="button" class="link-button" (click)="openEdit(member)" [disabled]="busyId() !== null">Edit</button>
+              <!-- Nobody can deactivate or reset themselves (the server enforces this too) -->
+              @if (!member.is_you) {
+                <button type="button" class="link-button" (click)="resetPassword(member)" [disabled]="busyId() !== null">
+                  Reset password
+                </button>
+                <button
+                  type="button"
+                  class="link-button"
+                  [class.danger]="member.is_active"
+                  (click)="toggleActive(member)"
+                  [disabled]="busyId() !== null"
+                >
+                  {{ member.is_active ? 'Deactivate' : 'Activate' }}
+                </button>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (lastPage() > 1) {
+    <nav class="pagination-bar">
+      <button type="button" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1">
+        <i class="bi bi-arrow-left"></i> Previous
+      </button>
+      <span>Page {{ currentPage() }} of {{ lastPage() }}</span>
+      <button type="button" (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === lastPage()">
+        Next <i class="bi bi-arrow-right"></i>
+      </button>
+    </nav>
+  }
+}
+
+<section class="card roles-card">
+  <h2>What each role can do</h2>
+  <p class="hint">These roles are fixed for now. Roles are given to staff above.</p>
+
+  @for (role of roles(); track role.name) {
+    <details class="role-details">
+      <summary>
+        <strong>{{ role.display_name }}</strong>
+        <span class="member-count">{{ role.users_count }} member(s)</span>
+      </summary>
+      <p class="role-description">{{ role.description }}</p>
+      <div class="chips">
+        @for (permission of role.permissions; track permission) {
+          <span class="chip">{{ permission }}</span>
+        }
+      </div>
+    </details>
+  }
+</section>

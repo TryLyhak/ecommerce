@@ -1,4 +1,29 @@
 import {
+  CatalogService
+} from "./chunk-KHFYJZYJ.js";
+import {
+  CartStore
+} from "./chunk-XVUC2MCR.js";
+import {
+  AuthService
+} from "./chunk-V4GSSDZQ.js";
+import {
+  ORDER_STATUS_LABELS,
+  PAYMENT_METHOD_LABELS,
+  PAYMENT_STATUS_LABELS
+} from "./chunk-42QFKM6W.js";
+import {
+  ActivatedRoute,
+  NavigationEnd,
+  Router,
+  RouterLink,
+  RouterLinkActive,
+  RouterModule,
+  RouterOutlet,
+  bootstrapApplication,
+  provideRouter
+} from "./chunk-V77H3IJO.js";
+import {
   CheckboxControlValueAccessor,
   DefaultValueAccessor,
   FormBuilder,
@@ -15,40 +40,15 @@ import {
   Validators,
   ɵNgNoValidate,
   ɵNgSelectMultipleOption
-} from "./chunk-DGR7VLOJ.js";
-import {
-  CartStore
-} from "./chunk-A6C3UO57.js";
-import {
-  ORDER_STATUS_LABELS,
-  PAYMENT_METHOD_LABELS,
-  PAYMENT_STATUS_LABELS
-} from "./chunk-42QFKM6W.js";
-import {
-  CatalogService
-} from "./chunk-O2CZFERE.js";
+} from "./chunk-J7HOPCNU.js";
 import {
   require_sweetalert2_all,
   showToast
-} from "./chunk-EE22VPEB.js";
-import {
-  AuthService
-} from "./chunk-UIITDNV5.js";
+} from "./chunk-VXO2GUCB.js";
 import {
   apiErrorMessage,
   apiErrorMessages
-} from "./chunk-K45JDZPZ.js";
-import {
-  ActivatedRoute,
-  NavigationEnd,
-  Router,
-  RouterLink,
-  RouterLinkActive,
-  RouterModule,
-  RouterOutlet,
-  bootstrapApplication,
-  provideRouter
-} from "./chunk-VWPJCICR.js";
+} from "./chunk-EZWL6APB.js";
 import {
   Component,
   CurrencyPipe,
@@ -126,7 +126,7 @@ import {
   ɵɵtextInterpolate1,
   ɵɵtextInterpolate2,
   ɵɵtrustConstantResourceUrl
-} from "./chunk-6U52LOEE.js";
+} from "./chunk-YHKFRNDW.js";
 
 // node_modules/qrcode/lib/can-promise.js
 var require_can_promise = __commonJS({
@@ -8462,7 +8462,7 @@ var routes = [
   { path: "orders/:id", component: OrderDetail, canActivate: [authGuard] },
   {
     path: "admin",
-    loadChildren: () => import("./chunk-EDYGQLDZ.js").then((m) => m.ADMIN_ROUTES)
+    loadChildren: () => import("./chunk-RF422DYQ.js").then((m) => m.ADMIN_ROUTES)
   }
 ];
 
