@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CartStore } from '../services/cart-store.service';
 import { AuthService } from '../services/auth.service';
+import { WishlistStore } from '../services/wishlist-store.service';
 @Component({
   selector: 'app-navbar',
   standalone: true,
@@ -17,6 +18,8 @@ export class Navbar {
   private route = inject(ActivatedRoute);
   auth = inject(AuthService);
   cartCount = computed(() => this.cartStore.itemsCount());
+  private wishlistStore = inject(WishlistStore);
+  wishlistCount = computed(() => this.wishlistStore.count());
   searchTerm = '';
 
   constructor() {

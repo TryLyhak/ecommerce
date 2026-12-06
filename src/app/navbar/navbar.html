@@ -51,6 +51,14 @@
           </button>
           }
         </label>
+                @if (auth.isLoggedIn()) {
+        <a routerLink="/wishlist" class="wishlist-button" aria-label="My wishlist">
+          <i class="bi bi-heart"></i>
+          @if (wishlistCount() > 0) {
+            <span class="wishlist-count">{{ wishlistCount() }}</span>
+          }
+        </a>
+        }
         <a routerLink="/cart" class="cart-button">
           <i class="bi bi-bag me-2"></i>Cart
           <span class="cart-count">{{ cartCount() }}</span>

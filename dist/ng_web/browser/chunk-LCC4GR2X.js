@@ -31560,6 +31560,7 @@ export {
   Compiler,
   untracked2 as untracked,
   computed,
+  effect,
   HostAttributeToken,
   input,
   ContentChildren,
@@ -31635,4 +31636,4 @@ export {
    * found in the LICENSE file at https://angular.dev/license
    *)
 */
-//# sourceMappingURL=chunk-YHKFRNDW.js.map
+//# sourceMappingURL=chunk-LCC4GR2X.js.map

@@ -13,6 +13,7 @@ import { Checkout } from './checkout/checkout';
 import { Orders } from './orders/orders';
 import { OrderDetail } from './order-detail/order-detail';
 import { Account } from './account/account';
+import { Wishlist } from './wishlist/wishlist';
 
 export const routes: Routes = [
   { path: 'cart', component: cart },
@@ -27,6 +28,7 @@ export const routes: Routes = [
   { path: 'checkout', component: Checkout, canActivate: [authGuard] },
   { path: 'orders', component: Orders, canActivate: [authGuard] },
   { path: 'orders/:id', component: OrderDetail, canActivate: [authGuard] },
+  { path: 'wishlist', component: Wishlist, canActivate: [authGuard] },
   {
     path: 'admin',
     loadChildren: () =>

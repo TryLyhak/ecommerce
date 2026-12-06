@@ -1,0 +1,66 @@
+<div class="container wishlist-page">
+  <div class="wishlist-heading">
+    <h1>My wishlist</h1>
+    <span class="count-text">{{ wishlist.products().length }} product(s)</span>
+  </div>
+
+  @if (loading()) {
+    <p class="state-text">Loading your wishlist...</p>
+  } @else if (errorMessage()) {
+    <p class="state-text error">{{ errorMessage() }}</p>
+  } @else if (wishlist.products().length === 0) {
+    <div class="empty-box">
+      <i class="bi bi-heart"></i>
+      <p>Your wishlist is empty.</p>
+      <a routerLink="/product-page" class="shop-link">Browse products</a>
+    </div>
+  } @else {
+    <div class="wishlist-list">
+      @for (product of wishlist.products(); track product.id) {
+        <div class="wishlist-row">
+          <a [routerLink]="['/product', product.slug]" class="row-image">
+            @if (product.main_image) {
+              <img [src]="product.main_image" [alt]="product.name" />
+            } @else {
+              <span class="no-image">No image</span>
+            }
+          </a>
+
+          <div class="row-info">
+            <a [routerLink]="['/product', product.slug]" class="row-name">{{ product.name }}</a>
+            <div class="row-price">
+              <strong>{{ product.current_price | currency }}</strong>
+              @if (product.on_sale) {
+                <span class="old-price">{{ product.price | currency }}</span>
+              }
+            </div>
+            @if (product.stock_status === 'out_of_stock') {
+              <span class="stock-badge out">Out of stock</span>
+            } @else if (product.stock_status === 'low_stock') {
+              <span class="stock-badge low">Low stock</span>
+            }
+          </div>
+
+          <div class="row-actions">
+            <button
+              type="button"
+              class="move-button"
+              [disabled]="product.stock_status === 'out_of_stock' || busyId() !== null"
+              (click)="moveToCart(product)"
+            >
+              Move to cart
+            </button>
+            <button
+              type="button"
+              class="remove-button"
+              [disabled]="busyId() !== null"
+              (click)="remove(product)"
+            >
+              Remove
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

@@ -7,7 +7,7 @@ import {
   map,
   setClassMetadata,
   ɵɵdefineInjectable
-} from "./chunk-YHKFRNDW.js";
+} from "./chunk-LCC4GR2X.js";
 
 // src/app/models/admin-product.model.ts
 var PRODUCT_STATUS_LABELS = {
@@ -90,4 +90,4 @@ export {
   PRODUCT_STATUS_LABELS,
   AdminProductService
 };
-//# sourceMappingURL=chunk-T63VUFBA.js.map
+//# sourceMappingURL=chunk-EU3RHEMX.js.map

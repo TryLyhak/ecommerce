@@ -164,6 +164,42 @@
   box-shadow: none;
   transform: none;
 }
+/* Heart button in the top right corner of the card */
+.product-card .card {
+  position: relative;
+}
+
+.wishlist-heart {
+  align-items: center;
+  background: rgb(255 255 255 / 0.92);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+  color: #6b7280;
+  cursor: pointer;
+  display: flex;
+  font-size: 1.05rem;
+  height: 2.2rem;
+  justify-content: center;
+  position: absolute;
+  right: 0.7rem;
+  top: 0.7rem;
+  width: 2.2rem;
+  z-index: 3;
+}
+
+.wishlist-heart:hover {
+  color: #e11d48;
+}
+
+.wishlist-heart.saved {
+  color: #e11d48;
+}
+
+.wishlist-heart:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
 
 /* Responsive */
 @media (max-width: 576px) {

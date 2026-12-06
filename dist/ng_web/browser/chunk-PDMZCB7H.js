@@ -1,15 +1,15 @@
 import {
   AdminProductService,
   PRODUCT_STATUS_LABELS
-} from "./chunk-T63VUFBA.js";
+} from "./chunk-EU3RHEMX.js";
 import {
   CatalogService
-} from "./chunk-KHFYJZYJ.js";
+} from "./chunk-SBCFBRNV.js";
 import {
   ActivatedRoute,
   Router,
   RouterLink
-} from "./chunk-V77H3IJO.js";
+} from "./chunk-LQLO2OOT.js";
 import {
   CheckboxControlValueAccessor,
   DefaultValueAccessor,
@@ -27,14 +27,14 @@ import {
   Validators,
   ɵNgNoValidate,
   ɵNgSelectMultipleOption
-} from "./chunk-J7HOPCNU.js";
+} from "./chunk-V4W7MY4A.js";
 import {
   require_sweetalert2_all,
   showToast
-} from "./chunk-VXO2GUCB.js";
+} from "./chunk-ZCQM7ODM.js";
 import {
   apiErrorMessage
-} from "./chunk-EZWL6APB.js";
+} from "./chunk-LGB2QTC4.js";
 import {
   Component,
   HttpErrorResponse,
@@ -71,7 +71,7 @@ import {
   ɵɵtext,
   ɵɵtextInterpolate,
   ɵɵtextInterpolate1
-} from "./chunk-YHKFRNDW.js";
+} from "./chunk-LCC4GR2X.js";
 
 // src/app/admin/admin-product-form/admin-product-form.ts
 var import_sweetalert2 = __toESM(require_sweetalert2_all());
@@ -1232,4 +1232,4 @@ var AdminProductForm = class _AdminProductForm {
 export {
   AdminProductForm
 };
-//# sourceMappingURL=chunk-ABJJWHOD.js.map
+//# sourceMappingURL=chunk-PDMZCB7H.js.map

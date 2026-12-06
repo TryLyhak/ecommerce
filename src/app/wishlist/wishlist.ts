@@ -1,0 +1,83 @@
+import { Component, inject, signal } from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { finalize } from 'rxjs';
+import { Product } from '../models/product.model';
+import { CartStore } from '../services/cart-store.service';
+import { WishlistStore } from '../services/wishlist-store.service';
+import { showToast } from '../utils/toast';
+import { apiErrorMessage } from '../utils/api-error';
+
+@Component({
+  selector: 'app-wishlist',
+  imports: [CurrencyPipe, RouterLink],
+  templateUrl: './wishlist.html',
+  styleUrl: './wishlist.css',
+})
+export class Wishlist {
+  private cart = inject(CartStore);
+  wishlist = inject(WishlistStore);
+
+  loading = signal(true);
+  errorMessage = signal('');
+  busyId = signal<number | null>(null); // the product being moved or removed
+
+  ngOnInit(): void {
+    this.wishlist
+      .loadProducts()
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        error: (err) => this.errorMessage.set(apiErrorMessage(err)),
+      });
+  }
+
+  // Remove one product from the wishlist
+  remove(product: Product): void {
+    if (this.busyId() !== null) {
+      return;
+    }
+
+    this.busyId.set(product.id);
+    this.wishlist.remove(product.id).subscribe({
+      next: () => {
+        this.busyId.set(null);
+        showToast('success', 'Removed from your wishlist');
+      },
+      error: (err) => {
+        this.busyId.set(null);
+        showToast('error', apiErrorMessage(err));
+      },
+    });
+  }
+
+  // Add to the cart, and only then take it off the wishlist
+  moveToCart(product: Product): void {
+    if (this.busyId() !== null) {
+      return;
+    }
+
+    this.busyId.set(product.id);
+    this.cart.add(product).subscribe({
+      next: () => {
+        this.wishlist.remove(product.id).subscribe({
+          next: () => {
+            this.busyId.set(null);
+            showToast('success', 'Moved to your cart');
+          },
+          error: () => {
+            // It is in the cart, but still on the wishlist: tell the customer
+            this.busyId.set(null);
+            showToast(
+              'error',
+              'Added to your cart, but it could not be removed from the wishlist.',
+            );
+          },
+        });
+      },
+      error: (err) => {
+        this.busyId.set(null);
+        showToast('error', this.cart.errorMessage(err));
+      },
+    });
+  }
+}

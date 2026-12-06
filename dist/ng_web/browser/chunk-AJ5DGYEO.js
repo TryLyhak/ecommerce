@@ -1,6 +1,6 @@
 import {
   AdminOrderService
-} from "./chunk-YJOBLHUT.js";
+} from "./chunk-ORA4LZ64.js";
 import {
   ORDER_STATUS_LABELS,
   PAYMENT_METHOD_LABELS,
@@ -8,10 +8,10 @@ import {
 } from "./chunk-42QFKM6W.js";
 import {
   RouterLink
-} from "./chunk-V77H3IJO.js";
+} from "./chunk-LQLO2OOT.js";
 import {
   apiErrorMessage
-} from "./chunk-EZWL6APB.js";
+} from "./chunk-LGB2QTC4.js";
 import {
   Component,
   CurrencyPipe,
@@ -49,7 +49,7 @@ import {
   ɵɵtextInterpolate,
   ɵɵtextInterpolate1,
   ɵɵtextInterpolate2
-} from "./chunk-YHKFRNDW.js";
+} from "./chunk-LCC4GR2X.js";
 
 // src/app/admin/admin-orders/admin-orders.ts
 var _c0 = (a0) => ["/admin/orders", a0];
@@ -619,4 +619,4 @@ var AdminOrders = class _AdminOrders {
 export {
   AdminOrders
 };
-//# sourceMappingURL=chunk-MRQM3MOP.js.map
+//# sourceMappingURL=chunk-AJ5DGYEO.js.map

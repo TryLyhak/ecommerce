@@ -1,12 +1,12 @@
 import {
   CatalogService
-} from "./chunk-KHFYJZYJ.js";
+} from "./chunk-SBCFBRNV.js";
 import {
   CartStore
-} from "./chunk-XVUC2MCR.js";
+} from "./chunk-RVNKAB2S.js";
 import {
   AuthService
-} from "./chunk-V4GSSDZQ.js";
+} from "./chunk-ASWSU5PK.js";
 import {
   ORDER_STATUS_LABELS,
   PAYMENT_METHOD_LABELS,
@@ -22,7 +22,7 @@ import {
   RouterOutlet,
   bootstrapApplication,
   provideRouter
-} from "./chunk-V77H3IJO.js";
+} from "./chunk-LQLO2OOT.js";
 import {
   CheckboxControlValueAccessor,
   DefaultValueAccessor,
@@ -40,15 +40,15 @@ import {
   Validators,
   ɵNgNoValidate,
   ɵNgSelectMultipleOption
-} from "./chunk-J7HOPCNU.js";
+} from "./chunk-V4W7MY4A.js";
 import {
   require_sweetalert2_all,
   showToast
-} from "./chunk-VXO2GUCB.js";
+} from "./chunk-ZCQM7ODM.js";
 import {
   apiErrorMessage,
   apiErrorMessages
-} from "./chunk-EZWL6APB.js";
+} from "./chunk-LGB2QTC4.js";
 import {
   Component,
   CurrencyPipe,
@@ -72,6 +72,7 @@ import {
   assertNotInReactiveContext,
   catchError,
   computed,
+  effect,
   environment,
   exhaustMap,
   filter,
@@ -85,10 +86,13 @@ import {
   setClassMetadata,
   signal,
   takeUntil,
+  tap,
   throwError,
+  untracked,
   withInterceptors,
   ɵsetClassDebugInfo,
   ɵɵadvance,
+  ɵɵattribute,
   ɵɵclassMap,
   ɵɵclassProp,
   ɵɵconditional,
@@ -126,7 +130,7 @@ import {
   ɵɵtextInterpolate1,
   ɵɵtextInterpolate2,
   ɵɵtrustConstantResourceUrl
-} from "./chunk-YHKFRNDW.js";
+} from "./chunk-LCC4GR2X.js";
 
 // node_modules/qrcode/lib/can-promise.js
 var require_can_promise = __commonJS({
@@ -2872,6 +2876,73 @@ var toKHRPipe = class _toKHRPipe {
   }], null, null);
 })();
 
+// src/app/services/wishlist-store.service.ts
+var WishlistStore = class _WishlistStore {
+  http = inject(HttpClient);
+  auth = inject(AuthService);
+  apiUrl = environment.apiUrl;
+  // The numbers of the saved products (used by every heart button)
+  ids = signal([], ...ngDevMode ? [{ debugName: "ids" }] : []);
+  // The saved products themselves (used by the Wishlist page)
+  products = signal([], ...ngDevMode ? [{ debugName: "products" }] : []);
+  // The number shown next to the heart in the navbar
+  count = computed(() => this.ids().length, ...ngDevMode ? [{ debugName: "count" }] : []);
+  constructor() {
+    effect(() => {
+      const user = this.auth.user();
+      untracked(() => {
+        if (user) {
+          this.loadIds();
+        } else {
+          this.ids.set([]);
+          this.products.set([]);
+        }
+      });
+    });
+  }
+  // Is this product saved?
+  has(productId) {
+    return this.ids().includes(productId);
+  }
+  // GET /wishlist/ids: only the numbers, so it is quick
+  loadIds() {
+    this.http.get(`${this.apiUrl}/wishlist/ids`).subscribe({
+      next: (response) => this.ids.set(response.data),
+      error: () => this.ids.set([])
+    });
+  }
+  // GET /wishlist: the full products, for the Wishlist page
+  loadProducts() {
+    return this.http.get(`${this.apiUrl}/wishlist`).pipe(tap((response) => {
+      this.products.set(response.data);
+      this.ids.set(response.data.map((product) => product.id));
+    }));
+  }
+  // POST /wishlist/{id}: save a product
+  add(productId) {
+    return this.http.post(`${this.apiUrl}/wishlist/${productId}`, {}).pipe(tap(() => this.ids.update((ids) => ids.includes(productId) ? ids : [...ids, productId])));
+  }
+  // DELETE /wishlist/{id}: remove a product
+  remove(productId) {
+    return this.http.delete(`${this.apiUrl}/wishlist/${productId}`).pipe(tap(() => {
+      this.ids.update((ids) => ids.filter((id) => id !== productId));
+      this.products.update((products) => products.filter((product) => product.id !== productId));
+    }));
+  }
+  static \u0275fac = function WishlistStore_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _WishlistStore)();
+  };
+  static \u0275prov = /* @__PURE__ */ \u0275\u0275defineInjectable({ token: _WishlistStore, factory: _WishlistStore.\u0275fac, providedIn: "root" });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(WishlistStore, [{
+    type: Injectable,
+    args: [{
+      providedIn: "root"
+    }]
+  }], () => [], null);
+})();
+
 // src/app/product-card/product-card.ts
 var _c02 = (a0) => ["/product", a0];
 function ProductCard_Conditional_2_Template(rf, ctx) {
@@ -2887,25 +2958,25 @@ function ProductCard_Conditional_2_Template(rf, ctx) {
     \u0275\u0275textInterpolate1(" ", (tmp_1_0 = ctx_r0.product().category) == null ? null : tmp_1_0.name, " ");
   }
 }
-function ProductCard_Conditional_4_Template(rf, ctx) {
+function ProductCard_Conditional_6_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275element(0, "img", 4);
+    \u0275\u0275element(0, "img", 6);
   }
   if (rf & 2) {
     const ctx_r0 = \u0275\u0275nextContext();
     \u0275\u0275property("src", ctx_r0.product().main_image, \u0275\u0275sanitizeUrl)("alt", ctx_r0.product().name);
   }
 }
-function ProductCard_Conditional_5_Template(rf, ctx) {
+function ProductCard_Conditional_7_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 5)(1, "span");
+    \u0275\u0275elementStart(0, "div", 7)(1, "span");
     \u0275\u0275text(2, "No image available");
     \u0275\u0275elementEnd()();
   }
 }
-function ProductCard_Conditional_13_Template(rf, ctx) {
+function ProductCard_Conditional_15_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "span", 10);
+    \u0275\u0275elementStart(0, "span", 12);
     \u0275\u0275text(1);
     \u0275\u0275pipe(2, "currency");
     \u0275\u0275elementEnd();
@@ -2916,18 +2987,18 @@ function ProductCard_Conditional_13_Template(rf, ctx) {
     \u0275\u0275textInterpolate1(" ", \u0275\u0275pipeBind1(2, 1, ctx_r0.product().price), " ");
   }
 }
-function ProductCard_Conditional_19_Template(rf, ctx) {
+function ProductCard_Conditional_21_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "button", 13);
+    \u0275\u0275elementStart(0, "button", 15);
     \u0275\u0275text(1, " Out of stock ");
     \u0275\u0275elementEnd();
   }
 }
-function ProductCard_Conditional_20_Template(rf, ctx) {
+function ProductCard_Conditional_22_Template(rf, ctx) {
   if (rf & 1) {
     const _r2 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "button", 15);
-    \u0275\u0275listener("click", function ProductCard_Conditional_20_Template_button_click_0_listener() {
+    \u0275\u0275elementStart(0, "button", 17);
+    \u0275\u0275listener("click", function ProductCard_Conditional_22_Template_button_click_0_listener() {
       \u0275\u0275restoreView(_r2);
       const ctx_r0 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r0.addToCart());
@@ -2935,7 +3006,7 @@ function ProductCard_Conditional_20_Template(rf, ctx) {
     \u0275\u0275elementStart(1, "span");
     \u0275\u0275text(2, "Add to cart");
     \u0275\u0275elementEnd();
-    \u0275\u0275element(3, "i", 16);
+    \u0275\u0275element(3, "i", 18);
     \u0275\u0275elementEnd();
   }
 }
@@ -2943,62 +3014,105 @@ var ProductCard = class _ProductCard {
   // The parent page must pass a product from the Laravel API
   product = input.required(...ngDevMode ? [{ debugName: "product" }] : []);
   cart = inject(CartStore);
+  wishlist = inject(WishlistStore);
+  auth = inject(AuthService);
+  router = inject(Router);
+  // True while a wishlist request is running (stops double clicks)
+  saving = signal(false, ...ngDevMode ? [{ debugName: "saving" }] : []);
+  // Is this product in the customer's wishlist?
+  isSaved = computed(() => this.wishlist.has(this.product().id), ...ngDevMode ? [{ debugName: "isSaved" }] : []);
   addToCart() {
     this.cart.add(this.product()).subscribe({
       next: () => showToast("success", "Added to cart"),
       error: (err) => showToast("error", this.cart.errorMessage(err))
     });
   }
+  // The heart button: save the product, or remove it if it is already saved
+  toggleWishlist() {
+    if (!this.auth.isLoggedIn()) {
+      showToast("error", "Please sign in to save products.");
+      this.router.navigateByUrl("/login");
+      return;
+    }
+    if (this.saving()) {
+      return;
+    }
+    this.saving.set(true);
+    const productId = this.product().id;
+    const request = this.isSaved() ? this.wishlist.remove(productId) : this.wishlist.add(productId);
+    request.subscribe({
+      next: () => {
+        this.saving.set(false);
+        showToast("success", this.isSaved() ? "Saved to your wishlist" : "Removed from your wishlist");
+      },
+      error: (err) => {
+        this.saving.set(false);
+        showToast("error", apiErrorMessage(err));
+      }
+    });
+  }
   static \u0275fac = function ProductCard_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _ProductCard)();
   };
-  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _ProductCard, selectors: [["app-product-card"]], inputs: { product: [1, "product"] }, decls: 21, vars: 15, consts: [[1, "product-card"], [1, "card", "h-100"], [1, "category-badge"], [1, "product-image-link", 3, "routerLink"], [1, "card-img-top", "pro-img", 3, "src", "alt"], [1, "no-image"], [1, "card-body"], [1, "card-title", "product-title"], [1, "price-row"], [1, "price"], [1, "old-price"], [1, "price-khr"], [1, "product-description"], ["disabled", "", 1, "add-button"], [1, "add-button"], [1, "add-button", 3, "click"], [1, "bi", "bi-arrow-right"]], template: function ProductCard_Template(rf, ctx) {
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _ProductCard, selectors: [["app-product-card"]], inputs: { product: [1, "product"] }, decls: 23, vars: 24, consts: [[1, "product-card"], [1, "card", "h-100"], [1, "category-badge"], ["type", "button", 1, "wishlist-heart", 3, "click", "disabled"], [1, "bi"], [1, "product-image-link", 3, "routerLink"], [1, "card-img-top", "pro-img", 3, "src", "alt"], [1, "no-image"], [1, "card-body"], [1, "card-title", "product-title"], [1, "price-row"], [1, "price"], [1, "old-price"], [1, "price-khr"], [1, "product-description"], ["disabled", "", 1, "add-button"], [1, "add-button"], [1, "add-button", 3, "click"], [1, "bi", "bi-arrow-right"]], template: function ProductCard_Template(rf, ctx) {
     if (rf & 1) {
       \u0275\u0275elementStart(0, "div", 0)(1, "div", 1);
       \u0275\u0275conditionalCreate(2, ProductCard_Conditional_2_Template, 2, 1, "div", 2);
-      \u0275\u0275elementStart(3, "a", 3);
-      \u0275\u0275conditionalCreate(4, ProductCard_Conditional_4_Template, 1, 2, "img", 4)(5, ProductCard_Conditional_5_Template, 3, 0, "div", 5);
+      \u0275\u0275elementStart(3, "button", 3);
+      \u0275\u0275listener("click", function ProductCard_Template_button_click_3_listener() {
+        return ctx.toggleWishlist();
+      });
+      \u0275\u0275element(4, "i", 4);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(6, "div", 6)(7, "h5", 7);
-      \u0275\u0275text(8);
+      \u0275\u0275elementStart(5, "a", 5);
+      \u0275\u0275conditionalCreate(6, ProductCard_Conditional_6_Template, 1, 2, "img", 6)(7, ProductCard_Conditional_7_Template, 3, 0, "div", 7);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(9, "div", 8)(10, "span", 9);
-      \u0275\u0275text(11);
-      \u0275\u0275pipe(12, "currency");
+      \u0275\u0275elementStart(8, "div", 8)(9, "h5", 9);
+      \u0275\u0275text(10);
       \u0275\u0275elementEnd();
-      \u0275\u0275conditionalCreate(13, ProductCard_Conditional_13_Template, 3, 3, "span", 10);
+      \u0275\u0275elementStart(11, "div", 10)(12, "span", 11);
+      \u0275\u0275text(13);
+      \u0275\u0275pipe(14, "currency");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(14, "div", 11);
-      \u0275\u0275text(15);
-      \u0275\u0275pipe(16, "toKHR");
+      \u0275\u0275conditionalCreate(15, ProductCard_Conditional_15_Template, 3, 3, "span", 12);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(17, "p", 12);
-      \u0275\u0275text(18);
+      \u0275\u0275elementStart(16, "div", 13);
+      \u0275\u0275text(17);
+      \u0275\u0275pipe(18, "toKHR");
       \u0275\u0275elementEnd();
-      \u0275\u0275conditionalCreate(19, ProductCard_Conditional_19_Template, 2, 0, "button", 13)(20, ProductCard_Conditional_20_Template, 4, 0, "button", 14);
+      \u0275\u0275elementStart(19, "p", 14);
+      \u0275\u0275text(20);
+      \u0275\u0275elementEnd();
+      \u0275\u0275conditionalCreate(21, ProductCard_Conditional_21_Template, 2, 0, "button", 15)(22, ProductCard_Conditional_22_Template, 4, 0, "button", 16);
       \u0275\u0275elementEnd()()();
     }
     if (rf & 2) {
       \u0275\u0275advance(2);
       \u0275\u0275conditional(ctx.product().category ? 2 : -1);
       \u0275\u0275advance();
-      \u0275\u0275property("routerLink", \u0275\u0275pureFunction1(13, _c02, ctx.product().slug));
+      \u0275\u0275classProp("saved", ctx.isSaved());
+      \u0275\u0275property("disabled", ctx.saving());
+      \u0275\u0275attribute("aria-label", ctx.isSaved() ? "Remove from wishlist" : "Save to wishlist")("aria-pressed", ctx.isSaved());
       \u0275\u0275advance();
-      \u0275\u0275conditional(ctx.product().main_image ? 4 : 5);
+      \u0275\u0275classProp("bi-heart", !ctx.isSaved())("bi-heart-fill", ctx.isSaved());
+      \u0275\u0275advance();
+      \u0275\u0275property("routerLink", \u0275\u0275pureFunction1(22, _c02, ctx.product().slug));
+      \u0275\u0275advance();
+      \u0275\u0275conditional(ctx.product().main_image ? 6 : 7);
       \u0275\u0275advance(4);
       \u0275\u0275textInterpolate1(" ", ctx.product().name, " ");
       \u0275\u0275advance(3);
-      \u0275\u0275textInterpolate1(" ", \u0275\u0275pipeBind1(12, 9, ctx.product().current_price), " ");
+      \u0275\u0275textInterpolate1(" ", \u0275\u0275pipeBind1(14, 18, ctx.product().current_price), " ");
       \u0275\u0275advance(2);
-      \u0275\u0275conditional(ctx.product().on_sale ? 13 : -1);
+      \u0275\u0275conditional(ctx.product().on_sale ? 15 : -1);
       \u0275\u0275advance(2);
-      \u0275\u0275textInterpolate1(" ", \u0275\u0275pipeBind1(16, 11, ctx.product().current_price), " ");
+      \u0275\u0275textInterpolate1(" ", \u0275\u0275pipeBind1(18, 20, ctx.product().current_price), " ");
       \u0275\u0275advance(3);
       \u0275\u0275textInterpolate1(" ", ctx.product().description, " ");
       \u0275\u0275advance();
-      \u0275\u0275conditional(ctx.product().stock_status === "out_of_stock" ? 19 : 20);
+      \u0275\u0275conditional(ctx.product().stock_status === "out_of_stock" ? 21 : 22);
     }
-  }, dependencies: [RouterLink, CurrencyPipe, toKHRPipe], styles: ["\n\n.product-card[_ngcontent-%COMP%] {\n  height: 100%;\n}\n.product-card[_ngcontent-%COMP%]   .card[_ngcontent-%COMP%] {\n  height: 100%;\n  border: 1px solid #e5e5e5;\n  border-radius: var(--radius-card);\n  overflow: hidden;\n  background: #ffffff;\n  position: relative;\n  transition: transform 0.25s ease, box-shadow 0.25s ease;\n}\n.product-card[_ngcontent-%COMP%]   .card[_ngcontent-%COMP%]:hover {\n  transform: translateY(-5px);\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);\n}\n.product-image-link[_ngcontent-%COMP%] {\n  aspect-ratio: 4 / 3;\n  display: block;\n  background: #f7f7f5;\n  overflow: hidden;\n  text-decoration: none;\n}\n.pro-img[_ngcontent-%COMP%] {\n  width: 100%;\n  height: 100%;\n  object-fit: contain;\n  padding: clamp(12px, 4%, 22px);\n  transition: transform 0.3s ease;\n}\n.product-card[_ngcontent-%COMP%]   .card[_ngcontent-%COMP%]:hover   .pro-img[_ngcontent-%COMP%] {\n  transform: scale(1.04);\n}\n.no-image[_ngcontent-%COMP%] {\n  width: 100%;\n  height: 100%;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  background: #f4f1eb;\n  color: #8b8b8b;\n  font-size: 0.9rem;\n}\n.category-badge[_ngcontent-%COMP%] {\n  position: absolute;\n  top: 12px;\n  left: 12px;\n  z-index: 2;\n  background: #222222;\n  color: #ffffff;\n  padding: 5px 10px;\n  font-size: 0.75rem;\n  border-radius: 20px;\n}\n.product-card[_ngcontent-%COMP%]   .card-body[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  padding: 18px;\n  flex: 1;\n}\n.product-title[_ngcontent-%COMP%] {\n  font-size: 1.1rem;\n  font-weight: 600;\n  color: #222;\n  margin-bottom: 12px;\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}\n.price-row[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-bottom: 4px;\n}\n.price[_ngcontent-%COMP%] {\n  font-size: 1.15rem;\n  font-weight: 700;\n  color: #222;\n}\n.old-price[_ngcontent-%COMP%] {\n  color: #999;\n  font-size: 0.9rem;\n  text-decoration: line-through;\n}\n.price-khr[_ngcontent-%COMP%] {\n  font-size: 0.9rem;\n  color: #777;\n  margin-bottom: 12px;\n}\n.product-description[_ngcontent-%COMP%] {\n  font-size: 0.9rem;\n  color: #666;\n  line-height: 1.5;\n  margin-bottom: 18px;\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}\n.add-button[_ngcontent-%COMP%] {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  padding: 10px 16px;\n  border: none;\n  border-radius: 8px;\n  background: #222;\n  color: #fff;\n  font-size: 0.9rem;\n  font-weight: 500;\n  cursor: pointer;\n  transition: all 0.2s ease;\n  margin-top: auto;\n}\n.add-button[_ngcontent-%COMP%]:hover:not(:disabled) {\n  background: #444;\n  transform: translateX(2px);\n}\n.add-button[_ngcontent-%COMP%]:disabled {\n  background: #d1d5db;\n  color: #6b7280;\n  cursor: not-allowed;\n  box-shadow: none;\n  transform: none;\n}\n@media (max-width: 576px) {\n  .product-card[_ngcontent-%COMP%]   .card-body[_ngcontent-%COMP%] {\n    padding: 14px;\n  }\n  .product-title[_ngcontent-%COMP%] {\n    font-size: 1rem;\n  }\n  .price[_ngcontent-%COMP%] {\n    font-size: 1rem;\n  }\n}\n/*# sourceMappingURL=product-card.css.map */"] });
+  }, dependencies: [RouterLink, CurrencyPipe, toKHRPipe], styles: ["\n\n.product-card[_ngcontent-%COMP%] {\n  height: 100%;\n}\n.product-card[_ngcontent-%COMP%]   .card[_ngcontent-%COMP%] {\n  height: 100%;\n  border: 1px solid #e5e5e5;\n  border-radius: var(--radius-card);\n  overflow: hidden;\n  background: #ffffff;\n  position: relative;\n  transition: transform 0.25s ease, box-shadow 0.25s ease;\n}\n.product-card[_ngcontent-%COMP%]   .card[_ngcontent-%COMP%]:hover {\n  transform: translateY(-5px);\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);\n}\n.product-image-link[_ngcontent-%COMP%] {\n  aspect-ratio: 4 / 3;\n  display: block;\n  background: #f7f7f5;\n  overflow: hidden;\n  text-decoration: none;\n}\n.pro-img[_ngcontent-%COMP%] {\n  width: 100%;\n  height: 100%;\n  object-fit: contain;\n  padding: clamp(12px, 4%, 22px);\n  transition: transform 0.3s ease;\n}\n.product-card[_ngcontent-%COMP%]   .card[_ngcontent-%COMP%]:hover   .pro-img[_ngcontent-%COMP%] {\n  transform: scale(1.04);\n}\n.no-image[_ngcontent-%COMP%] {\n  width: 100%;\n  height: 100%;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  background: #f4f1eb;\n  color: #8b8b8b;\n  font-size: 0.9rem;\n}\n.category-badge[_ngcontent-%COMP%] {\n  position: absolute;\n  top: 12px;\n  left: 12px;\n  z-index: 2;\n  background: #222222;\n  color: #ffffff;\n  padding: 5px 10px;\n  font-size: 0.75rem;\n  border-radius: 20px;\n}\n.product-card[_ngcontent-%COMP%]   .card-body[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  padding: 18px;\n  flex: 1;\n}\n.product-title[_ngcontent-%COMP%] {\n  font-size: 1.1rem;\n  font-weight: 600;\n  color: #222;\n  margin-bottom: 12px;\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}\n.price-row[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-bottom: 4px;\n}\n.price[_ngcontent-%COMP%] {\n  font-size: 1.15rem;\n  font-weight: 700;\n  color: #222;\n}\n.old-price[_ngcontent-%COMP%] {\n  color: #999;\n  font-size: 0.9rem;\n  text-decoration: line-through;\n}\n.price-khr[_ngcontent-%COMP%] {\n  font-size: 0.9rem;\n  color: #777;\n  margin-bottom: 12px;\n}\n.product-description[_ngcontent-%COMP%] {\n  font-size: 0.9rem;\n  color: #666;\n  line-height: 1.5;\n  margin-bottom: 18px;\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}\n.add-button[_ngcontent-%COMP%] {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  padding: 10px 16px;\n  border: none;\n  border-radius: 8px;\n  background: #222;\n  color: #fff;\n  font-size: 0.9rem;\n  font-weight: 500;\n  cursor: pointer;\n  transition: all 0.2s ease;\n  margin-top: auto;\n}\n.add-button[_ngcontent-%COMP%]:hover:not(:disabled) {\n  background: #444;\n  transform: translateX(2px);\n}\n.add-button[_ngcontent-%COMP%]:disabled {\n  background: #d1d5db;\n  color: #6b7280;\n  cursor: not-allowed;\n  box-shadow: none;\n  transform: none;\n}\n.product-card[_ngcontent-%COMP%]   .card[_ngcontent-%COMP%] {\n  position: relative;\n}\n.wishlist-heart[_ngcontent-%COMP%] {\n  align-items: center;\n  background: rgb(255 255 255 / 0.92);\n  border: 0;\n  border-radius: 50%;\n  box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);\n  color: #6b7280;\n  cursor: pointer;\n  display: flex;\n  font-size: 1.05rem;\n  height: 2.2rem;\n  justify-content: center;\n  position: absolute;\n  right: 0.7rem;\n  top: 0.7rem;\n  width: 2.2rem;\n  z-index: 3;\n}\n.wishlist-heart[_ngcontent-%COMP%]:hover {\n  color: #e11d48;\n}\n.wishlist-heart.saved[_ngcontent-%COMP%] {\n  color: #e11d48;\n}\n.wishlist-heart[_ngcontent-%COMP%]:disabled {\n  cursor: wait;\n  opacity: 0.6;\n}\n@media (max-width: 576px) {\n  .product-card[_ngcontent-%COMP%]   .card-body[_ngcontent-%COMP%] {\n    padding: 14px;\n  }\n  .product-title[_ngcontent-%COMP%] {\n    font-size: 1rem;\n  }\n  .price[_ngcontent-%COMP%] {\n    font-size: 1rem;\n  }\n}\n/*# sourceMappingURL=product-card.css.map */"] });
 };
 (() => {
   (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(ProductCard, [{
@@ -3011,6 +3125,19 @@ var ProductCard = class _ProductCard {
         {{ product().category?.name }}\r
       </div>\r
     }\r
+\r
+        <!-- Heart button: save to wishlist -->\r
+    <button\r
+      type="button"\r
+      class="wishlist-heart"\r
+      [class.saved]="isSaved()"\r
+      [disabled]="saving()"\r
+      (click)="toggleWishlist()"\r
+      [attr.aria-label]="isSaved() ? 'Remove from wishlist' : 'Save to wishlist'"\r
+      [attr.aria-pressed]="isSaved()"\r
+    >\r
+      <i class="bi" [class.bi-heart]="!isSaved()" [class.bi-heart-fill]="isSaved()"></i>\r
+    </button>\r
 \r
     <a\r
       [routerLink]="['/product', product().slug]"\r
@@ -3068,11 +3195,11 @@ var ProductCard = class _ProductCard {
 \r
     </div>\r
   </div>\r
-</div>`, styles: ["/* src/app/product-card/product-card.css */\n.product-card {\n  height: 100%;\n}\n.product-card .card {\n  height: 100%;\n  border: 1px solid #e5e5e5;\n  border-radius: var(--radius-card);\n  overflow: hidden;\n  background: #ffffff;\n  position: relative;\n  transition: transform 0.25s ease, box-shadow 0.25s ease;\n}\n.product-card .card:hover {\n  transform: translateY(-5px);\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);\n}\n.product-image-link {\n  aspect-ratio: 4 / 3;\n  display: block;\n  background: #f7f7f5;\n  overflow: hidden;\n  text-decoration: none;\n}\n.pro-img {\n  width: 100%;\n  height: 100%;\n  object-fit: contain;\n  padding: clamp(12px, 4%, 22px);\n  transition: transform 0.3s ease;\n}\n.product-card .card:hover .pro-img {\n  transform: scale(1.04);\n}\n.no-image {\n  width: 100%;\n  height: 100%;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  background: #f4f1eb;\n  color: #8b8b8b;\n  font-size: 0.9rem;\n}\n.category-badge {\n  position: absolute;\n  top: 12px;\n  left: 12px;\n  z-index: 2;\n  background: #222222;\n  color: #ffffff;\n  padding: 5px 10px;\n  font-size: 0.75rem;\n  border-radius: 20px;\n}\n.product-card .card-body {\n  display: flex;\n  flex-direction: column;\n  padding: 18px;\n  flex: 1;\n}\n.product-title {\n  font-size: 1.1rem;\n  font-weight: 600;\n  color: #222;\n  margin-bottom: 12px;\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}\n.price-row {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-bottom: 4px;\n}\n.price {\n  font-size: 1.15rem;\n  font-weight: 700;\n  color: #222;\n}\n.old-price {\n  color: #999;\n  font-size: 0.9rem;\n  text-decoration: line-through;\n}\n.price-khr {\n  font-size: 0.9rem;\n  color: #777;\n  margin-bottom: 12px;\n}\n.product-description {\n  font-size: 0.9rem;\n  color: #666;\n  line-height: 1.5;\n  margin-bottom: 18px;\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}\n.add-button {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  padding: 10px 16px;\n  border: none;\n  border-radius: 8px;\n  background: #222;\n  color: #fff;\n  font-size: 0.9rem;\n  font-weight: 500;\n  cursor: pointer;\n  transition: all 0.2s ease;\n  margin-top: auto;\n}\n.add-button:hover:not(:disabled) {\n  background: #444;\n  transform: translateX(2px);\n}\n.add-button:disabled {\n  background: #d1d5db;\n  color: #6b7280;\n  cursor: not-allowed;\n  box-shadow: none;\n  transform: none;\n}\n@media (max-width: 576px) {\n  .product-card .card-body {\n    padding: 14px;\n  }\n  .product-title {\n    font-size: 1rem;\n  }\n  .price {\n    font-size: 1rem;\n  }\n}\n/*# sourceMappingURL=product-card.css.map */\n"] }]
+</div>`, styles: ["/* src/app/product-card/product-card.css */\n.product-card {\n  height: 100%;\n}\n.product-card .card {\n  height: 100%;\n  border: 1px solid #e5e5e5;\n  border-radius: var(--radius-card);\n  overflow: hidden;\n  background: #ffffff;\n  position: relative;\n  transition: transform 0.25s ease, box-shadow 0.25s ease;\n}\n.product-card .card:hover {\n  transform: translateY(-5px);\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);\n}\n.product-image-link {\n  aspect-ratio: 4 / 3;\n  display: block;\n  background: #f7f7f5;\n  overflow: hidden;\n  text-decoration: none;\n}\n.pro-img {\n  width: 100%;\n  height: 100%;\n  object-fit: contain;\n  padding: clamp(12px, 4%, 22px);\n  transition: transform 0.3s ease;\n}\n.product-card .card:hover .pro-img {\n  transform: scale(1.04);\n}\n.no-image {\n  width: 100%;\n  height: 100%;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  background: #f4f1eb;\n  color: #8b8b8b;\n  font-size: 0.9rem;\n}\n.category-badge {\n  position: absolute;\n  top: 12px;\n  left: 12px;\n  z-index: 2;\n  background: #222222;\n  color: #ffffff;\n  padding: 5px 10px;\n  font-size: 0.75rem;\n  border-radius: 20px;\n}\n.product-card .card-body {\n  display: flex;\n  flex-direction: column;\n  padding: 18px;\n  flex: 1;\n}\n.product-title {\n  font-size: 1.1rem;\n  font-weight: 600;\n  color: #222;\n  margin-bottom: 12px;\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}\n.price-row {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-bottom: 4px;\n}\n.price {\n  font-size: 1.15rem;\n  font-weight: 700;\n  color: #222;\n}\n.old-price {\n  color: #999;\n  font-size: 0.9rem;\n  text-decoration: line-through;\n}\n.price-khr {\n  font-size: 0.9rem;\n  color: #777;\n  margin-bottom: 12px;\n}\n.product-description {\n  font-size: 0.9rem;\n  color: #666;\n  line-height: 1.5;\n  margin-bottom: 18px;\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}\n.add-button {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  padding: 10px 16px;\n  border: none;\n  border-radius: 8px;\n  background: #222;\n  color: #fff;\n  font-size: 0.9rem;\n  font-weight: 500;\n  cursor: pointer;\n  transition: all 0.2s ease;\n  margin-top: auto;\n}\n.add-button:hover:not(:disabled) {\n  background: #444;\n  transform: translateX(2px);\n}\n.add-button:disabled {\n  background: #d1d5db;\n  color: #6b7280;\n  cursor: not-allowed;\n  box-shadow: none;\n  transform: none;\n}\n.product-card .card {\n  position: relative;\n}\n.wishlist-heart {\n  align-items: center;\n  background: rgb(255 255 255 / 0.92);\n  border: 0;\n  border-radius: 50%;\n  box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);\n  color: #6b7280;\n  cursor: pointer;\n  display: flex;\n  font-size: 1.05rem;\n  height: 2.2rem;\n  justify-content: center;\n  position: absolute;\n  right: 0.7rem;\n  top: 0.7rem;\n  width: 2.2rem;\n  z-index: 3;\n}\n.wishlist-heart:hover {\n  color: #e11d48;\n}\n.wishlist-heart.saved {\n  color: #e11d48;\n}\n.wishlist-heart:disabled {\n  cursor: wait;\n  opacity: 0.6;\n}\n@media (max-width: 576px) {\n  .product-card .card-body {\n    padding: 14px;\n  }\n  .product-title {\n    font-size: 1rem;\n  }\n  .price {\n    font-size: 1rem;\n  }\n}\n/*# sourceMappingURL=product-card.css.map */\n"] }]
   }], null, null);
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(ProductCard, { className: "ProductCard", filePath: "src/app/product-card/product-card.ts", lineNumber: 16 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(ProductCard, { className: "ProductCard", filePath: "src/app/product-card/product-card.ts", lineNumber: 19 });
 })();
 
 // src/app/home/home.ts
@@ -8462,7 +8589,7 @@ var routes = [
   { path: "orders/:id", component: OrderDetail, canActivate: [authGuard] },
   {
     path: "admin",
-    loadChildren: () => import("./chunk-VOADDM5V.js").then((m) => m.ADMIN_ROUTES)
+    loadChildren: () => import("./chunk-7GAWSLMJ.js").then((m) => m.ADMIN_ROUTES)
   }
 ];
 

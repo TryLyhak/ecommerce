@@ -1,6 +1,6 @@
 import {
   AuthService
-} from "./chunk-V4GSSDZQ.js";
+} from "./chunk-ASWSU5PK.js";
 import {
   ORDER_STATUS_LABELS,
   PAYMENT_METHOD_LABELS,
@@ -8,18 +8,18 @@ import {
 } from "./chunk-42QFKM6W.js";
 import {
   AdminCustomerService
-} from "./chunk-I3T4TOWM.js";
+} from "./chunk-EDP46FB2.js";
 import {
   ActivatedRoute,
   RouterLink
-} from "./chunk-V77H3IJO.js";
+} from "./chunk-LQLO2OOT.js";
 import {
   require_sweetalert2_all,
   showToast
-} from "./chunk-VXO2GUCB.js";
+} from "./chunk-ZCQM7ODM.js";
 import {
   apiErrorMessage
-} from "./chunk-EZWL6APB.js";
+} from "./chunk-LGB2QTC4.js";
 import {
   Component,
   CurrencyPipe,
@@ -59,7 +59,7 @@ import {
   ɵɵtextInterpolate1,
   ɵɵtextInterpolate2,
   ɵɵtextInterpolate3
-} from "./chunk-YHKFRNDW.js";
+} from "./chunk-LCC4GR2X.js";
 
 // src/app/admin/admin-customer-detail/admin-customer-detail.ts
 var import_sweetalert2 = __toESM(require_sweetalert2_all());
@@ -644,4 +644,4 @@ var AdminCustomerDetail = class _AdminCustomerDetail {
 export {
   AdminCustomerDetail
 };
-//# sourceMappingURL=chunk-E4QMAQQG.js.map
+//# sourceMappingURL=chunk-7DATKWIU.js.map

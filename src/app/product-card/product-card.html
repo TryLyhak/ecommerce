@@ -7,6 +7,19 @@
       </div>
     }
 
+        <!-- Heart button: save to wishlist -->
+    <button
+      type="button"
+      class="wishlist-heart"
+      [class.saved]="isSaved()"
+      [disabled]="saving()"
+      (click)="toggleWishlist()"
+      [attr.aria-label]="isSaved() ? 'Remove from wishlist' : 'Save to wishlist'"
+      [attr.aria-pressed]="isSaved()"
+    >
+      <i class="bi" [class.bi-heart]="!isSaved()" [class.bi-heart-fill]="isSaved()"></i>
+    </button>
+
     <a
       [routerLink]="['/product', product().slug]"
       class="product-image-link"

@@ -1,0 +1,167 @@
+.wishlist-page {
+  max-width: 900px;
+  padding-bottom: 3rem;
+  padding-top: 2rem;
+}
+
+.wishlist-heading {
+  align-items: baseline;
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.wishlist-heading h1 {
+  font-size: 1.7rem;
+  margin: 0;
+}
+
+.count-text {
+  color: #6b7280;
+  font-size: 0.88rem;
+}
+
+.state-text {
+  color: #6b7280;
+  padding: 2.5rem 0;
+  text-align: center;
+}
+
+.state-text.error {
+  color: #c0392b;
+}
+
+.empty-box {
+  color: #6b7280;
+  padding: 3rem 0;
+  text-align: center;
+}
+
+.empty-box i {
+  display: block;
+  font-size: 2.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.shop-link {
+  color: #111827;
+  font-weight: 700;
+}
+
+.wishlist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.wishlist-row {
+  align-items: center;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0.9rem;
+}
+
+.row-image {
+  align-items: center;
+  background: #f3f4f6;
+  border-radius: 10px;
+  display: flex;
+  flex-shrink: 0;
+  height: 84px;
+  justify-content: center;
+  overflow: hidden;
+  width: 84px;
+}
+
+.row-image img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.no-image {
+  color: #9ca3af;
+  font-size: 0.7rem;
+}
+
+.row-info {
+  flex: 1;
+  min-width: 160px;
+}
+
+.row-name {
+  color: #111827;
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: none;
+}
+
+.row-price {
+  align-items: baseline;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.old-price {
+  color: #9ca3af;
+  font-size: 0.85rem;
+  text-decoration: line-through;
+}
+
+.stock-badge {
+  border-radius: 999px;
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  margin-top: 0.4rem;
+  padding: 0.2rem 0.6rem;
+  text-transform: uppercase;
+}
+
+.stock-badge.out {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.stock-badge.low {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.row-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.move-button {
+  background: #111827;
+  border: 0;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.6rem 1rem;
+}
+
+.remove-button {
+  background: transparent;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  color: #374151;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.6rem 1rem;
+}
+
+.move-button:disabled,
+.remove-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
