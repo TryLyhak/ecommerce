@@ -25,7 +25,7 @@
   background: var(--ink);
   border: 0;
   border-radius: 8px;
-  color: white;
+  color: var(--on-ink);
   cursor: pointer;
   font-size: 0.82rem;
   font-weight: 700;
@@ -64,9 +64,9 @@ button:disabled {
 }
 
 .form-error {
-  background: #fdecea;
+  background: var(--danger-bg);
   border-radius: 8px;
-  color: #c0392b;
+  color: var(--danger-text);
   font-size: 0.85rem;
   margin-bottom: 0.9rem;
   padding: 0.6rem 0.8rem;
@@ -99,7 +99,7 @@ button:disabled {
 
 .field input,
 .field select {
-  background: white;
+  background: var(--input-bg);
   border: 1px solid var(--line);
   border-radius: 8px;
   color: var(--ink);
@@ -108,11 +108,11 @@ button:disabled {
 }
 
 .field input:disabled {
-  background: #f3f4f6;
+  background: var(--surface-2);
 }
 
 .field-error {
-  color: #c0392b;
+  color: var(--danger-text);
   font-size: 0.76rem;
 }
 
@@ -145,7 +145,7 @@ button:disabled {
 
 .filters input,
 .filters select {
-  background: white;
+  background: var(--input-bg);
   border: 1px solid var(--line);
   border-radius: 8px;
   font-size: 0.88rem;
@@ -165,7 +165,7 @@ button:disabled {
 }
 
 .state-text.error {
-  color: #c0392b;
+  color: var(--danger-text);
 }
 
 /* The table */
@@ -211,9 +211,9 @@ button:disabled {
 }
 
 .status-badge {
-  background: #eef1f5;
+  background: var(--neutral-bg);
   border-radius: 999px;
-  color: #3d4a5c;
+  color: var(--neutral-text);
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -223,19 +223,19 @@ button:disabled {
 }
 
 .status-badge.status-active {
-  background: #dcfce7;
-  color: #166534;
+  background: var(--success-bg);
+  color: var(--success-text);
 }
 
 .status-badge.status-scheduled {
-  background: #dbeafe;
-  color: #1e40af;
+  background: var(--info-bg);
+  color: var(--info-text);
 }
 
 .status-badge.status-expired,
 .status-badge.status-used_up {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--warning-bg);
+  color: var(--warning-text);
 }
 
 .actions-col {
@@ -255,7 +255,7 @@ button:disabled {
 }
 
 .link-button.danger {
-  color: #c0392b;
+  color: var(--danger-text);
 }
 
 .pagination-bar {

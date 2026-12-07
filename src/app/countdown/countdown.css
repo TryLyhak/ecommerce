@@ -1,8 +1,8 @@
 .countdown {
   align-items: center;
-  background: #fff1e6;
+  background: var(--accent-soft);
   border-radius: 999px;
-  color: #c2410c;
+  color: var(--accent-dark);
   display: inline-flex;
   flex-wrap: wrap;
   font-weight: 700;
@@ -23,7 +23,7 @@
 }
 
 .countdown-label {
-  color: var(--ink, #172033);
+  color: var(--ink);
 }
 
 /* Numbers keep the same width, so the text does not jump every second */
@@ -32,6 +32,6 @@
 }
 
 .countdown--over {
-  background: #eef1f5;
-  color: #64748b;
+  background: var(--neutral-bg);
+  color: var(--neutral-text);
 }

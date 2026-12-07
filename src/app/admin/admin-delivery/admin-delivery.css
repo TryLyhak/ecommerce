@@ -18,7 +18,7 @@
 }
 
 .state-text.error {
-  color: #c0392b;
+  color: var(--danger-text);
 }
 
 .zone-list {
@@ -35,7 +35,7 @@
 }
 
 .zone-card.off {
-  background: #fbfaf7;
+  background: var(--surface-2);
 }
 
 .zone-top {
@@ -56,9 +56,9 @@
 }
 
 .state-badge {
-  background: #e6f6ec;
+  background: var(--success-bg);
   border-radius: 999px;
-  color: #1e7a45;
+  color: var(--success-text);
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -67,8 +67,8 @@
 }
 
 .state-badge.state-off {
-  background: #fdecea;
-  color: #c0392b;
+  background: var(--danger-bg);
+  color: var(--danger-text);
 }
 
 .province-chips {
@@ -79,9 +79,9 @@
 }
 
 .chip {
-  background: #eef1f5;
+  background: var(--neutral-bg);
   border-radius: 999px;
-  color: #3d4a5c;
+  color: var(--neutral-text);
   font-size: 0.72rem;
   padding: 0.2rem 0.6rem;
 }
@@ -147,7 +147,7 @@
 }
 
 .field-error {
-  color: #c0392b;
+  color: var(--danger-text);
   font-size: 0.78rem;
 }
 
@@ -161,7 +161,7 @@
   background: var(--ink);
   border: 0;
   border-radius: 8px;
-  color: white;
+  color: var(--on-ink);
   cursor: pointer;
   font-size: 0.85rem;
   font-weight: 700;

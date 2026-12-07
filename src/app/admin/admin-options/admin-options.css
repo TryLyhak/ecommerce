@@ -21,7 +21,7 @@
   background: var(--ink);
   border: 0;
   border-radius: 8px;
-  color: white;
+  color: var(--on-ink);
   cursor: pointer;
   font-size: 0.82rem;
   font-weight: 700;
@@ -43,7 +43,7 @@
 }
 
 .state-text.error {
-  color: #c0392b;
+  color: var(--danger-text);
 }
 
 .attribute-list {
@@ -96,7 +96,7 @@
 }
 
 .link-button.danger {
-  color: #c0392b;
+  color: var(--danger-text);
 }
 
 .value-chips {
@@ -108,7 +108,7 @@
 
 .chip {
   align-items: center;
-  background: #eef1f5;
+  background: var(--neutral-bg);
   border-radius: 999px;
   color: var(--ink);
   display: inline-flex;

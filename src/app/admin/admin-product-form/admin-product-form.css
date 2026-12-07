@@ -14,7 +14,7 @@
 }
 
 .state-text.error {
-  color: #c0392b;
+  color: var(--danger-text);
 }
 
 .form-heading {
@@ -39,9 +39,9 @@
 }
 
 .error-box {
-  background: #fdecea;
+  background: var(--danger-bg);
   border-radius: 10px;
-  color: #c0392b;
+  color: var(--danger-text);
   font-size: 0.88rem;
   margin-bottom: 1.25rem;
   padding: 0.85rem 1rem;
@@ -126,7 +126,7 @@
 }
 
 .field-error {
-  color: #c0392b;
+  color: var(--danger-text);
   font-size: 0.78rem;
 }
 
@@ -149,7 +149,7 @@
   background: var(--ink);
   border: 0;
   border-radius: 8px;
-  color: white;
+  color: var(--on-ink);
   cursor: pointer;
   font-size: 0.88rem;
   font-weight: 700;
@@ -180,7 +180,7 @@
 }
 
 .image-tile {
-  background: #f4f1eb;
+  background: var(--surface-2);
   border: 2px solid transparent;
   border-radius: 12px;
   margin: 0;
@@ -202,7 +202,7 @@
 .main-badge {
   background: var(--accent);
   border-radius: 999px;
-  color: white;
+  color: var(--on-accent);
   font-size: 0.62rem;
   font-weight: 700;
   left: 8px;
@@ -232,7 +232,7 @@
 }
 
 .tile-button.danger {
-  color: #c0392b;
+  color: var(--danger-text);
   margin-left: auto;
 }
 
@@ -277,7 +277,7 @@
 .upload-button {
   background: var(--ink);
   border-radius: 8px;
-  color: white;
+  color: var(--on-ink);
   cursor: pointer;
   font-size: 0.85rem;
   font-weight: 700;

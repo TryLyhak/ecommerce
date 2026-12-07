@@ -239,7 +239,7 @@
   border: 1px solid var(--ink);
   border-radius: 8px;
 
-  color: #fff;
+  color: var(--on-ink);
   font-size: 0.78rem;
   font-weight: 600;
 
@@ -288,14 +288,14 @@
   align-items: center;
   gap: 8px;
 
-  color: #c0392b;
+  color: var(--danger-text);
   font-size: 0.8rem;
 
   padding: 10px 12px;
   margin: -8px 0 20px;
 
-  background: rgba(192, 57, 43, 0.06);
-  border: 1px solid rgba(192, 57, 43, 0.15);
+  background: var(--danger-bg);
+  border: 1px solid color-mix(in srgb, var(--danger-text) 25%, transparent);
   border-radius: 8px;
 }
 
@@ -355,7 +355,7 @@
   border: 1px solid var(--ink);
   border-radius: 8px;
 
-  color: #fff;
+  color: var(--on-ink);
   font-size: 0.78rem;
   font-weight: 600;
 
@@ -435,7 +435,7 @@
 .error-message > i {
   font-size: 1.8rem;
   margin-bottom: 12px;
-  color: #c0392b;
+  color: var(--danger-text);
 }
 
 .error-message h3 {
@@ -511,7 +511,7 @@
   border: 1px solid var(--ink);
   border-radius: 8px;
 
-  color: #fff;
+  color: var(--on-ink);
   font-size: 0.8rem;
   font-weight: 600;
 

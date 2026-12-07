@@ -72,7 +72,7 @@
   background: var(--ink);
   border: 0;
   border-radius: 8px;
-  color: white;
+  color: var(--on-ink);
   cursor: pointer;
   font-size: 0.8rem;
   font-weight: 700;
@@ -97,7 +97,7 @@
 }
 
 .state-text.error {
-  color: #c0392b;
+  color: var(--danger-text);
 }
 
 .table-wrap {
@@ -155,7 +155,7 @@
 }
 
 .thumb {
-  background: #f4f1eb;
+  background: var(--surface-2);
   border-radius: 8px;
   height: 44px;
   object-fit: cover;
@@ -174,12 +174,12 @@
 }
 
 .stock-out {
-  color: #c0392b !important;
+  color: var(--danger-text) !important;
   font-weight: 700;
 }
 
 .stock-low {
-  color: #b86e00 !important;
+  color: var(--warning-text) !important;
   font-weight: 700;
 }
 
@@ -200,7 +200,7 @@
 }
 
 .link-button.danger {
-  color: #c0392b;
+  color: var(--danger-text);
 }
 
 .link-button:disabled {
@@ -210,9 +210,9 @@
 
 /* The status badge */
 .status-badge {
-  background: #eef1f5;
+  background: var(--neutral-bg);
   border-radius: 999px;
-  color: #3d4a5c;
+  color: var(--neutral-text);
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -220,9 +220,9 @@
   text-transform: uppercase;
 }
 
-.status-draft { background: #fff6e5; color: #8a5a00; }
-.status-active { background: #e6f6ec; color: #1e7a45; }
-.status-archived { background: #eef1f5; color: #5b6676; }
+.status-draft { background: var(--warning-bg); color: var(--warning-text); }
+.status-active { background: var(--success-bg); color: var(--success-text); }
+.status-archived { background: var(--neutral-bg); color: var(--neutral-text); }
 
 /* Previous / Next page buttons */
 .pagination-bar {
@@ -237,7 +237,7 @@
   background: var(--ink);
   border: 0;
   border-radius: 8px;
-  color: white;
+  color: var(--on-ink);
   cursor: pointer;
   font-size: 0.8rem;
   font-weight: 700;
@@ -253,7 +253,7 @@
 .new-button {
   background: var(--ink);
   border-radius: 8px;
-  color: white;
+  color: var(--on-ink);
   font-size: 0.8rem;
   font-weight: 700;
   margin-left: auto;

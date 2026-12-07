@@ -1,4 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
+import { ThemeToggle } from '../theme-toggle/theme-toggle';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -8,7 +9,7 @@ import { WishlistStore } from '../services/wishlist-store.service';
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [RouterModule, FormsModule],
+  imports: [RouterModule, FormsModule, ThemeToggle],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })

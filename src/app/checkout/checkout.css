@@ -64,7 +64,7 @@
 }
 
 .address-option.selected {
-  background: #fffaf7;
+  background: var(--accent-soft);
   border-color: var(--accent);
 }
 
@@ -96,7 +96,7 @@
 
 .default-badge,
 .soon-badge {
-  background: #fdeee9;
+  background: var(--accent-soft);
   border-radius: 999px;
   color: var(--accent);
   font-size: 0.62rem;
@@ -109,7 +109,7 @@
 }
 
 .soon-badge {
-  background: #eee;
+  background: var(--surface-2);
   color: var(--muted);
 }
 
@@ -132,7 +132,7 @@
 .primary-link {
   background: var(--ink);
   border-radius: 8px;
-  color: white;
+  color: var(--on-ink);
   display: inline-block;
   font-size: 0.82rem;
   font-weight: 700;
@@ -155,13 +155,13 @@
 }
 
 .notice-box {
-  background: #fff6e5;
-  color: #8a5a00;
+  background: var(--warning-bg);
+  color: var(--warning-text);
 }
 
 .error-box {
-  background: #fdecea;
-  color: #c0392b;
+  background: var(--danger-bg);
+  color: var(--danger-text);
 }
 
 .error-box p {
@@ -169,7 +169,7 @@
 }
 
 .error-text {
-  color: #c0392b;
+  color: var(--danger-text);
   font-size: 0.85rem;
 }
 
@@ -208,7 +208,7 @@
   background: var(--ink);
   border: 0;
   border-radius: 8px;
-  color: white;
+  color: var(--on-ink);
   cursor: pointer;
   font-size: 0.9rem;
   font-weight: 700;
@@ -227,9 +227,9 @@
 }
 /* Shown when an online method is chosen in test mode */
 .sandbox-note {
-  background: #fff6e5;
+  background: var(--warning-bg);
   border-radius: 8px;
-  color: #8a5a00;
+  color: var(--warning-text);
   font-size: 0.8rem;
   margin: 0.5rem 0 0;
   padding: 0.65rem 0.85rem;
@@ -280,7 +280,7 @@
   background: var(--ink);
   border: 0;
   border-radius: 8px;
-  color: white;
+  color: var(--on-ink);
   cursor: pointer;
   font-size: 0.82rem;
   font-weight: 700;
@@ -305,9 +305,9 @@
 
 .coupon-applied {
   align-items: center;
-  background: #dcfce7;
+  background: var(--success-bg);
   border-radius: 8px;
-  color: #166534;
+  color: var(--success-text);
   display: flex;
   font-size: 0.88rem;
   justify-content: space-between;
@@ -317,7 +317,7 @@
 .coupon-remove {
   background: none;
   border: 0;
-  color: #166534;
+  color: var(--success-text);
   cursor: pointer;
   font-size: 0.8rem;
   font-weight: 700;
@@ -329,11 +329,11 @@
 }
 
 .coupon-error {
-  color: #c0392b;
+  color: var(--danger-text);
 }
 
 .discount-line strong {
-  color: #166534;
+  color: var(--success-text);
 }
 @media (max-width: 991px) {
   .checkout-layout {

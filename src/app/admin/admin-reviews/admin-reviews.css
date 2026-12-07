@@ -45,11 +45,11 @@
 .tab.active {
   background: var(--ink);
   border-color: var(--ink);
-  color: white;
+  color: var(--on-ink);
 }
 
 .tab-count {
-  background: rgb(0 0 0 / 0.08);
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
   border-radius: 999px;
   font-size: 0.7rem;
   margin-left: 0.35rem;
@@ -57,7 +57,7 @@
 }
 
 .tab.active .tab-count {
-  background: rgb(255 255 255 / 0.22);
+  background: color-mix(in srgb, var(--on-ink) 22%, transparent);
 }
 
 /* Search */
@@ -97,7 +97,7 @@
   background: var(--ink);
   border: 0;
   border-radius: 8px;
-  color: white;
+  color: var(--on-ink);
   cursor: pointer;
   font-size: 0.8rem;
   font-weight: 700;
@@ -111,7 +111,7 @@
 }
 
 .state-text.error {
-  color: #c0392b;
+  color: var(--danger-text);
 }
 
 .muted {
@@ -176,18 +176,18 @@
 }
 
 .status-pending {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--warning-bg);
+  color: var(--warning-text);
 }
 
 .status-approved {
-  background: #dcfce7;
-  color: #166534;
+  background: var(--success-bg);
+  color: var(--success-text);
 }
 
 .status-hidden {
-  background: #fee2e2;
-  color: #b91c1c;
+  background: var(--danger-bg);
+  color: var(--danger-text);
 }
 
 .review-title {
@@ -222,14 +222,14 @@
 }
 
 .action-button.approve {
-  background: #166534;
-  border-color: #166534;
-  color: white;
+  background: var(--success);
+  border-color: var(--success);
+  color: var(--on-ink);
 }
 
 .action-button.danger {
-  border-color: #fca5a5;
-  color: #b91c1c;
+  border-color: color-mix(in srgb, var(--danger-text) 45%, transparent);
+  color: var(--danger-text);
 }
 
 .action-button:disabled {
@@ -250,7 +250,7 @@
   background: var(--ink);
   border: 0;
   border-radius: 8px;
-  color: white;
+  color: var(--on-ink);
   cursor: pointer;
   font-size: 0.8rem;
   font-weight: 700;

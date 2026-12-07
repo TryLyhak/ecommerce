@@ -109,11 +109,11 @@ h1 {
 }
 
 .cart-item:hover {
-  background: #fffaf7;
+  background: var(--accent-soft);
 }
 
 .item-image {
-  background: #f3f0e9;
+  background: var(--surface-2);
   border-radius: var(--radius-control);
   display: block;
   height: 82px;
@@ -187,7 +187,7 @@ h1 {
 .remove-button {
   background: none;
   border: 0;
-  color: #a4a9b2;
+  color: var(--muted);
   cursor: pointer;
   transition: color 0.2s ease, transform 0.2s ease;
 }
@@ -237,7 +237,7 @@ h1 {
   background: var(--ink);
   border: 0;
   border-radius: 9px;
-  color: white;
+  color: var(--on-ink);
   cursor: pointer;
   display: inline-flex;
   font-size: 0.82rem;
@@ -252,7 +252,7 @@ h1 {
 .checkout-button:hover {
   background: var(--accent);
   box-shadow: 0 8px 18px rgb(231 111 81 / 0.25);
-  color: white;
+  color: var(--on-accent);
   transform: translateY(-2px);
 }
 
@@ -268,7 +268,7 @@ h1 {
 }
 
 .secure-note i {
-  color: #4a9b70;
+  color: var(--success-text);
   margin-right: 0.3rem;
 }
 
@@ -281,7 +281,7 @@ h1 {
 
 .empty-icon {
   align-items: center;
-  background: #fff0ec;
+  background: var(--accent-soft);
   border-radius: 50%;
   color: var(--accent);
   display: flex;
@@ -376,21 +376,21 @@ h1 {
 
 /* Warning shown under a product that cannot be bought as it is */
 .item-issue {
-  color: #c0392b;
+  color: var(--danger-text);
   font-size: 0.76rem;
   font-weight: 700;
   margin: 0.4rem 0 0;
 }
 
 .cart-item.has-issue {
-  background: #fff6f4;
+  background: var(--accent-soft);
 }
 
 .issue-button {
   background: transparent;
-  border: 1px solid #c0392b;
+  border: 1px solid var(--danger-text);
   border-radius: 6px;
-  color: #c0392b;
+  color: var(--danger-text);
   cursor: pointer;
   font-size: 0.7rem;
   font-weight: 700;

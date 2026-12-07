@@ -10,8 +10,8 @@
 /* Average and bars */
 .summary-box {
   align-items: center;
-  background: white;
-  border: 1px solid #e5e7eb;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 14px;
   display: flex;
   flex-wrap: wrap;
@@ -31,7 +31,7 @@
 }
 
 .average-count {
-  color: #6b7280;
+  color: var(--muted);
   font-size: 0.8rem;
 }
 
@@ -49,7 +49,7 @@
 }
 
 .bar-label {
-  color: #6b7280;
+  color: var(--muted);
   width: 2.6rem;
 }
 
@@ -59,7 +59,7 @@
 }
 
 .bar-track {
-  background: #f3f4f6;
+  background: var(--surface-2);
   border-radius: 999px;
   flex: 1;
   height: 8px;
@@ -72,7 +72,7 @@
 }
 
 .bar-number {
-  color: #6b7280;
+  color: var(--muted);
   text-align: right;
   width: 1.8rem;
 }
@@ -83,10 +83,10 @@
 }
 
 .write-button {
-  background: #111827;
+  background: var(--ink);
   border: 0;
   border-radius: 10px;
-  color: white;
+  color: var(--on-ink);
   cursor: pointer;
   font-size: 0.9rem;
   font-weight: 700;
@@ -100,9 +100,9 @@
 
 .small-button {
   background: transparent;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--line);
   border-radius: 8px;
-  color: #374151;
+  color: var(--ink);
   cursor: pointer;
   font-size: 0.8rem;
   font-weight: 700;
@@ -110,19 +110,19 @@
 }
 
 .small-button.danger {
-  border-color: #fca5a5;
-  color: #b91c1c;
+  border-color: color-mix(in srgb, var(--danger-text) 45%, transparent);
+  color: var(--danger-text);
 }
 
 .hint {
-  color: #6b7280;
+  color: var(--muted);
   font-size: 0.8rem;
   margin: 0.6rem 0 0;
 }
 
 .my-review {
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 14px;
   padding: 1rem 1.2rem;
 }
@@ -149,24 +149,24 @@
 }
 
 .status-pending {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--warning-bg);
+  color: var(--warning-text);
 }
 
 .status-approved {
-  background: #dcfce7;
-  color: #166534;
+  background: var(--success-bg);
+  color: var(--success-text);
 }
 
 .status-hidden {
-  background: #fee2e2;
-  color: #b91c1c;
+  background: var(--danger-bg);
+  color: var(--danger-text);
 }
 
 /* The form */
 .review-form {
-  background: white;
-  border: 1px solid #e5e7eb;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 14px;
   margin-top: 1rem;
   padding: 1.2rem;
@@ -178,7 +178,7 @@
 }
 
 .field-label {
-  color: #374151;
+  color: var(--ink);
   display: block;
   font-size: 0.78rem;
   font-weight: 700;
@@ -187,7 +187,7 @@
 
 .field input,
 .field textarea {
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--line);
   border-radius: 8px;
   font-size: 0.9rem;
   padding: 0.6rem 0.75rem;
@@ -195,7 +195,7 @@
 }
 
 .field-error {
-  color: #c0392b;
+  color: var(--danger-text);
   font-size: 0.78rem;
   margin: 0.3rem 0 0;
 }
@@ -222,17 +222,17 @@
 
 /* The list */
 .state-text {
-  color: #6b7280;
+  color: var(--muted);
   padding: 1.5rem 0;
   text-align: center;
 }
 
 .state-text.error {
-  color: #c0392b;
+  color: var(--danger-text);
 }
 
 .review-item {
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--line);
   padding: 1rem 0;
 }
 
@@ -244,7 +244,7 @@
 }
 
 .review-date {
-  color: #9ca3af;
+  color: var(--muted);
   font-size: 0.78rem;
 }
 
@@ -254,7 +254,7 @@
 }
 
 .review-comment {
-  color: #374151;
+  color: var(--ink);
   margin: 0;
   white-space: pre-line;
 }
@@ -268,10 +268,10 @@
 }
 
 .pagination-bar button {
-  background: #111827;
+  background: var(--ink);
   border: 0;
   border-radius: 8px;
-  color: white;
+  color: var(--on-ink);
   cursor: pointer;
   font-size: 0.8rem;
   font-weight: 700;
@@ -279,6 +279,6 @@
 }
 
 .pagination-bar button:disabled {
-  background: #9ca3af;
+  background: var(--muted);
   cursor: not-allowed;
 }

@@ -14,7 +14,7 @@
 }
 
 .state-text.error {
-  color: #c0392b;
+  color: var(--danger-text);
 }
 
 .customer-heading {
@@ -56,7 +56,7 @@
 .action-button {
   background: var(--ink);
   border: 0;
-  color: white;
+  color: var(--on-ink);
 }
 
 .action-button:hover:not(:disabled) {
@@ -65,12 +65,12 @@
 
 .danger-button {
   background: transparent;
-  border: 1px solid #c0392b;
-  color: #c0392b;
+  border: 1px solid var(--danger-text);
+  color: var(--danger-text);
 }
 
 .danger-button:hover:not(:disabled) {
-  background: #fdecea;
+  background: var(--danger-bg);
 }
 
 .action-button:disabled,
@@ -80,9 +80,9 @@
 }
 
 .notice-box {
-  background: #fff6e5;
+  background: var(--warning-bg);
   border-radius: 10px;
-  color: #8a5a00;
+  color: var(--warning-text);
   font-size: 0.85rem;
   margin-bottom: 1.25rem;
   padding: 0.85rem 1rem;
@@ -189,7 +189,7 @@
 }
 
 .default-badge {
-  background: #fdeee9;
+  background: var(--accent-soft);
   border-radius: 999px;
   color: var(--accent);
   font-size: 0.6rem;
@@ -202,9 +202,9 @@
 }
 
 .state-badge {
-  background: #e6f6ec;
+  background: var(--success-bg);
   border-radius: 999px;
-  color: #1e7a45;
+  color: var(--success-text);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -213,15 +213,15 @@
 }
 
 .state-badge.state-off {
-  background: #fdecea;
-  color: #c0392b;
+  background: var(--danger-bg);
+  color: var(--danger-text);
 }
 
 /* The order status badge */
 .status-badge {
-  background: #eef1f5;
+  background: var(--neutral-bg);
   border-radius: 999px;
-  color: #3d4a5c;
+  color: var(--neutral-text);
   font-size: 0.64rem;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -230,14 +230,14 @@
   white-space: nowrap;
 }
 
-.status-pending { background: #fff6e5; color: #8a5a00; }
+.status-pending { background: var(--warning-bg); color: var(--warning-text); }
 .status-confirmed,
 .status-processing,
-.status-ready_to_ship { background: #e8f1ff; color: #1d4f9a; }
-.status-shipped { background: #efe9ff; color: #5a3fa0; }
-.status-delivered { background: #e6f6ec; color: #1e7a45; }
+.status-ready_to_ship { background: var(--info-bg); color: var(--info-text); }
+.status-shipped { background: var(--info-bg); color: var(--info-text); }
+.status-delivered { background: var(--success-bg); color: var(--success-text); }
 .status-cancelled,
-.status-returned { background: #fdecea; color: #c0392b; }
+.status-returned { background: var(--danger-bg); color: var(--danger-text); }
 
 @media (max-width: 991px) {
   .layout {

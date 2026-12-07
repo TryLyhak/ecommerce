@@ -107,14 +107,14 @@
 }
 
 .field-error {
-  color: #c0392b;
+  color: var(--danger-text);
   font-size: 0.78rem;
 }
 
 .form-error {
-  background: #fdecea;
+  background: var(--danger-bg);
   border-radius: 8px;
-  color: #c0392b;
+  color: var(--danger-text);
   font-size: 0.85rem;
   margin: 1rem 0 0;
   padding: 0.7rem 0.85rem;
@@ -131,7 +131,7 @@
   background: var(--ink);
   border: 0;
   border-radius: 8px;
-  color: white;
+  color: var(--on-ink);
   cursor: pointer;
   font-size: 0.82rem;
   font-weight: 700;
@@ -182,7 +182,7 @@
 }
 
 .default-badge {
-  background: #fdeee9;
+  background: var(--accent-soft);
   border-radius: 999px;
   color: var(--accent);
   font-size: 0.65rem;
@@ -222,7 +222,7 @@
 }
 
 .link-button.danger {
-  color: #c0392b;
+  color: var(--danger-text);
 }
 
 .empty-addresses {

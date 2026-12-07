@@ -63,7 +63,7 @@
   background: var(--ink);
   border: 0;
   border-radius: 8px;
-  color: white;
+  color: var(--on-ink);
   cursor: pointer;
   font-size: 0.8rem;
   font-weight: 700;
@@ -82,7 +82,7 @@
 }
 
 .date-error {
-  color: #c0392b;
+  color: var(--danger-text);
   font-size: 0.82rem;
   margin: 0 0 1rem;
 }
@@ -94,7 +94,7 @@
 }
 
 .state-text.error {
-  color: #c0392b;
+  color: var(--danger-text);
 }
 
 .table-wrap {
@@ -143,9 +143,9 @@
 }
 
 .action-badge {
-  background: #eef1f5;
+  background: var(--neutral-bg);
   border-radius: 999px;
-  color: #3d4a5c;
+  color: var(--neutral-text);
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -170,7 +170,7 @@
 }
 
 .detail-row td {
-  background: #fbfaf7;
+  background: var(--surface-2);
   padding: 0.9rem 1rem 1rem 2rem;
 }
 
@@ -213,7 +213,7 @@
   background: var(--ink);
   border: 0;
   border-radius: 8px;
-  color: white;
+  color: var(--on-ink);
   cursor: pointer;
   font-size: 0.8rem;
   font-weight: 700;

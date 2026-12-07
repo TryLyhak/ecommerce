@@ -17,22 +17,22 @@
 }
 
 .count-text {
-  color: #6b7280;
+  color: var(--muted);
   font-size: 0.88rem;
 }
 
 .state-text {
-  color: #6b7280;
+  color: var(--muted);
   padding: 2.5rem 0;
   text-align: center;
 }
 
 .state-text.error {
-  color: #c0392b;
+  color: var(--danger-text);
 }
 
 .empty-box {
-  color: #6b7280;
+  color: var(--muted);
   padding: 3rem 0;
   text-align: center;
 }
@@ -44,7 +44,7 @@
 }
 
 .shop-link {
-  color: #111827;
+  color: var(--ink);
   font-weight: 700;
 }
 
@@ -56,8 +56,8 @@
 
 .wishlist-row {
   align-items: center;
-  background: white;
-  border: 1px solid #e5e7eb;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 14px;
   display: flex;
   flex-wrap: wrap;
@@ -67,7 +67,7 @@
 
 .row-image {
   align-items: center;
-  background: #f3f4f6;
+  background: var(--surface-2);
   border-radius: 10px;
   display: flex;
   flex-shrink: 0;
@@ -84,7 +84,7 @@
 }
 
 .no-image {
-  color: #9ca3af;
+  color: var(--muted);
   font-size: 0.7rem;
 }
 
@@ -94,7 +94,7 @@
 }
 
 .row-name {
-  color: #111827;
+  color: var(--ink);
   display: block;
   font-weight: 700;
   margin-bottom: 0.25rem;
@@ -108,7 +108,7 @@
 }
 
 .old-price {
-  color: #9ca3af;
+  color: var(--muted);
   font-size: 0.85rem;
   text-decoration: line-through;
 }
@@ -124,13 +124,13 @@
 }
 
 .stock-badge.out {
-  background: #fee2e2;
-  color: #b91c1c;
+  background: var(--danger-bg);
+  color: var(--danger-text);
 }
 
 .stock-badge.low {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--warning-bg);
+  color: var(--warning-text);
 }
 
 .row-actions {
@@ -139,10 +139,10 @@
 }
 
 .move-button {
-  background: #111827;
+  background: var(--ink);
   border: 0;
   border-radius: 8px;
-  color: white;
+  color: var(--on-ink);
   cursor: pointer;
   font-size: 0.82rem;
   font-weight: 700;
@@ -151,9 +151,9 @@
 
 .remove-button {
   background: transparent;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--line);
   border-radius: 8px;
-  color: #374151;
+  color: var(--ink);
   cursor: pointer;
   font-size: 0.82rem;
   font-weight: 700;

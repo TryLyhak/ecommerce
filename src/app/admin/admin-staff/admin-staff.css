@@ -20,7 +20,7 @@
   background: var(--ink);
   border: 0;
   border-radius: 8px;
-  color: white;
+  color: var(--on-ink);
   cursor: pointer;
   font-size: 0.8rem;
   font-weight: 700;
@@ -49,9 +49,9 @@
 }
 
 .error-box {
-  background: #fdecea;
+  background: var(--danger-bg);
   border-radius: 10px;
-  color: #c0392b;
+  color: var(--danger-text);
   font-size: 0.88rem;
   margin-bottom: 1rem;
   padding: 0.8rem 1rem;
@@ -148,7 +148,7 @@
 }
 
 .field-error {
-  color: #c0392b;
+  color: var(--danger-text);
   font-size: 0.78rem;
 }
 
@@ -162,7 +162,7 @@
   background: var(--ink);
   border: 0;
   border-radius: 8px;
-  color: white;
+  color: var(--on-ink);
   cursor: pointer;
   font-size: 0.85rem;
   font-weight: 700;
@@ -231,7 +231,7 @@
   background: var(--ink);
   border: 0;
   border-radius: 8px;
-  color: white;
+  color: var(--on-ink);
   cursor: pointer;
   font-size: 0.8rem;
   font-weight: 700;
@@ -256,7 +256,7 @@
 }
 
 .state-text.error {
-  color: #c0392b;
+  color: var(--danger-text);
 }
 
 /* The table */
@@ -303,7 +303,7 @@
 }
 
 .off-row {
-  background: #fbfaf7;
+  background: var(--surface-2);
 }
 
 .busy-row {
@@ -311,7 +311,7 @@
 }
 
 .you-badge {
-  background: #fdeee9;
+  background: var(--accent-soft);
   border-radius: 999px;
   color: var(--accent);
   font-size: 0.6rem;
@@ -330,17 +330,17 @@
 }
 
 .chip {
-  background: #eef1f5;
+  background: var(--neutral-bg);
   border-radius: 999px;
-  color: #3d4a5c;
+  color: var(--neutral-text);
   font-size: 0.72rem;
   padding: 0.15rem 0.6rem;
 }
 
 .state-badge {
-  background: #e6f6ec;
+  background: var(--success-bg);
   border-radius: 999px;
-  color: #1e7a45;
+  color: var(--success-text);
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -350,8 +350,8 @@
 }
 
 .state-badge.state-off {
-  background: #fdecea;
-  color: #c0392b;
+  background: var(--danger-bg);
+  color: var(--danger-text);
 }
 
 .actions-col {
@@ -371,7 +371,7 @@
 }
 
 .link-button.danger {
-  color: #c0392b;
+  color: var(--danger-text);
 }
 
 .link-button:disabled {
@@ -426,7 +426,7 @@
   background: var(--ink);
   border: 0;
   border-radius: 8px;
-  color: white;
+  color: var(--on-ink);
   cursor: pointer;
   font-size: 0.8rem;
   font-weight: 700;

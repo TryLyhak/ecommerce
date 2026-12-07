@@ -65,6 +65,8 @@
         </a>
       </form>
       <div class="auth-actions">
+        <!-- Light / dark mode -->
+        <app-theme-toggle />
         @if (auth.isLoggedIn()) {
         <a
           routerLink="/account"

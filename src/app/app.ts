@@ -6,6 +6,7 @@ import { Footer } from './footer/footer';
 import { Navbar } from './navbar/navbar';
 import { AuthService } from './services/auth.service';
 import { CartStore } from './services/cart-store.service';
+import { ThemeService } from './services/theme.service';
 
 @Component({
   selector: 'app-root',
@@ -18,6 +19,8 @@ export class App {
   private auth = inject(AuthService);
   private cartStore = inject(CartStore);
   private router = inject(Router);
+  // Started with the app, so it follows the device setting even before a toggle is shown
+  private theme = inject(ThemeService);
 
   // True while the address starts with /admin: the admin area has its own layout
   readonly isAdminArea = toSignal(

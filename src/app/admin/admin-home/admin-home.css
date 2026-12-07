@@ -40,7 +40,7 @@
 }
 
 .state-text.error {
-  color: #c0392b;
+  color: var(--danger-text);
 }
 
 /* The figures */
@@ -81,11 +81,11 @@
 }
 
 .alert-card {
-  border-color: #e9b9b1;
+  border-color: color-mix(in srgb, var(--danger-text) 35%, var(--surface));
 }
 
 .alert-card .stat-value {
-  color: #c0392b;
+  color: var(--danger-text);
 }
 
 /* The cards */
@@ -142,7 +142,7 @@
 
 .bar-track {
   align-items: flex-end;
-  background: #f4f1eb;
+  background: var(--surface-2);
   border-radius: 8px;
   display: flex;
   height: 140px;
@@ -203,14 +203,14 @@
 }
 
 .stock-text {
-  color: #b86e00;
+  color: var(--warning-text);
   font-size: 0.85rem;
   font-weight: 700;
   text-align: right;
 }
 
 .stock-text.out {
-  color: #c0392b;
+  color: var(--danger-text);
 }
 
 .stock-text small {
@@ -239,9 +239,9 @@
 }
 
 .chip {
-  background: #eef1f5;
+  background: var(--neutral-bg);
   border-radius: 999px;
-  color: #3d4a5c;
+  color: var(--neutral-text);
   font-size: 0.75rem;
   padding: 0.25rem 0.7rem;
 }

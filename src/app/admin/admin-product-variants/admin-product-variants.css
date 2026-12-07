@@ -40,7 +40,7 @@
 }
 
 .state-text.error {
-  color: #c0392b;
+  color: var(--danger-text);
 }
 
 .panel {
@@ -75,7 +75,7 @@
   background: var(--ink);
   border: 0;
   border-radius: 8px;
-  color: white;
+  color: var(--on-ink);
   cursor: pointer;
   font-size: 0.82rem;
   font-weight: 700;
@@ -114,9 +114,9 @@ button:disabled {
 }
 
 .form-error {
-  background: #fdecea;
+  background: var(--danger-bg);
   border-radius: 8px;
-  color: #c0392b;
+  color: var(--danger-text);
   font-size: 0.85rem;
   margin-bottom: 0.9rem;
   padding: 0.6rem 0.8rem;
@@ -145,7 +145,7 @@ button:disabled {
 
 .field input,
 .field select {
-  background: white;
+  background: var(--input-bg);
   border: 1px solid var(--line);
   border-radius: 8px;
   color: var(--ink);
@@ -154,7 +154,7 @@ button:disabled {
 }
 
 .field-error {
-  color: #c0392b;
+  color: var(--danger-text);
   font-size: 0.76rem;
 }
 
@@ -240,19 +240,19 @@ button:disabled {
 }
 
 .stock-out {
-  color: #c0392b !important;
+  color: var(--danger-text) !important;
   font-weight: 700;
 }
 
 .stock-low {
-  color: #b7791f !important;
+  color: var(--warning-text) !important;
   font-weight: 700;
 }
 
 .status-badge {
-  background: #dcfce7;
+  background: var(--success-bg);
   border-radius: 999px;
-  color: #166534;
+  color: var(--success-text);
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -261,8 +261,8 @@ button:disabled {
 }
 
 .status-badge.inactive {
-  background: #eef1f5;
-  color: #3d4a5c;
+  background: var(--neutral-bg);
+  color: var(--neutral-text);
 }
 
 .actions-col {
@@ -282,5 +282,5 @@ button:disabled {
 }
 
 .link-button.danger {
-  color: #c0392b;
+  color: var(--danger-text);
 }

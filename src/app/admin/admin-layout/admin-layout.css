@@ -1,5 +1,5 @@
 .admin-shell {
-  background: #f6f4ef;
+  background: var(--cream);
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
   min-height: 100vh;
@@ -7,7 +7,7 @@
 
 .admin-sidebar {
   align-self: start;
-  background: var(--ink);
+  background: var(--inverse-bg); /* the sidebar stays dark in both themes */
   color: white;
   display: flex;
   flex-direction: column;

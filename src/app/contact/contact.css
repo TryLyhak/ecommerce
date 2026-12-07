@@ -58,7 +58,7 @@ h1 em {
 }
 
 .info-card {
-  background: var(--ink);
+  background: var(--inverse-bg);
   color: white;
   display: flex;
   flex-direction: column;
@@ -182,7 +182,7 @@ h1 em {
 
 .field input,
 .field textarea {
-  background: #faf9f6;
+  background: var(--surface-2);
   border: 1px solid var(--line);
   border-radius: 8px;
   color: var(--ink);
@@ -195,21 +195,21 @@ h1 em {
 
 .field input:focus,
 .field textarea:focus {
-  background: white;
-  border-color: #f2b5a5;
+  background: var(--input-bg);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--surface));
   box-shadow: 0 0 0 4px rgb(231 111 81 / 0.1);
 }
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: #a0a5ae;
+  color: var(--muted);
 }
 
 .send-button {
   background: var(--ink);
   border: 0;
   border-radius: 8px;
-  color: white;
+  color: var(--on-ink);
   cursor: pointer;
   font-size: 0.8rem;
   font-weight: 700;

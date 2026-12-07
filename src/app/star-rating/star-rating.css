@@ -12,7 +12,7 @@
 }
 
 .count {
-  color: #6b7280;
+  color: var(--muted);
   font-size: 0.78rem;
   margin-left: 0.35rem;
 }

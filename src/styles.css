@@ -2,12 +2,12 @@
 
 :root {
   --color-text: #172033;
-  --color-muted: #687386;
+  --color-muted: #5f6a7c; /* darker for WCAG AA on the cream page */
   --color-page: #f7f5f0;
   --color-surface: #ffffff;
   --color-surface-subtle: #f6f4ef;
-  --color-accent: #e76f51;
-  --color-accent-hover: #c9543b;
+  --color-accent: #c4512f; /* darker coral: readable as small text (AA) */
+  --color-accent-hover: #a8432a;
   --color-border: #e8e5de;
   --color-success: #27834a;
   --color-warning: #b77919;
@@ -38,6 +38,64 @@
   --accent: var(--color-accent);
   --accent-dark: var(--color-accent-hover);
   --line: var(--color-border);
+
+  /* ---- Theme tokens (added for dark mode). Components use these instead of fixed colours. ---- */
+  --surface-2: var(--color-surface-subtle); /* a slightly different panel, e.g. table header */
+  --input-bg: #ffffff;
+  --on-ink: #ffffff; /* text on a button whose background is var(--ink) */
+  --on-accent: #ffffff; /* text on a button whose background is var(--accent) */
+  --inverse-bg: #172033; /* panels that stay dark in both themes (footer, contact card) */
+  /* A pale tint of the accent, e.g. a highlighted row or the flash sale countdown */
+  --accent-soft: color-mix(in srgb, var(--accent) 11%, var(--surface));
+
+  /* Badges and messages: a soft background with a strong text colour (both pass WCAG AA) */
+  --success-bg: #dcfce7;
+  --success-text: #166534;
+  --warning-bg: #fef3c7;
+  --warning-text: #92400e;
+  --danger-bg: #fdecea;
+  --danger-text: #b42318;
+  --info-bg: #dbeafe;
+  --info-text: #1e40af;
+  --neutral-bg: #eef1f5;
+  --neutral-text: #3d4a5c;
+
+  /* Form controls and scrollbars follow the theme */
+  color-scheme: light;
+}
+
+/* ---- Dark theme: the same names with dark values. Set on <html> by the script in index.html. ---- */
+[data-theme='dark'] {
+  --color-text: #ecebe7;
+  --color-muted: #a3abb9;
+  --color-page: #14161a;
+  --color-surface: #1d2027;
+  --color-surface-subtle: #252932;
+  --color-accent: #f08a6c; /* lighter than the light-mode coral, so small text stays readable */
+  --color-accent-hover: #f4a287;
+  --color-border: #343944;
+  --color-success: #5cc98a;
+  --color-warning: #e0a84a;
+  --color-danger: #e07a7a;
+  --shadow-card: 0 10px 28px rgb(0 0 0 / 0.35);
+
+  --input-bg: #161a20;
+  --on-ink: #14161a;
+  --on-accent: #14161a;
+  --inverse-bg: #0d0f13;
+
+  --success-bg: #163a26;
+  --success-text: #86efac;
+  --warning-bg: #3d2e12;
+  --warning-text: #fcd34d;
+  --danger-bg: #3f1d1d;
+  --danger-text: #fca5a5;
+  --info-bg: #1b2a4a;
+  --info-text: #93c5fd;
+  --neutral-bg: #2a2f38;
+  --neutral-text: #cbd2dc;
+
+  color-scheme: dark;
 }
 
 * {
@@ -302,4 +360,85 @@ a:active {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ---- Dark mode for the product page (app-product-detail) ----
+   product-detail.css is already over its size budget, so its dark rules live here.
+   "[data-theme='dark'] app-product-detail" is one step more specific than the component's
+   own rules, so these win only in dark mode; light mode keeps the component's colours. */
+[data-theme='dark'] app-product-detail .category-badge {
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+}
+
+[data-theme='dark'] app-product-detail .sale-badge {
+  color: var(--on-accent);
+}
+
+[data-theme='dark'] app-product-detail .purchase-note.in-stock .stock-icon {
+  background: var(--success-bg);
+}
+
+[data-theme='dark'] app-product-detail .purchase-note.low-stock .stock-icon {
+  background: var(--warning-bg);
+}
+
+[data-theme='dark'] app-product-detail .purchase-note.out-stock .stock-icon {
+  background: var(--danger-bg);
+}
+
+[data-theme='dark'] app-product-detail .add-button,
+[data-theme='dark'] app-product-detail .add-button:disabled,
+[data-theme='dark'] app-product-detail .option-chip.active {
+  color: var(--on-ink);
+}
+
+[data-theme='dark'] app-product-detail .empty-button {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+[data-theme='dark'] app-product-detail .empty-button:hover {
+  background: color-mix(in srgb, var(--ink) 82%, var(--surface));
+}
+
+/* The grey "loading" shimmer */
+[data-theme='dark'] app-product-detail .loading-image,
+[data-theme='dark'] app-product-detail .loading-lines span {
+  background-image: linear-gradient(90deg, var(--surface-2) 25%, var(--line) 50%, var(--surface-2) 75%);
+}
+
+[data-theme='dark'] app-product-detail .thumb {
+  background: var(--surface);
+}
+
+[data-theme='dark'] app-product-detail .thumb.active {
+  border-color: var(--ink);
+}
+
+[data-theme='dark'] app-product-detail .wishlist-detail-button {
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+[data-theme='dark'] app-product-detail .no-reviews {
+  color: var(--muted);
+}
+
+/* ---- Dark mode for sweetalert2 (confirm dialogs and toasts, shop and admin) ---- */
+[data-theme='dark'] .swal2-popup {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+[data-theme='dark'] .swal2-title,
+[data-theme='dark'] .swal2-html-container {
+  color: var(--ink);
+}
+
+[data-theme='dark'] .swal2-input,
+[data-theme='dark'] .swal2-textarea,
+[data-theme='dark'] .swal2-select {
+  background: var(--input-bg);
+  border-color: var(--line);
+  color: var(--ink);
 }

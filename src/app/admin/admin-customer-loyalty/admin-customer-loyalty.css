@@ -21,24 +21,24 @@
 }
 
 .balance {
-  background: #fef3c7;
+  background: var(--warning-bg);
   border-radius: 999px;
-  color: #92400e;
+  color: var(--warning-text);
   font-size: 0.8rem;
   font-weight: 800;
   padding: 0.2rem 0.7rem;
 }
 
 .balance.negative {
-  background: #fdecea;
-  color: #c0392b;
+  background: var(--danger-bg);
+  color: var(--danger-text);
 }
 
 .action-button {
   background: var(--ink);
   border: 0;
   border-radius: 8px;
-  color: white;
+  color: var(--on-ink);
   font-size: 0.78rem;
   font-weight: 700;
   margin-left: auto;
@@ -91,12 +91,12 @@ button:disabled {
 .field-error,
 .form-error,
 .error {
-  color: #c0392b;
+  color: var(--danger-text);
   font-size: 0.8rem;
 }
 
 .form-error {
-  background: #fdecea;
+  background: var(--danger-bg);
   border-radius: 8px;
   margin: 0;
   padding: 0.5rem 0.7rem;
@@ -140,17 +140,17 @@ button:disabled {
 }
 
 .plus {
-  color: #166534;
+  color: var(--success-text);
 }
 
 .minus {
-  color: #c0392b;
+  color: var(--danger-text);
 }
 
 .type-badge {
-  background: #eef1f5;
+  background: var(--neutral-bg);
   border-radius: 999px;
-  color: #3d4a5c;
+  color: var(--neutral-text);
   font-size: 0.66rem;
   font-weight: 700;
   padding: 0.15rem 0.55rem;
@@ -158,24 +158,24 @@ button:disabled {
 
 .type-earned,
 .type-refunded {
-  background: #dcfce7;
-  color: #166534;
+  background: var(--success-bg);
+  color: var(--success-text);
 }
 
 .type-redeemed {
-  background: #dbeafe;
-  color: #1e40af;
+  background: var(--info-bg);
+  color: var(--info-text);
 }
 
 .type-reversed,
 .type-expired {
-  background: #fee2e2;
-  color: #b91c1c;
+  background: var(--danger-bg);
+  color: var(--danger-text);
 }
 
 .type-adjusted {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--warning-bg);
+  color: var(--warning-text);
 }
 
 .muted-text {
