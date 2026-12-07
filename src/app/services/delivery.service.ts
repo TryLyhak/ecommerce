@@ -32,16 +32,21 @@ export class DeliveryService {
     );
   }
 
-  // GET /delivery/quote?address_id=1&coupon_code=WELCOME10 (needs a login).
-  // The server works out the discount, the fee and the total from the saved cart, never from the browser.
+  // GET /delivery/quote?address_id=1&coupon_code=WELCOME10&redeem_points=200 (needs a login).
+  // The server works out the discount, the points, the fee and the total from the saved cart,
+  // never from the browser.
   getQuote(
     addressId: number,
     couponCode: string | null = null,
+    redeemPoints: number | null = null,
   ): Observable<DeliveryQuote> {
     let params = new HttpParams().set('address_id', addressId);
 
     if (couponCode) {
       params = params.set('coupon_code', couponCode);
+    }
+    if (redeemPoints) {
+      params = params.set('redeem_points', redeemPoints);
     }
 
     return this.http

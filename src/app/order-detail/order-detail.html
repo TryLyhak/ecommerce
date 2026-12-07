@@ -147,10 +147,22 @@
           <span>Discount@if (o.coupon_code) { ({{ o.coupon_code }}) }</span
           ><span>-{{ o.discount_total | currency }}</span>
         </div>
+        } @if ((o.loyalty_points_used ?? 0) > 0) {
+        <div class="summary-line">
+          <span>Points used ({{ o.loyalty_points_used }} pts)</span
+          ><span>-{{ (o.loyalty_discount ?? 0) | currency }}</span>
+        </div>
         }
         <div class="summary-total">
           <span>Total</span><strong>{{ o.total | currency }}</strong>
         </div>
+        @if ((o.loyalty_points_earned ?? 0) > 0) {
+        <p class="plain-text">
+          <i class="bi bi-coin"></i> You earned
+          <strong>{{ o.loyalty_points_earned }} points</strong> with this order.
+          <a routerLink="/account/loyalty">See your points</a>
+        </p>
+        }
       </section>
 
       <section class="order-card">

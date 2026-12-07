@@ -69,6 +69,24 @@ export class Checkout {
   couponError = signal('');
   applyingCoupon = signal(false);
 
+  // ---- Loyalty points ----
+  pointsInput = signal(''); // what the customer is typing
+  appliedPoints = signal<number | null>(null); // the points the server accepted
+  pointsError = signal('');
+  applyingPoints = signal(false);
+
+  // The points box: shown when the programme is on and the customer can use points (or already does)
+  loyalty = computed(() => this.quote()?.loyalty ?? null);
+  showPointsBox = computed(() => {
+    const info = this.loyalty();
+    return !!info && info.enabled && (info.balance >= info.min_redeem || !!this.appliedPoints());
+  });
+  // What the whole balance is worth, e.g. 1250 points x $0.01 = $12.50
+  balanceValue = computed(() => {
+    const info = this.loyalty();
+    return info ? Math.max(0, info.balance) * info.point_value : 0;
+  });
+
   // One key per visit of this page. If the same key is sent twice
   // (a double-click or a retry), the server creates only one order.
   private idempotencyKey = this.orderService.newIdempotencyKey();
@@ -83,6 +101,7 @@ export class Checkout {
       this.quote() !== null &&
       !this.quoteLoading() &&
       !this.applyingCoupon() &&
+      !this.applyingPoints() &&
       !this.cart.hasIssues() &&
       this.cart.lines().length > 0 &&
       !this.placing(),
@@ -154,7 +173,7 @@ export class Checkout {
     this.quoteRequest++;
 
     this.deliveryService
-      .getQuote(addressId, code)
+      .getQuote(addressId, code, this.appliedPoints())
       .pipe(finalize(() => this.applyingCoupon.set(false)))
       .subscribe({
         next: (quote) => {
@@ -164,8 +183,78 @@ export class Checkout {
           this.couponInput.set('');
           showToast('success', 'Coupon applied');
         },
-        error: (err) => this.couponError.set(apiErrorMessage(err)),
+        error: (err) => {
+          // The coupon made the goods smaller, so the points no longer fit:
+          // drop the points, say why, and try the coupon again
+          if (this.appliedPoints() && this.isPointsError(err)) {
+            this.dropPoints(err);
+            // Start again after finalize() has switched "Checking..." off
+            queueMicrotask(() => this.applyCoupon());
+            return;
+          }
+          this.couponError.set(apiErrorMessage(err));
+        },
       });
+  }
+
+  // ---- Loyalty points ----
+
+  onPointsInput(event: Event): void {
+    this.pointsInput.set((event.target as HTMLInputElement).value);
+    this.pointsError.set('');
+  }
+
+  // Fill in the most points this order can use (the server's number)
+  useMaxPoints(): void {
+    const max = this.loyalty()?.max_points ?? 0;
+    this.pointsInput.set(max > 0 ? String(max) : '');
+    this.pointsError.set('');
+  }
+
+  // Ask the server to check the points. It answers with the new quote, or with a reason.
+  applyPoints(): void {
+    const points = Math.floor(Number(this.pointsInput()));
+    const addressId = this.selectedAddressId();
+
+    if (!points || points <= 0 || addressId === null || this.applyingPoints()) {
+      return;
+    }
+
+    this.applyingPoints.set(true);
+    this.pointsError.set('');
+    this.quoteRequest++; // an older quote answer must not overwrite this one
+
+    this.deliveryService
+      .getQuote(addressId, this.appliedCoupon(), points)
+      .pipe(finalize(() => this.applyingPoints.set(false)))
+      .subscribe({
+        next: (quote) => {
+          this.quote.set(quote);
+          this.quoteLoading.set(false);
+          this.appliedPoints.set(quote.loyalty.points);
+          this.pointsInput.set('');
+          showToast('success', 'Points applied');
+        },
+        // For example "Use at least 100 points." (nothing changes)
+        error: (err) => this.pointsError.set(apiErrorMessage(err)),
+      });
+  }
+
+  removePoints(): void {
+    this.appliedPoints.set(null);
+    this.pointsError.set('');
+    this.loadQuote();
+  }
+
+  // The server refused the points: forget them and show its message
+  private dropPoints(err: unknown): void {
+    this.pointsError.set(apiErrorMessage(err));
+    this.appliedPoints.set(null);
+  }
+
+  // True when the server refused because of the points
+  private isPointsError(err: unknown): boolean {
+    return err instanceof HttpErrorResponse && !!err.error?.errors?.redeem_points;
   }
 
   removeCoupon(): void {
@@ -188,7 +277,7 @@ export class Checkout {
     this.quoteError.set('');
     this.quote.set(null);
 
-    this.deliveryService.getQuote(addressId, this.appliedCoupon()).subscribe({
+    this.deliveryService.getQuote(addressId, this.appliedCoupon(), this.appliedPoints()).subscribe({
       next: (quote) => {
         if (requestNumber === this.quoteRequest) {
           this.quote.set(quote);
@@ -205,6 +294,13 @@ export class Checkout {
         if (this.appliedCoupon() && this.isCouponError(err)) {
           this.couponError.set(apiErrorMessage(err));
           this.appliedCoupon.set(null);
+          this.loadQuote();
+          return;
+        }
+
+        // The points do not fit any more (the cart or the balance changed): drop them too
+        if (this.appliedPoints() && this.isPointsError(err)) {
+          this.dropPoints(err);
           this.loadQuote();
           return;
         }
@@ -239,6 +335,7 @@ export class Checkout {
         payment_method: this.paymentMethod(),
         customer_note: note || undefined,
         coupon_code: this.appliedCoupon() ?? undefined,
+        redeem_points: this.appliedPoints() ?? undefined,
         idempotency_key: this.idempotencyKey,
       })
       .pipe(finalize(() => this.placing.set(false)))
@@ -252,6 +349,11 @@ export class Checkout {
           });
         },
         error: (err) => {
+          // The points were refused (e.g. the balance changed in another tab): drop them
+          if (this.isPointsError(err)) {
+            this.dropPoints(err);
+          }
+
           // Nothing was changed on the server. Show why, and reload the real cart and fee.
           this.errors.set(apiErrorMessages(err));
           this.cart.refresh().subscribe(() => this.loadQuote());

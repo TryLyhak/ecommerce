@@ -1,0 +1,83 @@
+<section class="loyalty-card">
+  <div class="loyalty-head">
+    <h2>Loyalty points</h2>
+    <span class="balance" [class.negative]="balance() < 0">{{ balance() }} pts</span>
+    @if (canAdjust() && !formOpen()) {
+      <button type="button" class="action-button" (click)="openForm()">
+        <i class="bi bi-plus-slash-minus"></i> Adjust points
+      </button>
+    }
+  </div>
+
+  <!-- Manual adjustment (loyalty.adjust only) -->
+  @if (formOpen()) {
+    <form class="adjust-form" [formGroup]="form" (ngSubmit)="save()">
+      @if (formError()) {
+        <p class="form-error" role="alert">{{ formError() }}</p>
+      }
+      <label class="field">
+        <span>Points (+ to add, - to remove)</span>
+        <input type="number" step="1" formControlName="points" placeholder="50 or -50" />
+        @if (errorFor('points')) {
+          <small class="field-error">{{ errorFor('points') }}</small>
+        }
+      </label>
+      <label class="field">
+        <span>Reason (required, saved in the audit trail)</span>
+        <input type="text" formControlName="note" maxlength="255" placeholder="For example: sorry for the late delivery" />
+        @if (errorFor('note')) {
+          <small class="field-error">{{ errorFor('note') }}</small>
+        }
+      </label>
+      <div class="form-actions">
+        <button type="submit" class="action-button" [disabled]="saving()">
+          {{ saving() ? 'Saving...' : 'Save' }}
+        </button>
+        <button type="button" class="plain-button" (click)="cancelForm()" [disabled]="saving()">Cancel</button>
+      </div>
+    </form>
+  }
+
+  <!-- History -->
+  @if (loading()) {
+    <p class="muted-text">Loading points...</p>
+  } @else if (errorMessage()) {
+    <p class="muted-text error">{{ errorMessage() }}</p>
+  } @else if (transactions().length === 0) {
+    <p class="muted-text">No points history yet.</p>
+  } @else {
+    @for (row of transactions(); track row.id) {
+      <div class="history-row">
+        <div>
+          <span class="type-badge type-{{ row.type }}">{{ typeLabels[row.type] }}</span>
+          @if (row.order) {
+            @if (canOpenOrders()) {
+              <a [routerLink]="['/admin/orders', row.order.id]">{{ row.order.order_number }}</a>
+            } @else {
+              <span>{{ row.order.order_number }}</span>
+            }
+          }
+          <small>
+            {{ row.created_at | date: 'medium' }}
+            @if (row.created_by) { · by {{ row.created_by }} }
+            @if (row.note) { · {{ row.note }} }
+          </small>
+        </div>
+        <div class="row-numbers">
+          <strong [class.plus]="row.points > 0" [class.minus]="row.points < 0">
+            {{ row.points > 0 ? '+' : '' }}{{ row.points }}
+          </strong>
+          <small>= {{ row.balance_after }}</small>
+        </div>
+      </div>
+    }
+
+    @if (lastPage() > 1) {
+      <nav class="pager" aria-label="Points history pages">
+        <button type="button" (click)="goToPage(page() - 1)" [disabled]="page() === 1">Previous</button>
+        <span>{{ page() }} / {{ lastPage() }}</span>
+        <button type="button" (click)="goToPage(page() + 1)" [disabled]="page() === lastPage()">Next</button>
+      </nav>
+    }
+  }
+</section>

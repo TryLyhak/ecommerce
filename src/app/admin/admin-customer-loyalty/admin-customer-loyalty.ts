@@ -1,0 +1,143 @@
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, OnInit, computed, inject, input, output, signal } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { finalize } from 'rxjs';
+import { LOYALTY_TYPE_LABELS, LoyaltyTransaction } from '../../models/loyalty.model';
+import { AdminCustomerService } from '../../services/admin-customer.service';
+import { AuthService } from '../../services/auth.service';
+import { apiErrorMessage } from '../../utils/api-error';
+import { showToast } from '../../utils/toast';
+
+// The "Loyalty points" card on the admin customer page: balance, history and manual adjustment
+@Component({
+  selector: 'app-admin-customer-loyalty',
+  imports: [DatePipe, RouterLink, ReactiveFormsModule],
+  templateUrl: './admin-customer-loyalty.html',
+  styleUrl: './admin-customer-loyalty.css',
+})
+export class AdminCustomerLoyalty implements OnInit {
+  private fb = inject(FormBuilder);
+  private customerService = inject(AdminCustomerService);
+  private auth = inject(AuthService);
+
+  // The customer this card belongs to
+  readonly customerId = input.required<number>();
+  // Tells the page the new balance after an adjustment
+  readonly balanceChanged = output<number>();
+
+  readonly typeLabels = LOYALTY_TYPE_LABELS;
+
+  // Only staff with loyalty.adjust see the form (the API checks again)
+  readonly canAdjust = computed(() => this.auth.hasPermission('loyalty.adjust'));
+  readonly canOpenOrders = computed(() => this.auth.hasPermission('orders.view'));
+
+  balance = signal(0);
+  transactions = signal<LoyaltyTransaction[]>([]);
+  loading = signal(true);
+  errorMessage = signal('');
+  page = signal(1);
+  lastPage = signal(1);
+
+  // The adjustment form
+  formOpen = signal(false);
+  saving = signal(false);
+  submitted = signal(false);
+  formError = signal('');
+
+  form = this.fb.group({
+    // + adds points, - removes them. 0 is not allowed.
+    points: new FormControl<number | null>(null, [Validators.required, Validators.pattern(/^-?[1-9]\d*$/)]),
+    note: this.fb.nonNullable.control('', [Validators.required, Validators.minLength(3), Validators.maxLength(255)]),
+  });
+
+  ngOnInit(): void {
+    this.load();
+  }
+
+  load(): void {
+    this.loading.set(true);
+    this.errorMessage.set('');
+
+    this.customerService
+      .getLoyalty(this.customerId(), this.page())
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: (response) => {
+          this.balance.set(response.balance);
+          this.transactions.set(response.data);
+          this.lastPage.set(response.meta.last_page);
+        },
+        error: (err) => this.errorMessage.set(apiErrorMessage(err)),
+      });
+  }
+
+  goToPage(page: number): void {
+    if (page < 1 || page > this.lastPage()) {
+      return;
+    }
+    this.page.set(page);
+    this.load();
+  }
+
+  openForm(): void {
+    this.form.reset({ points: null, note: '' });
+    this.submitted.set(false);
+    this.formError.set('');
+    this.formOpen.set(true);
+  }
+
+  cancelForm(): void {
+    this.formOpen.set(false);
+  }
+
+  save(): void {
+    this.submitted.set(true);
+    this.formError.set('');
+
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+
+    const { points, note } = this.form.getRawValue();
+
+    this.saving.set(true);
+    this.customerService
+      .adjustLoyalty(this.customerId(), Number(points), note.trim())
+      .pipe(finalize(() => this.saving.set(false)))
+      .subscribe({
+        next: (result) => {
+          showToast('success', 'Points updated');
+          this.formOpen.set(false);
+          this.balanceChanged.emit(result.balance);
+          // Show the new row at the top of the history
+          this.page.set(1);
+          this.load();
+        },
+        error: (err) => {
+          // e.g. "The customer has 30 points. You cannot remove more than that."
+          if (err instanceof HttpErrorResponse && err.status === 422 && err.error?.errors) {
+            this.formError.set((Object.values(err.error.errors) as string[][]).flat().join(' '));
+          } else {
+            this.formError.set(apiErrorMessage(err));
+          }
+        },
+      });
+  }
+
+  // The message under a field (our own checks; the server checks again)
+  errorFor(name: 'points' | 'note'): string {
+    const control = this.form.controls[name];
+    if (!control.errors || !(control.touched || this.submitted())) {
+      return '';
+    }
+    if (control.errors['required']) {
+      return name === 'note' ? 'Please write the reason for this change.' : 'Enter the number of points.';
+    }
+    if (control.errors['pattern']) return 'Use a whole number like 50 or -50 (not 0).';
+    if (control.errors['minlength']) return 'Please write a few words.';
+    return 'This text is too long.';
+  }
+}

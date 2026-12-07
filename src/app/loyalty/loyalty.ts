@@ -1,0 +1,93 @@
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { CurrencyPipe, DatePipe, Location } from '@angular/common';
+import { Router, RouterLink } from '@angular/router';
+import { finalize } from 'rxjs';
+import {
+  LOYALTY_TYPE_LABELS,
+  LoyaltyInfo,
+  LoyaltyTransaction,
+} from '../models/loyalty.model';
+import { LoyaltyService } from '../services/loyalty.service';
+import { apiErrorMessage } from '../utils/api-error';
+
+// /account/loyalty: the customer's points balance, the rules and the history
+@Component({
+  selector: 'app-loyalty',
+  imports: [CurrencyPipe, DatePipe, RouterLink],
+  templateUrl: './loyalty.html',
+  styleUrl: './loyalty.css',
+})
+export class LoyaltyPage implements OnInit {
+  private loyaltyService = inject(LoyaltyService);
+  private location = inject(Location);
+  private router = inject(Router);
+
+  readonly typeLabels = LOYALTY_TYPE_LABELS;
+
+  // The balance card
+  info = signal<LoyaltyInfo | null>(null);
+  infoError = signal('');
+
+  // The history table
+  transactions = signal<LoyaltyTransaction[]>([]);
+  loading = signal(true);
+  historyError = signal('');
+  page = signal(1);
+  lastPage = signal(1);
+
+  // What the balance is worth (a negative balance is worth nothing)
+  balanceValue = computed(() => {
+    const info = this.info();
+    return info ? Math.max(0, info.balance) * info.point_value : 0;
+  });
+
+  // 100 points = $1: how many points make one dollar, for the rules text
+  pointsPerDollar = computed(() => {
+    const value = this.info()?.point_value ?? 0;
+    return value > 0 ? Math.round(1 / value) : 0;
+  });
+
+  ngOnInit(): void {
+    this.loyaltyService.getInfo().subscribe({
+      next: (info) => this.info.set(info),
+      error: (err) => this.infoError.set(apiErrorMessage(err)),
+    });
+    this.loadHistory();
+  }
+
+  loadHistory(): void {
+    this.loading.set(true);
+    this.historyError.set('');
+
+    this.loyaltyService
+      .getTransactions(this.page())
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: (response) => {
+          this.transactions.set(response.data);
+          this.lastPage.set(response.meta.last_page);
+        },
+        error: (err) => this.historyError.set(apiErrorMessage(err)),
+      });
+  }
+
+  goToPage(page: number): void {
+    if (page < 1 || page > this.lastPage()) {
+      return;
+    }
+    this.page.set(page);
+    this.loadHistory();
+  }
+
+  // Back to where the customer came from, or to the account page
+  goBack(): void {
+    const navigationId = history.state?.navigationId;
+
+    if (typeof navigationId === 'number' && navigationId > 1) {
+      this.location.back();
+      return;
+    }
+
+    this.router.navigateByUrl('/account');
+  }
+}

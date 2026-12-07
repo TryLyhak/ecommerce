@@ -72,6 +72,9 @@
             <p class="muted-text">Showing the {{ c.recent_orders.length }} newest of {{ c.orders_count }} orders.</p>
           }
         </section>
+
+        <!-- Loyalty points: balance, history and (with loyalty.adjust) manual changes -->
+        <app-admin-customer-loyalty [customerId]="c.id" (balanceChanged)="onBalanceChanged($event)" />
       </div>
 
       <div class="column">
@@ -94,6 +97,8 @@
             <dd>{{ c.orders_count }}</dd>
             <dt>Ordered</dt>
             <dd>{{ c.total_ordered | currency }}</dd>
+            <dt>Points</dt>
+            <dd>{{ c.loyalty_balance }}</dd>
             <dt>Last order</dt>
             <dd>
               @if (c.last_order_at) { {{ c.last_order_at | date: 'medium' }} } @else { — }

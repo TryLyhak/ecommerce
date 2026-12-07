@@ -1,3 +1,5 @@
+import { QuoteLoyalty } from './loyalty.model';
+
 // Shapes of the JSON returned by the addresses and delivery endpoints
 
 export interface Address {
@@ -54,6 +56,7 @@ export interface DeliveryQuote {
   province: string;
   subtotal: number;
   discount: AppliedDiscount | null;
+  loyalty: QuoteLoyalty; // the points balance, the limits and the points used now
   delivery: DeliveryDetails;
   total: number;
 }

@@ -1,0 +1,105 @@
+<main class="loyalty-page container py-4 py-lg-5">
+  <button type="button" class="back-button" (click)="goBack()">
+    <i class="bi bi-arrow-left" aria-hidden="true"></i>
+    Back
+  </button>
+
+  <header class="loyalty-heading">
+    <p class="eyebrow">Your account</p>
+    <h1>My points</h1>
+  </header>
+
+  <!-- The balance and the rules -->
+  @if (info(); as i) {
+    <section class="balance-card">
+      <div class="balance-main">
+        <span class="balance-icon" aria-hidden="true"><i class="bi bi-coin"></i></span>
+        <div>
+          <p class="balance-label">Your balance</p>
+          <p class="balance-number" [class.negative]="i.balance < 0">{{ i.balance }} points</p>
+          <p class="balance-value">Worth {{ balanceValue() | currency }} at checkout</p>
+        </div>
+      </div>
+
+      @if (i.enabled) {
+        <ul class="rules">
+          <li><i class="bi bi-bag-check"></i> Earn {{ i.earn_rate }} point(s) for every $1 you spend, when your order is delivered.</li>
+          <li><i class="bi bi-cash-coin"></i> {{ pointsPerDollar() }} points = $1 off your order.</li>
+          <li><i class="bi bi-sliders"></i> Use at least {{ i.min_redeem }} points, for up to {{ i.max_redeem_percent }}% of the goods.</li>
+          @if (i.expiry_months) {
+            <li><i class="bi bi-hourglass-split"></i> Points expire {{ i.expiry_months }} months after you earn them.</li>
+          }
+        </ul>
+      } @else {
+        <p class="muted">The points programme is paused right now. Your balance is kept safe.</p>
+      }
+
+      @if (i.balance < 0) {
+        <p class="negative-note">
+          Your balance is below 0 because a returned order took back points you had already used.
+          New orders will bring it back up.
+        </p>
+      }
+    </section>
+  } @else if (infoError()) {
+    <p class="state-text error" role="alert">{{ infoError() }}</p>
+  }
+
+  <!-- The history -->
+  <section class="history-card">
+    <h2>History</h2>
+
+    @if (loading()) {
+      <p class="state-text">Loading your history...</p>
+    } @else if (historyError()) {
+      <p class="state-text error" role="alert">{{ historyError() }}</p>
+    } @else if (transactions().length === 0) {
+      <p class="state-text">
+        No points yet. You earn points when an order is delivered.
+        <a routerLink="/product-page">Start shopping</a>
+      </p>
+    } @else {
+      <div class="table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Details</th>
+              <th class="num">Points</th>
+              <th class="num">Balance</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of transactions(); track row.id) {
+              <tr>
+                <td>{{ row.created_at | date: 'mediumDate' }}</td>
+                <td><span class="type-badge type-{{ row.type }}">{{ typeLabels[row.type] }}</span></td>
+                <td>
+                  @if (row.order) {
+                    <a [routerLink]="['/orders', row.order.id]">{{ row.order.order_number }}</a>
+                  }
+                  @if (row.note) {
+                    <small>{{ row.note }}</small>
+                  }
+                </td>
+                <td class="num points" [class.plus]="row.points > 0" [class.minus]="row.points < 0">
+                  {{ row.points > 0 ? '+' : '' }}{{ row.points }}
+                </td>
+                <td class="num">{{ row.balance_after }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      @if (lastPage() > 1) {
+        <nav class="pagination-bar" aria-label="History pages">
+          <button type="button" (click)="goToPage(page() - 1)" [disabled]="page() === 1">Previous</button>
+          <span>Page {{ page() }} of {{ lastPage() }}</span>
+          <button type="button" (click)="goToPage(page() + 1)" [disabled]="page() === lastPage()">Next</button>
+        </nav>
+      }
+    }
+  </section>
+</main>

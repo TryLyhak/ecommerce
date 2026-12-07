@@ -30,6 +30,7 @@ export interface AdminCustomerOrder {
 export interface AdminCustomerProfile extends AdminCustomer {
   addresses: Address[];
   recent_orders: AdminCustomerOrder[];
+  loyalty_balance: number; // the points balance (the history has its own endpoint)
 }
 
 // The filters the admin list accepts

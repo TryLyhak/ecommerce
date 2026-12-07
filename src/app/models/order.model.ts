@@ -103,6 +103,9 @@ export interface Order {
   delivery_fee: number;
   discount_total: number;
   coupon_code?: string | null;
+  loyalty_points_used?: number; // points used on this order
+  loyalty_discount?: number; // what those points were worth
+  loyalty_points_earned?: number; // only in the order detail (0 until delivered)
   total: number;
   shipping: OrderShipping;
   customer_note: string | null;
@@ -119,6 +122,7 @@ export interface CheckoutRequest {
   payment_method: PaymentMethod;
   customer_note?: string;
   coupon_code?: string;
+  redeem_points?: number; // loyalty points to use (the server checks the limits)
   idempotency_key: string;
 }
 

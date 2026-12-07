@@ -287,6 +287,17 @@
   padding: 0 1rem;
 }
 
+/* "Use max" in the points box: a lighter button */
+.coupon-row .secondary-small {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.coupon-row input[type='number'] {
+  text-transform: none;
+}
+
 .coupon-row button:disabled {
   cursor: not-allowed;
   opacity: 0.5;

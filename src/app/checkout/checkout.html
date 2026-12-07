@@ -179,6 +179,65 @@
         }
       </div>
 
+      <!-- Loyalty points (every number comes from the server) -->
+      @if (showPointsBox() && loyalty(); as info) {
+      <div class="coupon-box">
+        @if (appliedPoints(); as points) {
+        <div class="coupon-applied">
+          <span
+            ><i class="bi bi-coin"></i>
+            <strong>{{ points }} points</strong> applied</span
+          >
+          <button type="button" class="coupon-remove" (click)="removePoints()">
+            Remove
+          </button>
+        </div>
+        } @else {
+        <label class="coupon-label" for="redeem-points">
+          You have {{ info.balance }} points (worth {{ balanceValue() | currency }})
+        </label>
+        <div class="coupon-row">
+          <input
+            id="redeem-points"
+            type="number"
+            min="0"
+            step="1"
+            placeholder="Points to use"
+            [value]="pointsInput()"
+            (input)="onPointsInput($event)"
+            (keydown.enter)="applyPoints()"
+          />
+          <button
+            type="button"
+            class="secondary-small"
+            (click)="useMaxPoints()"
+            [disabled]="info.max_points < info.min_redeem"
+          >
+            Use max
+          </button>
+          <button
+            type="button"
+            (click)="applyPoints()"
+            [disabled]="applyingPoints() || !pointsInput() || selectedAddressId() === null"
+          >
+            {{ applyingPoints() ? 'Checking...' : 'Apply' }}
+          </button>
+        </div>
+        @if (info.max_points < info.min_redeem) {
+        <small class="coupon-hint">
+          You need at least {{ info.min_redeem }} points, and points can pay part of the goods only.
+          This order is too small to use them.
+        </small>
+        } @else {
+        <small class="coupon-hint">
+          Use {{ info.min_redeem }} to {{ info.max_points }} points on this order.
+        </small>
+        } } @if (pointsError()) {
+        <small class="coupon-error" role="alert">{{ pointsError() }}</small>
+        }
+      </div>
+      }
+
       @if (quoteLoading()) {
       <p class="muted">Calculating delivery...</p>
       } @else if (quoteError()) {
@@ -192,6 +251,11 @@
       <div class="summary-line discount-line">
         <span>Discount ({{ d.code }})</span>
         <strong>-{{ d.amount | currency }}</strong>
+      </div>
+      } @if (q.loyalty.points > 0) {
+      <div class="summary-line discount-line">
+        <span>Points discount ({{ q.loyalty.points }} pts)</span>
+        <strong>-{{ q.loyalty.amount | currency }}</strong>
       </div>
       }
       <div class="summary-line">

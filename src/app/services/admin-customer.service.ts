@@ -8,6 +8,7 @@ import {
   AdminCustomerFilters,
   AdminCustomerProfile,
 } from '../models/admin-customer.model';
+import { LoyaltyTransaction } from '../models/loyalty.model';
 
 @Injectable({
   providedIn: 'root',
@@ -41,6 +42,33 @@ export class AdminCustomerService {
       .get<{
         data: AdminCustomerProfile;
       }>(`${this.apiUrl}/admin/customers/${id}`)
+      .pipe(map((response) => response.data));
+  }
+
+  // GET /admin/customers/{id}/loyalty (needs customers.view): the balance and the history
+  getLoyalty(
+    id: number,
+    page = 1,
+  ): Observable<PaginatedResponse<LoyaltyTransaction> & { balance: number }> {
+    const params = new HttpParams().set('page', page);
+
+    return this.http.get<PaginatedResponse<LoyaltyTransaction> & { balance: number }>(
+      `${this.apiUrl}/admin/customers/${id}/loyalty`,
+      { params },
+    );
+  }
+
+  // POST /admin/customers/{id}/loyalty/adjust (needs loyalty.adjust).
+  // +50 adds points, -50 removes them. A reason is required and written to the audit trail.
+  adjustLoyalty(
+    id: number,
+    points: number,
+    note: string,
+  ): Observable<{ balance: number; transaction: LoyaltyTransaction }> {
+    return this.http
+      .post<{
+        data: { balance: number; transaction: LoyaltyTransaction };
+      }>(`${this.apiUrl}/admin/customers/${id}/loyalty/adjust`, { points, note })
       .pipe(map((response) => response.data));
   }
 

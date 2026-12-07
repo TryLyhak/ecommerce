@@ -14,10 +14,11 @@ import { AdminCustomerService } from '../../services/admin-customer.service';
 import { AuthService } from '../../services/auth.service';
 import { apiErrorMessage } from '../../utils/api-error';
 import { showToast } from '../../utils/toast';
+import { AdminCustomerLoyalty } from '../admin-customer-loyalty/admin-customer-loyalty';
 
 @Component({
   selector: 'app-admin-customer-detail',
-  imports: [CurrencyPipe, DatePipe, RouterLink],
+  imports: [CurrencyPipe, DatePipe, RouterLink, AdminCustomerLoyalty],
   templateUrl: './admin-customer-detail.html',
   styleUrl: './admin-customer-detail.css',
 })
@@ -81,6 +82,13 @@ export class AdminCustomerDetail {
           }
         },
       });
+  }
+
+  // The loyalty card saved an adjustment: show the new balance in the Figures card too
+  onBalanceChanged(balance: number): void {
+    this.customer.update((customer) =>
+      customer ? { ...customer, loyalty_balance: balance } : customer,
+    );
   }
 
   // Activate or deactivate the account
