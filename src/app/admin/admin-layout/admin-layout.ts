@@ -87,6 +87,14 @@ export class AdminLayout {
       ready: true,
     },
     {
+      label: 'Flash sales',
+      path: '/admin/flash-sales',
+      icon: 'bi-lightning-charge',
+      permission: 'promotions.manage',
+      exact: false,
+      ready: true,
+    },
+    {
       label: 'Products',
       path: '/admin/products',
       icon: 'bi-box-seam',

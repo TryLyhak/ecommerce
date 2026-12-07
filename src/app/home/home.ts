@@ -3,11 +3,12 @@ import { RouterModule } from '@angular/router';
 import { Slider } from '../slider/slider';
 import { ProductCard } from '../product-card/product-card';
 import { CatalogService } from '../services/catalog.service';
-import { Product } from '../models/product.model';
+import { FlashSale, Product } from '../models/product.model';
+import { Countdown } from '../countdown/countdown';
 
 @Component({
   selector: 'app-home',
-  imports: [Slider, ProductCard, RouterModule],
+  imports: [Slider, ProductCard, RouterModule, Countdown],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
@@ -20,7 +21,25 @@ export class Home {
   loading = signal(true);
   errorMessage = signal('');
 
+  // The flash sales running right now (the section is hidden when there are none)
+  flashSales = signal<FlashSale[]>([]);
+
   ngOnInit(): void {
+    this.loadProducts();
+    this.loadFlashSales();
+  }
+
+  loadFlashSales(): void {
+    this.catalog.getActiveFlashSales().subscribe({
+      next: (sales) => this.flashSales.set(sales),
+      // The flash section is a bonus: if it fails, the rest of the page still works
+      error: () => this.flashSales.set([]),
+    });
+  }
+
+  // A countdown reached 0: the server now gives the normal prices, so load everything again
+  onFlashSaleEnded(): void {
+    this.loadFlashSales();
     this.loadProducts();
   }
 

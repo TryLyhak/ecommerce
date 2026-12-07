@@ -55,8 +55,18 @@
           <span class="old-price">
             {{ product().price | currency }}
           </span>
+          @if (discountPercent() > 0) {
+            <span class="discount-pill">-{{ discountPercent() }}%</span>
+          }
         }
       </div>
+
+      <!-- Flash sale: the countdown to the end (the price itself comes from the server) -->
+      @if (product().flash_sale; as flash) {
+        <div class="flash-row">
+          <app-countdown [endsAt]="flash.ends_at" size="small" />
+        </div>
+      }
 
       <div class="price-khr">
         {{ product().current_price | toKHR }}

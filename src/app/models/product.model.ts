@@ -20,6 +20,14 @@ export interface ProductImage {
 
 export type StockStatus = 'in_stock' | 'low_stock' | 'out_of_stock';
 
+// The flash sale that gives a product (or variant) its price right now.
+// null when there is no flash sale, or when the normal sale price is cheaper.
+export interface FlashSaleInfo {
+  id: number;
+  name: string;
+  ends_at: string; // ISO time: the countdown runs to this moment
+}
+
 // One chosen option of a variant, e.g. Size: M
 export interface VariantOption {
   attribute_id: number;
@@ -36,6 +44,7 @@ export interface ProductVariant {
   sale_price: number | null;
   current_price: number; // the price the customer pays right now
   on_sale: boolean;
+  flash_sale?: FlashSaleInfo | null;
   stock_status: StockStatus;
   is_active?: boolean;
   options: VariantOption[];
@@ -51,8 +60,9 @@ export interface Product {
   brand: string | null;
   price: number;
   sale_price: number | null;
-  current_price: number; // the price the customer pays right now
+  current_price: number; // the price the customer pays right now (a flash price is included)
   on_sale: boolean;
+  flash_sale?: FlashSaleInfo | null;
   stock_status: StockStatus;
   is_featured: boolean;
   rating_average?: number; // average of the approved reviews (0 when there are none)
@@ -91,4 +101,19 @@ export interface ProductFilters {
   sort?: 'newest' | 'price_asc' | 'price_desc';
   page?: number;
   per_page?: number;
+}
+
+// GET /flash-sales/active: one live flash sale with its products
+export interface FlashSale {
+  id: number;
+  name: string;
+  description: string | null;
+  starts_at: string;
+  ends_at: string;
+  products: Product[]; // current_price already holds the flash price
+}
+
+export interface ActiveFlashSalesResponse {
+  data: FlashSale[];
+  meta: { server_time: string }; // to correct a wrong clock on the customer's device
 }

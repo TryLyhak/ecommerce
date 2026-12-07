@@ -18,6 +18,7 @@ import { ProductCard } from '../product-card/product-card';
 import { Product, ProductVariant } from '../models/product.model';
 import { ProductReviews } from '../product-reviews/product-reviews';
 import { StarRating } from '../star-rating/star-rating';
+import { Countdown } from '../countdown/countdown';
 
 
 // One picture of the gallery
@@ -41,6 +42,7 @@ interface OptionGroup {
     ProductCard,
     ProductReviews,
     StarRating,
+    Countdown,
   ],
   templateUrl: './product-detail.html',
   styleUrls: ['./product-detail.css'],
@@ -158,6 +160,11 @@ export class ProductDetail {
       ? (variant.price ?? this.product()?.price ?? 0)
       : (this.product()?.price ?? 0);
   });
+  // The flash sale of what is shown. A chosen variant has its own (null when its normal sale is cheaper).
+  shownFlashSale = computed(() => {
+    const variant = this.selectedVariant();
+    return variant ? (variant.flash_sale ?? null) : (this.product()?.flash_sale ?? null);
+  });
   shownStock = computed(
     () =>
       this.selectedVariant()?.stock_status ??
@@ -199,6 +206,22 @@ export class ProductDetail {
         this.product.set(null);
         this.notFound.set(true);
         this.loading.set(false);
+      },
+    });
+  }
+
+  // The flash sale just ended: ask the server for the new prices.
+  // Only the product data changes; the customer's choices and picture stay.
+  refreshPrices(): void {
+    const product = this.product();
+    if (!product) {
+      return;
+    }
+
+    this.catalog.getProduct(product.slug).subscribe({
+      next: (response) => {
+        this.product.set(response.data);
+        this.related.set(response.related);
       },
     });
   }

@@ -107,6 +107,21 @@
   text-decoration: line-through;
 }
 
+/* "-20%" next to the old price */
+.discount-pill {
+  background: #fee2e2;
+  border-radius: 999px;
+  color: #b91c1c;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.1rem 0.45rem;
+}
+
+/* The flash sale countdown under the price */
+.flash-row {
+  margin-bottom: 6px;
+}
+
 /* Khmer Riel price */
 .price-khr {
   font-size: 0.9rem;

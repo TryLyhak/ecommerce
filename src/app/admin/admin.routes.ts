@@ -71,6 +71,14 @@ export const ADMIN_ROUTES: Routes = [
           import('./admin-coupons/admin-coupons').then((m) => m.AdminCoupons),
       },
       {
+        path: 'flash-sales',
+        canActivate: [permissionGuard('promotions.manage')],
+        loadComponent: () =>
+          import('./admin-flash-sales/admin-flash-sales').then(
+            (m) => m.AdminFlashSales,
+          ),
+      },
+      {
         path: 'products',
         canActivate: [permissionGuard('products.view')],
         loadComponent: () =>

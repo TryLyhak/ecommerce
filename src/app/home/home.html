@@ -1,6 +1,30 @@
 <main class="home-page container py-4 py-lg-5">
   <app-slider></app-slider>
 
+  <!-- Flash sales: only shown while a sale is live -->
+  @for (sale of flashSales(); track sale.id) {
+    @if (sale.products.length > 0) {
+      <section class="flash-section" [attr.aria-label]="sale.name">
+        <div class="section-heading flash-heading">
+          <div>
+            <p class="eyebrow"><i class="bi bi-lightning-charge-fill"></i> Flash sale</p>
+            <h2>{{ sale.name }}</h2>
+            @if (sale.description) {
+              <p class="flash-description">{{ sale.description }}</p>
+            }
+          </div>
+          <app-countdown [endsAt]="sale.ends_at" size="large" (ended)="onFlashSaleEnded()" />
+        </div>
+
+        <div class="product-grid">
+          @for (item of sale.products.slice(0, 8); track item.id) {
+            <app-product-card [product]="item"></app-product-card>
+          }
+        </div>
+      </section>
+    }
+  }
+
   <div class="section-heading">
     <div>
       <p class="eyebrow">Curated for you</p>

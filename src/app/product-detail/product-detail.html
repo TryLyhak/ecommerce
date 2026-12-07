@@ -72,6 +72,18 @@
         <span class="price-khr">{{ shownPrice() | toKHR }}</span>
       </div>
 
+      <!-- Flash sale countdown. When it ends, the page asks the server for the normal price. -->
+      @if (shownFlashSale(); as flash) {
+      <div class="mb-3">
+        <app-countdown
+          [endsAt]="flash.ends_at"
+          [label]="flash.name"
+          size="large"
+          (ended)="refreshPrices()"
+        />
+      </div>
+      }
+
       <p class="description">{{ item.description }}</p>
 
       <!-- Option pickers (only for products with variants) -->

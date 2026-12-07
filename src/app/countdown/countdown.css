@@ -1,0 +1,37 @@
+.countdown {
+  align-items: center;
+  background: #fff1e6;
+  border-radius: 999px;
+  color: #c2410c;
+  display: inline-flex;
+  flex-wrap: wrap;
+  font-weight: 700;
+  gap: 0.35rem;
+  line-height: 1.2;
+}
+
+/* On a product card */
+.countdown--small {
+  font-size: 0.72rem;
+  padding: 0.25rem 0.6rem;
+}
+
+/* On the product page and the homepage */
+.countdown--large {
+  font-size: 0.9rem;
+  padding: 0.45rem 0.9rem;
+}
+
+.countdown-label {
+  color: var(--ink, #172033);
+}
+
+/* Numbers keep the same width, so the text does not jump every second */
+.countdown-time {
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown--over {
+  background: #eef1f5;
+  color: #64748b;
+}

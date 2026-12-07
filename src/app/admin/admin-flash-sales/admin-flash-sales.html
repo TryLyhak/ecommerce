@@ -1,0 +1,245 @@
+<div class="page-heading">
+  <h1>Flash sales</h1>
+  <span class="count-text">{{ total() }} sale(s)</span>
+  @if (!formOpen()) {
+    <button type="button" class="primary-button push-right" (click)="openForm()">
+      <i class="bi bi-plus-lg"></i> New flash sale
+    </button>
+  }
+</div>
+
+<!-- The create / edit form -->
+@if (formOpen()) {
+  <form class="sale-form" [formGroup]="form" (ngSubmit)="save()">
+    <h2>{{ editing() ? 'Edit ' + editing()!.name : 'New flash sale' }}</h2>
+
+    @if (formError()) {
+      <p class="form-error">{{ formError() }}</p>
+    }
+
+    <div class="grid">
+      <label class="field">
+        <span>Name</span>
+        <input type="text" formControlName="name" placeholder="For example 12.12 Flash Sale" maxlength="120" />
+        @if (errorFor('name')) {
+          <small class="field-error">{{ errorFor('name') }}</small>
+        }
+      </label>
+
+      <label class="field">
+        <span>Starts</span>
+        <input type="datetime-local" formControlName="starts_at" />
+        @if (errorFor('starts_at')) {
+          <small class="field-error">{{ errorFor('starts_at') }}</small>
+        }
+      </label>
+
+      <label class="field">
+        <span>Ends</span>
+        <input type="datetime-local" formControlName="ends_at" />
+        @if (errorFor('ends_at')) {
+          <small class="field-error">{{ errorFor('ends_at') }}</small>
+        }
+      </label>
+    </div>
+    <p class="muted hint">
+      <i class="bi bi-clock"></i>
+      Times are in your computer's time zone. The sale starts and ends by itself at these times.
+    </p>
+
+    <label class="field wide">
+      <span>Description (optional)</span>
+      <input type="text" formControlName="description" maxlength="255" />
+    </label>
+
+    <!-- The products of the sale -->
+    <div class="products-box">
+      <h3>Products</h3>
+
+      <div class="picker">
+        <input
+          type="search"
+          placeholder="Search active products by name or SKU (2+ letters)"
+          [value]="productSearch()"
+          (input)="onProductSearch($event)"
+          aria-label="Search products to add"
+        />
+        @if (productSearching()) {
+          <small class="muted">Searching...</small>
+        }
+        @if (productResults().length > 0) {
+          <ul class="results">
+            @for (product of productResults(); track product.id) {
+              <li>
+                <span>
+                  {{ product.name }}
+                  <small>{{ product.sku || 'No SKU' }} · {{ product.price | currency }}</small>
+                </span>
+                <button
+                  type="button"
+                  class="link-button"
+                  (click)="addProduct(product)"
+                  [disabled]="isAdded(product.id)"
+                >
+                  {{ isAdded(product.id) ? 'Added' : 'Add' }}
+                </button>
+              </li>
+            }
+          </ul>
+        } @else if (productSearch().length >= 2 && !productSearching()) {
+          <small class="muted">No active products found.</small>
+        }
+      </div>
+
+      @if (formLoading()) {
+        <p class="muted">Loading the products of this sale...</p>
+      } @else if (lines.length === 0) {
+        <p class="muted">No products yet. Search above and click "Add".</p>
+      } @else {
+        <div class="table-wrap">
+          <table class="lines-table" formArrayName="products">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th class="num">Price</th>
+                <th>Discount</th>
+                <th class="num">Flash price</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (line of lines.controls; track line.controls.product_id.value; let i = $index) {
+                <tr [formGroupName]="i">
+                  <td>
+                    {{ line.controls.name.value }}
+                    @if (line.controls.has_variants.value) {
+                      <small>Each option gets this discount on its own price.</small>
+                    }
+                  </td>
+                  <td class="num">{{ line.controls.price.value | currency }}</td>
+                  <td>
+                    <div class="discount-inputs">
+                      <select formControlName="discount_type" aria-label="Discount type">
+                        <option value="percent">%</option>
+                        <option value="fixed">$</option>
+                      </select>
+                      <input type="number" formControlName="discount_value" min="0" step="0.01" aria-label="Discount value" />
+                    </div>
+                    @if (lineError(i)) {
+                      <small class="field-error">{{ lineError(i) }}</small>
+                    }
+                  </td>
+                  <td class="num">
+                    @if (previewPrice(i) !== null) {
+                      <strong>{{ previewPrice(i) | currency }}</strong>
+                    } @else {
+                      <small>-</small>
+                    }
+                  </td>
+                  <td class="actions-col">
+                    <button type="button" class="link-button danger" (click)="removeLine(i)" aria-label="Remove product">
+                      <i class="bi bi-x-lg"></i>
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="muted hint">
+          If a product already has a cheaper normal sale price, the customer keeps that price. Discounts never stack.
+        </p>
+      }
+    </div>
+
+    <label class="check-field">
+      <input type="checkbox" formControlName="is_active" />
+      <span>Active (the sale runs between the start and end times)</span>
+    </label>
+
+    <div class="form-actions">
+      <button type="submit" class="primary-button" [disabled]="saving() || formLoading()">
+        {{ saving() ? 'Saving...' : 'Save flash sale' }}
+      </button>
+      <button type="button" class="secondary-button" (click)="cancelForm()" [disabled]="saving()">Cancel</button>
+    </div>
+  </form>
+}
+
+<!-- Filters -->
+<div class="filters">
+  <input
+    type="search"
+    placeholder="Search by name"
+    [value]="search()"
+    (input)="onSearchInput($event)"
+  />
+  <select [value]="statusFilter()" (change)="onStatusChange($event)" aria-label="Filter by status">
+    <option value="">All sales</option>
+    <option value="live">Live now</option>
+    <option value="scheduled">Scheduled</option>
+    <option value="ended">Ended</option>
+    <option value="inactive">Switched off</option>
+  </select>
+</div>
+
+<!-- The list -->
+@if (loading()) {
+  <p class="state-text">Loading flash sales...</p>
+} @else if (errorMessage()) {
+  <p class="state-text error">{{ errorMessage() }}</p>
+} @else if (sales().length === 0) {
+  <p class="state-text">No flash sales found.</p>
+} @else {
+  <div class="table-wrap">
+    <table class="sales-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Starts</th>
+          <th>Ends</th>
+          <th class="num">Products</th>
+          <th class="num">Items sold</th>
+          <th>Status</th>
+          <th class="actions-col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (sale of sales(); track sale.id) {
+          <tr>
+            <td>
+              <strong>{{ sale.name }}</strong>
+              @if (sale.description) {
+                <small>{{ sale.description }}</small>
+              }
+            </td>
+            <td>{{ sale.starts_at | date: 'medium' }}</td>
+            <td>{{ sale.ends_at | date: 'medium' }}</td>
+            <td class="num">{{ sale.products_count }}</td>
+            <td class="num">{{ sale.order_items_count }}</td>
+            <td>
+              <span class="status-badge status-{{ sale.status }}">{{ statusLabels[sale.status] }}</span>
+            </td>
+            <td class="actions-col">
+              <button type="button" class="link-button" (click)="openForm(sale)" [disabled]="busy()">Edit</button>
+              <button type="button" class="link-button" (click)="toggleActive(sale)" [disabled]="busy()">
+                {{ sale.is_active ? 'Switch off' : 'Switch on' }}
+              </button>
+              <button type="button" class="link-button danger" (click)="deleteSale(sale)" [disabled]="busy()">
+                Delete
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (lastPage() > 1) {
+    <nav class="pagination-bar">
+      <button type="button" (click)="goToPage(page() - 1)" [disabled]="page() === 1">Previous</button>
+      <span>Page {{ page() }} of {{ lastPage() }}</span>
+      <button type="button" (click)="goToPage(page() + 1)" [disabled]="page() === lastPage()">Next</button>
+    </nav>
+  }
+}

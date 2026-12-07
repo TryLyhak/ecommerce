@@ -9,12 +9,13 @@ import { Product } from '../models/product.model';
 import { showToast } from '../utils/toast';
 import { apiErrorMessage } from '../utils/api-error';
 import { StarRating } from '../star-rating/star-rating';
+import { Countdown } from '../countdown/countdown';
 
 
 @Component({
   selector: 'app-product-card',
   standalone: true,
-  imports: [CurrencyPipe, toKHRPipe, RouterLink, StarRating],
+  imports: [CurrencyPipe, toKHRPipe, RouterLink, StarRating, Countdown],
   templateUrl: './product-card.html',
   styleUrls: ['./product-card.css'],
 })
@@ -32,6 +33,12 @@ export class ProductCard {
 
   // Is this product in the customer's wishlist?
   isSaved = computed(() => this.wishlist.has(this.product().id));
+
+  // "-20%": how much cheaper than the normal price (0 when not on sale)
+  discountPercent = computed(() => {
+    const { price, current_price, on_sale } = this.product();
+    return on_sale && price > 0 ? Math.round(((price - current_price) / price) * 100) : 0;
+  });
 
   addToCart(): void {
     this.cart.add(this.product()).subscribe({
