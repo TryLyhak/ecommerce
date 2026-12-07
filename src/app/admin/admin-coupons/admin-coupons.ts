@@ -1,0 +1,346 @@
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, inject, signal } from '@angular/core';
+import { CurrencyPipe, DatePipe } from '@angular/common';
+import {
+  FormBuilder,
+  FormControl,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import { finalize } from 'rxjs';
+import Swal from 'sweetalert2';
+import {
+  AdminCoupon,
+  COUPON_STATUS_LABELS,
+  CouponInput,
+  CouponType,
+} from '../../models/admin-coupon.model';
+import { AdminCouponService } from '../../services/admin-coupon.service';
+import { showToast } from '../../utils/toast';
+import { apiErrorMessage } from '../../utils/api-error';
+
+@Component({
+  selector: 'app-admin-coupons',
+  imports: [ReactiveFormsModule, CurrencyPipe, DatePipe],
+  templateUrl: './admin-coupons.html',
+  styleUrl: './admin-coupons.css',
+})
+export class AdminCoupons {
+  private fb = inject(FormBuilder);
+  private couponService = inject(AdminCouponService);
+
+  readonly statusLabels = COUPON_STATUS_LABELS;
+
+  // Signals: the template updates automatically when they change
+  coupons = signal<AdminCoupon[]>([]);
+  loading = signal(true);
+  errorMessage = signal('');
+  busy = signal(false); // a switch or delete is being sent
+
+  // Filters and pages
+  search = signal('');
+  statusFilter = signal('');
+  page = signal(1);
+  lastPage = signal(1);
+  total = signal(0);
+  private searchTimer: ReturnType<typeof setTimeout> | undefined;
+
+  // The create / edit form
+  formOpen = signal(false);
+  editing = signal<AdminCoupon | null>(null); // null = creating a new coupon
+  saving = signal(false);
+  submitted = signal(false);
+  formError = signal('');
+
+  form = this.fb.group({
+    code: this.fb.nonNullable.control('', [
+      Validators.required,
+      Validators.minLength(3),
+      Validators.maxLength(40),
+      Validators.pattern(/^[A-Za-z0-9_-]+$/),
+    ]),
+    description: this.fb.nonNullable.control('', [Validators.maxLength(255)]),
+    type: this.fb.nonNullable.control<CouponType>('percent'),
+    value: new FormControl<number | null>(null, [
+      Validators.required,
+      Validators.min(0.01),
+    ]),
+    min_subtotal: new FormControl<number | null>(null, [Validators.min(0)]),
+    max_discount: new FormControl<number | null>(null, [Validators.min(0.01)]),
+    starts_at: this.fb.nonNullable.control(''), // datetime-local text, e.g. 2026-12-07T09:00
+    expires_at: this.fb.nonNullable.control(''),
+    usage_limit: new FormControl<number | null>(null, [Validators.min(1)]),
+    per_customer_limit: new FormControl<number | null>(null, [
+      Validators.min(1),
+    ]),
+    is_active: this.fb.nonNullable.control(true),
+  });
+
+  ngOnInit(): void {
+    this.load();
+  }
+
+  load(): void {
+    this.loading.set(true);
+    this.errorMessage.set('');
+
+    this.couponService
+      .list({
+        search: this.search(),
+        status: this.statusFilter(),
+        page: this.page(),
+      })
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: (response) => {
+          this.coupons.set(response.data);
+          this.lastPage.set(response.meta.last_page);
+          this.total.set(response.meta.total);
+        },
+        error: (err) => this.errorMessage.set(apiErrorMessage(err)),
+      });
+  }
+
+  // ---- Filters ----
+
+  // Search while typing, but wait until the typing pauses
+  onSearchInput(event: Event): void {
+    this.search.set((event.target as HTMLInputElement).value.trim());
+    clearTimeout(this.searchTimer);
+    this.searchTimer = setTimeout(() => {
+      this.page.set(1);
+      this.load();
+    }, 350);
+  }
+
+  onStatusChange(event: Event): void {
+    this.statusFilter.set((event.target as HTMLSelectElement).value);
+    this.page.set(1);
+    this.load();
+  }
+
+  goToPage(page: number): void {
+    if (page < 1 || page > this.lastPage()) {
+      return;
+    }
+    this.page.set(page);
+    this.load();
+  }
+
+  // ---- The form ----
+
+  openForm(coupon?: AdminCoupon): void {
+    this.editing.set(coupon ?? null);
+
+    this.form.reset({
+      code: coupon?.code ?? '',
+      description: coupon?.description ?? '',
+      type: coupon?.type ?? 'percent',
+      value: coupon?.value ?? null,
+      min_subtotal: coupon?.min_subtotal ?? null,
+      max_discount: coupon?.max_discount ?? null,
+      starts_at: this.toLocalInput(coupon?.starts_at ?? null),
+      expires_at: this.toLocalInput(coupon?.expires_at ?? null),
+      usage_limit: coupon?.usage_limit ?? null,
+      per_customer_limit: coupon?.per_customer_limit ?? null,
+      is_active: coupon?.is_active ?? true,
+    });
+
+    // The code of an existing coupon cannot be changed
+    if (coupon) {
+      this.form.controls.code.disable();
+    } else {
+      this.form.controls.code.enable();
+    }
+
+    this.submitted.set(false);
+    this.formError.set('');
+    this.formOpen.set(true);
+  }
+
+  cancelForm(): void {
+    this.formOpen.set(false);
+  }
+
+  save(): void {
+    this.submitted.set(true);
+    this.formError.set('');
+
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+
+    const raw = this.form.getRawValue();
+
+    if (raw.type === 'percent' && (raw.value ?? 0) > 100) {
+      this.formError.set('A percent discount cannot be more than 100.');
+      return;
+    }
+
+    const startsAt = this.toIso(raw.starts_at);
+    const expiresAt = this.toIso(raw.expires_at);
+
+    if (startsAt && expiresAt && new Date(expiresAt) <= new Date(startsAt)) {
+      this.formError.set('The end date must be after the start date.');
+      return;
+    }
+
+    const input: CouponInput = {
+      description: raw.description.trim() || null,
+      type: raw.type,
+      value: raw.value as number,
+      min_subtotal: raw.min_subtotal,
+      // A cap only exists for percent discounts
+      max_discount: raw.type === 'percent' ? raw.max_discount : null,
+      starts_at: startsAt,
+      expires_at: expiresAt,
+      usage_limit: raw.usage_limit,
+      per_customer_limit: raw.per_customer_limit,
+      is_active: raw.is_active,
+    };
+
+    const editing = this.editing();
+    if (!editing) {
+      input.code = raw.code.trim().toUpperCase();
+    }
+
+    const request = editing
+      ? this.couponService.update(editing.id, input)
+      : this.couponService.create(input);
+
+    this.saving.set(true);
+    request.pipe(finalize(() => this.saving.set(false))).subscribe({
+      next: () => {
+        showToast('success', editing ? 'Coupon updated' : 'Coupon created');
+        this.formOpen.set(false);
+        this.load();
+      },
+      error: (err) => this.handleSaveError(err),
+    });
+  }
+
+  private handleSaveError(err: unknown): void {
+    if (
+      err instanceof HttpErrorResponse &&
+      err.status === 422 &&
+      err.error?.errors
+    ) {
+      // Validation errors from Laravel, for example "This code already exists."
+      const messages = (Object.values(err.error.errors) as string[][]).flat();
+      this.formError.set(messages.join(' '));
+    } else {
+      this.formError.set(apiErrorMessage(err));
+    }
+  }
+
+  // The message under a field (our own checks)
+  errorFor(name: string): string {
+    const control = this.form.get(name);
+    const shown = !!control && (control.touched || this.submitted());
+
+    if (!control || !shown || !control.errors) {
+      return '';
+    }
+
+    const errors = control.errors;
+    if (errors['required']) return 'This field is required.';
+    if (errors['minlength']) return 'The code needs at least 3 characters.';
+    if (errors['maxlength']) return 'This text is too long.';
+    if (errors['pattern'])
+      return 'Use only letters, numbers, dashes and underscores.';
+    if (errors['min']) return 'The value is too low.';
+    return 'Please check this value.';
+  }
+
+  // ---- Switch and delete ----
+
+  toggleActive(coupon: AdminCoupon): void {
+    if (this.busy()) {
+      return;
+    }
+
+    // The server expects the whole coupon, so send it again with the switch flipped
+    const input: CouponInput = {
+      description: coupon.description,
+      type: coupon.type,
+      value: coupon.value,
+      min_subtotal: coupon.min_subtotal,
+      max_discount: coupon.max_discount,
+      starts_at: coupon.starts_at,
+      expires_at: coupon.expires_at,
+      usage_limit: coupon.usage_limit,
+      per_customer_limit: coupon.per_customer_limit,
+      is_active: !coupon.is_active,
+    };
+
+    this.busy.set(true);
+    this.couponService
+      .update(coupon.id, input)
+      .pipe(finalize(() => this.busy.set(false)))
+      .subscribe({
+        next: () => {
+          showToast(
+            'success',
+            coupon.is_active ? 'Coupon deactivated' : 'Coupon activated',
+          );
+          this.load();
+        },
+        error: (err) => showToast('error', apiErrorMessage(err)),
+      });
+  }
+
+  deleteCoupon(coupon: AdminCoupon): void {
+    if (this.busy()) {
+      return;
+    }
+
+    Swal.fire({
+      title: `Delete "${coupon.code}"?`,
+      text: 'This cannot be undone. A coupon that orders have used cannot be deleted: deactivate it instead.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      confirmButtonText: 'Yes, delete it',
+    }).then((result) => {
+      if (!result.isConfirmed) {
+        return;
+      }
+
+      this.busy.set(true);
+      this.couponService
+        .remove(coupon.id)
+        .pipe(finalize(() => this.busy.set(false)))
+        .subscribe({
+          next: () => {
+            showToast('success', 'Coupon deleted');
+            this.load();
+          },
+          // For example the 409: "This coupon was used by orders..."
+          error: (err) => showToast('error', apiErrorMessage(err)),
+        });
+    });
+  }
+
+  // ---- Date helpers ----
+
+  // "2026-12-07T09:00" typed in the browser's time zone -> a full ISO time (or null if empty)
+  private toIso(value: string): string | null {
+    return value ? new Date(value).toISOString() : null;
+  }
+
+  // An ISO time from the server -> the text a datetime-local input needs, in local time
+  private toLocalInput(iso: string | null): string {
+    if (!iso) {
+      return '';
+    }
+
+    const date = new Date(iso);
+    const pad = (number: number) => String(number).padStart(2, '0');
+
+    return (
+      `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}` +
+      `T${pad(date.getHours())}:${pad(date.getMinutes())}`
+    );
+  }
+}

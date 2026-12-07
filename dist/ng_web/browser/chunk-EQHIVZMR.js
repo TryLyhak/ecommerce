@@ -144,6 +144,14 @@ var AdminLayout = class _AdminLayout {
       ready: true
     },
     {
+      label: "Coupons",
+      path: "/admin/coupons",
+      icon: "bi-ticket-perforated",
+      permission: "promotions.manage",
+      exact: false,
+      ready: true
+    },
+    {
       label: "Products",
       path: "/admin/products",
       icon: "bi-box-seam",
@@ -284,4 +292,4 @@ var AdminLayout = class _AdminLayout {
 export {
   AdminLayout
 };
-//# sourceMappingURL=chunk-VJGPA5XD.js.map
+//# sourceMappingURL=chunk-EQHIVZMR.js.map

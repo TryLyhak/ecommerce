@@ -102,6 +102,7 @@ export interface Order {
   subtotal: number;
   delivery_fee: number;
   discount_total: number;
+  coupon_code?: string | null;
   total: number;
   shipping: OrderShipping;
   customer_note: string | null;
@@ -117,6 +118,7 @@ export interface CheckoutRequest {
   address_id: number;
   payment_method: PaymentMethod;
   customer_note?: string;
+  coupon_code?: string;
   idempotency_key: string;
 }
 

@@ -123,15 +123,14 @@
       <h2>Order summary</h2>
 
       @for (line of cart.lines(); track line.id) {
-            <div class="summary-line">
+      <div class="summary-line">
         <span>
-          {{ line.product.name }} × {{ line.quantity }}
-          @if (line.variant; as variant) {
-            <small class="variant-text">
-              @for (option of variant.options; track option.value_id) {
-                {{ option.attribute }}: {{ option.value }}@if (!$last) { · }
-              }
-            </small>
+          {{ line.product.name }} × {{ line.quantity }} @if (line.variant; as
+          variant) {
+          <small class="variant-text">
+            @for (option of variant.options; track option.value_id) { {{
+            option.attribute }}: {{ option.value }}@if (!$last) { · } }
+          </small>
           }
         </span>
         <strong>{{ line.line_total | currency }}</strong>
@@ -139,6 +138,46 @@
       }
 
       <hr />
+
+      <!-- Coupon -->
+      <div class="coupon-box">
+        @if (appliedCoupon(); as code) {
+        <div class="coupon-applied">
+          <span
+            ><i class="bi bi-ticket-perforated"></i>
+            <strong>{{ code }}</strong> applied</span
+          >
+          <button type="button" class="coupon-remove" (click)="removeCoupon()">
+            Remove
+          </button>
+        </div>
+        } @else {
+        <label class="coupon-label" for="coupon-code">Have a coupon?</label>
+        <div class="coupon-row">
+          <input
+            id="coupon-code"
+            type="text"
+            maxlength="40"
+            placeholder="Enter your code"
+            autocomplete="off"
+            [value]="couponInput()"
+            (input)="onCouponInput($event)"
+            (keydown.enter)="applyCoupon()"
+          />
+          <button
+            type="button"
+            (click)="applyCoupon()"
+            [disabled]="applyingCoupon() || !couponInput().trim() || selectedAddressId() === null"
+          >
+            {{ applyingCoupon() ? 'Checking...' : 'Apply' }}
+          </button>
+        </div>
+        @if (selectedAddressId() === null) {
+        <small class="coupon-hint">Choose a delivery address first.</small>
+        } } @if (couponError()) {
+        <small class="coupon-error" role="alert">{{ couponError() }}</small>
+        }
+      </div>
 
       @if (quoteLoading()) {
       <p class="muted">Calculating delivery...</p>
@@ -149,6 +188,12 @@
         <span>Subtotal</span>
         <strong>{{ q.subtotal | currency }}</strong>
       </div>
+      @if (q.discount; as d) {
+      <div class="summary-line discount-line">
+        <span>Discount ({{ d.code }})</span>
+        <strong>-{{ d.amount | currency }}</strong>
+      </div>
+      }
       <div class="summary-line">
         <span>Delivery ({{ q.delivery.zone }})</span>
         <strong>

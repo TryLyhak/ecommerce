@@ -1,8 +1,8 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { finalize, forkJoin } from 'rxjs';
-import Swal from 'sweetalert2';
 import { Address, DeliveryQuote } from '../models/address.model';
 import { AddressService } from '../services/address.service';
 import { CartStore } from '../services/cart-store.service';
@@ -11,6 +11,7 @@ import { OrderService } from '../services/order.service';
 import { apiErrorMessage, apiErrorMessages } from '../utils/api-error';
 import { PaymentMethod } from '../models/order.model';
 import { PaymentService } from '../services/payment.service';
+import { showToast } from '../utils/toast';
 
 @Component({
   selector: 'app-checkout',
@@ -53,7 +54,7 @@ export class Checkout {
   // Signals: the template updates automatically when they change
   addresses = signal<Address[]>([]);
   selectedAddressId = signal<number | null>(null);
-  quote = signal<DeliveryQuote | null>(null); // the fee and total, worked out by the server
+  quote = signal<DeliveryQuote | null>(null); // the discount, fee and total, worked out by the server
   quoteLoading = signal(false);
   quoteError = signal('');
   pageLoading = signal(true);
@@ -61,6 +62,12 @@ export class Checkout {
   note = signal('');
   placing = signal(false);
   errors = signal<string[]>([]);
+
+  // ---- Coupon ----
+  couponInput = signal(''); // what the customer is typing
+  appliedCoupon = signal<string | null>(null); // the code the server accepted
+  couponError = signal('');
+  applyingCoupon = signal(false);
 
   // One key per visit of this page. If the same key is sent twice
   // (a double-click or a retry), the server creates only one order.
@@ -75,6 +82,7 @@ export class Checkout {
       this.selectedAddressId() !== null &&
       this.quote() !== null &&
       !this.quoteLoading() &&
+      !this.applyingCoupon() &&
       !this.cart.hasIssues() &&
       this.cart.lines().length > 0 &&
       !this.placing(),
@@ -126,7 +134,47 @@ export class Checkout {
     this.note.set((event.target as HTMLTextAreaElement).value);
   }
 
-  // Ask the server for the delivery fee and the total for the chosen address
+  onCouponInput(event: Event): void {
+    this.couponInput.set((event.target as HTMLInputElement).value);
+    this.couponError.set('');
+  }
+
+  // Ask the server to check the code. It answers with the new quote, or with a reason.
+  applyCoupon(): void {
+    const code = this.couponInput().trim();
+    const addressId = this.selectedAddressId();
+
+    if (!code || addressId === null || this.applyingCoupon()) {
+      return;
+    }
+
+    this.applyingCoupon.set(true);
+    this.couponError.set('');
+    // An older quote answer that is still on its way must not overwrite this one
+    this.quoteRequest++;
+
+    this.deliveryService
+      .getQuote(addressId, code)
+      .pipe(finalize(() => this.applyingCoupon.set(false)))
+      .subscribe({
+        next: (quote) => {
+          this.quote.set(quote);
+          this.quoteLoading.set(false);
+          this.appliedCoupon.set(quote.discount?.code ?? code.toUpperCase());
+          this.couponInput.set('');
+          showToast('success', 'Coupon applied');
+        },
+        error: (err) => this.couponError.set(apiErrorMessage(err)),
+      });
+  }
+
+  removeCoupon(): void {
+    this.appliedCoupon.set(null);
+    this.couponError.set('');
+    this.loadQuote();
+  }
+
+  // Ask the server for the discount, the delivery fee and the total for the chosen address
   private loadQuote(): void {
     const addressId = this.selectedAddressId();
 
@@ -140,7 +188,7 @@ export class Checkout {
     this.quoteError.set('');
     this.quote.set(null);
 
-    this.deliveryService.getQuote(addressId).subscribe({
+    this.deliveryService.getQuote(addressId, this.appliedCoupon()).subscribe({
       next: (quote) => {
         if (requestNumber === this.quoteRequest) {
           this.quote.set(quote);
@@ -148,12 +196,28 @@ export class Checkout {
         }
       },
       error: (err) => {
-        if (requestNumber === this.quoteRequest) {
-          this.quoteError.set(apiErrorMessage(err));
-          this.quoteLoading.set(false);
+        if (requestNumber !== this.quoteRequest) {
+          return;
         }
+
+        // The coupon is not valid any more (the cart changed, it expired...):
+        // drop it, say why, and ask again without it
+        if (this.appliedCoupon() && this.isCouponError(err)) {
+          this.couponError.set(apiErrorMessage(err));
+          this.appliedCoupon.set(null);
+          this.loadQuote();
+          return;
+        }
+
+        this.quoteError.set(apiErrorMessage(err));
+        this.quoteLoading.set(false);
       },
     });
+  }
+
+  // True when the server refused because of the coupon (not because of the address)
+  private isCouponError(err: unknown): boolean {
+    return err instanceof HttpErrorResponse && !!err.error?.errors?.coupon_code;
   }
 
   placeOrder(): void {
@@ -174,6 +238,7 @@ export class Checkout {
         address_id: addressId,
         payment_method: this.paymentMethod(),
         customer_note: note || undefined,
+        coupon_code: this.appliedCoupon() ?? undefined,
         idempotency_key: this.idempotencyKey,
       })
       .pipe(finalize(() => this.placing.set(false)))
@@ -193,12 +258,5 @@ export class Checkout {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         },
       });
-  }
-
-  private money(amount: number): string {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-    }).format(amount);
   }
 }

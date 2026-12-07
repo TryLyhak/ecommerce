@@ -246,6 +246,84 @@
 .variant-text strong {
   color: var(--ink);
 }
+
+/* Coupon box */
+.coupon-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 1rem 0;
+}
+
+.coupon-label {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.coupon-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.coupon-row input {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  flex: 1;
+  font-size: 0.9rem;
+  min-width: 0;
+  padding: 0.55rem 0.7rem;
+  text-transform: uppercase;
+}
+
+.coupon-row button {
+  background: var(--ink);
+  border: 0;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0 1rem;
+}
+
+.coupon-row button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.coupon-applied {
+  align-items: center;
+  background: #dcfce7;
+  border-radius: 8px;
+  color: #166534;
+  display: flex;
+  font-size: 0.88rem;
+  justify-content: space-between;
+  padding: 0.6rem 0.8rem;
+}
+
+.coupon-remove {
+  background: none;
+  border: 0;
+  color: #166534;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.coupon-hint {
+  color: var(--muted);
+}
+
+.coupon-error {
+  color: #c0392b;
+}
+
+.discount-line strong {
+  color: #166534;
+}
 @media (max-width: 991px) {
   .checkout-layout {
     grid-template-columns: 1fr;

@@ -37,23 +37,23 @@ var ADMIN_ROUTES = [
     path: "",
     // Any staff member may enter. Each page added later asks for its own permission.
     canActivate: [permissionGuard()],
-    loadComponent: () => import("./chunk-VJGPA5XD.js").then((m) => m.AdminLayout),
+    loadComponent: () => import("./chunk-EQHIVZMR.js").then((m) => m.AdminLayout),
     children: [
       {
         path: "",
         pathMatch: "full",
-        loadComponent: () => import("./chunk-F5DMJK3K.js").then((m) => m.AdminHome)
+        loadComponent: () => import("./chunk-NYJMYCNT.js").then((m) => m.AdminHome)
       },
       // The orders, products and delivery pages are added in the next steps
       {
         path: "orders",
         canActivate: [permissionGuard("orders.view")],
-        loadComponent: () => import("./chunk-B2NAL2Y3.js").then((m) => m.AdminOrders)
+        loadComponent: () => import("./chunk-EMTJ43C6.js").then((m) => m.AdminOrders)
       },
       {
         path: "orders/:id",
         canActivate: [permissionGuard("orders.view")],
-        loadComponent: () => import("./chunk-BJXFDRI5.js").then((m) => m.AdminOrderDetail)
+        loadComponent: () => import("./chunk-N5FJZQ27.js").then((m) => m.AdminOrderDetail)
       },
       {
         path: "customers",
@@ -63,7 +63,7 @@ var ADMIN_ROUTES = [
       {
         path: "customers/:id",
         canActivate: [permissionGuard("customers.view")],
-        loadComponent: () => import("./chunk-SGPX2HSR.js").then((m) => m.AdminCustomerDetail)
+        loadComponent: () => import("./chunk-WRGJXF25.js").then((m) => m.AdminCustomerDetail)
       },
       {
         path: "staff",
@@ -79,6 +79,11 @@ var ADMIN_ROUTES = [
         path: "reviews",
         canActivate: [permissionGuard("reviews.moderate")],
         loadComponent: () => import("./chunk-6NKPJ5D7.js").then((m) => m.AdminReviews)
+      },
+      {
+        path: "coupons",
+        canActivate: [permissionGuard("promotions.manage")],
+        loadComponent: () => import("./chunk-CYOBQQ4P.js").then((m) => m.AdminCoupons)
       },
       {
         path: "products",
@@ -121,4 +126,4 @@ var ADMIN_ROUTES = [
 export {
   ADMIN_ROUTES
 };
-//# sourceMappingURL=chunk-5RKCTFTM.js.map
+//# sourceMappingURL=chunk-4SZZNLBT.js.map

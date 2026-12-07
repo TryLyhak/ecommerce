@@ -96,14 +96,13 @@
         <h2>Items</h2>
         @for (item of o.items ?? []; track item.id) {
         <div class="item-row">
-                    <div>
+          <div>
             <strong>{{ item.product_name }}</strong>
             @if (item.variant_options; as options) {
-              <small class="variant-text">
-                @for (option of options; track option.attribute) {
-                  {{ option.attribute }}: {{ option.value }}@if (!$last) { · }
-                }
-              </small>
+            <small class="variant-text">
+              @for (option of options; track option.attribute) { {{
+              option.attribute }}: {{ option.value }}@if (!$last) { · } }
+            </small>
             }
             <small
               >{{ item.unit_price | currency }} × {{ item.quantity }}</small
@@ -145,7 +144,8 @@
         </div>
         @if (o.discount_total > 0) {
         <div class="summary-line">
-          <span>Discount</span><span>-{{ o.discount_total | currency }}</span>
+          <span>Discount@if (o.coupon_code) { ({{ o.coupon_code }}) }</span
+          ><span>-{{ o.discount_total | currency }}</span>
         </div>
         }
         <div class="summary-total">

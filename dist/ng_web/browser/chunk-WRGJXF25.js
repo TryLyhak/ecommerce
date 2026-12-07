@@ -5,7 +5,7 @@ import {
   ORDER_STATUS_LABELS,
   PAYMENT_METHOD_LABELS,
   PAYMENT_STATUS_LABELS
-} from "./chunk-KJ5HRY7T.js";
+} from "./chunk-KOGZWMD5.js";
 import {
   AdminCustomerService
 } from "./chunk-NMPVJ3PU.js";
@@ -646,4 +646,4 @@ var AdminCustomerDetail = class _AdminCustomerDetail {
 export {
   AdminCustomerDetail
 };
-//# sourceMappingURL=chunk-SGPX2HSR.js.map
+//# sourceMappingURL=chunk-WRGJXF25.js.map

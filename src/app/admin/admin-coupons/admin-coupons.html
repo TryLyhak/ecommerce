@@ -1,0 +1,216 @@
+<div class="page-heading">
+  <h1>Coupons</h1>
+  <span class="count-text">{{ total() }} coupon(s)</span>
+  @if (!formOpen()) {
+    <button type="button" class="primary-button push-right" (click)="openForm()">
+      <i class="bi bi-plus-lg"></i> New coupon
+    </button>
+  }
+</div>
+
+<!-- The create / edit form -->
+@if (formOpen()) {
+  <form class="coupon-form" [formGroup]="form" (ngSubmit)="save()">
+    <h2>{{ editing() ? 'Edit ' + editing()!.code : 'New coupon' }}</h2>
+
+    @if (formError()) {
+      <p class="form-error">{{ formError() }}</p>
+    }
+
+    <div class="grid">
+      <label class="field">
+        <span>Code</span>
+        <input type="text" formControlName="code" placeholder="For example WELCOME10" maxlength="40" />
+        @if (editing()) {
+          <small class="muted">The code of an existing coupon cannot be changed.</small>
+        }
+        @if (errorFor('code')) {
+          <small class="field-error">{{ errorFor('code') }}</small>
+        }
+      </label>
+
+      <label class="field">
+        <span>Type</span>
+        <select formControlName="type">
+          <option value="percent">Percent (%)</option>
+          <option value="fixed">Fixed amount ($)</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Value ({{ form.controls.type.value === 'percent' ? '%' : '$' }})</span>
+        <input type="number" formControlName="value" min="0" step="0.01" />
+        @if (errorFor('value')) {
+          <small class="field-error">{{ errorFor('value') }}</small>
+        }
+      </label>
+
+      <label class="field">
+        <span>Minimum purchase ($, optional)</span>
+        <input type="number" formControlName="min_subtotal" min="0" step="0.01" />
+        @if (errorFor('min_subtotal')) {
+          <small class="field-error">{{ errorFor('min_subtotal') }}</small>
+        }
+      </label>
+
+      @if (form.controls.type.value === 'percent') {
+        <label class="field">
+          <span>Maximum discount ($, optional)</span>
+          <input type="number" formControlName="max_discount" min="0" step="0.01" />
+          @if (errorFor('max_discount')) {
+            <small class="field-error">{{ errorFor('max_discount') }}</small>
+          }
+        </label>
+      }
+
+      <label class="field">
+        <span>Starts (optional)</span>
+        <input type="datetime-local" formControlName="starts_at" />
+      </label>
+
+      <label class="field">
+        <span>Ends (optional)</span>
+        <input type="datetime-local" formControlName="expires_at" />
+      </label>
+
+      <label class="field">
+        <span>Total uses (optional)</span>
+        <input type="number" formControlName="usage_limit" min="1" step="1" />
+        @if (errorFor('usage_limit')) {
+          <small class="field-error">{{ errorFor('usage_limit') }}</small>
+        }
+      </label>
+
+      <label class="field">
+        <span>Uses per customer (optional)</span>
+        <input type="number" formControlName="per_customer_limit" min="1" step="1" />
+        @if (errorFor('per_customer_limit')) {
+          <small class="field-error">{{ errorFor('per_customer_limit') }}</small>
+        }
+      </label>
+    </div>
+
+    <label class="field wide">
+      <span>Description (optional, shown to the customer when the code is applied)</span>
+      <input type="text" formControlName="description" maxlength="255" />
+    </label>
+
+    <label class="check-field">
+      <input type="checkbox" formControlName="is_active" />
+      <span>Active (customers can use it)</span>
+    </label>
+
+    <div class="form-actions">
+      <button type="submit" class="primary-button" [disabled]="saving()">
+        {{ saving() ? 'Saving...' : 'Save coupon' }}
+      </button>
+      <button type="button" class="secondary-button" (click)="cancelForm()" [disabled]="saving()">Cancel</button>
+    </div>
+  </form>
+}
+
+<!-- Filters -->
+<div class="filters">
+  <input
+    type="search"
+    placeholder="Search by code or description"
+    [value]="search()"
+    (input)="onSearchInput($event)"
+  />
+  <select [value]="statusFilter()" (change)="onStatusChange($event)" aria-label="Filter by status">
+    <option value="">All coupons</option>
+    <option value="active">Switched on</option>
+    <option value="inactive">Switched off</option>
+  </select>
+</div>
+
+<!-- The list -->
+@if (loading()) {
+  <p class="state-text">Loading coupons...</p>
+} @else if (errorMessage()) {
+  <p class="state-text error">{{ errorMessage() }}</p>
+} @else if (coupons().length === 0) {
+  <p class="state-text">No coupons found.</p>
+} @else {
+  <div class="table-wrap">
+    <table class="coupons-table">
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Discount</th>
+          <th>Rules</th>
+          <th>Dates</th>
+          <th class="num">Uses</th>
+          <th>Status</th>
+          <th class="actions-col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (coupon of coupons(); track coupon.id) {
+          <tr>
+            <td>
+              <strong>{{ coupon.code }}</strong>
+              @if (coupon.description) {
+                <small>{{ coupon.description }}</small>
+              }
+            </td>
+            <td>
+              @if (coupon.type === 'percent') {
+                {{ coupon.value }}%
+                @if (coupon.max_discount !== null) {
+                  <small>up to {{ coupon.max_discount | currency }}</small>
+                }
+              } @else {
+                {{ coupon.value | currency }}
+              }
+            </td>
+            <td>
+              @if (coupon.min_subtotal !== null) {
+                <small>Min. {{ coupon.min_subtotal | currency }}</small>
+              } @else {
+                <small>No minimum</small>
+              }
+              @if (coupon.per_customer_limit !== null) {
+                <small>{{ coupon.per_customer_limit }} per customer</small>
+              }
+            </td>
+            <td>
+              <small>
+                @if (coupon.starts_at) { From {{ coupon.starts_at | date: 'mediumDate' }} } @else { Starts now }
+              </small>
+              <small>
+                @if (coupon.expires_at) { Until {{ coupon.expires_at | date: 'mediumDate' }} } @else { No end date }
+              </small>
+            </td>
+            <td class="num">
+              {{ coupon.used_count }}
+              @if (coupon.usage_limit !== null) {
+                <small>of {{ coupon.usage_limit }}</small>
+              }
+            </td>
+            <td>
+              <span class="status-badge status-{{ coupon.status }}">{{ statusLabels[coupon.status] }}</span>
+            </td>
+            <td class="actions-col">
+              <button type="button" class="link-button" (click)="openForm(coupon)" [disabled]="busy()">Edit</button>
+              <button type="button" class="link-button" (click)="toggleActive(coupon)" [disabled]="busy()">
+                {{ coupon.is_active ? 'Deactivate' : 'Activate' }}
+              </button>
+              <button type="button" class="link-button danger" (click)="deleteCoupon(coupon)" [disabled]="busy()">
+                Delete
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (lastPage() > 1) {
+    <nav class="pagination-bar">
+      <button type="button" (click)="goToPage(page() - 1)" [disabled]="page() === 1">Previous</button>
+      <span>Page {{ page() }} of {{ lastPage() }}</span>
+      <button type="button" (click)="goToPage(page() + 1)" [disabled]="page() === lastPage()">Next</button>
+    </nav>
+  }
+}

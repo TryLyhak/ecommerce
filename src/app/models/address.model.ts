@@ -42,12 +42,18 @@ export interface DeliveryDetails {
   is_free: boolean;
   amount_to_free_delivery: number | null; // how much more to buy for free delivery
 }
-
+// The coupon part of a quote (null when no coupon was used)
+export interface AppliedDiscount {
+  code: string;
+  description: string | null;
+  amount: number; // the money taken off the goods
+}
 // Returned by GET /delivery/quote: everything is worked out by the server
 export interface DeliveryQuote {
   address_id: number;
   province: string;
   subtotal: number;
+  discount: AppliedDiscount | null;
   delivery: DeliveryDetails;
   total: number;
 }
