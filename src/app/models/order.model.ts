@@ -45,11 +45,21 @@ export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
   acleda: 'ACLEDA',
 };
 
+// One option chosen at purchase time, e.g. Size: M (a copy, so old orders never change)
+export interface OrderItemOption {
+  attribute: string;
+  attribute_km: string | null;
+  value: string;
+  value_km: string | null;
+}
+
 export interface OrderItem {
   id: number;
   product_id: number;
+  variant_id?: number | null;
   product_name: string; // a copy taken when the order was placed
-  product_sku: string | null;
+  product_sku: string | null; // for a variant: the SKU of the variant
+  variant_options?: OrderItemOption[] | null; // null for a product without variants
   unit_price: number; // the price when the order was placed
   quantity: number;
   line_total: number;

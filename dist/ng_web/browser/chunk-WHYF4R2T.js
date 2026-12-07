@@ -6,6 +6,8 @@ import {
   HttpErrorResponse,
   Injectable,
   Observable,
+  __spreadProps,
+  __spreadValues,
   catchError,
   computed,
   defer,
@@ -47,20 +49,27 @@ var CartStore = class _CartStore {
       return of(null);
     }), finalize(() => this.loading.set(false)));
   }
-  // Add a product (or raise its quantity if it is already in the cart)
-  add(product, quantity = 1) {
+  // Add a product (or raise its quantity if it is already in the cart).
+  // A product with variants needs the chosen variant.
+  add(product, quantity = 1, variant = null) {
+    if (product.has_variants && !variant) {
+      return throwError(() => new Error("Please choose your options on the product page first."));
+    }
     if (this.auth.isLoggedIn()) {
-      return this.http.post(`${this.apiUrl}/cart/items`, {
-        product_id: product.id,
+      return this.http.post(`${this.apiUrl}/cart/items`, __spreadProps(__spreadValues({
+        product_id: product.id
+      }, variant ? { variant_id: variant.id } : {}), {
         quantity
-      }).pipe(tap((response) => this.applyServerCart(response.data)));
+      })).pipe(tap((response) => this.applyServerCart(response.data)));
     }
     return defer(() => {
-      if (product.stock_status === "out_of_stock") {
+      const stockStatus = variant ? variant.stock_status : product.stock_status;
+      if (stockStatus === "out_of_stock") {
         return throwError(() => new Error("This product is out of stock."));
       }
       const guest = this.readGuestCart();
-      const existing = guest.find((line) => line.product.id === product.id);
+      const lineId = this.guestLineId(product, variant);
+      const existing = guest.find((line) => this.guestLineId(line.product, line.variant) === lineId);
       const newTotal = (existing?.quantity ?? 0) + quantity;
       if (newTotal > _CartStore.MAX_PER_ITEM) {
         return throwError(() => new Error(`You can order at most ${_CartStore.MAX_PER_ITEM} of one product.`));
@@ -68,7 +77,7 @@ var CartStore = class _CartStore {
       if (existing) {
         existing.quantity = newTotal;
       } else {
-        guest.push({ product, quantity: newTotal });
+        guest.push({ product, variant, quantity: newTotal });
       }
       this.saveGuestCart(guest);
       return of(null);
@@ -86,7 +95,7 @@ var CartStore = class _CartStore {
         return throwError(() => new Error(`You can order at most ${_CartStore.MAX_PER_ITEM} of one product.`));
       }
       const guest = this.readGuestCart();
-      const line = guest.find((item) => item.product.id === lineId);
+      const line = guest.find((item) => this.guestLineId(item.product, item.variant) === lineId);
       if (line) {
         line.quantity = Math.max(1, Math.floor(quantity));
         this.saveGuestCart(guest);
@@ -100,7 +109,7 @@ var CartStore = class _CartStore {
       return this.http.delete(`${this.apiUrl}/cart/items/${lineId}`).pipe(tap((response) => this.applyServerCart(response.data)));
     }
     return defer(() => {
-      this.saveGuestCart(this.readGuestCart().filter((item) => item.product.id !== lineId));
+      this.saveGuestCart(this.readGuestCart().filter((item) => this.guestLineId(item.product, item.variant) !== lineId));
       return of(null);
     });
   }
@@ -126,8 +135,9 @@ var CartStore = class _CartStore {
         });
       });
     }
-    const items = guest.slice(0, 50).map((line) => ({
-      product_id: line.product.id,
+    const items = guest.slice(0, 50).map((line) => __spreadProps(__spreadValues({
+      product_id: line.product.id
+    }, line.variant ? { variant_id: line.variant.id } : {}), {
       quantity: line.quantity
     }));
     return this.http.post(`${this.apiUrl}/cart/merge`, { items }).pipe(tap((response) => {
@@ -154,6 +164,11 @@ var CartStore = class _CartStore {
     return "Something went wrong. Please try again.";
   }
   // ---- Private helpers ----
+  // An id for a visitor's cart line. A product without variants uses its product id.
+  // A variant uses minus its variant id, so the two can never be mixed up.
+  guestLineId(product, variant) {
+    return variant ? -variant.id : product.id;
+  }
   // Show the cart exactly as the server worked it out
   applyServerCart(cart) {
     this.lines.set(cart.items);
@@ -165,21 +180,30 @@ var CartStore = class _CartStore {
     let subtotalCents = 0;
     let hasIssues = false;
     const lines = guest.map((line) => {
-      const unitCents = Math.round(line.product.current_price * 100);
-      const issue = line.product.stock_status === "out_of_stock" ? "out_of_stock" : null;
+      const variant = line.variant ?? null;
+      const price = variant ? variant.current_price : line.product.current_price;
+      const stockStatus = variant ? variant.stock_status : line.product.stock_status;
+      const unitCents = Math.round(price * 100);
+      let issue = null;
+      if (line.product.has_variants && !variant) {
+        issue = "unavailable";
+      } else if (stockStatus === "out_of_stock") {
+        issue = "out_of_stock";
+      }
       if (issue) {
         hasIssues = true;
       } else {
         subtotalCents += unitCents * line.quantity;
       }
       return {
-        id: line.product.id,
+        id: this.guestLineId(line.product, variant),
         quantity: line.quantity,
         unit_price: unitCents / 100,
         line_total: unitCents * line.quantity / 100,
         issue,
         available_quantity: null,
-        product: line.product
+        product: line.product,
+        variant: variant ? { id: variant.id, sku: variant.sku, options: variant.options } : null
       };
     });
     this.lines.set(lines);
@@ -215,4 +239,4 @@ var CartStore = class _CartStore {
 export {
   CartStore
 };
-//# sourceMappingURL=chunk-HTPEWVPV.js.map
+//# sourceMappingURL=chunk-WHYF4R2T.js.map

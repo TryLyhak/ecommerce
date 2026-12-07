@@ -5,7 +5,7 @@ import {
   ORDER_STATUS_LABELS,
   PAYMENT_METHOD_LABELS,
   PAYMENT_STATUS_LABELS
-} from "./chunk-42QFKM6W.js";
+} from "./chunk-KJ5HRY7T.js";
 import {
   RouterLink
 } from "./chunk-M3QW3S2N.js";
@@ -621,4 +621,4 @@ var AdminOrders = class _AdminOrders {
 export {
   AdminOrders
 };
-//# sourceMappingURL=chunk-HUJPGMI2.js.map
+//# sourceMappingURL=chunk-B2NAL2Y3.js.map

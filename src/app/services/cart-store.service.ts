@@ -11,7 +11,7 @@ import {
 } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { AuthService } from './auth.service';
-import { Product } from '../models/product.model';
+import { Product, ProductVariant } from '../models/product.model';
 import {
   Cart,
   CartLine,
@@ -62,12 +62,26 @@ export class CartStore {
     );
   }
 
-  // Add a product (or raise its quantity if it is already in the cart)
-  add(product: Product, quantity = 1): Observable<unknown> {
+  // Add a product (or raise its quantity if it is already in the cart).
+  // A product with variants needs the chosen variant.
+  add(
+    product: Product,
+    quantity = 1,
+    variant: ProductVariant | null = null,
+  ): Observable<unknown> {
+    if (product.has_variants && !variant) {
+      return throwError(
+        () =>
+          new Error('Please choose your options on the product page first.'),
+      );
+    }
+
     if (this.auth.isLoggedIn()) {
       return this.http
         .post<CartResponse>(`${this.apiUrl}/cart/items`, {
           product_id: product.id,
+          // Only sent for products with variants
+          ...(variant ? { variant_id: variant.id } : {}),
           quantity,
         })
         .pipe(tap((response) => this.applyServerCart(response.data)));
@@ -75,12 +89,16 @@ export class CartStore {
 
     // defer() makes this code run when someone subscribes
     return defer(() => {
-      if (product.stock_status === 'out_of_stock') {
+      const stockStatus = variant ? variant.stock_status : product.stock_status;
+      if (stockStatus === 'out_of_stock') {
         return throwError(() => new Error('This product is out of stock.'));
       }
 
       const guest = this.readGuestCart();
-      const existing = guest.find((line) => line.product.id === product.id);
+      const lineId = this.guestLineId(product, variant);
+      const existing = guest.find(
+        (line) => this.guestLineId(line.product, line.variant) === lineId,
+      );
       const newTotal = (existing?.quantity ?? 0) + quantity;
 
       if (newTotal > CartStore.MAX_PER_ITEM) {
@@ -95,7 +113,7 @@ export class CartStore {
       if (existing) {
         existing.quantity = newTotal;
       } else {
-        guest.push({ product, quantity: newTotal });
+        guest.push({ product, variant, quantity: newTotal });
       }
 
       this.saveGuestCart(guest);
@@ -124,7 +142,9 @@ export class CartStore {
       }
 
       const guest = this.readGuestCart();
-      const line = guest.find((item) => item.product.id === lineId);
+      const line = guest.find(
+        (item) => this.guestLineId(item.product, item.variant) === lineId,
+      );
       if (line) {
         line.quantity = Math.max(1, Math.floor(quantity));
         this.saveGuestCart(guest);
@@ -143,7 +163,9 @@ export class CartStore {
 
     return defer(() => {
       this.saveGuestCart(
-        this.readGuestCart().filter((item) => item.product.id !== lineId),
+        this.readGuestCart().filter(
+          (item) => this.guestLineId(item.product, item.variant) !== lineId,
+        ),
       );
       return of(null);
     });
@@ -179,6 +201,8 @@ export class CartStore {
 
     const items = guest.slice(0, 50).map((line) => ({
       product_id: line.product.id,
+      // Only sent for lines that have a variant
+      ...(line.variant ? { variant_id: line.variant.id } : {}),
       quantity: line.quantity,
     }));
 
@@ -222,6 +246,15 @@ export class CartStore {
 
   // ---- Private helpers ----
 
+  // An id for a visitor's cart line. A product without variants uses its product id.
+  // A variant uses minus its variant id, so the two can never be mixed up.
+  private guestLineId(
+    product: Product,
+    variant?: ProductVariant | null,
+  ): number {
+    return variant ? -variant.id : product.id;
+  }
+
   // Show the cart exactly as the server worked it out
   private applyServerCart(cart: Cart): void {
     this.lines.set(cart.items);
@@ -235,9 +268,21 @@ export class CartStore {
     let hasIssues = false;
 
     const lines: CartLine[] = guest.map((line) => {
-      const unitCents = Math.round(line.product.current_price * 100);
-      const issue =
-        line.product.stock_status === 'out_of_stock' ? 'out_of_stock' : null;
+      const variant = line.variant ?? null;
+      const price = variant
+        ? variant.current_price
+        : line.product.current_price;
+      const stockStatus = variant
+        ? variant.stock_status
+        : line.product.stock_status;
+      const unitCents = Math.round(price * 100);
+
+      let issue: CartLine['issue'] = null;
+      if (line.product.has_variants && !variant) {
+        issue = 'unavailable'; // an old line from before the product had options
+      } else if (stockStatus === 'out_of_stock') {
+        issue = 'out_of_stock';
+      }
 
       if (issue) {
         hasIssues = true;
@@ -246,13 +291,16 @@ export class CartStore {
       }
 
       return {
-        id: line.product.id,
+        id: this.guestLineId(line.product, variant),
         quantity: line.quantity,
         unit_price: unitCents / 100,
         line_total: (unitCents * line.quantity) / 100,
         issue,
         available_quantity: null,
         product: line.product,
+        variant: variant
+          ? { id: variant.id, sku: variant.sku, options: variant.options }
+          : null,
       };
     });
 

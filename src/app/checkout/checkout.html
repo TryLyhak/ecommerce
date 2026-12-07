@@ -123,8 +123,17 @@
       <h2>Order summary</h2>
 
       @for (line of cart.lines(); track line.id) {
-      <div class="summary-line">
-        <span>{{ line.product.name }} × {{ line.quantity }}</span>
+            <div class="summary-line">
+        <span>
+          {{ line.product.name }} × {{ line.quantity }}
+          @if (line.variant; as variant) {
+            <small class="variant-text">
+              @for (option of variant.options; track option.value_id) {
+                {{ option.attribute }}: {{ option.value }}@if (!$last) { · }
+              }
+            </small>
+          }
+        </span>
         <strong>{{ line.line_total | currency }}</strong>
       </div>
       }

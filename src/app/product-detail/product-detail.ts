@@ -209,16 +209,8 @@ export class ProductDetail {
       return;
     }
 
-    // The cart does not know about variants yet (step 31d)
-    if (product.has_variants) {
-      showToast(
-        'error',
-        'Adding products with options to the cart comes in the next step.',
-      );
-      return;
-    }
-
-    this.cart.add(product).subscribe({
+    // A product with options adds the chosen variant (the button is off until one is chosen)
+    this.cart.add(product, 1, this.selectedVariant()).subscribe({
       next: () => showToast('success', 'Added to cart'),
       error: (err) => showToast('error', this.cart.errorMessage(err)),
     });

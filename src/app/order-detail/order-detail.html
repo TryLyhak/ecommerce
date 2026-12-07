@@ -96,8 +96,15 @@
         <h2>Items</h2>
         @for (item of o.items ?? []; track item.id) {
         <div class="item-row">
-          <div>
+                    <div>
             <strong>{{ item.product_name }}</strong>
+            @if (item.variant_options; as options) {
+              <small class="variant-text">
+                @for (option of options; track option.attribute) {
+                  {{ option.attribute }}: {{ option.value }}@if (!$last) { · }
+                }
+              </small>
+            }
             <small
               >{{ item.unit_price | currency }} × {{ item.quantity }}</small
             >
