@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- The browser may draw form controls and scrollbars in light or dark -->
     <meta name="color-scheme" content="light dark" />
-    <!-- Sets the theme BEFORE anything is drawn, so the page never flashes in the wrong theme.
+    <!-- Sets the theme and language BEFORE anything is drawn, so the page never flashes in the wrong theme.
          The saved choice wins; on the first visit the device setting is used. ThemeService takes over later. -->
     <script>
       (function () {
@@ -23,6 +23,13 @@
         // data-theme for our own CSS, data-bs-theme for Bootstrap's components
         document.documentElement.setAttribute('data-theme', theme);
         document.documentElement.setAttribute('data-bs-theme', theme);
+
+        // The language as well (LanguageService takes over later): lang="km" switches on the Khmer font
+        try {
+          if (localStorage.getItem('scott-lang') === 'km') {
+            document.documentElement.lang = 'km';
+          }
+        } catch (e) {}
       })();
     </script>
     <link rel="icon" type="image/x-icon" href="favicon.ico" />

@@ -1,12 +1,14 @@
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { LocalizedPipe } from '../pipes/localized.pipe';
 import { ProductCard } from '../product-card/product-card';
 import { CatalogService } from '../services/catalog.service';
 import { Category, Product, ProductFilters } from '../models/product.model';
 
 @Component({
   selector: 'app-product-page',
-  imports: [ProductCard, RouterLink],
+  imports: [ProductCard, RouterLink, TranslocoPipe, LocalizedPipe],
   templateUrl: './product-page.html',
   styleUrl: './product-page.css',
 })
@@ -79,9 +81,7 @@ export class ProductPage {
         },
         error: (err) => {
           console.error('Error loading products:', err);
-          this.errorMessage.set(
-            'Could not load products. Please try again later.',
-          );
+          this.errorMessage.set('catalog.loadError'); // translation keys from here on
           this.loading.set(false);
         },
       });
@@ -120,14 +120,12 @@ export class ProductPage {
       value !== '' && (isNaN(Number(value)) || Number(value) < 0);
 
     if (isInvalid(min) || isInvalid(max)) {
-      this.priceError.set('Please enter a valid price (0 or more).');
+      this.priceError.set('catalog.priceInvalid');
       return;
     }
 
     if (min !== '' && max !== '' && Number(min) > Number(max)) {
-      this.priceError.set(
-        'The minimum price cannot be higher than the maximum price.',
-      );
+      this.priceError.set('catalog.priceOrder');
       return;
     }
 

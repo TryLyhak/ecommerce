@@ -3,34 +3,34 @@
     <div class="footer-main">
       <div class="footer-brand">
         <a routerLink="/" class="footer-logo">Scott Shop<span>.</span></a>
-        <p>Thoughtful finds for everyday living.</p>
+        <p>{{ 'footer.tagline' | transloco }}</p>
       </div>
 
-      <nav class="footer-links" aria-label="Shop">
-        <h2>Explore</h2>
-        <a routerLink="/">Home</a>
-        <a routerLink="/product-page">All products</a>
-        <a routerLink="/cart">Shopping cart</a>
+      <nav class="footer-links" [attr.aria-label]="'footer.shopLinks' | transloco">
+        <h2>{{ 'footer.explore' | transloco }}</h2>
+        <a routerLink="/">{{ 'footer.home' | transloco }}</a>
+        <a routerLink="/product-page">{{ 'footer.allProducts' | transloco }}</a>
+        <a routerLink="/cart">{{ 'footer.cart' | transloco }}</a>
       </nav>
 
-      <nav class="footer-links" aria-label="Customer support">
-        <h2>Need help?</h2>
-        <a routerLink="/contact">Contact us</a>
-        <a routerLink="/orders">Your orders</a>
-        <a routerLink="/account/addresses">Saved addresses</a>
+      <nav class="footer-links" [attr.aria-label]="'footer.supportLinks' | transloco">
+        <h2>{{ 'footer.needHelp' | transloco }}</h2>
+        <a routerLink="/contact">{{ 'footer.contactUs' | transloco }}</a>
+        <a routerLink="/orders">{{ 'footer.orders' | transloco }}</a>
+        <a routerLink="/account/addresses">{{ 'footer.addresses' | transloco }}</a>
       </nav>
 
       <div class="footer-contact">
-        <h2>Here to help</h2>
-        <p>Questions about a product or order? Get in touch with our team.</p>
+        <h2>{{ 'footer.hereToHelp' | transloco }}</h2>
+        <p>{{ 'footer.helpText' | transloco }}</p>
         <a routerLink="/contact" class="footer-contact-link">
-          Visit contact page <i class="bi bi-arrow-up-right"></i>
+          {{ 'footer.visitContact' | transloco }} <i class="bi bi-arrow-up-right"></i>
         </a>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <p>&copy; {{ currentYear }} Scott Shop. All rights reserved.</p>
+      <p>{{ 'footer.rights' | transloco: { year: currentYear } }}</p>
     </div>
   </div>
 </footer>

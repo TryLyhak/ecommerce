@@ -1,12 +1,12 @@
 <main class="cart-page container py-4 py-lg-5">
   <div class="cart-heading">
     <div>
-      <p class="eyebrow">Your selection</p>
-      <h1>Shopping cart</h1>
-      <p class="cart-subtitle">Review your items before checking out.</p>
+      <p class="eyebrow">{{ 'cart.eyebrow' | transloco }}</p>
+      <h1>{{ 'cart.title' | transloco }}</h1>
+      <p class="cart-subtitle">{{ 'cart.subtitle' | transloco }}</p>
     </div>
     <a routerLink="/product-page" class="continue-link">
-      Continue shopping <i class="bi bi-arrow-up-right"></i>
+      {{ 'cart.continue' | transloco }} <i class="bi bi-arrow-up-right"></i>
     </a>
   </div>
 
@@ -14,7 +14,7 @@
   <div
     class="cart-loading"
     role="status"
-    aria-label="Loading your cart"
+    [attr.aria-label]="'cart.loading' | transloco"
     aria-busy="true"
   >
     <section class="cart-loading-items">
@@ -41,7 +41,7 @@
     <section class="items-panel">
       <div class="items-toolbar">
         <span class="select-control"
-          >{{ store.itemsCount() }} item(s) in your cart</span
+          >{{ 'cart.itemsInCart' | transloco: { count: store.itemsCount() } }}</span
         >
         <button
           type="button"
@@ -49,7 +49,7 @@
           (click)="clearCart()"
           [disabled]="busy()"
         >
-          Clear cart
+          {{ 'cart.clear' | transloco }}
         </button>
       </div>
 
@@ -62,7 +62,7 @@
           @if (line.product.main_image) {
           <img
             [src]="line.product.main_image"
-            [alt]="line.product.name"
+            [alt]="line.product | localized"
             class="item-image"
           />
           } @else {
@@ -76,30 +76,30 @@
           @if (line.product.brand) {
           <span class="item-category">{{ line.product.brand }}</span>
           }
-          <h2>{{ line.product.name }}</h2>
+          <h2>{{ line.product | localized }}</h2>
           @if (line.variant; as variant) {
           <p class="variant-text">
-            @for (option of variant.options; track option.value_id) { {{
-            option.attribute }}: <strong>{{ option.value }}</strong>@if (!$last)
-            { · } }
+            @for (option of variant.options; track option.value_id) {
+              {{ option | localized: 'attribute' }}: <strong>{{ option | localized: 'value' }}</strong>@if (!$last) { · }
+            }
           </p>
           }
-          <p>{{ line.unit_price | currency }} each</p>
+          <p>{{ 'cart.each' | transloco: { price: (line.unit_price | currency) } }}</p>
 
           @switch (line.issue) { @case ('out_of_stock') {
-          <p class="item-issue">Out of stock. Remove it to check out.</p>
+          <p class="item-issue">{{ 'cart.issueOutOfStock' | transloco }}</p>
           } @case ('unavailable') {
-          <p class="item-issue">No longer available. Remove it to check out.</p>
+          <p class="item-issue">{{ 'cart.issueUnavailable' | transloco }}</p>
           } @case ('insufficient_stock') {
           <p class="item-issue">
-            Only {{ line.available_quantity }} in stock.
+            {{ 'cart.issueOnly' | transloco: { count: line.available_quantity } }}
             <button
               type="button"
               class="issue-button"
               (click)="changeQuantity(line, line.available_quantity ?? 1)"
               [disabled]="busy()"
             >
-              Set to {{ line.available_quantity }}
+              {{ 'cart.setTo' | transloco: { count: line.available_quantity } }}
             </button>
           </p>
           } }
@@ -110,7 +110,7 @@
             type="button"
             (click)="changeQuantity(line, line.quantity - 1)"
             [disabled]="busy() || line.quantity <= 1"
-            aria-label="Decrease quantity"
+            [attr.aria-label]="'cart.decrease' | transloco"
           >
             −
           </button>
@@ -119,7 +119,7 @@
             type="button"
             (click)="changeQuantity(line, line.quantity + 1)"
             [disabled]="busy() || line.quantity >= maxFor(line)"
-            aria-label="Increase quantity"
+            [attr.aria-label]="'cart.increase' | transloco"
           >
             +
           </button>
@@ -132,7 +132,7 @@
           class="remove-button"
           (click)="removeItem(line)"
           [disabled]="busy()"
-          aria-label="Remove item"
+          [attr.aria-label]="'cart.removeItem' | transloco"
         >
           <i class="bi bi-trash3"></i>
         </button>
@@ -141,30 +141,29 @@
     </section>
 
     <aside class="summary-panel">
-      <p class="eyebrow">Order summary</p>
-      <h2>Ready when you are.</h2>
+      <p class="eyebrow">{{ 'cart.summary' | transloco }}</p>
+      <h2>{{ 'cart.ready' | transloco }}</h2>
 
       <div class="summary-row">
-        <span>Items</span>
+        <span>{{ 'cart.items' | transloco }}</span>
         <strong>{{ store.itemsCount() }}</strong>
       </div>
       <div class="summary-total">
-        <span>Subtotal</span>
+        <span>{{ 'cart.subtotal' | transloco }}</span>
         <strong>{{ store.subtotal() | currency }}</strong>
       </div>
       <div class="summary-row muted">
-        <span>Delivery</span>
-        <span>Calculated at checkout</span>
+        <span>{{ 'cart.delivery' | transloco }}</span>
+        <span>{{ 'cart.deliveryLater' | transloco }}</span>
       </div>
 
       @if (store.hasIssues()) {
       <p class="item-issue">
-        Items with a warning are not included in the subtotal.
+        {{ 'cart.issuesNote' | transloco }}
       </p>
       } @if (!auth.isLoggedIn()) {
       <p class="guest-note">
-        Sign in to save your cart to your account. Prices are confirmed at
-        checkout.
+        {{ 'cart.guestNote' | transloco }}
       </p>
       }
 
@@ -174,20 +173,20 @@
         (click)="checkout()"
         [disabled]="busy()"
       >
-        Checkout <i class="bi bi-arrow-right"></i>
+        {{ 'cart.checkout' | transloco }} <i class="bi bi-arrow-right"></i>
       </button>
       <p class="secure-note">
-        <i class="bi bi-shield-check"></i> Safe and secure payment
+        <i class="bi bi-shield-check"></i> {{ 'cart.secure' | transloco }}
       </p>
     </aside>
   </div>
   } @else {
   <section class="empty-cart">
     <div class="empty-icon"><i class="bi bi-bag"></i></div>
-    <h2>Your cart is waiting.</h2>
-    <p>Discover something beautiful and it will appear here.</p>
+    <h2>{{ 'cart.emptyTitle' | transloco }}</h2>
+    <p>{{ 'cart.emptyText' | transloco }}</p>
     <a routerLink="/product-page" class="checkout-button">
-      Explore products <i class="bi bi-arrow-up-right"></i>
+      {{ 'slider.slide2Cta' | transloco }} <i class="bi bi-arrow-up-right"></i>
     </a>
   </section>
   }

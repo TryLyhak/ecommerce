@@ -64,6 +64,19 @@
   color-scheme: light;
 }
 
+/* ---- Khmer: the Noto Sans Khmer font (self-hosted, from @fontsource) only when <html lang="km">.
+   Latin letters keep our normal fonts; Khmer letters fall through to Noto Sans Khmer.
+   The font files download only when Khmer letters are on the page (unicode-range). ---- */
+html[lang='km'] {
+  --font-body: 'DM Sans', 'Noto Sans Khmer', sans-serif;
+  --font-display: 'Playfair Display', 'Noto Sans Khmer', serif;
+}
+
+/* Khmer letters stack above and below the line, so they need more room */
+html[lang='km'] body {
+  line-height: 1.7;
+}
+
 /* ---- Dark theme: the same names with dark values. Set on <html> by the script in index.html. ---- */
 [data-theme='dark'] {
   --color-text: #ecebe7;

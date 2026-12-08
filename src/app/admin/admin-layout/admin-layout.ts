@@ -17,10 +17,11 @@ const ROLE_LABELS: Record<string, string> = {
   customer_support: 'Customer Support',
 };
 
+import { LanguageSwitcher } from '../../language-switcher/language-switcher';
 import { ThemeToggle } from '../../theme-toggle/theme-toggle';
 @Component({
   selector: 'app-admin-layout',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, ThemeToggle],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, ThemeToggle, LanguageSwitcher],
   templateUrl: './admin-layout.html',
   styleUrl: './admin-layout.css',
 })

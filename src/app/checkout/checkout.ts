@@ -12,10 +12,12 @@ import { apiErrorMessage, apiErrorMessages } from '../utils/api-error';
 import { PaymentMethod } from '../models/order.model';
 import { PaymentService } from '../services/payment.service';
 import { showToast } from '../utils/toast';
+import { TranslocoPipe, translate } from '@jsverse/transloco';
+import { LocalizedPipe } from '../pipes/localized.pipe';
 
 @Component({
   selector: 'app-checkout',
-  imports: [CurrencyPipe, RouterLink],
+  imports: [CurrencyPipe, RouterLink, TranslocoPipe, LocalizedPipe],
   templateUrl: './checkout.html',
   styleUrl: './checkout.css',
 })
@@ -27,23 +29,12 @@ export class Checkout {
   private paymentService = inject(PaymentService);
 
   // The payment methods on the page. The server says which of them work right now.
-  readonly paymentOptions: {
-    value: PaymentMethod;
-    label: string;
-    hint: string;
-  }[] = [
-    {
-      value: 'cod',
-      label: 'Cash on Delivery',
-      hint: 'Pay in cash when your order arrives.',
-    },
-    {
-      value: 'khqr',
-      label: 'KHQR',
-      hint: 'Scan a QR code with your banking app.',
-    },
-    { value: 'aba', label: 'ABA', hint: 'Pay with ABA Mobile.' },
-    { value: 'acleda', label: 'ACLEDA', hint: 'Pay with ACLEDA Mobile.' },
+  // Their names and hints are translation keys: orders.method.<value> and checkout.paymentHint.<value>
+  readonly paymentOptions: { value: PaymentMethod }[] = [
+    { value: 'cod' },
+    { value: 'khqr' },
+    { value: 'aba' },
+    { value: 'acleda' },
   ];
   availableMethods = signal<PaymentMethod[]>(['cod']);
   sandboxMode = signal(false);
@@ -181,7 +172,7 @@ export class Checkout {
           this.quoteLoading.set(false);
           this.appliedCoupon.set(quote.discount?.code ?? code.toUpperCase());
           this.couponInput.set('');
-          showToast('success', 'Coupon applied');
+          showToast('success', translate('checkout.couponToast'));
         },
         error: (err) => {
           // The coupon made the goods smaller, so the points no longer fit:
@@ -233,7 +224,7 @@ export class Checkout {
           this.quoteLoading.set(false);
           this.appliedPoints.set(quote.loyalty.points);
           this.pointsInput.set('');
-          showToast('success', 'Points applied');
+          showToast('success', translate('checkout.pointsToast'));
         },
         // For example "Use at least 100 points." (nothing changes)
         error: (err) => this.pointsError.set(apiErrorMessage(err)),

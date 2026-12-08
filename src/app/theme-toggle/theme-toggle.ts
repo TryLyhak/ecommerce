@@ -1,4 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
+import { translateSignal } from '@jsverse/transloco';
 import { ThemeService } from '../services/theme.service';
 
 // The moon / sun button. Used in the shop header and in the admin top bar.
@@ -45,6 +46,8 @@ export class ThemeToggle {
   readonly themeService = inject(ThemeService);
 
   readonly isDark = computed(() => this.themeService.theme() === 'dark');
-  // The button says what it WILL do
-  readonly label = computed(() => (this.isDark() ? 'Switch to light mode' : 'Switch to dark mode'));
+  // The button says what it WILL do (signals, so the text follows the language)
+  private readonly toLight = translateSignal('theme.toLight');
+  private readonly toDark = translateSignal('theme.toDark');
+  readonly label = computed(() => (this.isDark() ? this.toLight() : this.toDark()));
 }

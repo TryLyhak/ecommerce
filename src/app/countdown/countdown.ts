@@ -1,9 +1,11 @@
 import { Component, computed, effect, inject, input, output } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { ClockService } from '../services/clock.service';
 
 // A flash sale countdown: "⚡ Ends in 1d 02:14:09".
 // It only DISPLAYS time. Prices are always decided by the server.
 @Component({
+  imports: [TranslocoPipe],
   selector: 'app-countdown',
   standalone: true,
   templateUrl: './countdown.html',

@@ -1,18 +1,16 @@
 import { Component, inject, signal } from '@angular/core';
-import { CurrencyPipe, DatePipe, Location } from '@angular/common';
+import { CurrencyPipe, Location } from '@angular/common';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { LocalDatePipe } from '../pipes/local-date.pipe';
 import { Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
-import {
-  Order,
-  ORDER_STATUS_LABELS,
-  PAYMENT_STATUS_LABELS,
-} from '../models/order.model';
+import { Order } from '../models/order.model';
 import { OrderService } from '../services/order.service';
 import { apiErrorMessage } from '../utils/api-error';
 
 @Component({
   selector: 'app-orders',
-  imports: [CurrencyPipe, DatePipe, RouterLink],
+  imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe],
   templateUrl: './orders.html',
   styleUrl: './orders.css',
 })
@@ -22,8 +20,6 @@ export class Orders {
   private router = inject(Router);
 
   // Friendly texts for the screen (never show the raw codes)
-  readonly statusLabels = ORDER_STATUS_LABELS;
-  readonly paymentLabels = PAYMENT_STATUS_LABELS;
 
   // Signals: the template updates automatically when they change
   orders = signal<Order[]>([]);

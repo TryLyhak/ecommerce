@@ -1,4 +1,4 @@
-<span class="stars" role="img" [attr.aria-label]="rating() + ' out of 5 stars'">
+<span class="stars" role="img" [attr.aria-label]="'product.starsLabel' | transloco: { rating: rating() }">
   @for (star of stars(); track $index) {
     <i
       class="bi"

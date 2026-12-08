@@ -1,9 +1,10 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
-import { CurrencyPipe, DatePipe, Location } from '@angular/common';
+import { CurrencyPipe, Location } from '@angular/common';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { LocalDatePipe } from '../pipes/local-date.pipe';
 import { Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import {
-  LOYALTY_TYPE_LABELS,
   LoyaltyInfo,
   LoyaltyTransaction,
 } from '../models/loyalty.model';
@@ -13,7 +14,7 @@ import { apiErrorMessage } from '../utils/api-error';
 // /account/loyalty: the customer's points balance, the rules and the history
 @Component({
   selector: 'app-loyalty',
-  imports: [CurrencyPipe, DatePipe, RouterLink],
+  imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe],
   templateUrl: './loyalty.html',
   styleUrl: './loyalty.css',
 })
@@ -22,7 +23,6 @@ export class LoyaltyPage implements OnInit {
   private location = inject(Location);
   private router = inject(Router);
 
-  readonly typeLabels = LOYALTY_TYPE_LABELS;
 
   // The balance card
   info = signal<LoyaltyInfo | null>(null);

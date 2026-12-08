@@ -1,14 +1,14 @@
 <main class="addresses-page container py-4 py-lg-5">
   <button type="button" class="back-button" (click)="goBack()">
     <i class="bi bi-arrow-left" aria-hidden="true"></i>
-    Back
+    {{ 'common.back' | transloco }}
   </button>
 
   <div class="addresses-heading">
     <div>
-      <p class="eyebrow">Your account</p>
-      <h1>My addresses</h1>
-      <p class="addresses-subtitle">Where should we deliver your orders?</p>
+      <p class="eyebrow">{{ 'account.eyebrow' | transloco }}</p>
+      <h1>{{ 'addresses.title' | transloco }}</h1>
+      <p class="addresses-subtitle">{{ 'addresses.subtitle' | transloco }}</p>
     </div>
     <button
       type="button"
@@ -16,25 +16,25 @@
       (click)="openAdd()"
       [disabled]="addresses().length >= maxAddresses"
     >
-      <i class="bi bi-plus-lg"></i> Add address
+      <i class="bi bi-plus-lg"></i> {{ 'addresses.add' | transloco }}
     </button>
   </div>
 
   @if (addresses().length >= maxAddresses) {
-    <p class="limit-note">You have reached the limit of {{ maxAddresses }} addresses. Delete one to add another.</p>
+    <p class="limit-note">{{ 'addresses.limit' | transloco: { max: maxAddresses } }}</p>
   }
 
   @if (showForm()) {
     <section class="address-form-card">
-      <h2>{{ editingId() === null ? 'New address' : 'Edit address' }}</h2>
+      <h2>{{ (editingId() === null ? 'addresses.new' : 'addresses.edit') | transloco }}</h2>
 
       <form [formGroup]="form" (ngSubmit)="save()" novalidate>
         <div class="form-grid">
           <label>
-            <span>Label</span>
-            <input type="text" formControlName="label" placeholder="Home, Office..." />
+            <span>{{ 'addresses.label' | transloco }}</span>
+            <input type="text" formControlName="label" [placeholder]="'addresses.labelPlaceholder' | transloco" />
             @if (form.controls.label.touched && form.controls.label.invalid) {
-              <small class="field-error">Please give this address a label.</small>
+              <small class="field-error">{{ 'addresses.errors.label' | transloco }}</small>
             }
             @if (serverError('label')) {
               <small class="field-error">{{ serverError('label') }}</small>
@@ -42,10 +42,10 @@
           </label>
 
           <label>
-            <span>Recipient name</span>
+            <span>{{ 'addresses.recipient' | transloco }}</span>
             <input type="text" formControlName="recipient_name" autocomplete="name" />
             @if (form.controls.recipient_name.touched && form.controls.recipient_name.invalid) {
-              <small class="field-error">Please enter the recipient's name.</small>
+              <small class="field-error">{{ 'addresses.errors.recipient' | transloco }}</small>
             }
             @if (serverError('recipient_name')) {
               <small class="field-error">{{ serverError('recipient_name') }}</small>
@@ -53,10 +53,10 @@
           </label>
 
           <label>
-            <span>Phone</span>
+            <span>{{ 'addresses.phone' | transloco }}</span>
             <input type="tel" formControlName="phone" autocomplete="tel" placeholder="012 345 678" />
             @if (form.controls.phone.touched && form.controls.phone.invalid) {
-              <small class="field-error">Please enter a valid phone number, for example 012 345 678.</small>
+              <small class="field-error">{{ 'addresses.errors.phone' | transloco }}</small>
             }
             @if (serverError('phone')) {
               <small class="field-error">{{ serverError('phone') }}</small>
@@ -64,15 +64,15 @@
           </label>
 
           <label>
-            <span>Province</span>
+            <span>{{ 'addresses.province' | transloco }}</span>
             <select formControlName="province">
-              <option value="" disabled>Choose a province</option>
+              <option value="" disabled>{{ 'addresses.chooseProvince' | transloco }}</option>
               @for (province of provinces(); track province) {
                 <option [value]="province">{{ province }}</option>
               }
             </select>
             @if (form.controls.province.touched && form.controls.province.invalid) {
-              <small class="field-error">Please choose a province.</small>
+              <small class="field-error">{{ 'addresses.errors.province' | transloco }}</small>
             }
             @if (serverError('province')) {
               <small class="field-error">{{ serverError('province') }}</small>
@@ -80,7 +80,7 @@
           </label>
 
           <label>
-            <span>District (optional)</span>
+            <span>{{ 'addresses.district' | transloco }}</span>
             <input type="text" formControlName="district" />
             @if (serverError('district')) {
               <small class="field-error">{{ serverError('district') }}</small>
@@ -88,10 +88,10 @@
           </label>
 
           <label class="full-row">
-            <span>Street, house number and landmarks</span>
+            <span>{{ 'addresses.street' | transloco }}</span>
             <textarea formControlName="address_line" rows="2"></textarea>
             @if (form.controls.address_line.touched && form.controls.address_line.invalid) {
-              <small class="field-error">Please enter the street address.</small>
+              <small class="field-error">{{ 'addresses.errors.street' | transloco }}</small>
             }
             @if (serverError('address_line')) {
               <small class="field-error">{{ serverError('address_line') }}</small>
@@ -103,7 +103,7 @@
         @if (!editingTheDefault() && addresses().length > 0) {
           <label class="check-row">
             <input type="checkbox" formControlName="is_default" />
-            <span>Use as my default address</span>
+            <span>{{ 'addresses.useDefault' | transloco }}</span>
           </label>
         }
 
@@ -113,10 +113,10 @@
 
         <div class="form-actions">
           <button type="submit" class="primary-button" [disabled]="saving()">
-            {{ saving() ? 'Saving...' : 'Save address' }}
+            {{ (saving() ? 'common.saving' : 'addresses.save') | transloco }}
           </button>
           <button type="button" class="ghost-button" (click)="closeForm()" [disabled]="saving()">
-            Cancel
+            {{ 'common.cancel' | transloco }}
           </button>
         </div>
       </form>
@@ -124,14 +124,14 @@
   }
 
   @if (loading()) {
-    <p class="text-center py-5">Loading your addresses...</p>
+    <p class="text-center py-5">{{ 'addresses.loading' | transloco }}</p>
   } @else if (loadError()) {
     <p class="text-center py-5 text-danger">{{ loadError() }}</p>
   } @else if (addresses().length === 0 && !showForm()) {
     <section class="empty-addresses">
       <div class="empty-icon"><i class="bi bi-geo-alt"></i></div>
-      <h2>No addresses yet</h2>
-      <p>Add your first address to speed up checkout.</p>
+      <h2>{{ 'addresses.emptyTitle' | transloco }}</h2>
+      <p>{{ 'addresses.emptyText' | transloco }}</p>
     </section>
   } @else {
     <div class="address-list">
@@ -140,7 +140,7 @@
           <div class="address-top">
             <strong>{{ address.label }}</strong>
             @if (address.is_default) {
-              <span class="default-badge">Default</span>
+              <span class="default-badge">{{ 'common.default' | transloco }}</span>
             }
           </div>
 
@@ -152,10 +152,10 @@
 
           <div class="address-actions">
             @if (!address.is_default) {
-              <button type="button" class="link-button" (click)="setDefault(address)">Set as default</button>
+              <button type="button" class="link-button" (click)="setDefault(address)">{{ 'addresses.setDefault' | transloco }}</button>
             }
-            <button type="button" class="link-button" (click)="openEdit(address)">Edit</button>
-            <button type="button" class="link-button danger" (click)="remove(address)">Delete</button>
+            <button type="button" class="link-button" (click)="openEdit(address)">{{ 'common.edit' | transloco }}</button>
+            <button type="button" class="link-button danger" (click)="remove(address)">{{ 'common.delete' | transloco }}</button>
           </div>
         </article>
       }

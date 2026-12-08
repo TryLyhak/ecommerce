@@ -1,18 +1,18 @@
 <div class="container wishlist-page">
   <div class="wishlist-heading">
-    <h1>My wishlist</h1>
-    <span class="count-text">{{ wishlist.products().length }} product(s)</span>
+    <h1>{{ 'nav.wishlist' | transloco }}</h1>
+    <span class="count-text">{{ 'wishlist.count' | transloco: { count: wishlist.products().length } }}</span>
   </div>
 
   @if (loading()) {
-    <p class="state-text">Loading your wishlist...</p>
+    <p class="state-text">{{ 'wishlist.loading' | transloco }}</p>
   } @else if (errorMessage()) {
     <p class="state-text error">{{ errorMessage() }}</p>
   } @else if (wishlist.products().length === 0) {
     <div class="empty-box">
       <i class="bi bi-heart"></i>
-      <p>Your wishlist is empty.</p>
-      <a routerLink="/product-page" class="shop-link">Browse products</a>
+      <p>{{ 'wishlist.empty' | transloco }}</p>
+      <a routerLink="/product-page" class="shop-link">{{ 'home.browse' | transloco }}</a>
     </div>
   } @else {
     <div class="wishlist-list">
@@ -20,14 +20,14 @@
         <div class="wishlist-row">
           <a [routerLink]="['/product', product.slug]" class="row-image">
             @if (product.main_image) {
-              <img [src]="product.main_image" [alt]="product.name" />
+              <img [src]="product.main_image" [alt]="product | localized" />
             } @else {
-              <span class="no-image">No image</span>
+              <span class="no-image">{{ 'product.noImage' | transloco }}</span>
             }
           </a>
 
           <div class="row-info">
-            <a [routerLink]="['/product', product.slug]" class="row-name">{{ product.name }}</a>
+            <a [routerLink]="['/product', product.slug]" class="row-name">{{ product | localized }}</a>
             <div class="row-price">
               <strong>{{ product.current_price | currency }}</strong>
               @if (product.on_sale) {
@@ -35,9 +35,9 @@
               }
             </div>
             @if (product.stock_status === 'out_of_stock') {
-              <span class="stock-badge out">Out of stock</span>
+              <span class="stock-badge out">{{ 'product.outOfStock' | transloco }}</span>
             } @else if (product.stock_status === 'low_stock') {
-              <span class="stock-badge low">Low stock</span>
+              <span class="stock-badge low">{{ 'wishlist.lowStock' | transloco }}</span>
             }
           </div>
 
@@ -48,7 +48,7 @@
               [disabled]="product.stock_status === 'out_of_stock' || busyId() !== null"
               (click)="moveToCart(product)"
             >
-              Move to cart
+              {{ 'wishlist.moveToCart' | transloco }}
             </button>
             <button
               type="button"
@@ -56,7 +56,7 @@
               [disabled]="busyId() !== null"
               (click)="remove(product)"
             >
-              Remove
+              {{ 'common.remove' | transloco }}
             </button>
           </div>
         </div>

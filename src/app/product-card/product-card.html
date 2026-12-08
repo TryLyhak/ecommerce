@@ -3,7 +3,7 @@
 
     @if (product().category) {
       <div class="category-badge">
-        {{ product().category?.name }}
+        {{ product().category | localized }}
       </div>
     }
 
@@ -14,7 +14,7 @@
       [class.saved]="isSaved()"
       [disabled]="saving()"
       (click)="toggleWishlist()"
-      [attr.aria-label]="isSaved() ? 'Remove from wishlist' : 'Save to wishlist'"
+      [attr.aria-label]="(isSaved() ? 'product.removeFromWishlist' : 'product.saveToWishlist') | transloco"
       [attr.aria-pressed]="isSaved()"
     >
       <i class="bi" [class.bi-heart]="!isSaved()" [class.bi-heart-fill]="isSaved()"></i>
@@ -28,11 +28,11 @@
         <img
           [src]="product().main_image"
           class="card-img-top pro-img"
-          [alt]="product().name"
+          [alt]="product() | localized"
         />
       } @else {
         <div class="no-image">
-          <span>No image available</span>
+          <span>{{ 'product.noImage' | transloco }}</span>
         </div>
       }
     </a>
@@ -40,7 +40,7 @@
     <div class="card-body">
 
       <h5 class="card-title product-title">
-        {{ product().name }}
+        {{ product() | localized }}
       </h5>
             @if ((product().reviews_count ?? 0) > 0) {
         <app-star-rating [rating]="product().rating_average ?? 0" [count]="product().reviews_count ?? 0" />
@@ -73,16 +73,16 @@
       </div>
 
       <p class="product-description">
-        {{ product().description }}
+        {{ product() | localized: 'description' }}
       </p>
 
       @if (product().stock_status === 'out_of_stock') {
         <button class="add-button" disabled>
-          Out of stock
+          {{ 'product.outOfStock' | transloco }}
         </button>
       } @else {
         <button class="add-button" (click)="addToCart()">
-          <span>Add to cart</span>
+          <span>{{ 'product.addToCart' | transloco }}</span>
           <i class="bi bi-arrow-right"></i>
         </button>
       }

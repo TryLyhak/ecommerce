@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { AuthService } from '../services/auth.service';
 import { CartStore } from '../services/cart-store.service';
 import { showMergeNotice } from '../utils/merge-notice';
@@ -9,7 +10,7 @@ import { showToast } from '../utils/toast';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, TranslocoPipe],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
@@ -26,7 +27,10 @@ export class Login {
   });
 
   submitting = signal(false);
-  errorMessage = signal('');
+  // Our own error, as a translation key (so it follows a language switch)
+  errorKey = signal('');
+  // An error text sent by the API, shown as it is
+  serverMessage = signal('');
 
   ngOnInit(): void {
     // Someone who is already signed in has no reason to see this page
@@ -42,7 +46,8 @@ export class Login {
     }
 
     this.submitting.set(true);
-    this.errorMessage.set('');
+    this.errorKey.set('');
+    this.serverMessage.set('');
 
     this.auth.login(this.form.getRawValue()).subscribe({
       next: () => {
@@ -54,10 +59,7 @@ export class Login {
           },
           error: () => {
             // Signed in, but the merge failed: the browser cart is kept, so nothing is lost
-            showToast(
-              'warning',
-              'Signed in, but your cart could not be merged. Please try again.',
-            );
+            showToast('warning', translate('auth.login.mergeFailed'));
             this.cart.refresh().subscribe();
             this.finishSignIn();
           },
@@ -65,7 +67,7 @@ export class Login {
       },
       error: (err: HttpErrorResponse) => {
         this.submitting.set(false);
-        this.errorMessage.set(this.messageFor(err));
+        this.showError(err);
       },
     });
   }
@@ -76,19 +78,28 @@ export class Login {
   }
 
   // Turns an API error into a friendly message
-  private messageFor(err: HttpErrorResponse): string {
+  private showError(err: HttpErrorResponse): void {
     switch (err.status) {
       case 0:
-        return 'Cannot reach the server. Please try again later.';
+        this.errorKey.set('common.errors.network');
+        break;
       case 401:
       case 403:
-        return err.error?.message ?? 'Sign in failed.';
+        // e.g. wrong password or a disabled account: the server explains it
+        if (err.error?.message) {
+          this.serverMessage.set(err.error.message);
+        } else {
+          this.errorKey.set('auth.login.failed');
+        }
+        break;
       case 422:
-        return 'Please check your email and password.';
+        this.errorKey.set('auth.login.checkCredentials');
+        break;
       case 429:
-        return 'Too many attempts. Please wait a minute and try again.';
+        this.errorKey.set('common.errors.tooMany');
+        break;
       default:
-        return 'Something went wrong. Please try again.';
+        this.errorKey.set('common.errors.generic');
     }
   }
 }

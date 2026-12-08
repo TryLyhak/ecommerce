@@ -1,7 +1,10 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { CurrencyPipe, DatePipe } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
+import { TranslocoPipe, translate } from '@jsverse/transloco';
+import { LocalDatePipe } from '../pipes/local-date.pipe';
+import { LocalizedPipe } from '../pipes/localized.pipe';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import {
   EMPTY,
@@ -14,19 +17,14 @@ import {
 import * as QRCode from 'qrcode';
 import Swal from 'sweetalert2';
 import { environment } from '../../environments/environment';
-import {
-  Order,
-  ORDER_STATUS_LABELS,
-  PAYMENT_METHOD_LABELS,
-  PAYMENT_STATUS_LABELS,
-} from '../models/order.model';
+import { Order } from '../models/order.model';
 import { OrderService } from '../services/order.service';
 import { apiErrorMessage } from '../utils/api-error';
 import { showToast } from '../utils/toast';
 
 @Component({
   selector: 'app-order-detail',
-  imports: [CurrencyPipe, DatePipe, RouterLink],
+  imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, LocalizedPipe],
   templateUrl: './order-detail.html',
   styleUrl: './order-detail.css',
 })
@@ -36,9 +34,6 @@ export class OrderDetail {
   private destroyRef = inject(DestroyRef);
 
   // Friendly texts for the screen (never show the raw codes)
-  readonly statusLabels = ORDER_STATUS_LABELS;
-  readonly paymentLabels = PAYMENT_STATUS_LABELS;
-  readonly methodLabels = PAYMENT_METHOD_LABELS;
 
   // The demo "simulate payment" button exists only outside production builds
   readonly canSimulate = !environment.production;
@@ -165,10 +160,10 @@ export class OrderDetail {
     // Only compare two versions of the same order
     if (before && before.id === next.id) {
       if (before.payment_status !== 'paid' && next.payment_status === 'paid') {
-        showToast('success', 'Payment received. Thank you!');
+        showToast('success', translate('orders.paidToast'));
       }
       if (before.status !== 'cancelled' && next.status === 'cancelled') {
-        showToast('warning', 'This order was cancelled.');
+        showToast('warning', translate('orders.cancelledToast'));
       }
     }
   }
@@ -234,13 +229,13 @@ export class OrderDetail {
     }
 
     Swal.fire({
-      title: 'Cancel this order?',
-      text: `Order ${order.order_number} will be cancelled.`,
+      title: translate('orders.cancelTitle'),
+      text: translate('orders.cancelText', { number: order.order_number }),
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d33',
-      confirmButtonText: 'Yes, cancel it',
-      cancelButtonText: 'Keep my order',
+      confirmButtonText: translate('orders.cancelConfirm'),
+      cancelButtonText: translate('orders.keepOrder'),
     }).then((result) => {
       if (!result.isConfirmed) {
         return;
@@ -255,7 +250,7 @@ export class OrderDetail {
           next: (updated) => {
             this.applyOrder(updated);
             this.justPlaced.set(false);
-            showToast('success', 'Order cancelled');
+            showToast('success', translate('orders.cancelledDone'));
           },
           error: (err) => {
             // For example, staff confirmed the order a moment ago: show why, then the real status

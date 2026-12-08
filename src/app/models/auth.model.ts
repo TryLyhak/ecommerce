@@ -21,12 +21,14 @@ export interface RegisterRequest {
   phone?: string;
   password: string;
   password_confirmation: string;
+  language?: 'en' | 'km'; // the language chosen before signing up
 }
 
 export interface ProfileUpdateRequest {
   name: string;
   email: string;
   phone: string | null;
+  language?: 'en' | 'km'; // optional: left out, the saved one stays
 }
 
 export interface ProfileUpdateResponse {

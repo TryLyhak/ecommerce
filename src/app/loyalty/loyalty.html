@@ -1,12 +1,12 @@
 <main class="loyalty-page container py-4 py-lg-5">
   <button type="button" class="back-button" (click)="goBack()">
     <i class="bi bi-arrow-left" aria-hidden="true"></i>
-    Back
+    {{ 'common.back' | transloco }}
   </button>
 
   <header class="loyalty-heading">
-    <p class="eyebrow">Your account</p>
-    <h1>My points</h1>
+    <p class="eyebrow">{{ 'account.eyebrow' | transloco }}</p>
+    <h1>{{ 'account.pointsLink' | transloco }}</h1>
   </header>
 
   <!-- The balance and the rules -->
@@ -15,29 +15,28 @@
       <div class="balance-main">
         <span class="balance-icon" aria-hidden="true"><i class="bi bi-coin"></i></span>
         <div>
-          <p class="balance-label">Your balance</p>
-          <p class="balance-number" [class.negative]="i.balance < 0">{{ i.balance }} points</p>
-          <p class="balance-value">Worth {{ balanceValue() | currency }} at checkout</p>
+          <p class="balance-label">{{ 'loyalty.balance' | transloco }}</p>
+          <p class="balance-number" [class.negative]="i.balance < 0">{{ 'loyalty.points' | transloco: { points: i.balance } }}</p>
+          <p class="balance-value">{{ 'loyalty.worth' | transloco: { value: (balanceValue() | currency) } }}</p>
         </div>
       </div>
 
       @if (i.enabled) {
         <ul class="rules">
-          <li><i class="bi bi-bag-check"></i> Earn {{ i.earn_rate }} point(s) for every $1 you spend, when your order is delivered.</li>
-          <li><i class="bi bi-cash-coin"></i> {{ pointsPerDollar() }} points = $1 off your order.</li>
-          <li><i class="bi bi-sliders"></i> Use at least {{ i.min_redeem }} points, for up to {{ i.max_redeem_percent }}% of the goods.</li>
+          <li><i class="bi bi-bag-check"></i> {{ 'loyalty.ruleEarn' | transloco: { rate: i.earn_rate } }}</li>
+          <li><i class="bi bi-cash-coin"></i> {{ 'loyalty.ruleValue' | transloco: { points: pointsPerDollar() } }}</li>
+          <li><i class="bi bi-sliders"></i> {{ 'loyalty.ruleLimits' | transloco: { min: i.min_redeem, percent: i.max_redeem_percent } }}</li>
           @if (i.expiry_months) {
-            <li><i class="bi bi-hourglass-split"></i> Points expire {{ i.expiry_months }} months after you earn them.</li>
+            <li><i class="bi bi-hourglass-split"></i> {{ 'loyalty.ruleExpiry' | transloco: { months: i.expiry_months } }}</li>
           }
         </ul>
       } @else {
-        <p class="muted">The points programme is paused right now. Your balance is kept safe.</p>
+        <p class="muted">{{ 'loyalty.paused' | transloco }}</p>
       }
 
       @if (i.balance < 0) {
         <p class="negative-note">
-          Your balance is below 0 because a returned order took back points you had already used.
-          New orders will bring it back up.
+          {{ 'loyalty.negative' | transloco }}
         </p>
       }
     </section>
@@ -47,34 +46,34 @@
 
   <!-- The history -->
   <section class="history-card">
-    <h2>History</h2>
+    <h2>{{ 'loyalty.history' | transloco }}</h2>
 
     @if (loading()) {
-      <p class="state-text">Loading your history...</p>
+      <p class="state-text">{{ 'loyalty.loading' | transloco }}</p>
     } @else if (historyError()) {
       <p class="state-text error" role="alert">{{ historyError() }}</p>
     } @else if (transactions().length === 0) {
       <p class="state-text">
-        No points yet. You earn points when an order is delivered.
-        <a routerLink="/product-page">Start shopping</a>
+        {{ 'loyalty.empty' | transloco }}
+        <a routerLink="/product-page">{{ 'loyalty.startShopping' | transloco }}</a>
       </p>
     } @else {
       <div class="table-wrap">
         <table class="history-table">
           <thead>
             <tr>
-              <th>Date</th>
-              <th>Type</th>
-              <th>Details</th>
-              <th class="num">Points</th>
-              <th class="num">Balance</th>
+              <th>{{ 'loyalty.col.date' | transloco }}</th>
+              <th>{{ 'loyalty.col.type' | transloco }}</th>
+              <th>{{ 'loyalty.col.details' | transloco }}</th>
+              <th class="num">{{ 'loyalty.col.points' | transloco }}</th>
+              <th class="num">{{ 'loyalty.col.balance' | transloco }}</th>
             </tr>
           </thead>
           <tbody>
             @for (row of transactions(); track row.id) {
               <tr>
-                <td>{{ row.created_at | date: 'mediumDate' }}</td>
-                <td><span class="type-badge type-{{ row.type }}">{{ typeLabels[row.type] }}</span></td>
+                <td>{{ row.created_at | localDate: 'mediumDate' }}</td>
+                <td><span class="type-badge type-{{ row.type }}">{{ ('loyalty.type.' + row.type) | transloco }}</span></td>
                 <td>
                   @if (row.order) {
                     <a [routerLink]="['/orders', row.order.id]">{{ row.order.order_number }}</a>
@@ -94,10 +93,10 @@
       </div>
 
       @if (lastPage() > 1) {
-        <nav class="pagination-bar" aria-label="History pages">
-          <button type="button" (click)="goToPage(page() - 1)" [disabled]="page() === 1">Previous</button>
-          <span>Page {{ page() }} of {{ lastPage() }}</span>
-          <button type="button" (click)="goToPage(page() + 1)" [disabled]="page() === lastPage()">Next</button>
+        <nav class="pagination-bar" [attr.aria-label]="'loyalty.pages' | transloco">
+          <button type="button" (click)="goToPage(page() - 1)" [disabled]="page() === 1">{{ 'common.previous' | transloco }}</button>
+          <span>{{ 'common.pageOf' | transloco: { page: page(), last: lastPage() } }}</span>
+          <button type="button" (click)="goToPage(page() + 1)" [disabled]="page() === lastPage()">{{ 'common.next' | transloco }}</button>
         </nav>
       }
     }

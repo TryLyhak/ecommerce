@@ -3,6 +3,9 @@ import { CurrencyPipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { Observable, finalize } from 'rxjs';
 import Swal from 'sweetalert2';
+import { TranslocoPipe, translate } from '@jsverse/transloco';
+import { LocalizedPipe, localizedField } from '../pipes/localized.pipe';
+import { LanguageService } from '../services/language.service';
 import { AuthService } from '../services/auth.service';
 import { CartStore } from '../services/cart-store.service';
 import { CartLine } from '../models/cart.model';
@@ -11,11 +14,12 @@ import { showToast } from '../utils/toast';
 @Component({
   selector: 'app-cart',
   standalone: true,
-  imports: [CurrencyPipe, RouterLink],
+  imports: [CurrencyPipe, RouterLink, TranslocoPipe, LocalizedPipe],
   templateUrl: './cart.html',
   styleUrls: ['./cart.css'],
 })
 export class cart {
+  private language = inject(LanguageService);
   readonly store = inject(CartStore);
   readonly auth = inject(AuthService);
   private router = inject(Router);
@@ -46,30 +50,32 @@ export class cart {
 
   removeItem(line: CartLine): void {
     Swal.fire({
-      title: 'Remove this item?',
-      text: line.product.name,
+      title: translate('cart.removeTitle'),
+      text: localizedField(line.product, 'name', this.language.lang()),
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d33',
-      confirmButtonText: 'Yes, remove it',
+      confirmButtonText: translate('cart.removeConfirm'),
+      cancelButtonText: translate('common.cancel'),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.run(this.store.remove(line.id), 'Item removed');
+        this.run(this.store.remove(line.id), translate('cart.removed'));
       }
     });
   }
 
   clearCart(): void {
     Swal.fire({
-      title: 'Clear your cart?',
-      text: 'All items will be removed.',
+      title: translate('cart.clearTitle'),
+      text: translate('cart.clearText'),
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#e76f51',
-      confirmButtonText: 'Clear cart',
+      confirmButtonText: translate('cart.clear'),
+      cancelButtonText: translate('common.cancel'),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.run(this.store.clear(), 'Cart emptied');
+        this.run(this.store.clear(), translate('cart.cleared'));
       }
     });
   }
@@ -82,8 +88,9 @@ export class cart {
     if (this.store.hasIssues()) {
       Swal.fire({
         icon: 'warning',
-        title: 'Fix your cart first',
-        text: 'Remove or reduce the items marked with a warning before checking out.',
+        title: translate('cart.fixTitle'),
+        text: translate('cart.fixText'),
+        confirmButtonText: translate('common.ok'),
       });
       return;
     }

@@ -6,34 +6,34 @@
       data-bs-slide-to="0"
       class="active"
       aria-current="true"
-      aria-label="Show first promotion"
+      [attr.aria-label]="'slider.showFirst' | transloco"
     ></button>
     <button
       type="button"
       data-bs-target="#shopHero"
       data-bs-slide-to="1"
-      aria-label="Show second promotion"
+      [attr.aria-label]="'slider.showSecond' | transloco"
     ></button>
   </div>
   <div class="carousel-inner">
     <div class="carousel-item active">
-      <img src="/pic1.avif" class="d-block w-100" alt="Summer sale promotion" />
+      <img src="/pic1.avif" class="d-block w-100" [alt]="'slider.slide1Alt' | transloco" />
       <div class="carousel-caption">
-        <p class="hero-kicker">The seasonal edit</p>
-        <p>Thoughtful finds for everyday living, curated just for you.</p>
+        <p class="hero-kicker">{{ 'slider.slide1Kicker' | transloco }}</p>
+        <p>{{ 'slider.slide1Text' | transloco }}</p>
         <a routerLink="/product-page" class="hero-cta">
-          Shop the sale <i class="bi bi-arrow-up-right"></i>
+          {{ 'slider.slide1Cta' | transloco }} <i class="bi bi-arrow-up-right"></i>
         </a>
       </div>
     </div>
     <div class="carousel-item">
-      <img src="/pic2.jpg" class="d-block w-100" alt="Featured products from the new collection" />
+      <img src="/pic2.jpg" class="d-block w-100" [alt]="'slider.slide2Alt' | transloco" />
       <div class="carousel-caption">
-        <p class="hero-kicker">Thoughtful by design</p>
-        <h5>Made to be <em>loved.</em></h5>
-        <p>Discover pieces that bring a little more joy to your routine.</p>
+        <p class="hero-kicker">{{ 'slider.slide2Kicker' | transloco }}</p>
+        <h5>{{ 'slider.slide2TitleStart' | transloco }} <em>{{ 'slider.slide2TitleEm' | transloco }}</em></h5>
+        <p>{{ 'slider.slide2Text' | transloco }}</p>
         <a routerLink="/product-page" class="hero-cta">
-          Explore products <i class="bi bi-arrow-up-right"></i>
+          {{ 'slider.slide2Cta' | transloco }} <i class="bi bi-arrow-up-right"></i>
         </a>
       </div>
     </div>
@@ -43,19 +43,19 @@
     type="button"
     data-bs-target="#shopHero"
     data-bs-slide="prev"
-    aria-label="Previous promotion"
+    [attr.aria-label]="'slider.prev' | transloco"
   >
     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Previous</span>
+    <span class="visually-hidden">{{ 'common.previous' | transloco }}</span>
   </button>
   <button
     class="carousel-control-next"
     type="button"
     data-bs-target="#shopHero"
     data-bs-slide="next"
-    aria-label="Next promotion"
+    [attr.aria-label]="'slider.next' | transloco"
   >
     <span class="carousel-control-next-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Next</span>
+    <span class="visually-hidden">{{ 'common.next' | transloco }}</span>
   </button>
 </div>

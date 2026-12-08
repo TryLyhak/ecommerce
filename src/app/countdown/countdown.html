@@ -1,7 +1,7 @@
 @if (isOver()) {
   <span class="countdown countdown--{{ size() }} countdown--over">
     <i class="bi bi-hourglass-bottom" aria-hidden="true"></i>
-    Flash sale ended
+    {{ 'flash.ended' | transloco }}
   </span>
 } @else {
   <!-- role="timer": screen readers know this text changes on its own -->
@@ -10,10 +10,10 @@
     @if (label()) {
       <strong class="countdown-label">{{ label() }}</strong>
     }
-    <span>Ends in</span>
+    <span>{{ 'flash.endsIn' | transloco }}</span>
     <span class="countdown-time">
       @if (parts().days > 0) {
-        {{ parts().days }}d
+        {{ 'flash.days' | transloco: { days: parts().days } }}
       }
       {{ parts().hours }}:{{ parts().minutes }}:{{ parts().seconds }}
     </span>

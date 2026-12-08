@@ -6,11 +6,13 @@ import { Product } from '../models/product.model';
 import { CartStore } from '../services/cart-store.service';
 import { WishlistStore } from '../services/wishlist-store.service';
 import { showToast } from '../utils/toast';
+import { TranslocoPipe, translate } from '@jsverse/transloco';
+import { LocalizedPipe } from '../pipes/localized.pipe';
 import { apiErrorMessage } from '../utils/api-error';
 
 @Component({
   selector: 'app-wishlist',
-  imports: [CurrencyPipe, RouterLink],
+  imports: [CurrencyPipe, RouterLink, TranslocoPipe, LocalizedPipe],
   templateUrl: './wishlist.html',
   styleUrl: './wishlist.css',
 })
@@ -41,7 +43,7 @@ export class Wishlist {
     this.wishlist.remove(product.id).subscribe({
       next: () => {
         this.busyId.set(null);
-        showToast('success', 'Removed from your wishlist');
+        showToast('success', translate('product.removedFromWishlist'));
       },
       error: (err) => {
         this.busyId.set(null);
@@ -62,15 +64,12 @@ export class Wishlist {
         this.wishlist.remove(product.id).subscribe({
           next: () => {
             this.busyId.set(null);
-            showToast('success', 'Moved to your cart');
+            showToast('success', translate('wishlist.moved'));
           },
           error: () => {
             // It is in the cart, but still on the wishlist: tell the customer
             this.busyId.set(null);
-            showToast(
-              'error',
-              'Added to your cart, but it could not be removed from the wishlist.',
-            );
+            showToast('error', translate('wishlist.movedNotRemoved'));
           },
         });
       },

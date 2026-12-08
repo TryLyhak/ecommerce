@@ -1,8 +1,9 @@
 import { Component, computed, input } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-star-rating',
-  imports: [],
+  imports: [TranslocoPipe],
   templateUrl: './star-rating.html',
   styleUrl: './star-rating.css',
 })

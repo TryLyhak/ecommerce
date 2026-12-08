@@ -32,8 +32,10 @@ export interface FlashSaleInfo {
 export interface VariantOption {
   attribute_id: number;
   attribute: string; // "Size"
+  attribute_km: string | null; // Khmer name, when the shop filled it in
   value_id: number;
   value: string; // "M"
+  value_km: string | null;
 }
 
 // One variant as the public API returns it (no exact stock number)

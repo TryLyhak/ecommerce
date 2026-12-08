@@ -1,4 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { LanguageSwitcher } from '../language-switcher/language-switcher';
 import { ThemeToggle } from '../theme-toggle/theme-toggle';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
@@ -9,7 +11,7 @@ import { WishlistStore } from '../services/wishlist-store.service';
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [RouterModule, FormsModule, ThemeToggle],
+  imports: [RouterModule, FormsModule, ThemeToggle, LanguageSwitcher, TranslocoPipe],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })

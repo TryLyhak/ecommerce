@@ -10,20 +10,20 @@
       data-bs-toggle="collapse"
       data-bs-target="#navbarContent"
       aria-controls="navbarContent"
-      aria-label="Toggle navigation"
+      [attr.aria-label]="'nav.toggleMenu' | transloco"
     >
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarContent">
       <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
         <li class="nav-item">
-          <a class="nav-link menu-link" routerLink="/">Home</a>
+          <a class="nav-link menu-link" routerLink="/">{{ 'nav.home' | transloco }}</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link menu-link" routerLink="/product-page">Products</a>
+          <a class="nav-link menu-link" routerLink="/product-page">{{ 'nav.products' | transloco }}</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link menu-link" routerLink="/contact">Contact</a>
+          <a class="nav-link menu-link" routerLink="/contact">{{ 'nav.contact' | transloco }}</a>
         </li>
       </ul>
       <form
@@ -37,22 +37,22 @@
             [ngModel]="searchTerm"
             (ngModelChange)="search($event)"
             name="search"
-            placeholder="Search products..."
-            aria-label="Search products"
+            [placeholder]="'nav.searchPlaceholder' | transloco"
+            [attr.aria-label]="'nav.searchLabel' | transloco"
           />
           @if (searchTerm) {
           <button
             type="button"
             class="clear-search"
             (click)="search('')"
-            aria-label="Clear search"
+            [attr.aria-label]="'nav.clearSearch' | transloco"
           >
             <i class="bi bi-x"></i>
           </button>
           }
         </label>
                 @if (auth.isLoggedIn()) {
-        <a routerLink="/wishlist" class="wishlist-button" aria-label="My wishlist">
+        <a routerLink="/wishlist" class="wishlist-button" [attr.aria-label]="'nav.wishlist' | transloco">
           <i class="bi bi-heart"></i>
           @if (wishlistCount() > 0) {
             <span class="wishlist-count">{{ wishlistCount() }}</span>
@@ -60,12 +60,13 @@
         </a>
         }
         <a routerLink="/cart" class="cart-button">
-          <i class="bi bi-bag me-2"></i>Cart
+          <i class="bi bi-bag me-2"></i>{{ 'nav.cart' | transloco }}
           <span class="cart-count">{{ cartCount() }}</span>
         </a>
       </form>
       <div class="auth-actions">
-        <!-- Light / dark mode -->
+        <!-- Language (EN | ខ្មែរ) and light / dark mode -->
+        <app-language-switcher />
         <app-theme-toggle />
         @if (auth.isLoggedIn()) {
         <a
@@ -82,19 +83,19 @@
             <span>{{ user.name }}</span>
           } @else {
             <i class="bi bi-person-circle account-icon" aria-hidden="true"></i>
-            <span>Account</span>
+            <span>{{ 'nav.account' | transloco }}</span>
           }
         </a>
         @if (auth.isStaff()) {
-          <a routerLink="/admin" class="auth-button">Admin</a>
+          <a routerLink="/admin" class="auth-button">{{ 'nav.admin' | transloco }}</a>
         }
         <button type="button" class="auth-button" (click)="logout()">
-          Logout
+          {{ 'nav.logout' | transloco }}
         </button>
         } @else {
-        <a routerLink="/login" class="auth-button">Login</a>
+        <a routerLink="/login" class="auth-button">{{ 'nav.login' | transloco }}</a>
         <a routerLink="/register" class="auth-button auth-button-primary"
-          >Register</a
+          >{{ 'nav.register' | transloco }}</a
         >
         }
       </div>

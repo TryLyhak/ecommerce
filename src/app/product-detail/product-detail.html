@@ -1,16 +1,16 @@
 @if (product(); as item) {
 <main class="detail-page container py-4 py-lg-5">
   <a routerLink="/product-page" class="back-link">
-    <i class="bi bi-arrow-left"></i> Back to products
+    <i class="bi bi-arrow-left"></i> {{ 'product.backToProducts' | transloco }}
   </a>
 
   <section class="detail-card">
     <div class="gallery-column">
       <div class="product-visual">
         @if (item.category) {
-        <span class="category-badge">{{ item.category.name }}</span>
+        <span class="category-badge">{{ item.category | localized }}</span>
         } @if (shownOnSale()) {
-        <span class="sale-badge">On sale</span>
+        <span class="sale-badge">{{ 'product.onSale' | transloco }}</span>
         } @if (currentImage(); as image) {
         <!-- Move the mouse to zoom, click to open the big viewer -->
         <div
@@ -28,7 +28,7 @@
           />
         </div>
         } @else {
-        <div class="no-image">No image yet</div>
+        <div class="no-image">{{ 'product.noImage' | transloco }}</div>
         }
         <div class="image-glow"></div>
       </div>
@@ -42,7 +42,7 @@
           class="thumb"
           [class.active]="i === selectedIndex()"
           (click)="selectImage(i)"
-          [attr.aria-label]="'Show picture ' + (i + 1)"
+          [attr.aria-label]="'product.showPicture' | transloco: { number: i + 1 }"
         >
           <img [src]="image.url" [alt]="image.alt" />
         </button>
@@ -51,8 +51,8 @@
       }
     </div>
     <div class="product-info">
-      <p class="eyebrow">{{ item.brand || 'Scott. collection' }}</p>
-      <h1>{{ item.name }}</h1>
+      <p class="eyebrow">{{ item.brand || ('product.defaultBrand' | transloco) }}</p>
+      <h1>{{ item | localized }}</h1>
       @if ((item.reviews_count ?? 0) > 0) {
       <a href="#reviews" class="rating-link">
         <app-star-rating
@@ -61,7 +61,7 @@
         />
       </a>
       } @else {
-      <p class="no-reviews">No reviews yet</p>
+      <p class="no-reviews">{{ 'product.noReviews' | transloco }}</p>
       }
 
       <div class="price-block">
@@ -84,7 +84,7 @@
       </div>
       }
 
-      <p class="description">{{ item.description }}</p>
+      <p class="description">{{ item | localized: 'description' }}</p>
 
       <!-- Option pickers (only for products with variants) -->
       @if (item.has_variants && optionGroups().length > 0) {
@@ -92,7 +92,7 @@
         @for (group of optionGroups(); track group.id) {
         <div class="option-group">
           <p class="option-title">
-            {{ group.name }} @if (chosenLabel(group)) { :
+            {{ group | localized }} @if (chosenLabel(group)) { :
             <strong>{{ chosenLabel(group) }}</strong>
             }
           </p>
@@ -106,7 +106,7 @@
               [attr.aria-pressed]="selectedOptions()[group.id] === value.id"
               (click)="chooseOption(group.id, value.id)"
             >
-              {{ value.value }}
+              {{ value | localized: 'value' }}
             </button>
             }
           </div>
@@ -123,21 +123,27 @@
       >
         <i class="stock-icon bi bi-box-seam"></i>
         <span>
-          @switch (shownStock()) { @case ('in_stock') {
-          <strong>In stock</strong><br />Packed with care from Phnom Penh }
-          @case ('low_stock') { <strong>Only a few left</strong><br />Order soon
-          before it sells out } @default { <strong>Out of stock</strong
-          ><br />This item is not available right now } }
+          @switch (shownStock()) {
+            @case ('in_stock') {
+              <strong>{{ 'product.inStock' | transloco }}</strong><br />{{ 'product.inStockNote' | transloco }}
+            }
+            @case ('low_stock') {
+              <strong>{{ 'product.lowStock' | transloco }}</strong><br />{{ 'product.lowStockNote' | transloco }}
+            }
+            @default {
+              <strong>{{ 'product.outOfStock' | transloco }}</strong><br />{{ 'product.outOfStockNote' | transloco }}
+            }
+          }
         </span>
       </div>
 
       @if (item.has_variants && !selectedVariant()) {
-      <button class="add-button" disabled>Choose your options</button>
+      <button class="add-button" disabled>{{ 'product.chooseOptionsButton' | transloco }}</button>
       } @else if (shownStock() === 'out_of_stock') {
-      <button class="add-button" disabled>Out of stock</button>
+      <button class="add-button" disabled>{{ 'product.outOfStock' | transloco }}</button>
       } @else {
       <button class="add-button" (click)="addProductToCart()">
-        Add to cart <i class="bi bi-bag-plus"></i>
+        {{ 'product.addToCart' | transloco }} <i class="bi bi-bag-plus"></i>
       </button>
       }
       <button
@@ -153,10 +159,10 @@
           [class.bi-heart]="!isSaved()"
           [class.bi-heart-fill]="isSaved()"
         ></i>
-        {{ isSaved() ? 'Saved to wishlist' : 'Save to wishlist' }}
+        {{ (isSaved() ? 'product.savedButton' : 'product.saveToWishlist') | transloco }}
       </button>
       <p class="secure-note">
-        <i class="bi bi-shield-check"></i> Secure checkout · Easy returns
+        <i class="bi bi-shield-check"></i> {{ 'product.secureNote' | transloco }}
       </p>
     </div>
   </section>
@@ -165,7 +171,7 @@
 
   @if (related().length) {
   <section class="related-section">
-    <h2>You may also like</h2>
+    <h2>{{ 'product.related' | transloco }}</h2>
     <div class="related-grid">
       @for (relatedItem of related(); track relatedItem.id) {
       <app-product-card [product]="relatedItem"></app-product-card>
@@ -180,7 +186,7 @@
       type="button"
       class="lightbox-close"
       (click)="closeLightbox()"
-      aria-label="Close"
+      [attr.aria-label]="'common.close' | transloco"
     >
       <i class="bi bi-x-lg"></i>
     </button>
@@ -190,7 +196,7 @@
       type="button"
       class="lightbox-arrow left"
       (click)="step(-1); $event.stopPropagation()"
-      aria-label="Previous picture"
+      [attr.aria-label]="'product.previousPicture' | transloco"
     >
       <i class="bi bi-chevron-left"></i>
     </button>
@@ -198,7 +204,7 @@
       type="button"
       class="lightbox-arrow right"
       (click)="step(1); $event.stopPropagation()"
-      aria-label="Next picture"
+      [attr.aria-label]="'product.nextPicture' | transloco"
     >
       <i class="bi bi-chevron-right"></i>
     </button>
@@ -215,9 +221,9 @@
 </main>
 } @else if (notFound()) {
 <main class="detail-page container py-5 text-center">
-  <h2>Product not found</h2>
-  <p>This product does not exist or is no longer available.</p>
-  <a routerLink="/product-page" class="back-link">View all products</a>
+  <h2>{{ 'product.notFoundTitle' | transloco }}</h2>
+  <p>{{ 'product.notFoundText' | transloco }}</p>
+  <a routerLink="/product-page" class="back-link">{{ 'home.viewAll' | transloco }}</a>
 </main>
 } @else {
 <main class="detail-page container py-5">

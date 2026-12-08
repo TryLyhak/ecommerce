@@ -31,7 +31,8 @@
 
   <section class="admin-content">
     <header class="admin-topbar">
-      <!-- Light / dark mode (the same choice as in the shop) -->
+      <!-- Language and light / dark mode (the same choices as in the shop) -->
+      <app-language-switcher />
       <app-theme-toggle />
       <span class="topbar-name">{{ auth.user()?.name ?? 'Staff' }}</span>
       <small class="topbar-role">{{ roleLabel() }}</small>

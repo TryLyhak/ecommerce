@@ -7,7 +7,7 @@
       <section class="flash-section" [attr.aria-label]="sale.name">
         <div class="section-heading flash-heading">
           <div>
-            <p class="eyebrow"><i class="bi bi-lightning-charge-fill"></i> Flash sale</p>
+            <p class="eyebrow"><i class="bi bi-lightning-charge-fill"></i> {{ 'flash.title' | transloco }}</p>
             <h2>{{ sale.name }}</h2>
             @if (sale.description) {
               <p class="flash-description">{{ sale.description }}</p>
@@ -27,14 +27,14 @@
 
   <div class="section-heading">
     <div>
-      <p class="eyebrow">Curated for you</p>
-      <h1>Find something <em>beautiful.</em></h1>
+      <p class="eyebrow">{{ 'home.curated' | transloco }}</p>
+      <h1>{{ 'home.titleStart' | transloco }} <em>{{ 'home.titleEm' | transloco }}</em></h1>
     </div>
-    <a routerLink="/product-page" class="view-all">View all products <i class="bi bi-arrow-up-right"></i></a>
+    <a routerLink="/product-page" class="view-all">{{ 'home.viewAll' | transloco }} <i class="bi bi-arrow-up-right"></i></a>
   </div>
 
   @if (loading()) {
-    <div class="product-grid skeleton-grid" role="status" aria-label="Loading products" aria-busy="true">
+    <div class="product-grid skeleton-grid" role="status" [attr.aria-label]="'home.loadingProducts' | transloco" aria-busy="true">
       @for (card of skeletonCards; track $index) {
         <div class="skeleton-card" aria-hidden="true">
           <span class="skeleton-media"></span>
@@ -50,10 +50,10 @@
   } @else if (errorMessage()) {
     <section class="home-state" role="alert">
       <i class="bi bi-cloud-slash" aria-hidden="true"></i>
-      <h2>We couldn't load the products</h2>
-      <p>{{ errorMessage() }}</p>
+      <h2>{{ 'home.loadErrorTitle' | transloco }}</h2>
+      <p>{{ errorMessage() | transloco }}</p>
       <button type="button" class="state-button" (click)="loadProducts()" [disabled]="loading()">
-        Try again
+        {{ 'common.tryAgain' | transloco }}
       </button>
     </section>
   } @else {
@@ -66,9 +66,9 @@
     } @else {
       <section class="home-state">
         <i class="bi bi-bag" aria-hidden="true"></i>
-        <h2>New finds are on the way</h2>
-        <p>There are no products to show right now. Browse the full collection soon.</p>
-        <a routerLink="/product-page" class="state-button">Browse products</a>
+        <h2>{{ 'home.emptyTitle' | transloco }}</h2>
+        <p>{{ 'home.emptyText' | transloco }}</p>
+        <a routerLink="/product-page" class="state-button">{{ 'home.browse' | transloco }}</a>
       </section>
     }
   }

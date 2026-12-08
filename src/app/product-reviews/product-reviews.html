@@ -1,5 +1,5 @@
 <section class="reviews-section" id="reviews">
-  <h2>Customer reviews</h2>
+  <h2>{{ 'reviews.title' | transloco }}</h2>
 
   <!-- Average and the 5-to-1 star bars -->
   @if (summary().count > 0) {
@@ -7,7 +7,7 @@
       <div class="average-box">
         <strong class="average-number">{{ summary().average }}</strong>
         <app-star-rating [rating]="summary().average" />
-        <span class="average-count">{{ summary().count }} review(s)</span>
+        <span class="average-count">{{ 'reviews.count' | transloco: { count: summary().count } }}</span>
       </div>
 
       <div class="bars">
@@ -25,13 +25,13 @@
     <!-- Who may write a review -->
   <div class="write-box">
     @if (!auth.isLoggedIn()) {
-      <p><a routerLink="/login">Sign in</a> to write a review.</p>
+      <p><a routerLink="/login">{{ 'reviews.signInLink' | transloco }}</a> {{ 'reviews.signInToWrite' | transloco }}</p>
     } @else {
       @if (mine(); as myReview) {
         <div class="my-review">
           <div class="my-review-head">
-            <strong>Your review</strong>
-            <span class="status-badge" [class]="'status-' + myReview.status">{{ statusLabel(myReview.status) }}</span>
+            <strong>{{ 'reviews.yours' | transloco }}</strong>
+            <span class="status-badge" [class]="'status-' + myReview.status">{{ statusLabel(myReview.status) | transloco }}</span>
           </div>
           <app-star-rating [rating]="myReview.rating" />
           @if (myReview.title) {
@@ -42,20 +42,20 @@
           }
           @if (!formOpen()) {
             <div class="my-review-actions">
-              <button type="button" class="small-button" (click)="openForm()">Edit</button>
-              <button type="button" class="small-button danger" (click)="remove()">Delete</button>
+              <button type="button" class="small-button" (click)="openForm()">{{ 'common.edit' | transloco }}</button>
+              <button type="button" class="small-button danger" (click)="remove()">{{ 'common.delete' | transloco }}</button>
             </div>
             <p class="hint">
-              Editing a review sends it back for approval, so it disappears from the list until it is approved again.
+              {{ 'reviews.editHint' | transloco }}
             </p>
           }
         </div>
       } @else if (hasPurchased()) {
         @if (!formOpen()) {
-          <button type="button" class="write-button" (click)="openForm()">Write a review</button>
+          <button type="button" class="write-button" (click)="openForm()">{{ 'reviews.write' | transloco }}</button>
         }
       } @else {
-        <p class="hint">Only customers who received this product can review it.</p>
+        <p class="hint">{{ 'reviews.onlyBuyers' | transloco }}</p>
       }
     }
 
@@ -63,14 +63,14 @@
     @if (formOpen()) {
       <form class="review-form" [formGroup]="form" (ngSubmit)="submit()">
         <div class="field">
-          <span class="field-label">Your rating</span>
-          <div class="star-picker" role="radiogroup" aria-label="Your rating">
+          <span class="field-label">{{ 'reviews.yourRating' | transloco }}</span>
+          <div class="star-picker" role="radiogroup" [attr.aria-label]="'reviews.yourRating' | transloco">
             @for (stars of pickerStars; track stars) {
               <button
                 type="button"
                 role="radio"
                 [attr.aria-checked]="formRating() === stars"
-                [attr.aria-label]="stars + (stars === 1 ? ' star' : ' stars')"
+                [attr.aria-label]="(stars === 1 ? 'reviews.oneStar' : 'reviews.manyStars') | transloco: { count: stars }"
                 (click)="setRating(stars)"
                 (mouseenter)="hoverRating.set(stars)"
                 (mouseleave)="hoverRating.set(0)"
@@ -84,56 +84,56 @@
             }
           </div>
           @if (ratingError()) {
-            <p class="field-error">{{ ratingError() }}</p>
+            <p class="field-error">{{ ratingError() | transloco }}</p>
           }
         </div>
 
         <label class="field">
-          <span class="field-label">Title (optional)</span>
-          <input type="text" formControlName="title" maxlength="100" placeholder="Sum it up in a few words" />
+          <span class="field-label">{{ 'reviews.titleLabel' | transloco }}</span>
+          <input type="text" formControlName="title" maxlength="100" [placeholder]="'reviews.titlePlaceholder' | transloco" />
           @if (form.controls.title.touched && form.controls.title.invalid) {
-            <p class="field-error">The title can have at most 100 characters.</p>
+            <p class="field-error">{{ 'reviews.titleTooLong' | transloco }}</p>
           }
         </label>
 
         <label class="field">
-          <span class="field-label">Your review (optional)</span>
+          <span class="field-label">{{ 'reviews.commentLabel' | transloco }}</span>
           <textarea
             formControlName="comment"
             rows="4"
             maxlength="2000"
-            placeholder="What did you like or dislike?"
+            [placeholder]="'reviews.commentPlaceholder' | transloco"
           ></textarea>
           @if (form.controls.comment.touched && form.controls.comment.invalid) {
-            <p class="field-error">The review can have at most 2000 characters.</p>
+            <p class="field-error">{{ 'reviews.commentTooLong' | transloco }}</p>
           }
         </label>
 
         <div class="form-actions">
           <button type="submit" class="write-button" [disabled]="saving()">
-            {{ saving() ? 'Saving...' : 'Submit review' }}
+            {{ (saving() ? 'common.saving' : 'reviews.submit') | transloco }}
           </button>
-          <button type="button" class="small-button" (click)="cancelForm()" [disabled]="saving()">Cancel</button>
+          <button type="button" class="small-button" (click)="cancelForm()" [disabled]="saving()">{{ 'common.cancel' | transloco }}</button>
         </div>
-        <p class="hint">New and edited reviews appear after the store has approved them.</p>
+        <p class="hint">{{ 'reviews.approvalHint' | transloco }}</p>
       </form>
     }
   </div>
 
   <!-- The list -->
   @if (loading()) {
-    <p class="state-text">Loading reviews...</p>
+    <p class="state-text">{{ 'reviews.loading' | transloco }}</p>
   } @else if (errorMessage()) {
     <p class="state-text error">{{ errorMessage() }}</p>
   } @else if (reviews().length === 0) {
-    <p class="state-text">No reviews yet. Be the first to share your opinion.</p>
+    <p class="state-text">{{ 'reviews.empty' | transloco }}</p>
   } @else {
     <div class="review-list">
       @for (review of reviews(); track review.id) {
         <article class="review-item">
           <div class="review-head">
             <strong>{{ review.reviewer }}</strong>
-            <span class="review-date">{{ review.created_at | date: 'mediumDate' }}</span>
+            <span class="review-date">{{ review.created_at | localDate: 'mediumDate' }}</span>
           </div>
           <app-star-rating [rating]="review.rating" />
           @if (review.title) {
@@ -149,11 +149,11 @@
     @if (lastPage() > 1) {
       <nav class="pagination-bar">
         <button type="button" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1">
-          <i class="bi bi-arrow-left"></i> Previous
+          <i class="bi bi-arrow-left"></i> {{ 'common.previous' | transloco }}
         </button>
-        <span>Page {{ currentPage() }} of {{ lastPage() }}</span>
+        <span>{{ 'common.pageOf' | transloco: { page: currentPage(), last: lastPage() } }}</span>
         <button type="button" (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === lastPage()">
-          Next <i class="bi bi-arrow-right"></i>
+          {{ 'common.next' | transloco }} <i class="bi bi-arrow-right"></i>
         </button>
       </nav>
     }

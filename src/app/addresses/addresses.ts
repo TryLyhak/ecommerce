@@ -5,6 +5,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
 import Swal from 'sweetalert2';
+import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { Address } from '../models/address.model';
 import { AddressService } from '../services/address.service';
 import { DeliveryService } from '../services/delivery.service';
@@ -13,7 +14,7 @@ import { showToast } from '../utils/toast';
 
 @Component({
   selector: 'app-addresses',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, TranslocoPipe],
   templateUrl: './addresses.html',
   styleUrl: './addresses.css',
 })
@@ -157,7 +158,7 @@ export class Addresses {
 
     request.pipe(finalize(() => this.saving.set(false))).subscribe({
       next: () => {
-        showToast('success', id === null ? 'Address saved' : 'Address updated');
+        showToast('success', translate(id === null ? 'addresses.saved' : 'addresses.updated'));
         this.closeForm();
         this.loadAddresses();
       },
@@ -169,7 +170,7 @@ export class Addresses {
     this.addressService.setDefault(address.id).subscribe({
       next: (addresses) => {
         this.addresses.set(addresses);
-        showToast('success', 'Default address updated');
+        showToast('success', translate('addresses.defaultUpdated'));
       },
       error: (err) => showToast('error', apiErrorMessage(err)),
     });
@@ -177,12 +178,13 @@ export class Addresses {
 
   remove(address: Address): void {
     Swal.fire({
-      title: 'Delete this address?',
+      title: translate('addresses.deleteTitle'),
       text: `${address.label}: ${address.address_line}`,
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d33',
-      confirmButtonText: 'Yes, delete it',
+      confirmButtonText: translate('addresses.deleteConfirm'),
+      cancelButtonText: translate('common.cancel'),
     }).then((result) => {
       if (!result.isConfirmed) {
         return;
@@ -190,7 +192,7 @@ export class Addresses {
 
       this.addressService.remove(address.id).subscribe({
         next: () => {
-          showToast('success', 'Address deleted');
+          showToast('success', translate('addresses.deleted'));
           this.loadAddresses(); // the server may have chosen a new default
         },
         error: (err) => showToast('error', apiErrorMessage(err)),

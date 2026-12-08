@@ -7,10 +7,11 @@ import { finalize } from 'rxjs';
 import { AuthService } from '../services/auth.service';
 import { apiErrorMessage } from '../utils/api-error';
 import { showToast } from '../utils/toast';
+import { TranslocoPipe, translate } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-account',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, TranslocoPipe],
   templateUrl: './account.html',
   styleUrl: './account.css',
 })
@@ -101,7 +102,7 @@ export class Account {
       .subscribe({
         next: () => {
           this.editing.set(false);
-          showToast('success', 'Account details updated');
+          showToast('success', translate('account.updated'));
         },
         error: (err) => this.handleUpdateError(err),
       });

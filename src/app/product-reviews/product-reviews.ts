@@ -6,11 +6,12 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import Swal from 'sweetalert2';
+import { TranslocoPipe, translate } from '@jsverse/transloco';
+import { LocalDatePipe } from '../pipes/local-date.pipe';
 import { Product } from '../models/product.model';
 import {
   Review,
@@ -24,16 +25,16 @@ import { StarRating } from '../star-rating/star-rating';
 import { showToast } from '../utils/toast';
 import { apiErrorMessage } from '../utils/api-error';
 
-// What a customer sees next to their own review
+// What a customer sees next to their own review (translation keys)
 const STATUS_LABELS: Record<ReviewStatus, string> = {
-  pending: 'Waiting for approval',
-  approved: 'Published',
-  hidden: 'Hidden by the store',
+  pending: 'reviews.status.pending',
+  approved: 'reviews.status.approved',
+  hidden: 'reviews.status.hidden',
 };
 
 @Component({
   selector: 'app-product-reviews',
-  imports: [DatePipe, ReactiveFormsModule, RouterLink, StarRating],
+  imports: [LocalDatePipe, ReactiveFormsModule, RouterLink, StarRating, TranslocoPipe],
   templateUrl: './product-reviews.html',
   styleUrl: './product-reviews.css',
 })
@@ -161,7 +162,7 @@ export class ProductReviews {
     }
 
     if (this.formRating() === 0) {
-      this.ratingError.set('Please choose a star rating.');
+      this.ratingError.set('reviews.ratingRequired'); // a translation key
       return;
     }
 
@@ -203,11 +204,12 @@ export class ProductReviews {
     }
 
     Swal.fire({
-      title: 'Delete your review?',
-      text: 'This cannot be undone.',
+      title: translate('reviews.deleteTitle'),
+      text: translate('common.cannotUndo'),
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonText: 'Delete',
+      confirmButtonText: translate('common.delete'),
+      cancelButtonText: translate('common.cancel'),
     }).then((result) => {
       if (!result.isConfirmed) {
         return;
@@ -216,7 +218,7 @@ export class ProductReviews {
       this.reviewService.remove(existing.id).subscribe({
         next: () => {
           this.mine.set(null);
-          showToast('success', 'Your review was deleted.');
+          showToast('success', translate('reviews.deleted'));
           this.loadReviews(1);
         },
         error: (err) => showToast('error', apiErrorMessage(err)),

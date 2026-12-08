@@ -19,6 +19,9 @@ import { Product, ProductVariant } from '../models/product.model';
 import { ProductReviews } from '../product-reviews/product-reviews';
 import { StarRating } from '../star-rating/star-rating';
 import { Countdown } from '../countdown/countdown';
+import { TranslocoPipe, translate } from '@jsverse/transloco';
+import { LocalizedPipe, localizedField } from '../pipes/localized.pipe';
+import { LanguageService } from '../services/language.service';
 
 
 // One picture of the gallery
@@ -30,7 +33,8 @@ interface GalleryImage {
 interface OptionGroup {
   id: number;
   name: string;
-  values: { id: number; value: string }[];
+  name_km: string | null;
+  values: { id: number; value: string; value_km: string | null }[];
 }
 @Component({
   selector: 'app-product-detail',
@@ -43,11 +47,14 @@ interface OptionGroup {
     ProductReviews,
     StarRating,
     Countdown,
+    TranslocoPipe,
+    LocalizedPipe,
   ],
   templateUrl: './product-detail.html',
   styleUrls: ['./product-detail.css'],
 })
 export class ProductDetail {
+  private language = inject(LanguageService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private catalog = inject(CatalogService);
@@ -81,12 +88,14 @@ export class ProductDetail {
     if (images.length > 0) {
       return images.map((image) => ({
         url: image.url,
-        alt: image.alt_text || item.name,
+        alt: image.alt_text || localizedField(item, 'name', this.language.lang()),
       }));
     }
 
     // Fallback: a product with only a main image
-    return item.main_image ? [{ url: item.main_image, alt: item.name }] : [];
+    return item.main_image
+      ? [{ url: item.main_image, alt: localizedField(item, 'name', this.language.lang()) }]
+      : [];
   });
 
   // The picture that is shown right now
@@ -118,12 +127,13 @@ export class ProductDetail {
           group = {
             id: option.attribute_id,
             name: option.attribute,
+            name_km: option.attribute_km,
             values: [],
           };
           groups.set(option.attribute_id, group);
         }
         if (!group.values.some((value) => value.id === option.value_id)) {
-          group.values.push({ id: option.value_id, value: option.value });
+          group.values.push({ id: option.value_id, value: option.value, value_km: option.value_km });
         }
       }
     }
@@ -234,7 +244,7 @@ export class ProductDetail {
 
     // A product with options adds the chosen variant (the button is off until one is chosen)
     this.cart.add(product, 1, this.selectedVariant()).subscribe({
-      next: () => showToast('success', 'Added to cart'),
+      next: () => showToast('success', translate('product.added')),
       error: (err) => showToast('error', this.cart.errorMessage(err)),
     });
   }
@@ -248,7 +258,7 @@ export class ProductDetail {
 
     // Visitors need an account, because the wishlist is stored in the database
     if (!this.auth.isLoggedIn()) {
-      showToast('error', 'Please sign in to save products.');
+      showToast('error', translate('product.signInToSave'));
       this.router.navigateByUrl('/login');
       return;
     }
@@ -267,9 +277,7 @@ export class ProductDetail {
         this.saving.set(false);
         showToast(
           'success',
-          this.isSaved()
-            ? 'Saved to your wishlist'
-            : 'Removed from your wishlist',
+          translate(this.isSaved() ? 'product.savedToWishlist' : 'product.removedFromWishlist'),
         );
       },
       error: (err) => {
@@ -303,7 +311,8 @@ export class ProductDetail {
   // The text after the option name, e.g. "M"
   chosenLabel(group: OptionGroup): string {
     const valueId = this.selectedOptions()[group.id];
-    return group.values.find((value) => value.id === valueId)?.value ?? '';
+    const chosen = group.values.find((value) => value.id === valueId);
+    return localizedField(chosen, 'value', this.language.lang());
   }
 
   // True when this value would give only out-of-stock variants (with the other choices kept)

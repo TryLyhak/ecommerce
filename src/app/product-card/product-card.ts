@@ -12,10 +12,12 @@ import { StarRating } from '../star-rating/star-rating';
 import { Countdown } from '../countdown/countdown';
 
 
+import { TranslocoPipe, translate } from '@jsverse/transloco';
+import { LocalizedPipe } from '../pipes/localized.pipe';
 @Component({
   selector: 'app-product-card',
   standalone: true,
-  imports: [CurrencyPipe, toKHRPipe, RouterLink, StarRating, Countdown],
+  imports: [CurrencyPipe, toKHRPipe, RouterLink, StarRating, Countdown, TranslocoPipe, LocalizedPipe],
   templateUrl: './product-card.html',
   styleUrls: ['./product-card.css'],
 })
@@ -42,7 +44,7 @@ export class ProductCard {
 
   addToCart(): void {
     this.cart.add(this.product()).subscribe({
-      next: () => showToast('success', 'Added to cart'),
+      next: () => showToast('success', translate('product.added')),
       error: (err) => showToast('error', this.cart.errorMessage(err)),
     });
   }
@@ -51,7 +53,7 @@ export class ProductCard {
   toggleWishlist(): void {
     // Visitors need an account, because the wishlist is stored in the database
     if (!this.auth.isLoggedIn()) {
-      showToast('error', 'Please sign in to save products.');
+      showToast('error', translate('product.signInToSave'));
       this.router.navigateByUrl('/login');
       return;
     }
@@ -71,9 +73,7 @@ export class ProductCard {
         this.saving.set(false);
         showToast(
           'success',
-          this.isSaved()
-            ? 'Saved to your wishlist'
-            : 'Removed from your wishlist',
+          translate(this.isSaved() ? 'product.savedToWishlist' : 'product.removedFromWishlist'),
         );
       },
       error: (err) => {

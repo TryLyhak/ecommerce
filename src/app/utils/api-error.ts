@@ -1,13 +1,14 @@
 import { HttpErrorResponse } from '@angular/common/http';
+import { translate } from '@jsverse/transloco';
 
 // All the messages in an error, ready to show to the customer
 export function apiErrorMessages(error: unknown): string[] {
   if (error instanceof HttpErrorResponse) {
     if (error.status === 0) {
-      return ['Cannot reach the server. Please try again later.'];
+      return [translate('common.errors.network')];
     }
     if (error.status === 404) {
-      return ['We could not find that. It may have been removed.'];
+      return [translate('common.errors.notFound')];
     }
     // Laravel validation errors: { errors: { cart: ["Only 3 of Pixel Lite in stock."] } }
     const errors = error.error?.errors;
@@ -20,12 +21,12 @@ export function apiErrorMessages(error: unknown): string[] {
     if (error.error?.message) {
       return [error.error.message];
     }
-    return ['Something went wrong. Please try again.'];
+    return [translate('common.errors.generic')];
   }
   if (error instanceof Error) {
     return [error.message];
   }
-  return ['Something went wrong. Please try again.'];
+  return [translate('common.errors.generic')];
 }
 
 // All the messages joined into one text

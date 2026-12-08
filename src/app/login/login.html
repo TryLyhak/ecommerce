@@ -1,11 +1,11 @@
 <main class="auth-page container py-4 py-lg-5">
   <section class="auth-card">
-    <p class="eyebrow">Welcome back</p>
-    <h1>Sign in</h1>
+    <p class="eyebrow">{{ 'auth.login.eyebrow' | transloco }}</p>
+    <h1>{{ 'auth.login.title' | transloco }}</h1>
 
     <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
       <label>
-        <span>Email</span>
+        <span>{{ 'auth.email' | transloco }}</span>
         <input
           type="email"
           formControlName="email"
@@ -14,11 +14,11 @@
         />
       </label>
       @if (form.controls.email.touched && form.controls.email.invalid) {
-      <p class="field-error">Please enter a valid email address.</p>
+      <p class="field-error">{{ 'auth.errors.email' | transloco }}</p>
       }
 
       <label>
-        <span>Password</span>
+        <span>{{ 'auth.password' | transloco }}</span>
         <input
           type="password"
           formControlName="password"
@@ -26,17 +26,21 @@
         />
       </label>
       @if (form.controls.password.touched && form.controls.password.invalid) {
-      <p class="field-error">Please enter your password.</p>
-      } @if (errorMessage()) {
-      <p class="form-error" role="alert">{{ errorMessage() }}</p>
+      <p class="field-error">{{ 'auth.errors.password' | transloco }}</p>
+      }
+      <!-- A message from the server is shown as it is; our own messages are translation keys -->
+      @if (serverMessage()) {
+      <p class="form-error" role="alert">{{ serverMessage() }}</p>
+      } @else if (errorKey()) {
+      <p class="form-error" role="alert">{{ errorKey() | transloco }}</p>
       }
 
       <button type="submit" class="submit-button" [disabled]="submitting()">
-        {{ submitting() ? 'Signing in...' : 'Sign in' }}
+        {{ (submitting() ? 'auth.login.submitting' : 'auth.login.submit') | transloco }}
       </button>
     </form>
     <p class="auth-switch">
-      New here? <a routerLink="/register">Create an account</a>
+      {{ 'auth.login.newHere' | transloco }} <a routerLink="/register">{{ 'auth.login.createAccount' | transloco }}</a>
     </p>
   </section>
 </main>

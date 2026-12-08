@@ -8,8 +8,10 @@ import {
   Validators,
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { AuthService } from '../services/auth.service';
 import { CartStore } from '../services/cart-store.service';
+import { LanguageService } from '../services/language.service';
 import { showMergeNotice } from '../utils/merge-notice';
 import { showToast } from '../utils/toast';
 
@@ -22,7 +24,7 @@ function passwordsMatch(group: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-register',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, TranslocoPipe],
   templateUrl: './register.html',
   styleUrl: './register.css',
 })
@@ -31,6 +33,7 @@ export class Register {
   private auth = inject(AuthService);
   private router = inject(Router);
   private cart = inject(CartStore);
+  private language = inject(LanguageService);
 
   form = this.fb.nonNullable.group(
     {
@@ -44,7 +47,8 @@ export class Register {
   );
 
   submitting = signal(false);
-  errorMessage = signal('');
+  // Our own error, as a translation key (so it follows a language switch)
+  errorKey = signal('');
   // Messages from the API for each field, e.g. { email: ['The email has already been taken.'] }
   serverErrors = signal<Record<string, string[]>>({});
 
@@ -62,13 +66,14 @@ export class Register {
     }
 
     this.submitting.set(true);
-    this.errorMessage.set('');
+    this.errorKey.set('');
     this.serverErrors.set({});
 
     const { phone, ...rest } = this.form.getRawValue();
 
     // Send the phone number only when the customer typed one
-    const payload = phone.trim() ? { ...rest, phone: phone.trim() } : rest;
+    const base = { ...rest, language: this.language.lang() }; // the new account keeps the chosen language
+    const payload = phone.trim() ? { ...base, phone: phone.trim() } : base;
 
     this.auth.register(payload).subscribe({
       next: () => {
@@ -79,10 +84,7 @@ export class Register {
             this.finishSignIn();
           },
           error: () => {
-            showToast(
-              'warning',
-              'Account created, but your cart could not be merged. Please try again.',
-            );
+            showToast('warning', translate('auth.register.mergeFailed'));
             this.cart.refresh().subscribe();
             this.finishSignIn();
           },
@@ -95,11 +97,9 @@ export class Register {
           // Validation errors from Laravel, grouped by field name
           this.serverErrors.set(err.error.errors);
         } else if (err.status === 0) {
-          this.errorMessage.set(
-            'Cannot reach the server. Please try again later.',
-          );
+          this.errorKey.set('common.errors.network');
         } else {
-          this.errorMessage.set('Something went wrong. Please try again.');
+          this.errorKey.set('common.errors.generic');
         }
       },
     });

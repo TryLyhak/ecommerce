@@ -20,6 +20,7 @@ import {
   MergeResponse,
 } from '../models/cart.model';
 
+import { translate } from '@jsverse/transloco';
 @Injectable({
   providedIn: 'root',
 })
@@ -72,7 +73,7 @@ export class CartStore {
     if (product.has_variants && !variant) {
       return throwError(
         () =>
-          new Error('Please choose your options on the product page first.'),
+          new Error(translate('product.chooseOptions')),
       );
     }
 
@@ -91,7 +92,7 @@ export class CartStore {
     return defer(() => {
       const stockStatus = variant ? variant.stock_status : product.stock_status;
       if (stockStatus === 'out_of_stock') {
-        return throwError(() => new Error('This product is out of stock.'));
+        return throwError(() => new Error(translate('product.outOfStockError')));
       }
 
       const guest = this.readGuestCart();
@@ -226,7 +227,7 @@ export class CartStore {
   errorMessage(error: unknown): string {
     if (error instanceof HttpErrorResponse) {
       if (error.status === 0) {
-        return 'Cannot reach the server. Please try again later.';
+        return translate('common.errors.network');
       }
       // Laravel validation errors: { errors: { quantity: ["Only 3 in stock."] } }
       const firstGroup = error.error?.errors
@@ -235,13 +236,13 @@ export class CartStore {
       return (
         firstGroup?.[0] ??
         error.error?.message ??
-        'Something went wrong. Please try again.'
+        translate('common.errors.generic')
       );
     }
     if (error instanceof Error) {
       return error.message;
     }
-    return 'Something went wrong. Please try again.';
+    return translate('common.errors.generic');
   }
 
   // ---- Private helpers ----

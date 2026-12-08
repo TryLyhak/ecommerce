@@ -6,9 +6,10 @@ import { CatalogService } from '../services/catalog.service';
 import { FlashSale, Product } from '../models/product.model';
 import { Countdown } from '../countdown/countdown';
 
+import { TranslocoPipe } from '@jsverse/transloco';
 @Component({
   selector: 'app-home',
-  imports: [Slider, ProductCard, RouterModule, Countdown],
+  imports: [Slider, ProductCard, RouterModule, Countdown, TranslocoPipe],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
@@ -55,9 +56,7 @@ export class Home {
       },
       error: (err) => {
         console.error('Error loading products:', err);
-        this.errorMessage.set(
-          'Check your connection and try again.',
-        );
+        this.errorMessage.set('home.loadErrorText'); // a translation key
         this.loading.set(false);
       },
     });
