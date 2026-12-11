@@ -17,26 +17,30 @@ export function notificationIcon(notification: AppNotification): string {
       return 'bi-coin';
     case 'staff.stock.low':
       return 'bi-exclamation-triangle';
+    case 'staff.chat.message':
+      return 'bi-chat-dots';
     default:
       return 'bi-bell';
   }
 }
 
-// Where a click on the notification goes, or null when there is nothing to open.
+// Where a click on the notification goes (an address for router.navigateByUrl), or null.
 // The API sends ids only; the app decides the pages, so routes can change without touching old rows.
-export function notificationLink(notification: AppNotification): string[] | null {
+export function notificationLink(notification: AppNotification): string | null {
   const p = notification.params;
 
   switch (notification.key) {
     case 'staff.order.new':
     case 'staff.payment.received':
-      return p.order_id ? ['/admin/orders', String(p.order_id)] : null;
+      return p.order_id ? `/admin/orders/${p.order_id}` : null;
     case 'staff.stock.low':
-      return p.product_id ? ['/admin/products', String(p.product_id), 'edit'] : null;
+      return p.product_id ? `/admin/products/${p.product_id}/edit` : null;
+    case 'staff.chat.message':
+      return p.conversation_id ? `/admin/chat?conversation=${p.conversation_id}` : '/admin/chat';
     case 'loyalty.points_changed':
-      return ['/account/loyalty'];
+      return '/account/loyalty';
     default:
       // order.placed, payment.confirmed, order.status_changed: the customer's own order
-      return p.order_id ? ['/orders', String(p.order_id)] : null;
+      return p.order_id ? `/orders/${p.order_id}` : null;
   }
 }

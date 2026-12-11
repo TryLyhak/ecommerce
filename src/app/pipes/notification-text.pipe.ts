@@ -38,6 +38,7 @@ export class NotificationTextPipe implements PipeTransform {
       balance: p.balance ?? 0,
       product: p.variant ? `${p.product_name} (${p.variant})` : (p.product_name ?? ''),
       stock: p.stock ?? 0,
+      preview: p.preview ?? '',
     });
 
     // A missing text comes back as its own key (e.g. staff texts in the shop, where the

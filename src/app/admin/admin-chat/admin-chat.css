@@ -1,0 +1,68 @@
+/* Theme variables only, so dark mode just works */
+.page-heading{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.page-heading h1{margin:0;color:var(--ink);font-size:1.6rem}
+.offline{padding:.25rem .7rem;border-radius:999px;background:var(--warning-bg);color:var(--warning-text);font-size:.8rem}
+.chat-layout{display:grid;grid-template-columns:20rem 1fr;height:calc(100vh - 10rem);min-height:30rem;border:1px solid var(--line);border-radius:var(--radius-panel);overflow:hidden;background:var(--surface)}
+.list-pane{display:flex;flex-direction:column;gap:.5rem;padding:.75rem;border-right:1px solid var(--line);min-height:0}
+.seg{display:flex;gap:.25rem;padding:.2rem;border-radius:var(--radius-control);background:var(--neutral-bg)}
+.seg button{flex:1;border:0;border-radius:6px;padding:.35rem .4rem;background:none;color:var(--neutral-text);font-size:.82rem;font-weight:600}
+.seg.small button{font-size:.76rem}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.search{padding:.45rem .7rem;border:1px solid var(--line);border-radius:var(--radius-control);background:var(--input-bg);color:var(--ink);font-size:.85rem}
+.rows{flex:1;overflow-y:auto;list-style:none;margin:0;padding:0}
+.row{display:flex;flex-direction:column;gap:.2rem;width:100%;padding:.65rem .6rem;border:0;border-radius:var(--radius-card);background:none;color:var(--ink);text-align:left}
+.row:hover{background:var(--color-surface-subtle)}
+.row.active{background:var(--accent-soft)}
+.row-top{display:flex;justify-content:space-between;gap:.5rem}
+.row-top small{color:var(--muted);font-size:.72rem;white-space:nowrap}
+.row.unread strong{color:var(--accent)}
+.preview{overflow:hidden;color:var(--muted);font-size:.8rem;white-space:nowrap;text-overflow:ellipsis}
+.preview em{font-style:normal;font-weight:600}
+.row-tags{display:flex;gap:.3rem;align-items:center;flex-wrap:wrap}
+.tag{padding:.05rem .45rem;border-radius:999px;background:var(--neutral-bg);color:var(--neutral-text);font-size:.7rem}
+.count{margin-left:auto;min-width:1.3rem;padding:.05rem .4rem;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;text-align:center}
+.note{padding:1rem .5rem;color:var(--muted);font-size:.85rem;text-align:center;list-style:none}
+.note.error,.pane-error{color:var(--danger-text)}
+.more,.older{display:block;margin:.5rem auto;padding:.3rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:.78rem}
+.chat-pane{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0}
+.placeholder{margin:auto;color:var(--muted);text-align:center}
+.placeholder .bi{font-size:2.5rem}
+.pane-head{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;border-bottom:1px solid var(--line)}
+.back{display:none;border:0;background:none;color:var(--ink);font-size:1.2rem}
+.who{display:flex;flex:1;flex-direction:column;min-width:0;color:var(--ink)}
+.who small{color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.status{padding:.15rem .6rem;border-radius:999px;background:var(--success-bg);color:var(--success-text);font-size:.75rem;font-weight:600}
+.status.closed{background:var(--neutral-bg);color:var(--neutral-text)}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.5rem 1rem;border-bottom:1px solid var(--line);font-size:.8rem}
+.tool{padding:.3rem .7rem;border:1px solid var(--line);border-radius:var(--radius-control);background:var(--surface);color:var(--ink);font-size:.8rem}
+.tool.danger{color:var(--danger-text)}
+.assign{display:flex;align-items:center;gap:.35rem;color:var(--muted)}
+.assign select{padding:.25rem .4rem;border:1px solid var(--line);border-radius:6px;background:var(--input-bg);color:var(--ink);font-size:.8rem}
+.assigned-text{color:var(--muted)}
+.messages{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:.55rem;padding:1rem;background:var(--cream)}
+.day{text-align:center;font-size:.72rem;color:var(--muted)}
+.day span{padding:.1rem .6rem;border-radius:999px;background:var(--surface)}
+.msg{display:flex;flex-direction:column;align-items:flex-start;max-width:75%}
+.msg.staff{align-self:flex-end;align-items:flex-end}
+.by{margin:0 .3rem .15rem;color:var(--muted);font-size:.72rem}
+.bubble{margin:0;padding:.5rem .8rem;border:1px solid var(--line);border-radius:14px 14px 14px 4px;background:var(--surface);color:var(--ink);font-size:.9rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.staff .bubble{border-color:var(--accent);border-radius:14px 14px 4px 14px;background:var(--accent);color:var(--on-accent)}
+.meta{display:flex;gap:.25rem;align-items:center;margin-top:.15rem;color:var(--muted);font-size:.68rem}
+.tick.read{color:var(--info-text)}
+.new-pill{position:absolute;left:50%;bottom:6rem;transform:translateX(-50%);padding:.3rem .8rem;border:0;border-radius:999px;background:var(--ink);color:var(--on-ink);font-size:.78rem}
+.pane-error,.pane-note{margin:0;padding:.5rem 1rem;font-size:.82rem}
+.pane-note{border-top:1px solid var(--line);color:var(--muted)}
+.reply{display:flex;gap:.5rem;align-items:flex-end;padding:.75rem;border-top:1px solid var(--line)}
+.reply textarea{flex:1;resize:none;max-height:8rem;padding:.5rem .7rem;border:1px solid var(--line);border-radius:var(--radius-control);background:var(--input-bg);color:var(--ink);font-size:.9rem}
+.reply textarea:focus{outline:none;border-color:var(--accent)}
+.send{padding:.55rem 1rem;border:0;border-radius:var(--radius-control);background:var(--accent);color:var(--on-accent);font-weight:600}
+.send:disabled{opacity:.45}
+button:focus-visible,select:focus-visible,.search:focus-visible{outline:var(--focus-outline);outline-offset:2px}
+/* Phones and small tablets: the list first; a chosen chat replaces it, with a back button */
+@media (max-width:767.98px){
+.chat-layout{grid-template-columns:1fr;height:calc(100dvh - 9rem)}
+.list-pane{border-right:0}
+.has-selection .list-pane,.chat-page:not(.has-selection) .chat-pane{display:none}
+.back{display:block}
+.msg{max-width:88%}
+}

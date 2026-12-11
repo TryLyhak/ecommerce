@@ -29,6 +29,8 @@ export interface NotificationParams {
   variant?: string | null; // "M / Black"
   stock?: number;
   threshold?: number;
+  conversation_id?: number; // staff.chat.message
+  preview?: string; // the start of the customer's message (their own words, not translated)
 }
 
 // GET /notifications: a page of notifications + the unread count for the badge

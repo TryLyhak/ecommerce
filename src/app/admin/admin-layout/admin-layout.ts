@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, effect, inject, untracked } from '@angular/core';
 import {
   Router,
   RouterLink,
@@ -7,6 +7,7 @@ import {
 } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { CartStore } from '../../services/cart-store.service';
+import { AdminChatService } from '../../services/admin-chat.service';
 
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LanguageSwitcher } from '../../language-switcher/language-switcher';
@@ -24,6 +25,19 @@ export class AdminLayout {
   readonly auth = inject(AuthService);
   private router = inject(Router);
   private cartStore = inject(CartStore);
+  private adminChat = inject(AdminChatService);
+
+  // Unread customer chat messages: the badge on the "Support chat" menu item
+  readonly chatUnread = this.adminChat.unreadTotal;
+
+  constructor() {
+    // Staff who can see chats join the live staff channel (it feeds the menu badge)
+    effect(() => {
+      if (this.auth.hasPermission('chat.view')) {
+        untracked(() => this.adminChat.start());
+      }
+    });
+  }
 
   // Every menu item. "ready" is false until its page is built in a later step.
   private menu = [
@@ -64,6 +78,14 @@ export class AdminLayout {
       path: '/admin/audit',
       icon: 'bi-journal-text',
       permission: 'audit.view',
+      exact: false,
+      ready: true,
+    },
+    {
+      labelKey: 'admin.menu.chat',
+      path: '/admin/chat',
+      icon: 'bi-chat-dots',
+      permission: 'chat.view',
       exact: false,
       ready: true,
     },

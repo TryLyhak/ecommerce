@@ -12,6 +12,9 @@
             class="menu-link"
           >
             <i class="bi {{ item.icon }}"></i> {{ item.labelKey | transloco }}
+            @if (item.path === '/admin/chat' && chatUnread() > 0) {
+              <span class="menu-badge" [attr.aria-label]="'admin.chat.unreadCount' | transloco: { count: chatUnread() }">{{ chatUnread() > 99 ? '99+' : chatUnread() }}</span>
+            }
           </a>
         } @else {
           <span class="menu-link disabled">

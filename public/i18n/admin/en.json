@@ -14,7 +14,8 @@
     "delivery": "Delivery fees",
     "soon": "Soon",
     "backToShop": "Back to shop",
-    "logout": "Logout"
+    "logout": "Logout",
+    "chat": "Support chat"
   },
   "roles": {
     "super_admin": "Super Administrator",
@@ -641,7 +642,42 @@
       "staff_order_new": "New order {{ order_number }} from {{ customer_name }}: {{ total }} ({{ method }}).",
       "staff_payment_received": "Payment received for order {{ order_number }}: {{ amount }} by {{ method }}.",
       "staff_stock_low": "Low stock: {{ product }}, only {{ stock }} left.",
-      "staff_stock_out": "Out of stock: {{ product }}."
+      "staff_stock_out": "Out of stock: {{ product }}.",
+      "staff_chat_message": "New chat message from {{ customer_name }}: “{{ preview }}”"
     }
+  },
+  "chat": {
+    "listLabel": "Conversations",
+    "open": "Open",
+    "closed": "Closed",
+    "all": "All",
+    "assignedFilter": "Assigned to",
+    "everyone": "Everyone",
+    "mine": "Mine",
+    "unassigned": "Unassigned",
+    "searchPlaceholder": "Search name or email...",
+    "loading": "Loading...",
+    "emptyList": "No conversations here.",
+    "loadMore": "Load more",
+    "loadOlder": "Load older messages",
+    "you": "You",
+    "me": "Me",
+    "closedTag": "Closed",
+    "unreadCount": "{{ count }} unread",
+    "pickOne": "Choose a conversation on the left.",
+    "back": "Back to the list",
+    "assignToMe": "Assign to me",
+    "assignedTo": "Assigned to",
+    "nobody": "Nobody",
+    "close": "Close chat",
+    "reopen": "Reopen",
+    "sent": "Sent",
+    "seen": "Seen by the customer",
+    "newMessages": "New messages",
+    "readOnly": "You can read chats, but not reply. Ask a manager for the chat.reply permission.",
+    "closedNote": "This chat is closed. Reopen it to reply.",
+    "replyPlaceholder": "Write a reply... (Enter sends, Shift+Enter for a new line)",
+    "send": "Send",
+    "offline": "Live updates paused, refreshing every few seconds"
   }
 }

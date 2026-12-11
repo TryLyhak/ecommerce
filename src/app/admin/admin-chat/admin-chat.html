@@ -1,0 +1,188 @@
+<div class="chat-page" [class.has-selection]="selectedId() !== null">
+  <div class="page-heading">
+    <h1>{{ 'admin.menu.chat' | transloco }}</h1>
+    @if (offline()) {
+      <span class="offline" role="status"><i class="bi bi-wifi-off" aria-hidden="true"></i> {{ 'admin.chat.offline' | transloco }}</span>
+    }
+  </div>
+
+  <div class="chat-layout">
+    <!-- LEFT: the conversations -->
+    <aside class="list-pane" [attr.aria-label]="'admin.chat.listLabel' | transloco">
+      <div class="seg" role="group" [attr.aria-label]="'admin.common.status' | transloco">
+        <button type="button" [class.on]="filters().status === 'open'" (click)="setStatus('open')">{{ 'admin.chat.open' | transloco }}</button>
+        <button type="button" [class.on]="filters().status === 'closed'" (click)="setStatus('closed')">{{ 'admin.chat.closed' | transloco }}</button>
+        <button type="button" [class.on]="filters().status === ''" (click)="setStatus('')">{{ 'admin.chat.all' | transloco }}</button>
+      </div>
+      <div class="seg small" role="group" [attr.aria-label]="'admin.chat.assignedFilter' | transloco">
+        <button type="button" [class.on]="filters().assigned === 'all'" (click)="setAssigned('all')">{{ 'admin.chat.everyone' | transloco }}</button>
+        <button type="button" [class.on]="filters().assigned === 'me'" (click)="setAssigned('me')">{{ 'admin.chat.mine' | transloco }}</button>
+        <button type="button" [class.on]="filters().assigned === 'unassigned'" (click)="setAssigned('unassigned')">{{ 'admin.chat.unassigned' | transloco }}</button>
+      </div>
+      <input
+        #search
+        type="search"
+        class="search"
+        [value]="filters().search"
+        (input)="onSearch(search.value)"
+        [placeholder]="'admin.chat.searchPlaceholder' | transloco"
+        [attr.aria-label]="'admin.common.search' | transloco"
+      />
+
+      <ul class="rows">
+        @if (listLoading() && conversations().length === 0) {
+          <li class="note">{{ 'admin.chat.loading' | transloco }}</li>
+        } @else if (listError()) {
+          <li class="note error" role="alert">{{ listError() }}</li>
+        } @else if (conversations().length === 0) {
+          <li class="note"><i class="bi bi-chat-square" aria-hidden="true"></i> {{ 'admin.chat.emptyList' | transloco }}</li>
+        }
+        @for (row of conversations(); track row.id) {
+          <li>
+            <button type="button" class="row" [class.active]="row.id === selectedId()" [class.unread]="row.unread_count > 0" (click)="select(row.id)">
+              <span class="row-top">
+                <strong>{{ row.customer.name }}</strong>
+                <small>{{ row.last_message_at | localDate: 'MMM d, h:mm a' }}</small>
+              </span>
+              <span class="preview">
+                @if (row.last_message?.sender_role === 'staff') {<em>{{ 'admin.chat.you' | transloco }}:</em>}
+                {{ row.last_message?.body }}
+              </span>
+              <span class="row-tags">
+                @if (row.status === 'closed') {<span class="tag">{{ 'admin.chat.closedTag' | transloco }}</span>}
+                @if (row.assigned_to) {
+                  <span class="tag"><i class="bi bi-person" aria-hidden="true"></i> {{ isMine(row) ? ('admin.chat.me' | transloco) : row.assigned_to.name }}</span>
+                }
+                @if (row.unread_count > 0) {
+                  <span class="count" [attr.aria-label]="'admin.chat.unreadCount' | transloco: { count: row.unread_count }">{{ row.unread_count }}</span>
+                }
+              </span>
+            </button>
+          </li>
+        }
+        @if (page() < lastPage()) {
+          <li><button type="button" class="more" (click)="loadMore()" [disabled]="listLoading()">{{ 'admin.chat.loadMore' | transloco }}</button></li>
+        }
+      </ul>
+    </aside>
+
+    <!-- RIGHT: one conversation -->
+    <section class="chat-pane">
+      @if (selectedId() === null) {
+        <div class="placeholder">
+          <i class="bi bi-chat-left-text" aria-hidden="true"></i>
+          <p>{{ 'admin.chat.pickOne' | transloco }}</p>
+        </div>
+      } @else {
+        <header class="pane-head">
+          <button type="button" class="back" (click)="select(null)" [attr.aria-label]="'admin.chat.back' | transloco">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          </button>
+          <div class="who">
+            <strong>{{ selected()?.customer?.name }}</strong>
+            <small>{{ selected()?.customer?.email }}</small>
+          </div>
+          @if (selected(); as conversation) {
+            <span class="status" [class.closed]="conversation.status === 'closed'">
+              {{ (conversation.status === 'open' ? 'admin.chat.open' : 'admin.chat.closed') | transloco }}
+            </span>
+          }
+        </header>
+
+        @if (selected(); as conversation) {
+          <div class="tools">
+            @if (canReply) {
+              @if (!isMine(conversation)) {
+                <button type="button" class="tool" (click)="assignTo(myId())" [disabled]="busy()">
+                  <i class="bi bi-person-check" aria-hidden="true"></i> {{ 'admin.chat.assignToMe' | transloco }}
+                </button>
+              }
+              <label class="assign">
+                <span>{{ 'admin.chat.assignedTo' | transloco }}</span>
+                <select #assignBox (change)="assignTo(assignBox.value ? +assignBox.value : null)" [disabled]="busy()">
+                  <option value="" [selected]="!conversation.assigned_to">{{ 'admin.chat.nobody' | transloco }}</option>
+                  @for (agent of agents(); track agent.id) {
+                    <option [value]="agent.id" [selected]="conversation.assigned_to?.id === agent.id">{{ agent.name }}</option>
+                  }
+                </select>
+              </label>
+              @if (conversation.status === 'open') {
+                <button type="button" class="tool danger" (click)="close()" [disabled]="busy()">
+                  <i class="bi bi-lock" aria-hidden="true"></i> {{ 'admin.chat.close' | transloco }}
+                </button>
+              } @else {
+                <button type="button" class="tool" (click)="reopen()" [disabled]="busy()">
+                  <i class="bi bi-unlock" aria-hidden="true"></i> {{ 'admin.chat.reopen' | transloco }}
+                </button>
+              }
+            } @else {
+              <span class="assigned-text">
+                {{ 'admin.chat.assignedTo' | transloco }}: {{ conversation.assigned_to?.name ?? ('admin.chat.nobody' | transloco) }}
+              </span>
+            }
+          </div>
+        }
+
+        <div class="messages" #scroller (scroll)="onScroll()" aria-live="polite">
+          @if (hasOlder()) {
+            <button type="button" class="older" (click)="loadOlder()" [disabled]="loadingOlder()">
+              {{ (loadingOlder() ? 'admin.chat.loading' : 'admin.chat.loadOlder') | transloco }}
+            </button>
+          }
+          @if (messagesLoading()) {
+            <p class="note">{{ 'admin.chat.loading' | transloco }}</p>
+          }
+          @for (row of rows(); track row.message.id) {
+            @if (row.newDay) {
+              <div class="day"><span>{{ row.message.created_at | localDate: 'mediumDate' }}</span></div>
+            }
+            <div class="msg" [class.staff]="row.message.sender_role === 'staff'">
+              <span class="by">{{ row.message.sender_role === 'staff' ? row.message.sender_name : selected()?.customer?.name }}</span>
+              <!-- Plain text: a message can never become HTML -->
+              <p class="bubble">{{ row.message.body }}</p>
+              <span class="meta">
+                {{ row.message.created_at | localDate: 'h:mm a' }}
+                @if (row.message.sender_role === 'staff') {
+                  <i class="bi tick" [class.bi-check2]="!row.message.read" [class.bi-check2-all]="row.message.read" [class.read]="row.message.read"
+                    role="img" [attr.aria-label]="(row.message.read ? 'admin.chat.seen' : 'admin.chat.sent') | transloco"></i>
+                }
+              </span>
+            </div>
+          }
+        </div>
+
+        @if (showNewPill()) {
+          <button type="button" class="new-pill" (click)="scrollToBottom()">
+            {{ 'admin.chat.newMessages' | transloco }} <i class="bi bi-arrow-down" aria-hidden="true"></i>
+          </button>
+        }
+
+        @if (panelError()) {
+          <p class="pane-error" role="alert">{{ panelError() }}</p>
+        }
+
+        @if (!canReply) {
+          <p class="pane-note"><i class="bi bi-eye" aria-hidden="true"></i> {{ 'admin.chat.readOnly' | transloco }}</p>
+        } @else if (selected()?.status === 'closed') {
+          <p class="pane-note"><i class="bi bi-lock" aria-hidden="true"></i> {{ 'admin.chat.closedNote' | transloco }}</p>
+        } @else {
+          <form class="reply" (submit)="$event.preventDefault(); send()">
+            <textarea
+              #replyBox
+              rows="2"
+              [value]="draft()"
+              (input)="draft.set(replyBox.value)"
+              (keydown.enter)="onEnter($event)"
+              [attr.maxlength]="maxLength"
+              [placeholder]="'admin.chat.replyPlaceholder' | transloco"
+              [attr.aria-label]="'admin.chat.replyPlaceholder' | transloco"
+            ></textarea>
+            <button type="submit" class="send" [disabled]="sending() || !draft().trim()">
+              <i class="bi bi-send-fill" aria-hidden="true"></i> {{ 'admin.chat.send' | transloco }}
+            </button>
+          </form>
+        }
+      }
+    </section>
+  </div>
+</div>

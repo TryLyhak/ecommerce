@@ -14,7 +14,8 @@
     "delivery": "ថ្លៃដឹកជញ្ជូន",
     "soon": "ឆាប់ៗនេះ",
     "backToShop": "ត្រឡប់ទៅហាង",
-    "logout": "ចាកចេញ"
+    "logout": "ចាកចេញ",
+    "chat": "ការជជែកជំនួយ"
   },
   "roles": {
     "super_admin": "អ្នកគ្រប់គ្រងជាន់ខ្ពស់",
@@ -641,7 +642,42 @@
       "staff_order_new": "ការបញ្ជាទិញថ្មី {{ order_number }} ពី {{ customer_name }}៖ {{ total }} ({{ method }})។",
       "staff_payment_received": "បានទទួលការទូទាត់សម្រាប់ការបញ្ជាទិញ {{ order_number }}៖ {{ amount }} តាម {{ method }}។",
       "staff_stock_low": "ស្តុកជិតអស់៖ {{ product }} នៅសល់តែ {{ stock }}។",
-      "staff_stock_out": "អស់ពីស្តុក៖ {{ product }}។"
+      "staff_stock_out": "អស់ពីស្តុក៖ {{ product }}។",
+      "staff_chat_message": "សារជជែកថ្មីពី {{ customer_name }}៖ “{{ preview }}”"
     }
+  },
+  "chat": {
+    "listLabel": "ការសន្ទនា",
+    "open": "កំពុងបើក",
+    "closed": "បានបិទ",
+    "all": "ទាំងអស់",
+    "assignedFilter": "ចាត់ឱ្យ",
+    "everyone": "គ្រប់គ្នា",
+    "mine": "របស់ខ្ញុំ",
+    "unassigned": "មិនទាន់ចាត់",
+    "searchPlaceholder": "ស្វែងរកឈ្មោះ ឬអ៊ីមែល...",
+    "loading": "កំពុងផ្ទុក...",
+    "emptyList": "មិនមានការសន្ទនានៅទីនេះទេ។",
+    "loadMore": "ផ្ទុកបន្ថែម",
+    "loadOlder": "ផ្ទុកសារចាស់ៗ",
+    "you": "អ្នក",
+    "me": "ខ្ញុំ",
+    "closedTag": "បានបិទ",
+    "unreadCount": "មិនទាន់អាន {{ count }}",
+    "pickOne": "សូមជ្រើសរើសការសន្ទនាមួយនៅខាងឆ្វេង។",
+    "back": "ត្រឡប់ទៅបញ្ជី",
+    "assignToMe": "ចាត់ឱ្យខ្ញុំ",
+    "assignedTo": "ចាត់ឱ្យ",
+    "nobody": "គ្មាននរណាម្នាក់",
+    "close": "បិទការជជែក",
+    "reopen": "បើកឡើងវិញ",
+    "sent": "បានផ្ញើ",
+    "seen": "អតិថិជនបានឃើញហើយ",
+    "newMessages": "សារថ្មី",
+    "readOnly": "អ្នកអាចអានការជជែកបាន ប៉ុន្តែមិនអាចឆ្លើយតបបានទេ។ សូមស្នើសុំសិទ្ធិ chat.reply ពីអ្នកគ្រប់គ្រង។",
+    "closedNote": "ការជជែកនេះបានបិទ។ សូមបើកវាឡើងវិញ ដើម្បីឆ្លើយតប។",
+    "replyPlaceholder": "សរសេរការឆ្លើយតប... (Enter ដើម្បីផ្ញើ, Shift+Enter ដើម្បីចុះបន្ទាត់)",
+    "send": "ផ្ញើ",
+    "offline": "ការធ្វើបច្ចុប្បន្នភាពផ្ទាល់បានផ្អាក កំពុងផ្ទុកឡើងវិញរៀងរាល់ប៉ុន្មានវិនាទី"
   }
 }

@@ -72,6 +72,19 @@
   color: white;
 }
 
+/* Unread chat messages on the "Support chat" item */
+.menu-badge {
+  background: var(--accent);
+  border-radius: 999px;
+  color: var(--on-accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin-left: auto;
+  min-width: 1.4rem;
+  padding: 0.1rem 0.45rem;
+  text-align: center;
+}
+
 .menu-link.disabled {
   cursor: default;
   opacity: 0.45;

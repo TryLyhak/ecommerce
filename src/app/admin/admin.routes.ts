@@ -148,6 +148,13 @@ export const ADMIN_ROUTES: Routes = [
             (m) => m.AdminDelivery,
           ),
       },
+      // Support chat: ?conversation=12 opens one chat (the bell's links use this)
+      {
+        path: 'chat',
+        canActivate: [permissionGuard('chat.view')],
+        loadComponent: () =>
+          import('./admin-chat/admin-chat').then((m) => m.AdminChat),
+      },
       // Every staff member reads their own notifications (the bell's "View all")
       {
         path: 'notifications',

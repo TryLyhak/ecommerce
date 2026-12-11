@@ -82,7 +82,7 @@ export class NotificationsPage implements OnInit {
 
     const link = notificationLink(notification);
     if (link) {
-      this.router.navigate(link);
+      this.router.navigateByUrl(link);
     }
   }
 
