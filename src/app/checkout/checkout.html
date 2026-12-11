@@ -100,7 +100,7 @@
         </label>
         } @if (paymentMethod() !== 'cod' && sandboxMode()) {
         <p class="sandbox-note">
-          {{ 'checkout.sandboxNote' | transloco }}
+          {{ (paymentMode() === 'simulated' ? 'checkout.sandboxNote' : 'checkout.sandboxNotePayway') | transloco }}
         </p>
         }
       </section>

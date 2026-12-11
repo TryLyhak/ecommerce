@@ -1,0 +1,109 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { environment } from '../../environments/environment';
+import { translocoTesting } from '../../testing/transloco-testing';
+import { Order, OrderPayment } from '../models/order.model';
+import { OrderDetail } from './order-detail';
+
+describe('OrderDetail payment card', () => {
+  let http: HttpTestingController;
+  let harness: RouterTestingHarness;
+  const url = `${environment.apiUrl}/orders/7`;
+
+  // A pending online order with one payment (only the fields the page needs)
+  const orderWith = (payment: Partial<OrderPayment>, paymentStatus = 'pending'): Order =>
+    ({
+      id: 7,
+      order_number: 'ORD-7',
+      status: 'pending',
+      payment_method: 'aba',
+      payment_status: paymentStatus,
+      payment_expires_at: new Date(Date.now() + 10 * 60_000).toISOString(),
+      can_cancel: true,
+      subtotal: 10,
+      delivery_fee: 1.5,
+      discount_total: 0,
+      total: 11.5,
+      shipping: {},
+      customer_note: null,
+      created_at: '2026-12-11T08:00:00Z',
+      items: [],
+      status_history: [],
+      payments: [
+        {
+          method: 'aba',
+          status: paymentStatus,
+          amount: 11.5,
+          paid_at: null,
+          is_sandbox: true,
+          merchant_reference: 'PAY-ABC',
+          qr_payload: '000201010212',
+          gateway: 'payway',
+          deeplink: 'abamobilebank://ababank.com?type=payway&qrcode=000201',
+          ...payment,
+        },
+      ],
+    }) as unknown as Order;
+
+  // Opens the page, then answers its request for the order
+  const open = async (order: Order) => {
+    harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/orders/7', OrderDetail);
+    http.expectOne(url).flush({ data: order });
+    harness.detectChanges();
+    return harness.routeNativeElement as HTMLElement;
+  };
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      imports: [translocoTesting()],
+      providers: [
+        provideRouter([{ path: 'orders/:id', component: OrderDetail }]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+      ],
+    });
+    http = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => http.verify());
+
+  it('shows the ABA app link and the PayWay sandbox label, but no demo button', async () => {
+    const page = await open(orderWith({}));
+
+    const link = page.querySelector<HTMLAnchorElement>('a.pay-button')!;
+    expect(link.getAttribute('href')).toBe('abamobilebank://ababank.com?type=payway&qrcode=000201');
+    expect(page.querySelector('.sandbox-banner')?.textContent).toContain('PayWay');
+    expect(page.querySelector('.simulate-button')).toBeNull();
+  });
+
+  it('never shows a link that is not an ABA app link', async () => {
+    const page = await open(orderWith({ deeplink: 'javascript:alert(1)' }));
+
+    expect(page.querySelector('a.pay-button')).toBeNull();
+  });
+
+  it('"check now" asks the server, then shows the paid order', async () => {
+    const page = await open(orderWith({}));
+
+    page.querySelector<HTMLButtonElement>('button.pay-button.secondary')!.click();
+    const check = http.expectOne(`${url}/payment/check`);
+    expect(check.request.method).toBe('POST');
+    check.flush({ data: { payment_status: 'paid' } });
+    http.expectOne(url).flush({ data: orderWith({ status: 'paid' }, 'paid') });
+    harness.detectChanges();
+
+    expect(page.querySelector('.pay-card')).toBeNull();
+  });
+
+  it('shows the demo button for the simulated bank only in development builds, never PayWay buttons', async () => {
+    const page = await open(orderWith({ gateway: 'simulated', deeplink: null }));
+
+    // The tests use environment.ts (production: true): there the demo button must not exist
+    expect(page.querySelector('.simulate-button') !== null).toBe(!environment.production);
+    expect(page.querySelector('.pay-button')).toBeNull();
+  });
+});

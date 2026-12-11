@@ -47,7 +47,8 @@
 
         @if (pay.is_sandbox) {
         <div class="sandbox-banner">
-          <strong>SANDBOX</strong>: {{ 'orders.sandboxBanner' | transloco }}
+          <strong>SANDBOX</strong>:
+          {{ (isPayWay() ? 'orders.sandboxBannerPayway' : 'orders.sandboxBanner') | transloco }}
         </div>
         }
 
@@ -60,7 +61,7 @@
         <img
           [src]="qrImage()"
           class="qr-image"
-          [alt]="'orders.qrAlt' | transloco"
+          [alt]="(isPayWay() ? 'orders.qrAltPayway' : 'orders.qrAlt') | transloco"
           width="240"
           height="240"
         />
@@ -74,11 +75,24 @@
             {{ 'orders.timeEnded' | transloco }}
           }
         </p>
+        @if (isPayWay()) {
+        <p class="muted-text">{{ 'orders.scanHint' | transloco }}</p>
+        <div class="pay-actions">
+          @if (abaAppLink(); as link) {
+          <a class="pay-button" [href]="link">
+            <i class="bi bi-phone" aria-hidden="true"></i> {{ 'orders.openAba' | transloco }}
+          </a>
+          }
+          <button type="button" class="pay-button secondary" (click)="checkNow()" [disabled]="checking()">
+            {{ (checking() ? 'orders.checking' : 'orders.checkNow') | transloco }}
+          </button>
+        </div>
+        }
         <p class="muted-text">
           {{ 'orders.autoUpdate' | transloco }}
         </p>
 
-        @if (canSimulate && pay.is_sandbox) {
+        @if (canSimulate()) {
         <button
           type="button"
           class="simulate-button"

@@ -9,7 +9,7 @@ import { CartStore } from '../services/cart-store.service';
 import { DeliveryService } from '../services/delivery.service';
 import { OrderService } from '../services/order.service';
 import { apiErrorMessage, apiErrorMessages } from '../utils/api-error';
-import { PaymentMethod } from '../models/order.model';
+import { PaymentMethod, PaymentMode } from '../models/order.model';
 import { PaymentService } from '../services/payment.service';
 import { showToast } from '../utils/toast';
 import { TranslocoPipe, translate } from '@jsverse/transloco';
@@ -38,6 +38,7 @@ export class Checkout {
   ];
   availableMethods = signal<PaymentMethod[]>(['cod']);
   sandboxMode = signal(false);
+  paymentMode = signal<PaymentMode>('simulated');
   paymentMethod = signal<PaymentMethod>('cod');
 
   readonly cart = inject(CartStore);
@@ -123,6 +124,7 @@ export class Checkout {
       next: (info) => {
         this.availableMethods.set(info.methods);
         this.sandboxMode.set(info.sandbox);
+        this.paymentMode.set(info.mode);
       },
       // If we cannot ask, offer only cash
       error: () => this.availableMethods.set(['cod']),

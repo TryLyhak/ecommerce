@@ -6,6 +6,7 @@ import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { LocalDatePipe } from '../pipes/local-date.pipe';
 import { LocalizedPipe } from '../pipes/localized.pipe';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import {
   EMPTY,
   catchError,
@@ -13,6 +14,7 @@ import {
   filter,
   finalize,
   interval,
+  switchMap,
 } from 'rxjs';
 import * as QRCode from 'qrcode';
 import Swal from 'sweetalert2';
@@ -32,11 +34,10 @@ export class OrderDetail {
   private route = inject(ActivatedRoute);
   private orderService = inject(OrderService);
   private destroyRef = inject(DestroyRef);
+  private sanitizer = inject(DomSanitizer);
 
   // Friendly texts for the screen (never show the raw codes)
 
-  // The demo "simulate payment" button exists only outside production builds
-  readonly canSimulate = !environment.production;
 
   // Signals: the template updates automatically when they change
   order = signal<Order | null>(null);
@@ -46,6 +47,7 @@ export class OrderDetail {
   cancelling = signal(false);
   justPlaced = signal(false); // true right after checkout, to show the "Thank you" banner
   simulating = signal(false);
+  checking = signal(false); // the "I have paid, check now" button is waiting
   qrImage = signal(''); // the QR code drawn as a picture
   now = signal(Date.now()); // updated every second, for the countdown
 
@@ -69,6 +71,22 @@ export class OrderDetail {
         (payment) => payment.status === 'pending' && payment.method !== 'cod',
       ) ?? null
     );
+  });
+
+  // True when PayWay made the payment: the server must ASK PayWay whether it is paid
+  isPayWay = computed(() => this.pendingOnlinePayment()?.gateway === 'payway');
+
+  // The demo "simulate payment" button: only the pretend bank, and never in a production build
+  canSimulate = computed(() => {
+    const payment = this.pendingOnlinePayment();
+    return !environment.production && !!payment?.is_sandbox && payment.gateway !== 'payway';
+  });
+
+  // The "Open in ABA Mobile" link. Angular blocks unknown link types (it would show "unsafe:"),
+  // so we allow exactly one: a link that starts with abamobilebank:// and comes from our server.
+  abaAppLink = computed<SafeUrl | null>(() => {
+    const link = this.pendingOnlinePayment()?.deeplink ?? '';
+    return link.startsWith('abamobilebank://') ? this.sanitizer.bypassSecurityTrustUrl(link) : null;
   });
 
   // Seconds left to pay. This is only for display: the server decides when the time is really up.
@@ -114,6 +132,7 @@ export class OrderDetail {
       .subscribe(() => this.now.set(Date.now()));
 
     // While an online payment is pending, ask the server for the order every 4 seconds.
+    // For PayWay the server first asks PayWay itself (it works even without a callback).
     // exhaustMap waits for an answer before sending the next request.
     interval(4000)
       .pipe(
@@ -124,7 +143,10 @@ export class OrderDetail {
           if (!id) {
             return EMPTY;
           }
-          return this.orderService.get(id).pipe(catchError(() => EMPTY));
+          const fresh = this.isPayWay()
+            ? this.orderService.checkPayment(id).pipe(switchMap(() => this.orderService.get(id)))
+            : this.orderService.get(id);
+          return fresh.pipe(catchError(() => EMPTY));
         }),
       )
       .subscribe((order) => this.applyOrder(order));
@@ -217,6 +239,31 @@ export class OrderDetail {
           this.orderService
             .get(order.id)
             .subscribe((fresh) => this.applyOrder(fresh)),
+        error: (err) => showToast('error', apiErrorMessage(err)),
+      });
+  }
+
+  // "I have paid, check now": the server asks PayWay at once (it decides, not the browser)
+  checkNow(): void {
+    const order = this.order();
+    if (!order || this.checking()) {
+      return;
+    }
+
+    this.checking.set(true);
+    this.orderService
+      .checkPayment(order.id)
+      .pipe(
+        switchMap(() => this.orderService.get(order.id)),
+        finalize(() => this.checking.set(false)),
+      )
+      .subscribe({
+        next: (fresh) => {
+          this.applyOrder(fresh);
+          if (fresh.payment_status !== 'paid') {
+            showToast('info', translate('orders.notPaidYet'));
+          }
+        },
         error: (err) => showToast('error', apiErrorMessage(err)),
       });
   }

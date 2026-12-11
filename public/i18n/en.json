@@ -359,7 +359,14 @@
     "cancelText": "Order {{ number }} will be cancelled.",
     "cancelConfirm": "Yes, cancel it",
     "keepOrder": "Keep my order",
-    "cancelledDone": "Order cancelled"
+    "cancelledDone": "Order cancelled",
+    "sandboxBannerPayway": "this order uses ABA PayWay's test system. No real money is charged.",
+    "qrAltPayway": "KHQR payment QR code",
+    "scanHint": "Scan the QR code with ABA Mobile or any banking app that supports KHQR.",
+    "openAba": "Open in ABA Mobile",
+    "checkNow": "I have paid: check now",
+    "checking": "Checking...",
+    "notPaidYet": "We have not received the payment yet. It can take a few seconds."
   },
   "checkout": {
     "eyebrow": "Almost there",
@@ -408,7 +415,8 @@
     "payCod": "You pay in cash when your order arrives.",
     "payNext": "You will pay in the next step.",
     "couponToast": "Coupon applied",
-    "pointsToast": "Points applied"
+    "pointsToast": "Points applied",
+    "sandboxNotePayway": "Test mode (ABA PayWay sandbox): no real money is charged."
   },
   "account": {
     "eyebrow": "Your account",

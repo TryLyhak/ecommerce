@@ -85,7 +85,15 @@ export interface OrderPayment {
   is_sandbox: boolean;
   merchant_reference: string | null;
   qr_payload: string | null;
+  gateway: PaymentGateway | null; // who created the payment: the pretend bank or PayWay
+  deeplink: string | null;        // opens the ABA Mobile app (PayWay only)
 }
+
+// simulated = a pretend bank (demo button); payway = ABA PayWay (real QR, sandbox or live)
+export type PaymentGateway = 'simulated' | 'payway';
+
+// The server's payment mode. Anything but production shows a "sandbox" label.
+export type PaymentMode = 'simulated' | 'sandbox' | 'production';
 
 export interface Order {
   id: number;
@@ -130,6 +138,7 @@ export interface OrderResponse {
 
 // Returned by GET /payments/methods
 export interface PaymentMethodsInfo {
+  mode: PaymentMode;
   sandbox: boolean;           // true = test mode, no real money
   methods: PaymentMethod[];   // the methods that work right now
 }

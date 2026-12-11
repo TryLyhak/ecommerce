@@ -49,6 +49,14 @@ export class OrderService {
       .pipe(map((response) => response.data));
   }
 
+  // POST /orders/{id}/payment/check: the SERVER asks the payment provider (PayWay)
+  // whether this order is paid. The browser only asks; it never decides.
+  checkPayment(id: number): Observable<{ payment_status: string }> {
+    return this.http
+      .post<{ data: { payment_status: string } }>(`${this.apiUrl}/orders/${id}/payment/check`, {})
+      .pipe(map((response) => response.data));
+  }
+
   // POST /payments/sandbox/{reference}/simulate
   // A demo button: it works only in test mode on a developer machine.
   simulatePayment(reference: string): Observable<unknown> {
