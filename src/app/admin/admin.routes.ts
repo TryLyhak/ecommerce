@@ -148,6 +148,15 @@ export const ADMIN_ROUTES: Routes = [
             (m) => m.AdminDelivery,
           ),
       },
+      // Every staff member reads their own notifications (the bell's "View all")
+      {
+        path: 'notifications',
+        data: { admin: true },
+        loadComponent: () =>
+          import('../notifications-page/notifications-page').then(
+            (m) => m.NotificationsPage,
+          ),
+      },
     ],
   },
 ];

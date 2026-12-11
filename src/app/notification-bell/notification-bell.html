@@ -1,0 +1,59 @@
+<div class="bell">
+  <button
+    type="button"
+    class="bell-button"
+    [class.has-unread]="unreadCount() > 0"
+    (click)="toggle()"
+    aria-haspopup="true"
+    [attr.aria-expanded]="open()"
+    [attr.aria-label]="unreadCount() > 0
+      ? ('notifications.bellUnread' | transloco: { count: unreadCount() })
+      : ('notifications.bell' | transloco)"
+  >
+    <i class="bi" [class.bi-bell]="unreadCount() === 0" [class.bi-bell-fill]="unreadCount() > 0" aria-hidden="true"></i>
+    @if (unreadCount() > 0) {
+      <span class="bell-badge" aria-hidden="true">{{ badgeText() }}</span>
+    }
+  </button>
+
+  @if (open()) {
+    <div class="bell-panel" role="dialog" [attr.aria-label]="'notifications.title' | transloco">
+      <header class="panel-head">
+        <strong>{{ 'notifications.title' | transloco }}</strong>
+        @if (unreadCount() > 0) {
+          <button type="button" class="link-button" (click)="markAllRead()">
+            <i class="bi bi-check2-all" aria-hidden="true"></i> {{ 'notifications.markAll' | transloco }}
+          </button>
+        }
+      </header>
+
+      @if (latest().length === 0) {
+        <p class="panel-empty">
+          <i class="bi bi-bell-slash" aria-hidden="true"></i>
+          {{ 'notifications.empty' | transloco }}
+        </p>
+      } @else {
+        <ul class="panel-list">
+          @for (item of latest(); track item.id) {
+            <li>
+              <button type="button" class="panel-item" [class.unread]="!item.read" (click)="openNotification(item)">
+                <span class="item-icon" aria-hidden="true"><i class="bi {{ icon(item) }}"></i></span>
+                <span class="item-body">
+                  <span class="item-text">{{ item | notificationText }}</span>
+                  <span class="item-time">{{ item.created_at | localDate: 'MMM d, h:mm a' }}</span>
+                </span>
+                @if (!item.read) {
+                  <span class="unread-dot" [attr.aria-label]="'notifications.new' | transloco"></span>
+                }
+              </button>
+            </li>
+          }
+        </ul>
+      }
+
+      <footer class="panel-foot">
+        <a [routerLink]="listLink()" (click)="close()">{{ 'notifications.viewAll' | transloco }}</a>
+      </footer>
+    </div>
+  }
+</div>

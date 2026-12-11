@@ -1,0 +1,64 @@
+<main class="notifications-page" [class.container]="!isAdmin" [class.py-4]="!isAdmin" [class.py-lg-5]="!isAdmin">
+  <header class="page-heading">
+    <div>
+      <p class="eyebrow">{{ (isAdmin ? 'admin.notifications.eyebrow' : 'notifications.eyebrow') | transloco }}</p>
+      <h1>{{ 'notifications.title' | transloco }}</h1>
+    </div>
+    @if (unreadCount() > 0) {
+      <button type="button" class="mark-all" (click)="markAllRead()">
+        <i class="bi bi-check2-all" aria-hidden="true"></i> {{ 'notifications.markAll' | transloco }}
+      </button>
+    }
+  </header>
+
+  <!-- All / Unread -->
+  <div class="filter" role="group" [attr.aria-label]="'notifications.filter' | transloco">
+    <button type="button" [class.active]="!unreadOnly()" [attr.aria-pressed]="!unreadOnly()" (click)="showUnreadOnly(false)">
+      {{ 'notifications.showAll' | transloco }}
+    </button>
+    <button type="button" [class.active]="unreadOnly()" [attr.aria-pressed]="unreadOnly()" (click)="showUnreadOnly(true)">
+      {{ 'notifications.showUnread' | transloco }}
+      @if (unreadCount() > 0) {
+        <span class="count">{{ unreadCount() }}</span>
+      }
+    </button>
+  </div>
+
+  <section class="list-card">
+    @if (loading()) {
+      <p class="state-text">{{ 'notifications.loading' | transloco }}</p>
+    } @else if (error()) {
+      <p class="state-text error" role="alert">{{ error() }}</p>
+    } @else if (items().length === 0) {
+      <p class="state-text">
+        <i class="bi bi-bell-slash" aria-hidden="true"></i>
+        {{ (unreadOnly() ? 'notifications.emptyUnread' : 'notifications.empty') | transloco }}
+      </p>
+    } @else {
+      <ul class="list">
+        @for (item of items(); track item.id) {
+          <li>
+            <button type="button" class="row-item" [class.unread]="!item.read" (click)="open(item)">
+              <span class="item-icon" aria-hidden="true"><i class="bi {{ icon(item) }}"></i></span>
+              <span class="item-body">
+                <span class="item-text">{{ item | notificationText }}</span>
+                <span class="item-time">{{ item.created_at | localDate: 'medium' }}</span>
+              </span>
+              @if (!item.read) {
+                <span class="new-badge">{{ 'notifications.new' | transloco }}</span>
+              }
+            </button>
+          </li>
+        }
+      </ul>
+
+      @if (lastPage() > 1) {
+        <nav class="pagination-bar" [attr.aria-label]="'notifications.pages' | transloco">
+          <button type="button" (click)="goToPage(page() - 1)" [disabled]="page() === 1">{{ 'common.previous' | transloco }}</button>
+          <span>{{ 'common.pageOf' | transloco: { page: page(), last: lastPage() } }}</span>
+          <button type="button" (click)="goToPage(page() + 1)" [disabled]="page() === lastPage()">{{ 'common.next' | transloco }}</button>
+        </nav>
+      }
+    }
+  </section>
+</main>

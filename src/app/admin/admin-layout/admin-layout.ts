@@ -11,11 +11,12 @@ import { CartStore } from '../../services/cart-store.service';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LanguageSwitcher } from '../../language-switcher/language-switcher';
 import { ThemeToggle } from '../../theme-toggle/theme-toggle';
+import { NotificationBell } from '../../notification-bell/notification-bell';
 
 // The role names are translation keys: admin.roles.super_admin and so on (public/i18n/admin/*.json)
 @Component({
   selector: 'app-admin-layout',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, ThemeToggle, LanguageSwitcher, TranslocoPipe],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, ThemeToggle, LanguageSwitcher, NotificationBell, TranslocoPipe],
   templateUrl: './admin-layout.html',
   styleUrl: './admin-layout.css',
 })

@@ -514,5 +514,34 @@
     "findUs": "Find us",
     "sayHello": "Come say hello.",
     "mapTitle": "Map showing our Phnom Penh location"
+  },
+  "notifications": {
+    "bell": "Notifications",
+    "bellUnread": "Notifications, {{ count }} unread",
+    "title": "Notifications",
+    "eyebrow": "Your account",
+    "markAll": "Mark all as read",
+    "viewAll": "View all notifications",
+    "empty": "No notifications yet.",
+    "emptyUnread": "You have read everything.",
+    "loading": "Loading notifications...",
+    "filter": "Show",
+    "showAll": "All",
+    "showUnread": "Unread",
+    "unreadCount": "{{ count }} unread",
+    "new": "New",
+    "pages": "Notification pages",
+    "msg": {
+      "generic": "You have a new notification.",
+      "order_placed": "We received your order {{ order_number }}. Total: {{ total }}.",
+      "payment_confirmed": "Your payment of {{ amount }} for order {{ order_number }} was received ({{ method }}).",
+      "order_status_changed": "Your order {{ order_number }} is now: {{ status }}.",
+      "order_status_changed_expired": "Order {{ order_number }} was cancelled because the payment did not arrive in time.",
+      "loyalty_earned": "You earned {{ points }} points on order {{ order_number }}. Balance: {{ balance }}.",
+      "loyalty_refunded": "{{ points }} points from order {{ order_number }} were given back. Balance: {{ balance }}.",
+      "loyalty_reversed": "{{ points }} points were taken back because order {{ order_number }} was returned. Balance: {{ balance }}.",
+      "loyalty_adjusted_add": "The store added {{ points }} points to your account. Balance: {{ balance }}.",
+      "loyalty_adjusted_remove": "The store removed {{ points }} points from your account. Balance: {{ balance }}."
+    }
   }
 }

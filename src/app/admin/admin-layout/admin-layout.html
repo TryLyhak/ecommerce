@@ -34,6 +34,7 @@
       <!-- Language and light / dark mode (the same choices as in the shop) -->
       <app-language-switcher />
       <app-theme-toggle />
+      <app-notification-bell class="topbar-bell" listLink="/admin/notifications" />
       <span class="topbar-name">{{ auth.user()?.name ?? ('admin.menu.staff' | transloco) }}</span>
       <small class="topbar-role">
         @for (role of auth.roles(); track role; let last = $last) {

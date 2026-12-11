@@ -634,5 +634,14 @@
     "enterFee": "សូមបញ្ចូលថ្លៃដឹកជញ្ជូន។",
     "switchOffText": "អតិថិជននៅក្នុងខេត្តទាំងនេះនឹងមិនអាចទូទាត់ប្រាក់បានទេ រហូតដល់អ្នកបើកវាឡើងវិញ។",
     "saved": "បានរក្សាទុក {{ name }} ហើយ"
+  },
+  "notifications": {
+    "eyebrow": "បុគ្គលិក",
+    "msg": {
+      "staff_order_new": "ការបញ្ជាទិញថ្មី {{ order_number }} ពី {{ customer_name }}៖ {{ total }} ({{ method }})។",
+      "staff_payment_received": "បានទទួលការទូទាត់សម្រាប់ការបញ្ជាទិញ {{ order_number }}៖ {{ amount }} តាម {{ method }}។",
+      "staff_stock_low": "ស្តុកជិតអស់៖ {{ product }} នៅសល់តែ {{ stock }}។",
+      "staff_stock_out": "អស់ពីស្តុក៖ {{ product }}។"
+    }
   }
 }

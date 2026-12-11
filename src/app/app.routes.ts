@@ -15,6 +15,7 @@ import { OrderDetail } from './order-detail/order-detail';
 import { Account } from './account/account';
 import { Wishlist } from './wishlist/wishlist';
 import { LoyaltyPage } from './loyalty/loyalty';
+import { NotificationsPage } from './notifications-page/notifications-page';
 
 export const routes: Routes = [
   { path: 'cart', component: cart },
@@ -27,6 +28,7 @@ export const routes: Routes = [
   { path: 'account', component: Account, canActivate: [authGuard] },
   { path: 'account/addresses', component: Addresses, canActivate: [authGuard] },
   { path: 'account/loyalty', component: LoyaltyPage, canActivate: [authGuard] },
+  { path: 'account/notifications', component: NotificationsPage, canActivate: [authGuard] },
   { path: 'checkout', component: Checkout, canActivate: [authGuard] },
   { path: 'orders', component: Orders, canActivate: [authGuard] },
   { path: 'orders/:id', component: OrderDetail, canActivate: [authGuard] },

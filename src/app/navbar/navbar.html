@@ -4,6 +4,10 @@
       <span class="brand-mark">S</span>
       <span>Scott Shop<span class="brand-dot">.</span></span>
     </a>
+    <!-- Phones: the bell stays next to the menu button, outside the folded menu -->
+    @if (showBell()) {
+      <app-notification-bell class="d-lg-none ms-auto me-2" />
+    }
     <button
       class="navbar-toggler"
       type="button"
@@ -68,6 +72,10 @@
         <!-- Language (EN | ខ្មែរ) and light / dark mode -->
         <app-language-switcher />
         <app-theme-toggle />
+        <!-- Large screens: the bell with the other account buttons -->
+        @if (showBell()) {
+          <app-notification-bell class="d-none d-lg-block" />
+        }
         @if (auth.isLoggedIn()) {
         <a
           routerLink="/account"

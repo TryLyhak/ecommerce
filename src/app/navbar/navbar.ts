@@ -2,6 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LanguageSwitcher } from '../language-switcher/language-switcher';
 import { ThemeToggle } from '../theme-toggle/theme-toggle';
+import { NotificationBell } from '../notification-bell/notification-bell';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -11,7 +12,7 @@ import { WishlistStore } from '../services/wishlist-store.service';
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [RouterModule, FormsModule, ThemeToggle, LanguageSwitcher, TranslocoPipe],
+  imports: [RouterModule, FormsModule, ThemeToggle, LanguageSwitcher, NotificationBell, TranslocoPipe],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })
@@ -23,6 +24,12 @@ export class Navbar {
   cartCount = computed(() => this.cartStore.itemsCount());
   private wishlistStore = inject(WishlistStore);
   wishlistCount = computed(() => this.wishlistStore.count());
+
+  // The shop bell is for customers. Staff have their bell in the admin top bar,
+  // where the staff texts (admin translation scope) are loaded.
+  showBell = computed(
+    () => this.auth.isLoggedIn() && this.auth.profileLoaded() && !this.auth.isStaff(),
+  );
   searchTerm = '';
 
   constructor() {

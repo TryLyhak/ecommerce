@@ -514,5 +514,34 @@
     "findUs": "ស្វែងរកយើង",
     "sayHello": "សូមអញ្ជើញមកលេង។",
     "mapTitle": "ផែនទីបង្ហាញទីតាំងរបស់យើងនៅភ្នំពេញ"
+  },
+  "notifications": {
+    "bell": "ការជូនដំណឹង",
+    "bellUnread": "ការជូនដំណឹង មិនទាន់អាន {{ count }}",
+    "title": "ការជូនដំណឹង",
+    "eyebrow": "គណនីរបស់អ្នក",
+    "markAll": "សម្គាល់ថាបានអានទាំងអស់",
+    "viewAll": "មើលការជូនដំណឹងទាំងអស់",
+    "empty": "មិនទាន់មានការជូនដំណឹងនៅឡើយទេ។",
+    "emptyUnread": "អ្នកបានអានទាំងអស់ហើយ។",
+    "loading": "កំពុងផ្ទុកការជូនដំណឹង...",
+    "filter": "បង្ហាញ",
+    "showAll": "ទាំងអស់",
+    "showUnread": "មិនទាន់អាន",
+    "unreadCount": "មិនទាន់អាន {{ count }}",
+    "new": "ថ្មី",
+    "pages": "ទំព័រការជូនដំណឹង",
+    "msg": {
+      "generic": "អ្នកមានការជូនដំណឹងថ្មី។",
+      "order_placed": "យើងបានទទួលការបញ្ជាទិញ {{ order_number }} របស់អ្នកហើយ។ សរុប៖ {{ total }}។",
+      "payment_confirmed": "យើងបានទទួលការទូទាត់ {{ amount }} សម្រាប់ការបញ្ជាទិញ {{ order_number }} ({{ method }})។",
+      "order_status_changed": "ការបញ្ជាទិញ {{ order_number }} របស់អ្នកឥឡូវ៖ {{ status }}។",
+      "order_status_changed_expired": "ការបញ្ជាទិញ {{ order_number }} ត្រូវបានលុបចោល ព្រោះមិនបានទទួលការទូទាត់ទាន់ពេល។",
+      "loyalty_earned": "អ្នកទទួលបាន {{ points }} ពិន្ទុ ពីការបញ្ជាទិញ {{ order_number }}។ សមតុល្យ៖ {{ balance }}។",
+      "loyalty_refunded": "{{ points }} ពិន្ទុ ពីការបញ្ជាទិញ {{ order_number }} ត្រូវបានប្រគល់ជូនវិញ។ សមតុល្យ៖ {{ balance }}។",
+      "loyalty_reversed": "{{ points }} ពិន្ទុ ត្រូវបានដកវិញ ព្រោះការបញ្ជាទិញ {{ order_number }} ត្រូវបានប្រគល់វិញ។ សមតុល្យ៖ {{ balance }}។",
+      "loyalty_adjusted_add": "ហាងបានបន្ថែម {{ points }} ពិន្ទុ ទៅក្នុងគណនីរបស់អ្នក។ សមតុល្យ៖ {{ balance }}។",
+      "loyalty_adjusted_remove": "ហាងបានដក {{ points }} ពិន្ទុ ពីគណនីរបស់អ្នក។ សមតុល្យ៖ {{ balance }}។"
+    }
   }
 }
