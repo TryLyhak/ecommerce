@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Scott Shop's mark: the coral square from the navbar (one small corner) with a white S -->
+  <path d="M22 0H42A22 22 0 0 1 64 22V42A22 22 0 0 1 42 64H8A8 8 0 0 1 0 56V22A22 22 0 0 1 22 0Z" fill="#c4512f"/>
+  <text x="32" y="46" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" font-weight="700" fill="#ffffff">S</text>
+</svg>

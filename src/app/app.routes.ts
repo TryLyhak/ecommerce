@@ -15,26 +15,35 @@ import { Account } from './account/account';
 import { Wishlist } from './wishlist/wishlist';
 import { LoyaltyPage } from './loyalty/loyalty';
 import { NotificationsPage } from './notifications-page/notifications-page';
+import { NotFound } from './not-found/not-found';
 
+// "title" is a translation key: TranslatedTitleStrategy turns it into the tab title
 export const routes: Routes = [
-  { path: 'cart', component: cart },
-  { path: '', component: Home },
-  { path: 'contact', component: Contact },
-  { path: 'product-page', component: ProductPage },
-  { path: 'product/:slug', component: ProductDetail },
-  { path: 'login', component: Login },
-  { path: 'register', component: Register },
-  { path: 'account', component: Account, canActivate: [authGuard] },
-  { path: 'account/addresses', component: Addresses, canActivate: [authGuard] },
-  { path: 'account/loyalty', component: LoyaltyPage, canActivate: [authGuard] },
-  { path: 'account/notifications', component: NotificationsPage, canActivate: [authGuard] },
-  { path: 'checkout', component: Checkout, canActivate: [authGuard] },
-  { path: 'orders', component: Orders, canActivate: [authGuard] },
-  { path: 'orders/:id', component: OrderDetail, canActivate: [authGuard] },
-  { path: 'wishlist', component: Wishlist, canActivate: [authGuard] },
+  { path: 'cart', component: cart, title: 'titles.cart' },
+  { path: '', component: Home, title: 'titles.home' },
+  { path: 'contact', component: Contact, title: 'titles.contact' },
+  { path: 'product-page', component: ProductPage, title: 'titles.products' },
+  { path: 'product/:slug', component: ProductDetail, title: 'titles.product' },
+  { path: 'login', component: Login, title: 'titles.login' },
+  { path: 'register', component: Register, title: 'titles.register' },
+  { path: 'account', component: Account, canActivate: [authGuard], title: 'titles.account' },
+  { path: 'account/addresses', component: Addresses, canActivate: [authGuard], title: 'titles.addresses' },
+  { path: 'account/loyalty', component: LoyaltyPage, canActivate: [authGuard], title: 'titles.loyalty' },
+  {
+    path: 'account/notifications',
+    component: NotificationsPage,
+    canActivate: [authGuard],
+    title: 'titles.notifications',
+  },
+  { path: 'checkout', component: Checkout, canActivate: [authGuard], title: 'titles.checkout' },
+  { path: 'orders', component: Orders, canActivate: [authGuard], title: 'titles.orders' },
+  { path: 'orders/:id', component: OrderDetail, canActivate: [authGuard], title: 'titles.order' },
+  { path: 'wishlist', component: Wishlist, canActivate: [authGuard], title: 'titles.wishlist' },
   {
     path: 'admin',
     loadChildren: () =>
       import('./admin/admin.routes').then((m) => m.ADMIN_ROUTES),
   },
+  // Any other address: the 404 page. It must stay LAST (the router checks the routes in order).
+  { path: '**', component: NotFound, title: 'titles.notFound' },
 ];

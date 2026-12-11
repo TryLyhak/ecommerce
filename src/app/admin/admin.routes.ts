@@ -28,18 +28,21 @@ export const ADMIN_ROUTES: Routes = [
       {
         path: '',
         pathMatch: 'full',
+        title: 'admin.titles.dashboard',
         loadComponent: () =>
           import('./admin-home/admin-home').then((m) => m.AdminHome),
       },
       // The orders, products and delivery pages are added in the next steps
       {
         path: 'orders',
+        title: 'admin.titles.orders',
         canActivate: [permissionGuard('orders.view')],
         loadComponent: () =>
           import('./admin-orders/admin-orders').then((m) => m.AdminOrders),
       },
       {
         path: 'orders/:id',
+        title: 'admin.titles.order',
         canActivate: [permissionGuard('orders.view')],
         loadComponent: () =>
           import('./admin-order-detail/admin-order-detail').then(
@@ -48,6 +51,7 @@ export const ADMIN_ROUTES: Routes = [
       },
       {
         path: 'customers',
+        title: 'admin.titles.customers',
         canActivate: [permissionGuard('customers.view')],
         loadComponent: () =>
           import('./admin-customers/admin-customers').then(
@@ -56,6 +60,7 @@ export const ADMIN_ROUTES: Routes = [
       },
       {
         path: 'customers/:id',
+        title: 'admin.titles.customer',
         canActivate: [permissionGuard('customers.view')],
         loadComponent: () =>
           import('./admin-customer-detail/admin-customer-detail').then(
@@ -64,30 +69,35 @@ export const ADMIN_ROUTES: Routes = [
       },
       {
         path: 'staff',
+        title: 'admin.titles.staff',
         canActivate: [permissionGuard('staff.manage')],
         loadComponent: () =>
           import('./admin-staff/admin-staff').then((m) => m.AdminStaff),
       },
       {
         path: 'audit',
+        title: 'admin.titles.audit',
         canActivate: [permissionGuard('audit.view')],
         loadComponent: () =>
           import('./admin-audit/admin-audit').then((m) => m.AdminAudit),
       },
       {
         path: 'reviews',
+        title: 'admin.titles.reviews',
         canActivate: [permissionGuard('reviews.moderate')],
         loadComponent: () =>
           import('./admin-reviews/admin-reviews').then((m) => m.AdminReviews),
       },
       {
         path: 'coupons',
+        title: 'admin.titles.coupons',
         canActivate: [permissionGuard('promotions.manage')],
         loadComponent: () =>
           import('./admin-coupons/admin-coupons').then((m) => m.AdminCoupons),
       },
       {
         path: 'flash-sales',
+        title: 'admin.titles.flashSales',
         canActivate: [permissionGuard('promotions.manage')],
         loadComponent: () =>
           import('./admin-flash-sales/admin-flash-sales').then(
@@ -96,6 +106,7 @@ export const ADMIN_ROUTES: Routes = [
       },
       {
         path: 'products',
+        title: 'admin.titles.products',
         canActivate: [permissionGuard('products.view')],
         loadComponent: () =>
           import('./admin-products/admin-products').then(
@@ -104,6 +115,7 @@ export const ADMIN_ROUTES: Routes = [
       },
       {
         path: 'products/new',
+        title: 'admin.titles.newProduct',
         canActivate: [permissionGuard('products.create')],
         loadComponent: () =>
           import('./admin-product-form/admin-product-form').then(
@@ -112,6 +124,7 @@ export const ADMIN_ROUTES: Routes = [
       },
       {
         path: 'products/:id/edit',
+        title: 'admin.titles.editProduct',
         canActivate: [permissionGuard('products.update')],
         loadComponent: () =>
           import('./admin-product-form/admin-product-form').then(
@@ -120,6 +133,7 @@ export const ADMIN_ROUTES: Routes = [
       },
       {
         path: 'products/:id/variants',
+        title: 'admin.titles.variants',
         canActivate: [permissionGuard('products.update')],
         loadComponent: () =>
           import('./admin-product-variants/admin-product-variants').then(
@@ -128,12 +142,14 @@ export const ADMIN_ROUTES: Routes = [
       },
       {
         path: 'options',
+        title: 'admin.titles.options',
         canActivate: [permissionGuard('products.update')],
         loadComponent: () =>
           import('./admin-options/admin-options').then((m) => m.AdminOptions),
       },
       {
         path: 'categories',
+        title: 'admin.titles.categories',
         canActivate: [permissionGuard('categories.view')],
         loadComponent: () =>
           import('./admin-categories/admin-categories').then(
@@ -142,6 +158,7 @@ export const ADMIN_ROUTES: Routes = [
       },
       {
         path: 'delivery',
+        title: 'admin.titles.delivery',
         canActivate: [permissionGuard('settings.manage')],
         loadComponent: () =>
           import('./admin-delivery/admin-delivery').then(
@@ -151,6 +168,7 @@ export const ADMIN_ROUTES: Routes = [
       // Support chat: ?conversation=12 opens one chat (the bell's links use this)
       {
         path: 'chat',
+        title: 'admin.titles.chat',
         canActivate: [permissionGuard('chat.view')],
         loadComponent: () =>
           import('./admin-chat/admin-chat').then((m) => m.AdminChat),
@@ -158,12 +176,15 @@ export const ADMIN_ROUTES: Routes = [
       // Every staff member reads their own notifications (the bell's "View all")
       {
         path: 'notifications',
+        title: 'admin.titles.notifications',
         data: { admin: true },
         loadComponent: () =>
           import('../notifications-page/notifications-page').then(
             (m) => m.NotificationsPage,
           ),
       },
+      // An admin address that does not exist: back to the dashboard
+      { path: '**', redirectTo: '' },
     ],
   },
 ];

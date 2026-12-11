@@ -3,7 +3,7 @@ import { registerLocaleData } from '@angular/common';
 import localeKm from '@angular/common/locales/km';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { provideTransloco } from '@jsverse/transloco';
-import { provideRouter } from '@angular/router';
+import { TitleStrategy, provideRouter } from '@angular/router';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { routes } from './app/app.routes';
 import { App } from './app/app';
@@ -11,6 +11,7 @@ import { authInterceptor } from './app/interceptors/auth.interceptor';
 import { languageInterceptor } from './app/interceptors/language.interceptor';
 import { TranslocoHttpLoader } from './app/i18n/transloco-loader';
 import { LanguageService } from './app/services/language.service';
+import { TranslatedTitleStrategy } from './app/i18n/translated-title.strategy';
 
 // Khmer month and day names for the localDate pipe
 registerLocaleData(localeKm, 'km');
@@ -18,6 +19,8 @@ registerLocaleData(localeKm, 'km');
 bootstrapApplication(App, {
   providers: [
     provideRouter(routes),
+    // Tab titles from each route's "title" key, in the chosen language
+    { provide: TitleStrategy, useClass: TranslatedTitleStrategy },
     // The language goes first, so every API request carries Accept-Language (en or km)
     provideHttpClient(withInterceptors([languageInterceptor, authInterceptor])),
     // Translations: English and Khmer, switched at runtime from public/i18n/*.json

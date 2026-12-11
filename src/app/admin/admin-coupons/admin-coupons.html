@@ -114,6 +114,7 @@
   <input
     type="search"
     [placeholder]="'admin.coupons.searchPlaceholder' | transloco"
+    [attr.aria-label]="'admin.coupons.searchPlaceholder' | transloco"
     [value]="search()"
     (input)="onSearchInput($event)"
   />

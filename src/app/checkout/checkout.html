@@ -111,6 +111,7 @@
           rows="3"
           maxlength="500"
           [placeholder]="'checkout.notePlaceholder' | transloco"
+          [attr.aria-label]="'checkout.notePlaceholder' | transloco"
           [value]="note()"
           (input)="onNoteInput($event)"
         ></textarea>

@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { ChatWidget } from './chat-widget/chat-widget';
 import { Footer } from './footer/footer';
 import { Navbar } from './navbar/navbar';
@@ -11,7 +12,7 @@ import { ThemeService } from './services/theme.service';
 
 @Component({
   selector: 'app-root',
-  imports: [Footer, RouterOutlet, Navbar, ChatWidget],
+  imports: [Footer, RouterOutlet, Navbar, ChatWidget, TranslocoPipe],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -40,5 +41,22 @@ export class App {
 
     // The cart loads from the API when signed in, or from the browser for visitors
     this.cartStore.refresh().subscribe();
+  }
+
+  // The "Skip to main content" link: moves the keyboard focus past the navigation.
+  // A plain href="#..." would not work here: with <base href="/"> it would open the home page.
+  skipToContent(event: Event): void {
+    event.preventDefault();
+
+    // The page's own <main> (the admin layout has one too). A page without one: the page itself.
+    const target =
+      document.querySelector<HTMLElement>('main') ??
+      document.querySelector<HTMLElement>('router-outlet + *');
+    if (!target) {
+      return;
+    }
+
+    target.setAttribute('tabindex', '-1'); // lets the browser focus an element that is not a link or field
+    target.focus();
   }
 }

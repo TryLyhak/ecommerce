@@ -679,5 +679,27 @@
     "replyPlaceholder": "Write a reply... (Enter sends, Shift+Enter for a new line)",
     "send": "Send",
     "offline": "Live updates paused, refreshing every few seconds"
+  },
+  "titles": {
+    "pattern": "{{ page }} | Scott Shop Admin",
+    "dashboard": "Dashboard",
+    "orders": "Orders",
+    "order": "Order details",
+    "customers": "Customers",
+    "customer": "Customer details",
+    "staff": "Staff",
+    "audit": "Audit trail",
+    "reviews": "Reviews",
+    "coupons": "Coupons",
+    "flashSales": "Flash sales",
+    "products": "Products",
+    "newProduct": "New product",
+    "editProduct": "Edit product",
+    "variants": "Product variants",
+    "options": "Product options",
+    "categories": "Categories",
+    "delivery": "Delivery fees",
+    "chat": "Support chat",
+    "notifications": "Notifications"
   }
 }

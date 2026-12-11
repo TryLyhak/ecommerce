@@ -27,7 +27,7 @@
 .new-pill{position:absolute;left:50%;bottom:5.2rem;transform:translateX(-50%);border:0;border-radius:999px;padding:.3rem .8rem;background:var(--ink);color:var(--on-ink);font-size:.78rem;box-shadow:var(--shadow-card)}
 .chat-form{display:flex;gap:.5rem;align-items:flex-end;padding:.6rem;border-top:1px solid var(--line);background:var(--surface)}
 .chat-form textarea{flex:1;resize:none;max-height:7rem;padding:.5rem .7rem;border:1px solid var(--line);border-radius:var(--radius-control);background:var(--input-bg);color:var(--ink);font-size:.88rem}
-.chat-form textarea:focus{outline:none;border-color:var(--accent)}
+.chat-form textarea:focus{outline:none;border-color:var(--accent);box-shadow:var(--focus-ring)}
 .send{width:2.5rem;height:2.5rem;border:0;border-radius:50%;background:var(--accent);color:var(--on-accent)}
 .send:disabled{opacity:.45}
 .chat-error,.chat-count{margin:0;padding:0 .8rem .5rem;font-size:.76rem;background:var(--surface)}

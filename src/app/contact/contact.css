@@ -197,7 +197,7 @@ h1 em {
 .field textarea:focus {
   background: var(--input-bg);
   border-color: color-mix(in srgb, var(--accent) 40%, var(--surface));
-  box-shadow: 0 0 0 4px rgb(231 111 81 / 0.1);
+  box-shadow: var(--focus-ring);
 }
 
 .field input::placeholder,

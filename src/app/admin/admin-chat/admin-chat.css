@@ -54,7 +54,7 @@
 .pane-note{border-top:1px solid var(--line);color:var(--muted)}
 .reply{display:flex;gap:.5rem;align-items:flex-end;padding:.75rem;border-top:1px solid var(--line)}
 .reply textarea{flex:1;resize:none;max-height:8rem;padding:.5rem .7rem;border:1px solid var(--line);border-radius:var(--radius-control);background:var(--input-bg);color:var(--ink);font-size:.9rem}
-.reply textarea:focus{outline:none;border-color:var(--accent)}
+.reply textarea:focus{outline:none;border-color:var(--accent);box-shadow:var(--focus-ring)}
 .send{padding:.55rem 1rem;border:0;border-radius:var(--radius-control);background:var(--accent);color:var(--on-accent);font-weight:600}
 .send:disabled{opacity:.45}
 button:focus-visible,select:focus-visible,.search:focus-visible{outline:var(--focus-outline);outline-offset:2px}

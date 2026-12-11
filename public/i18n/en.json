@@ -566,5 +566,34 @@
     "newMessages": "New messages",
     "closedNotice": "This chat was closed. Send a message to start a new one.",
     "reconnecting": "Reconnecting... new messages may arrive a little late."
+  },
+  "titles": {
+    "pattern": "{{ page }} | Scott Shop",
+    "home": "Thoughtful finds for everyday living",
+    "products": "Products",
+    "product": "Product details",
+    "cart": "Cart",
+    "contact": "Contact",
+    "login": "Sign in",
+    "register": "Create an account",
+    "account": "My account",
+    "addresses": "My addresses",
+    "loyalty": "My points",
+    "notifications": "Notifications",
+    "checkout": "Checkout",
+    "orders": "My orders",
+    "order": "Order details",
+    "wishlist": "My wishlist",
+    "notFound": "Page not found"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "We could not find that page",
+    "text": "The link may be old, or the page has moved. Try the home page or browse our products.",
+    "home": "Go to the home page",
+    "products": "Browse products"
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content"
   }
 }

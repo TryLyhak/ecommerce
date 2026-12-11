@@ -91,6 +91,7 @@
 .form-grid select:focus,
 .form-grid textarea:focus {
   border-color: var(--accent);
+  box-shadow: var(--focus-ring);
   outline: none;
 }
 

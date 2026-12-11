@@ -1,0 +1,17 @@
+<main class="not-found container py-4 py-lg-5">
+  <section class="not-found-card">
+    <!-- aria-hidden: the big "404" is decoration, the heading says it in words -->
+    <p class="not-found-code" aria-hidden="true">{{ 'notFound.code' | transloco }}</p>
+    <h1>{{ 'notFound.title' | transloco }}</h1>
+    <p class="not-found-text">{{ 'notFound.text' | transloco }}</p>
+
+    <div class="not-found-actions">
+      <a routerLink="/" class="primary-action">
+        <i class="bi bi-house" aria-hidden="true"></i> {{ 'notFound.home' | transloco }}
+      </a>
+      <a routerLink="/product-page" class="secondary-action">
+        {{ 'notFound.products' | transloco }} <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+      </a>
+    </div>
+  </section>
+</main>

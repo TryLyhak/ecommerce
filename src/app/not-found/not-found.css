@@ -1,0 +1,72 @@
+/* Same card look as the empty cart */
+.not-found-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  margin: 2rem auto;
+  max-width: 560px;
+  padding: 3.5rem 2rem;
+  text-align: center;
+}
+
+.not-found-code {
+  color: var(--accent);
+  font-size: 4rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+
+.not-found-card h1 {
+  font-size: 1.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.not-found-text {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin: 0 auto 1.75rem;
+  max-width: 400px;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.primary-action,
+.secondary-action {
+  align-items: center;
+  border-radius: 9px;
+  display: inline-flex;
+  font-size: 0.82rem;
+  font-weight: 700;
+  gap: 0.5rem;
+  padding: 0.8rem 1.1rem;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.primary-action {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.primary-action:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.secondary-action {
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.secondary-action:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
