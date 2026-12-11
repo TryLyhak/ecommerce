@@ -13,10 +13,6 @@
   text-align: center;
 }
 
-.state-text.error {
-  color: var(--danger-text);
-}
-
 .order-heading {
   align-items: flex-start;
   display: flex;
@@ -282,15 +278,6 @@
   text-transform: uppercase;
   white-space: nowrap;
 }
-
-.status-pending { background: var(--warning-bg); color: var(--warning-text); }
-.status-confirmed,
-.status-processing,
-.status-ready_to_ship { background: var(--info-bg); color: var(--info-text); }
-.status-shipped { background: var(--info-bg); color: var(--info-text); }
-.status-delivered { background: var(--success-bg); color: var(--success-text); }
-.status-cancelled,
-.status-returned { background: var(--danger-bg); color: var(--danger-text); }
 
 /* The chosen options of a variant, e.g. "Size: M · Color: Black" */
 .variant-text {

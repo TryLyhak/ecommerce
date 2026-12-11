@@ -96,7 +96,7 @@
       "mergeFailed": "Account created, but your cart could not be merged. Please try again.",
       "errors": {
         "name": "Please enter your name.",
-        "passwordMin": "Your password needs at least 8 characters.",
+        "passwordMin": "Your password needs at least 8 characters, with at least one letter and one number.",
         "mismatch": "The two passwords do not match."
       }
     }
@@ -402,7 +402,8 @@
       "nameTooLong": "Name must be 255 characters or fewer.",
       "emailRequired": "Email address is required.",
       "emailTooLong": "Email address must be 255 characters or fewer.",
-      "phone": "Enter a valid phone number."
+      "phone": "Enter a valid phone number.",
+      "currentPasswordRequired": "Enter your current password to change your email address."
     },
     "quickAccess": "Quick access",
     "shoppingInfo": "Your shopping information",
@@ -415,7 +416,9 @@
     "loading": "Loading your account...",
     "loadErrorTitle": "We couldn't load your account",
     "pleaseRetry": "Please try again.",
-    "updated": "Account details updated"
+    "updated": "Account details updated",
+    "currentPassword": "Current password",
+    "currentPasswordHint": "You are changing your email address. Enter your current password to confirm it is you. Other devices will be signed out."
   },
   "addresses": {
     "title": "My addresses",

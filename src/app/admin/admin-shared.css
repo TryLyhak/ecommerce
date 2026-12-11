@@ -1,0 +1,168 @@
+/* Shared by the admin list pages (headings, filters, tables, pagination, badges).
+   Loaded only inside the admin area (see AdminSharedStyles). A page can still
+   override a rule in its own CSS: page styles are more specific. */
+
+/* used by 16 pages */
+.admin-main .state-text.error {
+  color: var(--danger-text);
+}
+
+/* used by 7 pages */
+.admin-main .actions-col {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* used by 7 pages */
+.admin-main .link-button.danger {
+  color: var(--danger-text);
+}
+
+/* used by 6 pages */
+.admin-main .filters-bar label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+/* used by 6 pages */
+.admin-main .filters-bar label span {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* used by 6 pages */
+.admin-main .search-button {
+  background: var(--ink);
+  border: 0;
+  border-radius: 8px;
+  color: var(--on-ink);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.62rem 1rem;
+}
+
+/* used by 5 pages */
+.admin-main .clear-button {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.6rem 0.9rem;
+}
+
+/* used by 5 pages */
+.admin-main .state-badge.state-off {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+/* used by 4 pages */
+.admin-main .form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+/* used by 4 pages */
+.admin-main .form-grid label > span {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* used by 4 pages */
+.admin-main .save-button:hover:not(:disabled) {
+  background: var(--accent);
+}
+
+/* used by 4 pages */
+.admin-main .status-pending {
+ background: var(--warning-bg); color: var(--warning-text);
+}
+
+/* used by 3 pages */
+.admin-main .check-row input {
+  accent-color: var(--accent);
+  height: 17px;
+  width: 17px;
+}
+
+/* used by 3 pages */
+.admin-main .check-row span {
+  color: var(--ink) !important;
+  font-size: 0.88rem !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* used by 3 pages */
+.admin-main .busy-row {
+  opacity: 0.5;
+}
+
+/* used by 3 pages */
+.admin-main .primary-button {
+  background: var(--ink);
+  border: 0;
+  border-radius: 8px;
+  color: var(--on-ink);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.6rem 1.1rem;
+}
+
+/* used by 3 pages */
+.admin-main .secondary-button {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.6rem 1.1rem;
+}
+
+/* used by 3 pages */
+.admin-main .check-field {
+  align-items: center;
+  color: var(--ink);
+  display: flex;
+  font-size: 0.88rem;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+/* used by 3 pages */
+.admin-main .status-confirmed,
+.admin-main .status-processing,
+.admin-main .status-ready_to_ship {
+ background: var(--info-bg); color: var(--info-text);
+}
+
+/* used by 3 pages */
+.admin-main .status-shipped {
+ background: var(--info-bg); color: var(--info-text);
+}
+
+/* used by 3 pages */
+.admin-main .status-delivered {
+ background: var(--success-bg); color: var(--success-text);
+}
+
+/* used by 3 pages */
+.admin-main .status-cancelled,
+.admin-main .status-returned {
+ background: var(--danger-bg); color: var(--danger-text);
+}

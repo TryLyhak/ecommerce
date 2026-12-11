@@ -40,7 +40,8 @@ export class Register {
       name: ['', [Validators.required, Validators.maxLength(255)]],
       email: ['', [Validators.required, Validators.email]],
       phone: ['', [Validators.maxLength(20)]],
-      password: ['', [Validators.required, Validators.minLength(8)]],
+      // Same rule as the API: at least 8 characters, with a letter and a number
+      password: ['', [Validators.required, Validators.minLength(8), Validators.pattern(/(?=.*\p{L})(?=.*\p{N})/u)]],
       password_confirmation: ['', [Validators.required]],
     },
     { validators: passwordsMatch },

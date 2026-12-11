@@ -13,10 +13,6 @@
   text-align: center;
 }
 
-.state-text.error {
-  color: var(--danger-text);
-}
-
 .customer-heading {
   align-items: flex-start;
   display: flex;
@@ -212,11 +208,6 @@
   text-transform: uppercase;
 }
 
-.state-badge.state-off {
-  background: var(--danger-bg);
-  color: var(--danger-text);
-}
-
 /* The order status badge */
 .status-badge {
   background: var(--neutral-bg);
@@ -229,15 +220,6 @@
   text-transform: uppercase;
   white-space: nowrap;
 }
-
-.status-pending { background: var(--warning-bg); color: var(--warning-text); }
-.status-confirmed,
-.status-processing,
-.status-ready_to_ship { background: var(--info-bg); color: var(--info-text); }
-.status-shipped { background: var(--info-bg); color: var(--info-text); }
-.status-delivered { background: var(--success-bg); color: var(--success-text); }
-.status-cancelled,
-.status-returned { background: var(--danger-bg); color: var(--danger-text); }
 
 @media (max-width: 991px) {
   .layout {

@@ -8,6 +8,7 @@ import {
 import { AuthService } from '../../services/auth.service';
 import { CartStore } from '../../services/cart-store.service';
 import { AdminChatService } from '../../services/admin-chat.service';
+import { AdminSharedStyles } from '../admin-shared-styles';
 
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LanguageSwitcher } from '../../language-switcher/language-switcher';
@@ -17,7 +18,16 @@ import { NotificationBell } from '../../notification-bell/notification-bell';
 // The role names are translation keys: admin.roles.super_admin and so on (public/i18n/admin/*.json)
 @Component({
   selector: 'app-admin-layout',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, ThemeToggle, LanguageSwitcher, NotificationBell, TranslocoPipe],
+  imports: [
+    RouterOutlet,
+    RouterLink,
+    RouterLinkActive,
+    ThemeToggle,
+    LanguageSwitcher,
+    NotificationBell,
+    TranslocoPipe,
+    AdminSharedStyles,
+  ],
   templateUrl: './admin-layout.html',
   styleUrl: './admin-layout.css',
 })

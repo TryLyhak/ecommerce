@@ -24,20 +24,6 @@
   margin-bottom: 1.25rem;
 }
 
-.filters-bar label {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.filters-bar label span {
-  color: var(--muted);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
 .filters-bar input,
 .filters-bar select {
   background: var(--surface);
@@ -52,36 +38,10 @@
   min-width: 260px;
 }
 
-.search-button {
-  background: var(--ink);
-  border: 0;
-  border-radius: 8px;
-  color: var(--on-ink);
-  cursor: pointer;
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding: 0.62rem 1rem;
-}
-
-.clear-button {
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  color: var(--ink);
-  cursor: pointer;
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding: 0.6rem 0.9rem;
-}
-
 .state-text {
   color: var(--muted);
   padding: 2.5rem 0;
   text-align: center;
-}
-
-.state-text.error {
-  color: var(--danger-text);
 }
 
 .table-wrap {
@@ -148,15 +108,6 @@
   text-transform: uppercase;
   white-space: nowrap;
 }
-
-.status-pending { background: var(--warning-bg); color: var(--warning-text); }
-.status-confirmed,
-.status-processing,
-.status-ready_to_ship { background: var(--info-bg); color: var(--info-text); }
-.status-shipped { background: var(--info-bg); color: var(--info-text); }
-.status-delivered { background: var(--success-bg); color: var(--success-text); }
-.status-cancelled,
-.status-returned { background: var(--danger-bg); color: var(--danger-text); }
 
 /* Previous / Next page buttons */
 .pagination-bar {

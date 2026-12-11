@@ -1,6 +1,5 @@
 import {
   Component,
-  HostListener,
   computed,
   inject,
   signal,
@@ -22,13 +21,8 @@ import { Countdown } from '../countdown/countdown';
 import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { LocalizedPipe, localizedField } from '../pipes/localized.pipe';
 import { LanguageService } from '../services/language.service';
+import { GalleryImage, ProductGallery } from '../product-gallery/product-gallery';
 
-
-// One picture of the gallery
-interface GalleryImage {
-  url: string;
-  alt: string;
-}
 // One option type with its values, e.g. Size: S, M, L
 interface OptionGroup {
   id: number;
@@ -49,6 +43,7 @@ interface OptionGroup {
     Countdown,
     TranslocoPipe,
     LocalizedPipe,
+    ProductGallery,
   ],
   templateUrl: './product-detail.html',
   styleUrls: ['./product-detail.css'],
@@ -68,12 +63,7 @@ export class ProductDetail {
   loading = signal(true);
   notFound = signal(false);
 
-  // ---- Gallery ----
-  selectedIndex = signal(0); // which picture is shown
-  zoomOrigin = signal('50% 50%'); // where the zoom is centered (follows the mouse)
-  zooming = signal(false); // true while the mouse is over the picture
-  lightboxOpen = signal(false); // the full-screen viewer
-
+  // ---- Gallery (shown by <app-product-gallery>) ----
   // All pictures of the product: the main one first, then the others
   gallery = computed<GalleryImage[]>(() => {
     const item = this.product();
@@ -97,9 +87,6 @@ export class ProductDetail {
       ? [{ url: item.main_image, alt: localizedField(item, 'name', this.language.lang()) }]
       : [];
   });
-
-  // The picture that is shown right now
-  currentImage = computed(() => this.gallery()[this.selectedIndex()] ?? null);
 
   // ---- Wishlist ----
   saving = signal(false);
@@ -203,10 +190,7 @@ export class ProductDetail {
         this.related.set(response.related);
         this.loading.set(false);
 
-        // A new product starts at its first picture
-        this.selectedIndex.set(0);
-        this.zooming.set(false);
-        this.lightboxOpen.set(false);
+        // (the gallery goes back to the first picture by itself)
         this.selectedOptions.set({}); // a new product starts with no choices
 
         window.scrollTo({ top: 0 });
@@ -355,57 +339,5 @@ export class ProductDetail {
     partial = false,
   ): ProductVariant | null {
     return this.matchingVariants(chosen, partial)[0] ?? null;
-  }
-
-  // ---- Gallery actions ----
-
-  selectImage(index: number): void {
-    this.selectedIndex.set(index);
-  }
-
-  // Move the zoom to the spot under the mouse (as a percentage of the picture)
-  onMouseMove(event: MouseEvent): void {
-    const box = (event.currentTarget as HTMLElement).getBoundingClientRect();
-    const x = ((event.clientX - box.left) / box.width) * 100;
-    const y = ((event.clientY - box.top) / box.height) * 100;
-
-    this.zoomOrigin.set(`${x}% ${y}%`);
-    this.zooming.set(true);
-  }
-
-  openLightbox(): void {
-    if (this.currentImage()) {
-      this.zooming.set(false);
-      this.lightboxOpen.set(true);
-    }
-  }
-
-  closeLightbox(): void {
-    this.lightboxOpen.set(false);
-  }
-
-  // Go to the next (+1) or previous (-1) picture, and wrap around at the ends
-  step(direction: number): void {
-    const total = this.gallery().length;
-    if (total < 2) {
-      return;
-    }
-    this.selectedIndex.update((index) => (index + direction + total) % total);
-  }
-
-  // Keyboard: Esc closes the viewer, the arrow keys change the picture
-  @HostListener('document:keydown', ['$event'])
-  onKeyDown(event: KeyboardEvent): void {
-    if (!this.lightboxOpen()) {
-      return;
-    }
-
-    if (event.key === 'Escape') {
-      this.closeLightbox();
-    } else if (event.key === 'ArrowRight') {
-      this.step(1);
-    } else if (event.key === 'ArrowLeft') {
-      this.step(-1);
-    }
   }
 }

@@ -61,6 +61,26 @@
               }
             </div>
 
+            <!-- Only when the email address is changed: the server asks for the current password -->
+            @if (emailChanged()) {
+              <div class="form-field">
+                <label for="profile-current-password">{{ 'account.currentPassword' | transloco }}</label>
+                <input
+                  id="profile-current-password"
+                  type="password"
+                  formControlName="currentPassword"
+                  autocomplete="current-password"
+                  aria-describedby="profile-current-password-hint"
+                />
+                <small id="profile-current-password-hint" class="field-hint">{{ 'account.currentPasswordHint' | transloco }}</small>
+                @if (form.controls.currentPassword.touched && !form.controls.currentPassword.value) {
+                  <small class="field-error">{{ 'account.errors.currentPasswordRequired' | transloco }}</small>
+                } @else if (serverError('current_password')) {
+                  <small class="field-error">{{ serverError('current_password') }}</small>
+                }
+              </div>
+            }
+
             <div class="form-field">
               <label for="profile-phone">{{ 'account.phone' | transloco }} <span>{{ 'common.optional' | transloco }}</span></label>
               <input id="profile-phone" type="tel" formControlName="phone" autocomplete="tel" />

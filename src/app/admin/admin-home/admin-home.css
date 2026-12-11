@@ -39,10 +39,6 @@
   text-align: center;
 }
 
-.state-text.error {
-  color: var(--danger-text);
-}
-
 /* The figures */
 .stat-grid {
   display: grid;

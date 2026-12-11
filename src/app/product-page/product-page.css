@@ -398,25 +398,6 @@
    LOADING
 ========================================= */
 
-.products-loading {
-  min-height: 250px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
-.products-loading .spinner-border {
-  width: 28px;
-  height: 28px;
-  color: var(--ink);
-}
-
 /* =========================================
    ERROR STATE
 ========================================= */
@@ -679,6 +660,4 @@
     gap: 10px;
   }
 }
-
-
 

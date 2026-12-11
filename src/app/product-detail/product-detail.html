@@ -5,51 +5,12 @@
   </a>
 
   <section class="detail-card">
-    <div class="gallery-column">
-      <div class="product-visual">
-        @if (item.category) {
-        <span class="category-badge">{{ item.category | localized }}</span>
-        } @if (shownOnSale()) {
-        <span class="sale-badge">{{ 'product.onSale' | transloco }}</span>
-        } @if (currentImage(); as image) {
-        <!-- Move the mouse to zoom, click to open the big viewer -->
-        <div
-          class="zoom-frame"
-          (mousemove)="onMouseMove($event)"
-          (mouseleave)="zooming.set(false)"
-          (click)="openLightbox()"
-        >
-          <img
-            [src]="image.url"
-            [alt]="image.alt"
-            class="product-image"
-            [class.zoomed]="zooming()"
-            [style.transform-origin]="zoomOrigin()"
-          />
-        </div>
-        } @else {
-        <div class="no-image">{{ 'product.noImage' | transloco }}</div>
-        }
-        <div class="image-glow"></div>
-      </div>
-
-      <!-- Thumbnails (only when there is more than one picture) -->
-      @if (gallery().length > 1) {
-      <div class="thumb-row">
-        @for (image of gallery(); track image.url; let i = $index) {
-        <button
-          type="button"
-          class="thumb"
-          [class.active]="i === selectedIndex()"
-          (click)="selectImage(i)"
-          [attr.aria-label]="'product.showPicture' | transloco: { number: i + 1 }"
-        >
-          <img [src]="image.url" [alt]="image.alt" />
-        </button>
-        }
-      </div>
-      }
-    </div>
+    <!-- Pictures, zoom, thumbnails and the full-screen viewer -->
+    <app-product-gallery
+      [images]="gallery()"
+      [category]="item.category ? (item.category | localized) : ''"
+      [onSale]="shownOnSale()"
+    />
     <div class="product-info">
       <p class="eyebrow">{{ item.brand || ('product.defaultBrand' | transloco) }}</p>
       <h1>{{ item | localized }}</h1>
@@ -178,45 +139,6 @@
       }
     </div>
   </section>
-  }
-  <!-- Full-screen viewer -->
-  @if (lightboxOpen()) {
-  <div class="lightbox" (click)="closeLightbox()">
-    <button
-      type="button"
-      class="lightbox-close"
-      (click)="closeLightbox()"
-      [attr.aria-label]="'common.close' | transloco"
-    >
-      <i class="bi bi-x-lg"></i>
-    </button>
-
-    @if (gallery().length > 1) {
-    <button
-      type="button"
-      class="lightbox-arrow left"
-      (click)="step(-1); $event.stopPropagation()"
-      [attr.aria-label]="'product.previousPicture' | transloco"
-    >
-      <i class="bi bi-chevron-left"></i>
-    </button>
-    <button
-      type="button"
-      class="lightbox-arrow right"
-      (click)="step(1); $event.stopPropagation()"
-      [attr.aria-label]="'product.nextPicture' | transloco"
-    >
-      <i class="bi bi-chevron-right"></i>
-    </button>
-    } @if (currentImage(); as image) {
-    <img
-      [src]="image.url"
-      [alt]="image.alt"
-      class="lightbox-image"
-      (click)="$event.stopPropagation()"
-    />
-    }
-  </div>
   }
 </main>
 } @else if (notFound()) {

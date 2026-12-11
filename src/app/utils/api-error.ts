@@ -10,9 +10,12 @@ export function apiErrorMessages(error: unknown): string[] {
     if (error.status === 404) {
       return [translate('common.errors.notFound')];
     }
-    // A rate limit (e.g. too many chat messages in a minute): Laravel's own text is English only
+    // A rate limit (e.g. too many chat messages in a minute). Laravel's default text is English
+    // only, so we show our own; a translated text from the API (e.g. coupon guessing: "wait
+    // 15 minutes") is shown as it is.
     if (error.status === 429) {
-      return [translate('common.errors.tooMany')];
+      const message = error.error?.message;
+      return [message && message !== 'Too Many Attempts.' ? message : translate('common.errors.tooMany')];
     }
     // Laravel validation errors: { errors: { cart: ["Only 3 of Pixel Lite in stock."] } }
     const errors = error.error?.errors;

@@ -1,4 +1,5 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Location } from '@angular/common';
@@ -31,6 +32,17 @@ export class Account {
     name: ['', [Validators.required, Validators.maxLength(255)]],
     email: ['', [Validators.required, Validators.email, Validators.maxLength(255)]],
     phone: ['', [Validators.pattern(/^\+?[0-9 \-]{8,20}$/)]],
+    // Needed only when the email changes (the field is shown then)
+    currentPassword: [''],
+  });
+
+  // The email in the form as a signal, to show or hide the "Current password" field
+  private readonly emailValue = toSignal(this.form.controls.email.valueChanges, { initialValue: '' });
+
+  // "Dara@Mail.com " and "dara@mail.com" are the same address (the API compares them the same way)
+  readonly emailChanged = computed(() => {
+    const saved = this.auth.user()?.email ?? '';
+    return this.editing() && this.emailValue().trim().toLowerCase() !== saved.toLowerCase();
   });
 
   ngOnInit(): void {
@@ -72,6 +84,7 @@ export class Account {
       name: user.name,
       email: user.email,
       phone: user.phone ?? '',
+      currentPassword: '',
     });
     this.clearFormErrors();
     this.editing.set(true);
@@ -83,7 +96,8 @@ export class Account {
   }
 
   saveProfile(): void {
-    if (this.form.invalid) {
+    const emailChanged = this.emailChanged();
+    if (this.form.invalid || (emailChanged && !this.form.controls.currentPassword.value)) {
       this.form.markAllAsTouched();
       return;
     }
@@ -97,6 +111,8 @@ export class Account {
         name: value.name.trim(),
         email: value.email.trim(),
         phone: value.phone.trim() || null,
+        // Sent only with a new email; the server checks it and never saves it
+        ...(emailChanged ? { current_password: value.currentPassword } : {}),
       })
       .pipe(finalize(() => this.saving.set(false)))
       .subscribe({

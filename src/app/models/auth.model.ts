@@ -29,6 +29,7 @@ export interface ProfileUpdateRequest {
   email: string;
   phone: string | null;
   language?: 'en' | 'km'; // optional: left out, the saved one stays
+  current_password?: string; // required by the API only when the email changes
 }
 
 export interface ProfileUpdateResponse {

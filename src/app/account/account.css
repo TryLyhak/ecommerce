@@ -132,6 +132,11 @@
   width: 100%;
 }
 
+.field-hint {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
 .field-error,
 .form-error {
   color: var(--danger-text);

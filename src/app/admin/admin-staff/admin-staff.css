@@ -63,20 +63,6 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.form-grid label {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.form-grid label > span {
-  color: var(--muted);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
 .form-grid input {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -169,10 +155,6 @@
   padding: 0.7rem 1.3rem;
 }
 
-.save-button:hover:not(:disabled) {
-  background: var(--accent);
-}
-
 .ghost-button {
   background: transparent;
   border: 1px solid var(--line);
@@ -199,20 +181,6 @@
   margin-bottom: 1.25rem;
 }
 
-.filters-bar label {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.filters-bar label span {
-  color: var(--muted);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
 .filters-bar input,
 .filters-bar select {
   background: var(--surface);
@@ -227,36 +195,10 @@
   min-width: 220px;
 }
 
-.search-button {
-  background: var(--ink);
-  border: 0;
-  border-radius: 8px;
-  color: var(--on-ink);
-  cursor: pointer;
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding: 0.62rem 1rem;
-}
-
-.clear-button {
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  color: var(--ink);
-  cursor: pointer;
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding: 0.6rem 0.9rem;
-}
-
 .state-text {
   color: var(--muted);
   padding: 2.5rem 0;
   text-align: center;
-}
-
-.state-text.error {
-  color: var(--danger-text);
 }
 
 /* The table */
@@ -306,10 +248,6 @@
   background: var(--surface-2);
 }
 
-.busy-row {
-  opacity: 0.5;
-}
-
 .you-badge {
   background: var(--accent-soft);
   border-radius: 999px;
@@ -349,16 +287,6 @@
   white-space: nowrap;
 }
 
-.state-badge.state-off {
-  background: var(--danger-bg);
-  color: var(--danger-text);
-}
-
-.actions-col {
-  text-align: right;
-  white-space: nowrap;
-}
-
 .link-button {
   background: none;
   border: 0;
@@ -368,10 +296,6 @@
   font-weight: 700;
   margin-left: 0.8rem;
   padding: 0;
-}
-
-.link-button.danger {
-  color: var(--danger-text);
 }
 
 .link-button:disabled {

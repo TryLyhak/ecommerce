@@ -42,10 +42,6 @@
   text-align: center;
 }
 
-.state-text.error {
-  color: var(--danger-text);
-}
-
 .attribute-list {
   display: flex;
   flex-direction: column;
@@ -93,10 +89,6 @@
   font-size: 0.78rem;
   font-weight: 700;
   padding: 0;
-}
-
-.link-button.danger {
-  color: var(--danger-text);
 }
 
 .value-chips {

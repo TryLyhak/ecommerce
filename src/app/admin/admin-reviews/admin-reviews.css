@@ -69,20 +69,6 @@
   margin-bottom: 1.2rem;
 }
 
-.filters-bar label {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.filters-bar label span {
-  color: var(--muted);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
 .filters-bar input {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -93,25 +79,10 @@
   padding: 0.55rem 0.7rem;
 }
 
-.search-button {
-  background: var(--ink);
-  border: 0;
-  border-radius: 8px;
-  color: var(--on-ink);
-  cursor: pointer;
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding: 0.62rem 1rem;
-}
-
 .state-text {
   color: var(--muted);
   padding: 2.5rem 0;
   text-align: center;
-}
-
-.state-text.error {
-  color: var(--danger-text);
 }
 
 .muted {
@@ -173,11 +144,6 @@
   letter-spacing: 0.05em;
   padding: 0.22rem 0.65rem;
   text-transform: uppercase;
-}
-
-.status-pending {
-  background: var(--warning-bg);
-  color: var(--warning-text);
 }
 
 .status-approved {

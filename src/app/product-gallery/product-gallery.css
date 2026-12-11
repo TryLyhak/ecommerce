@@ -1,0 +1,218 @@
+/* The product pictures: main picture with hover zoom, thumbnails and the full-screen viewer.
+   Split out of product-detail.css to keep each component's styles small. */
+
+/* =========================================
+   PRODUCT IMAGE
+========================================= */
+.product-visual {
+  align-self: start;
+  aspect-ratio: 1 / 1;
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--color-surface-subtle);
+  overflow: hidden;
+}
+
+.product-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  padding: clamp(20px, 5vw, 48px);
+
+  display: block;
+
+  transition: transform 0.4s ease;
+}
+
+.product-visual:hover .product-image {
+  transform: scale(1.04);
+}
+
+/* Image placeholder */
+.no-image {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  color: var(--muted);
+  background: var(--color-surface-subtle);
+}
+
+.no-image i {
+  font-size: 2.5rem;
+  opacity: 0.5;
+}
+
+.no-image span {
+  font-size: 0.9rem;
+}
+
+/* =========================================
+   BADGES
+========================================= */
+.category-badge {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  z-index: 3;
+
+  padding: 8px 14px;
+
+  background: rgb(255 255 255 / 0.9);
+  color: var(--ink);
+
+  border: 1px solid var(--line);
+  border-radius: 30px;
+
+  font-size: 0.75rem;
+  font-weight: 500;
+  backdrop-filter: blur(8px);
+}
+
+.sale-badge {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  z-index: 3;
+
+  padding: 7px 12px;
+
+  background: var(--accent);
+  color: white;
+
+  border-radius: 30px;
+
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Gallery: the big picture and its thumbnails stay together in one grid cell */
+/* The component itself is the grid cell next to the product info */
+:host {
+  display: block;
+  min-width: 0;
+}
+
+/* Hover zoom: the picture grows inside a frame that hides the overflow */
+.zoom-frame {
+  border-radius: inherit;
+  cursor: zoom-in;
+  display: block;
+  overflow: hidden;
+}
+
+.zoom-frame .product-image {
+  transition: transform 0.15s ease-out;
+}
+
+.zoom-frame .product-image.zoomed {
+  transform: scale(2);
+}
+
+/* Thumbnails */
+.thumb-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+.thumb {
+  background: white;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  height: 64px;
+  overflow: hidden;
+  padding: 0;
+  width: 64px;
+}
+
+.thumb img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.thumb.active {
+  border-color: #111827;
+}
+
+/* Full-screen viewer */
+.lightbox {
+  align-items: center;
+  background: rgb(0 0 0 / 0.88);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  position: fixed;
+  z-index: 2000;
+}
+
+.lightbox-image {
+  border-radius: 8px;
+  max-height: 90vh;
+  max-width: 90vw;
+  object-fit: contain;
+}
+
+.lightbox-close,
+.lightbox-arrow {
+  align-items: center;
+  background: rgb(255 255 255 / 0.15);
+  border: 0;
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  font-size: 1.2rem;
+  height: 2.8rem;
+  justify-content: center;
+  position: absolute;
+  width: 2.8rem;
+}
+
+.lightbox-close {
+  right: 1.2rem;
+  top: 1.2rem;
+}
+
+.lightbox-arrow {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox-arrow.left {
+  left: 1.2rem;
+}
+
+.lightbox-arrow.right {
+  right: 1.2rem;
+}
+
+.lightbox-close:hover,
+.lightbox-arrow:hover {
+  background: rgb(255 255 255 / 0.3);
+}
+
+@media (max-width: 767px) {
+  .product-image {
+      padding: 25px;
+    }
+}
