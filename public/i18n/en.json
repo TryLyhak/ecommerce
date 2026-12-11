@@ -208,7 +208,8 @@
     "previousPicture": "Previous picture",
     "nextPicture": "Next picture",
     "notFoundTitle": "Product not found",
-    "notFoundText": "This product does not exist or is no longer available."
+    "notFoundText": "This product does not exist or is no longer available.",
+    "priceFrom": "From {{ price }}"
   },
   "catalog": {
     "eyebrow": "SCOTT. STORE / COLLECTION",

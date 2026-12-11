@@ -134,6 +134,33 @@ describe('CartStore', () => {
       expect(store.lines()).toEqual([]);
     });
 
+    it('shows the flash price while the sale runs, and the normal price once it has ended', async () => {
+      const flashSale = { id: 1, name: 'Weekend', ends_at: new Date(Date.now() + 60_000).toISOString() };
+      const mug = product({ price: 10, sale_price: 9, current_price: 6, on_sale: true, flash_sale: flashSale });
+      await firstValueFrom(store.add(mug, 1));
+
+      expect(store.subtotal()).toBe(6);
+      expect(store.lines()[0].flash_sale).toEqual(flashSale);
+
+      // The same saved line, but the sale ended a minute ago
+      const saved = JSON.parse(localStorage.getItem(GUEST_KEY)!);
+      saved[0].product.flash_sale.ends_at = new Date(Date.now() - 60_000).toISOString();
+      localStorage.setItem(GUEST_KEY, JSON.stringify(saved));
+      await firstValueFrom(store.refresh());
+
+      expect(store.subtotal()).toBe(9); // the normal sale price
+      expect(store.lines()[0].flash_sale).toBeNull();
+    });
+
+    it('a variant goes back to its own price after its flash sale', async () => {
+      const ended = { id: 1, name: 'Weekend', ends_at: new Date(Date.now() - 1000).toISOString() };
+      const shirt = product({ id: 5, has_variants: true });
+
+      await firstValueFrom(store.add(shirt, 1, variant({ id: 7, price: 15, current_price: 10, flash_sale: ended })));
+
+      expect(store.subtotal()).toBe(15);
+    });
+
     it('never calls the API', async () => {
       await firstValueFrom(store.add(product(), 1));
       await firstValueFrom(store.refresh());

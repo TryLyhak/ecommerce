@@ -296,3 +296,23 @@
     grid-template-columns: 1fr;
   }
 }
+/* The coupon code next to "Discount" */
+.coupon-code {
+  background: var(--accent-soft);
+  border-radius: 4px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  margin-left: 0.3rem;
+  padding: 0.1rem 0.4rem;
+}
+
+/* "The customer earned 80 points" under the total */
+.points-earned {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin: 0.75rem 0 0;
+}
+
+.points-earned i {
+  color: var(--accent);
+}

@@ -148,9 +148,28 @@
             <span>@if (o.delivery_fee === 0) { {{ 'admin.order.free' | transloco }} } @else { {{ o.delivery_fee | currency }} }</span>
           </div>
           @if (o.discount_total > 0) {
-            <div class="summary-line"><span>{{ 'orders.discount' | transloco }}</span><span>-{{ o.discount_total | currency }}</span></div>
+            <div class="summary-line">
+              <span>
+                {{ 'orders.discount' | transloco }}
+                @if (o.coupon_code) { <code class="coupon-code">{{ o.coupon_code }}</code> }
+              </span>
+              <span>-{{ o.discount_total | currency }}</span>
+            </div>
+          }
+          @if (o.loyalty_points_used > 0) {
+            <div class="summary-line">
+              <span>{{ 'admin.order.pointsUsed' | transloco: { points: o.loyalty_points_used } }}</span>
+              <span>-{{ o.loyalty_discount | currency }}</span>
+            </div>
           }
           <div class="summary-total"><span>{{ 'admin.common.total' | transloco }}</span><strong>{{ o.total | currency }}</strong></div>
+          <!-- Points earned are given on delivery (0 before that, and taken back after a return) -->
+          @if ((o.loyalty_points_earned ?? 0) > 0) {
+            <p class="points-earned">
+              <i class="bi bi-stars" aria-hidden="true"></i>
+              {{ 'admin.order.pointsEarned' | transloco: { points: o.loyalty_points_earned } }}
+            </p>
+          }
         </section>
 
         <section class="card">

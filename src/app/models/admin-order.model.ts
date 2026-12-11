@@ -43,6 +43,9 @@ export interface AdminOrder {
   subtotal: number;
   delivery_fee: number;
   discount_total: number;
+  coupon_code: string | null; // the coupon the customer used (null = none)
+  loyalty_points_used: number; // points spent on this order
+  loyalty_discount: number; // what those points were worth
   total: number;
   allowed_next_statuses: OrderStatus[]; // where this order may go next
   can_record_cod_payment: boolean; // true when cash can be recorded now
@@ -55,6 +58,7 @@ export interface AdminOrder {
   items?: OrderItem[]; // the order page
   status_history?: AdminOrderStatusEntry[];
   payments?: AdminOrderPayment[];
+  loyalty_points_earned?: number; // the order page: points the customer earned (after delivery)
 }
 
 // The filters the admin list accepts

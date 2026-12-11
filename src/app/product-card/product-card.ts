@@ -36,6 +36,16 @@ export class ProductCard {
   // Is this product in the customer's wishlist?
   isSaved = computed(() => this.wishlist.has(this.product().id));
 
+  // Products with options (size, colour...): the cheapest ACTIVE variant, shown as "From $15".
+  // null for a normal product. The prices come from the server; we only pick the lowest.
+  fromPrice = computed(() => {
+    const { has_variants, variants } = this.product();
+    const prices = (variants ?? [])
+      .filter((variant) => variant.is_active !== false)
+      .map((variant) => variant.current_price);
+    return has_variants && prices.length > 0 ? Math.min(...prices) : null;
+  });
+
   // "-20%": how much cheaper than the normal price (0 when not on sale)
   discountPercent = computed(() => {
     const { price, current_price, on_sale } = this.product();

@@ -208,7 +208,8 @@
     "previousPicture": "រូបភាពមុន",
     "nextPicture": "រូបភាពបន្ទាប់",
     "notFoundTitle": "រកមិនឃើញផលិតផលទេ",
-    "notFoundText": "ផលិតផលនេះមិនមាន ឬលែងមានលក់ទៀតហើយ។"
+    "notFoundText": "ផលិតផលនេះមិនមាន ឬលែងមានលក់ទៀតហើយ។",
+    "priceFrom": "ចាប់ពី {{ price }}"
   },
   "catalog": {
     "eyebrow": "SCOTT. ហាង / កម្រងផលិតផល",

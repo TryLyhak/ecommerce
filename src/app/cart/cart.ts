@@ -10,6 +10,7 @@ import { AuthService } from '../services/auth.service';
 import { CartStore } from '../services/cart-store.service';
 import { CartLine } from '../models/cart.model';
 import { showToast } from '../utils/toast';
+import { reloadWhenFlashSaleEnds } from '../utils/flash-sale-end';
 
 @Component({
   selector: 'app-cart',
@@ -27,6 +28,14 @@ export class cart {
 
   // True while a request is running, so buttons cannot be double-clicked
   busy = signal(false);
+
+  constructor() {
+    // A flash sale on a line ends while the page is open: show the normal price again
+    reloadWhenFlashSaleEnds(
+      () => this.store.lines().map((line) => line.flash_sale?.ends_at),
+      () => this.store.refresh().subscribe(),
+    );
+  }
 
   ngOnInit(): void {
     // Always show fresh prices and stock from the server when the page opens

@@ -47,11 +47,18 @@
       }
 
       <div class="price-row">
+        @if (fromPrice() !== null) {
+          <!-- Options with different prices: "From $15" (no crossed-out price, it differs per option) -->
+          <span class="price">
+            {{ 'product.priceFrom' | transloco: { price: (fromPrice() | currency) } }}
+          </span>
+        } @else {
         <span class="price">
           {{ product().current_price | currency }}
         </span>
+        }
 
-        @if (product().on_sale) {
+        @if (product().on_sale && fromPrice() === null) {
           <span class="old-price">
             {{ product().price | currency }}
           </span>
@@ -69,7 +76,7 @@
       }
 
       <div class="price-khr">
-        {{ product().current_price | toKHR }}
+        {{ (fromPrice() ?? product().current_price) | toKHR }}
       </div>
 
       <p class="product-description">
@@ -80,6 +87,12 @@
         <button class="add-button" disabled>
           {{ 'product.outOfStock' | transloco }}
         </button>
+      } @else if (product().has_variants) {
+        <!-- Size, colour...: chosen on the product page, so the card links there -->
+        <a class="add-button" [routerLink]="['/product', product().slug]">
+          <span>{{ 'product.chooseOptionsButton' | transloco }}</span>
+          <i class="bi bi-sliders" aria-hidden="true"></i>
+        </a>
       } @else {
         <button class="add-button" (click)="addToCart()">
           <span>{{ 'product.addToCart' | transloco }}</span>

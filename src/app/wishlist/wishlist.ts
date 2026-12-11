@@ -9,6 +9,7 @@ import { showToast } from '../utils/toast';
 import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { LocalizedPipe } from '../pipes/localized.pipe';
 import { apiErrorMessage } from '../utils/api-error';
+import { reloadWhenFlashSaleEnds } from '../utils/flash-sale-end';
 
 @Component({
   selector: 'app-wishlist',
@@ -23,6 +24,14 @@ export class Wishlist {
   loading = signal(true);
   errorMessage = signal('');
   busyId = signal<number | null>(null); // the product being moved or removed
+
+  constructor() {
+    // A flash sale ends while the page is open: ask the server for the normal prices
+    reloadWhenFlashSaleEnds(
+      () => this.wishlist.products().map((product) => product.flash_sale?.ends_at),
+      () => this.wishlist.loadProducts().subscribe({ error: () => {} }),
+    );
+  }
 
   ngOnInit(): void {
     this.wishlist

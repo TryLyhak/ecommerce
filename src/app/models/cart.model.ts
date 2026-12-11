@@ -1,4 +1,4 @@
-import { Product, ProductVariant ,VariantOption } from './product.model';
+import { FlashSaleInfo, Product, ProductVariant, VariantOption } from './product.model';
 
 // Problems the API can report for a cart line
 export type CartIssue = 'unavailable' | 'out_of_stock' | 'insufficient_stock';
@@ -21,6 +21,7 @@ export interface CartLine {
   available_quantity: number | null; // stock left, when the API knows it
   product: Product;
   variant?: CartVariant | null; // null or missing = a product without variants
+  flash_sale?: FlashSaleInfo | null; // set when a flash sale gives this price (it has an end time)
 }
 
 export interface Cart {

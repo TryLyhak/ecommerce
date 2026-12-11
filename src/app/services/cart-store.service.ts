@@ -11,6 +11,7 @@ import {
 } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { AuthService } from './auth.service';
+import { ClockService } from './clock.service';
 import { Product, ProductVariant } from '../models/product.model';
 import {
   Cart,
@@ -27,6 +28,7 @@ import { translate } from '@jsverse/transloco';
 export class CartStore {
   private http = inject(HttpClient);
   private auth = inject(AuthService);
+  private clock = inject(ClockService);
   private apiUrl = environment.apiUrl;
   private guestKey = 'scott_guest_cart';
 
@@ -270,9 +272,7 @@ export class CartStore {
 
     const lines: CartLine[] = guest.map((line) => {
       const variant = line.variant ?? null;
-      const price = variant
-        ? variant.current_price
-        : line.product.current_price;
+      const { price, flashSale } = this.guestPrice(line.product, variant);
       const stockStatus = variant
         ? variant.stock_status
         : line.product.stock_status;
@@ -302,12 +302,36 @@ export class CartStore {
         variant: variant
           ? { id: variant.id, sku: variant.sku, options: variant.options }
           : null,
+        flash_sale: flashSale,
       };
     });
 
     this.lines.set(lines);
     this.subtotal.set(subtotalCents / 100);
     this.hasIssues.set(hasIssues);
+  }
+
+  // The price to SHOW for a visitor's line (the server decides the real price at checkout).
+  // The browser copy keeps the flash price it was added with: once that sale has ended,
+  // show the normal price instead, worked out like the server does.
+  private guestPrice(
+    product: Product,
+    variant: ProductVariant | null,
+  ): { price: number; flashSale: CartLine['flash_sale'] } {
+    const item = variant ?? product;
+    const flash = item.flash_sale ?? null;
+
+    if (!flash || new Date(flash.ends_at).getTime() > this.clock.now()) {
+      return { price: item.current_price, flashSale: flash };
+    }
+
+    if (variant) {
+      // A variant: its sale price when it has one, otherwise its normal price
+      return { price: variant.sale_price ?? variant.price ?? product.price, flashSale: null };
+    }
+    // A product: the sale price when it is lower than the normal price
+    const onSale = product.sale_price !== null && product.sale_price < product.price;
+    return { price: onSale ? product.sale_price! : product.price, flashSale: null };
   }
 
   private readGuestCart(): GuestCartLine[] {

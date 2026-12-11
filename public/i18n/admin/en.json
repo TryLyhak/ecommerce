@@ -156,7 +156,9 @@
     "cashTitle": "Record {{ money }} as collected?",
     "cashText": "Order {{ number }} will be marked as paid.",
     "cashConfirm": "Yes, record it",
-    "cashRecorded": "Cash payment recorded"
+    "cashRecorded": "Cash payment recorded",
+    "pointsUsed": "Points used ({{ points }} pts)",
+    "pointsEarned": "The customer earned {{ points }} points with this order."
   },
   "customers": {
     "count": "{{ count }} customer(s)",

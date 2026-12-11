@@ -172,6 +172,15 @@
   transform: translateX(2px);
 }
 
+/* The "Choose your options" link looks like the button */
+a.add-button {
+  text-decoration: none;
+}
+
+a.add-button:hover {
+  color: var(--on-ink);
+}
+
 .add-button:disabled {
   background: var(--line);
   color: var(--muted);
