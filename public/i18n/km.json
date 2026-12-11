@@ -366,7 +366,14 @@
     "openAba": "បើកក្នុង ABA Mobile",
     "checkNow": "ខ្ញុំបានបង់ហើយ៖ ពិនិត្យឥឡូវនេះ",
     "checking": "កំពុងពិនិត្យ...",
-    "notPaidYet": "យើងមិនទាន់ទទួលបានការបង់ប្រាក់នៅឡើយទេ។ វាអាចចំណាយពេលពីរបីវិនាទី។"
+    "notPaidYet": "យើងមិនទាន់ទទួលបានការបង់ប្រាក់នៅឡើយទេ។ វាអាចចំណាយពេលពីរបីវិនាទី។",
+    "khqr": {
+      "merchantFallback": "Scott Shop",
+      "payWithAba": "បង់ប្រាក់ជាមួយ ABA Mobile",
+      "_todo": "TODO(km): ask a native speaker to check orders.expiredText and orders.khqr.payWithAba"
+    },
+    "expiredTitle": "ពេលវេលាបង់ប្រាក់បានផុតកំណត់ហើយ",
+    "expiredText": "កូដ QR នេះមិនអាចបង់ប្រាក់បានទៀតទេ។ ប្រសិនបើអ្នកបានបង់រួចហើយ សូមចុច «ខ្ញុំបានបង់ហើយ៖ ពិនិត្យឥឡូវនេះ»។ បើមិនដូច្នោះទេ ការបញ្ជាទិញនឹងត្រូវបោះបង់ក្នុងពេលឆាប់ៗ។"
   },
   "checkout": {
     "eyebrow": "ជិតរួចរាល់ហើយ",

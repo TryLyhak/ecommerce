@@ -1,0 +1,72 @@
+:host {
+  display: block;
+  margin: 0.5rem auto 0;
+  max-width: 280px;
+  width: 100%;
+}
+
+/* Always white with dark text, also in dark mode: QR scanners need a light background */
+.khqr-card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 15%);
+  color: #111;
+  margin: 0;
+  overflow: hidden;
+}
+
+.khqr-header {
+  background: #e1232e;
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  padding: 0.6rem 0;
+  text-align: center;
+}
+
+.khqr-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.9rem 1.2rem 0.7rem;
+  text-align: left;
+}
+
+.khqr-merchant {
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.khqr-amount strong {
+  font-size: 1.45rem;
+}
+
+.khqr-currency {
+  color: #555;
+  font-size: 0.85rem;
+  margin-left: 0.3rem;
+}
+
+.khqr-divider {
+  border-top: 2px dashed #ccc;
+  margin: 0 1.2rem;
+}
+
+/* At least 220px wide so it scans well, and never wider than the card (no sideways scroll) */
+.khqr-qr {
+  display: block;
+  height: auto;
+  margin: 0.8rem auto;
+  max-width: 100%;
+  min-width: 220px;
+  width: 240px;
+}
+
+.khqr-app-link {
+  color: var(--accent);
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 0.8rem;
+}

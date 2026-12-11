@@ -1,0 +1,30 @@
+<figure class="khqr-card">
+  <!-- Text, not the official logo image (we do not have an official file) -->
+  <div class="khqr-header" aria-hidden="true">KHQR</div>
+
+  <figcaption class="khqr-info">
+    <span class="khqr-merchant">{{ merchantName() ?? ('orders.khqr.merchantFallback' | transloco) }}</span>
+    <span class="khqr-amount">
+      <strong>{{ amountText() }}</strong>
+      <span class="khqr-currency">{{ currency() }}</span>
+    </span>
+  </figcaption>
+
+  <div class="khqr-divider"></div>
+
+  @if (qrImage()) {
+  <img
+    class="khqr-qr"
+    [src]="qrImage()"
+    [alt]="'orders.qrAltPayway' | transloco"
+    width="240"
+    height="240"
+  />
+  }
+</figure>
+
+@if (appLink(); as link) {
+<a class="khqr-app-link" [href]="link">
+  <i class="bi bi-phone" aria-hidden="true"></i> {{ 'orders.khqr.payWithAba' | transloco }}
+</a>
+}

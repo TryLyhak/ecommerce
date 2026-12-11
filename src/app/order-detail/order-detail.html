@@ -52,33 +52,48 @@
         </div>
         }
 
-        <p class="pay-amount">
-          {{ 'orders.amountToPay' | transloco }} <strong>{{ pay.amount | currency }}</strong>
-          ({{ ('orders.method.' + pay.method) | transloco }})
-        </p>
+        @if (paymentExpired()) {
+        <!-- Time is over: no QR any more. "Check now" stays, in case the customer already paid. -->
+        <div class="pay-expired" role="status">
+          <strong>{{ 'orders.expiredTitle' | transloco }}</strong>
+          <p>{{ (isPayWay() ? 'orders.expiredText' : 'orders.timeEnded') | transloco }}</p>
+        </div>
+        } @else {
+          @if (showKhqrCard()) {
+          <app-khqr-card
+            [payload]="pay.qr_payload ?? ''"
+            [qrImage]="qrImage()"
+            [fallbackAmount]="pay.amount"
+            [appLink]="abaAppLink()"
+          />
+          } @else {
+          <p class="pay-amount">
+            {{ 'orders.amountToPay' | transloco }} <strong>{{ pay.amount | currency }}</strong>
+            ({{ ('orders.method.' + pay.method) | transloco }})
+          </p>
 
-        @if (qrImage()) {
-        <img
-          [src]="qrImage()"
-          class="qr-image"
-          [alt]="(isPayWay() ? 'orders.qrAltPayway' : 'orders.qrAlt') | transloco"
-          width="240"
-          height="240"
-        />
-        }
+          @if (qrImage()) {
+          <img
+            [src]="qrImage()"
+            class="qr-image"
+            [alt]="(isPayWay() ? 'orders.qrAltPayway' : 'orders.qrAlt') | transloco"
+            width="240"
+            height="240"
+          />
+          }
+          }
 
         <p class="pay-timer">
-          @if (secondsLeft() > 0) {
-            {{ 'orders.timeLeft' | transloco }}
-            <strong>{{ countdown() }}</strong>
-          } @else {
-            {{ 'orders.timeEnded' | transloco }}
-          }
+          {{ 'orders.timeLeft' | transloco }}
+          <strong>{{ countdown() }}</strong>
         </p>
+        }
         @if (isPayWay()) {
+        @if (!paymentExpired()) {
         <p class="muted-text">{{ 'orders.scanHint' | transloco }}</p>
+        }
         <div class="pay-actions">
-          @if (abaAppLink(); as link) {
+          @if (abaButtonLink(); as link) {
           <a class="pay-button" [href]="link">
             <i class="bi bi-phone" aria-hidden="true"></i> {{ 'orders.openAba' | transloco }}
           </a>
@@ -88,11 +103,13 @@
           </button>
         </div>
         }
+        @if (!paymentExpired()) {
         <p class="muted-text">
           {{ 'orders.autoUpdate' | transloco }}
         </p>
+        }
 
-        @if (canSimulate()) {
+        @if (canSimulate() && !paymentExpired()) {
         <button
           type="button"
           class="simulate-button"

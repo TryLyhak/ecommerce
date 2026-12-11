@@ -208,7 +208,8 @@
   text-align: center;
 }
 
-.sandbox-banner {
+.sandbox-banner,
+.pay-expired {
   background: var(--warning-bg);
   border-radius: 8px;
   color: var(--warning-text);
@@ -299,4 +300,8 @@
   .order-layout {
     grid-template-columns: 1fr;
   }
+}
+
+.pay-expired p {
+  margin: 0.3rem 0 0;
 }

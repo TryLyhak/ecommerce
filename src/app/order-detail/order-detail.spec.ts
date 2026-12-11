@@ -14,14 +14,15 @@ describe('OrderDetail payment card', () => {
   const url = `${environment.apiUrl}/orders/7`;
 
   // A pending online order with one payment (only the fields the page needs)
-  const orderWith = (payment: Partial<OrderPayment>, paymentStatus = 'pending'): Order =>
+  // expiresIn: milliseconds until the payment time ends (negative = already over)
+  const orderWith = (payment: Partial<OrderPayment>, paymentStatus = 'pending', expiresIn = 10 * 60_000): Order =>
     ({
       id: 7,
       order_number: 'ORD-7',
       status: 'pending',
       payment_method: 'aba',
       payment_status: paymentStatus,
-      payment_expires_at: new Date(Date.now() + 10 * 60_000).toISOString(),
+      payment_expires_at: new Date(Date.now() + expiresIn).toISOString(),
       can_cancel: true,
       subtotal: 10,
       delivery_fee: 1.5,
@@ -105,5 +106,79 @@ describe('OrderDetail payment card', () => {
     // The tests use environment.ts (production: true): there the demo button must not exist
     expect(page.querySelector('.simulate-button') !== null).toBe(!environment.production);
     expect(page.querySelector('.pay-button')).toBeNull();
+  });
+
+  // ---- KHQR (PayWay) ----
+
+  // A real PayWay KHQR text: currency USD (840), amount 11.50, merchant name
+  const khqrText = '000201010212' + '5303840' + '540511.50' + '5910Scott Shop' + '6304ABCD';
+
+  it('shows a real PayWay KHQR in the KHQR card with a small "Pay with ABA Mobile" link', async () => {
+    const page = await open(orderWith({ method: 'khqr', qr_payload: khqrText }));
+
+    expect(page.querySelector('app-khqr-card .khqr-header')?.textContent?.trim()).toBe('KHQR');
+    expect(page.querySelector('.khqr-merchant')?.textContent?.trim()).toBe('Scott Shop');
+    expect(page.querySelector('.khqr-amount strong')?.textContent).toBe('11.50');
+    expect(page.querySelector('.khqr-app-link')).not.toBeNull();
+    // No big ABA button, but the shared parts are there
+    expect(page.querySelector('a.pay-button')).toBeNull();
+    expect(page.querySelector('button.pay-button.secondary')).not.toBeNull();
+    expect(page.querySelector('.sandbox-banner')).not.toBeNull();
+    expect(page.querySelector('.pay-timer')?.textContent).toMatch(/\d+:\d{2}/);
+  });
+
+  it('shows no ABA link on a KHQR card when PayWay sent no deeplink', async () => {
+    const page = await open(orderWith({ method: 'khqr', qr_payload: khqrText, deeplink: null }));
+
+    expect(page.querySelector('app-khqr-card')).not.toBeNull();
+    expect(page.querySelector('.khqr-app-link')).toBeNull();
+  });
+
+  it('keeps the plain fake QR (no KHQR card) for the simulated bank', async () => {
+    const page = await open(
+      orderWith({ method: 'khqr', gateway: 'simulated', deeplink: null, qr_payload: 'SANDBOX-PAYMENT|KHQR|PAY-ABC|11.50 USD' }),
+    );
+
+    expect(page.querySelector('app-khqr-card')).toBeNull();
+    expect(page.querySelector('.pay-amount')).not.toBeNull();
+    expect(page.querySelector('button.pay-button')).toBeNull(); // no "check now": nobody to ask
+  });
+
+  it('shows a clear expired state: no QR, but "check now" stays', async () => {
+    const page = await open(orderWith({ method: 'khqr', qr_payload: khqrText }, 'pending', -60_000));
+
+    expect(page.querySelector('.pay-expired')).not.toBeNull();
+    expect(page.querySelector('app-khqr-card')).toBeNull();
+    expect(page.querySelector('.qr-image')).toBeNull();
+    expect(page.querySelector('.pay-timer')).toBeNull();
+    expect(page.querySelector('button.pay-button.secondary')).not.toBeNull();
+  });
+
+  describe('polling', () => {
+    beforeEach(() => jasmine.clock().install());
+    afterEach(() => jasmine.clock().uninstall());
+
+    it('asks the server every 4 seconds while the KHQR waits', async () => {
+      await open(orderWith({ method: 'khqr', qr_payload: khqrText }));
+
+      jasmine.clock().tick(4_100);
+      http.expectOne(`${url}/payment/check`).flush({ data: { payment_status: 'pending' } });
+      http.expectOne(url).flush({ data: orderWith({ method: 'khqr', qr_payload: khqrText }) });
+    });
+
+    it('stops asking once the time is over', async () => {
+      await open(orderWith({ method: 'khqr', qr_payload: khqrText }, 'pending', -60_000));
+
+      jasmine.clock().tick(12_100);
+      http.expectNone(`${url}/payment/check`);
+      http.expectNone(url);
+    });
+
+    it('stops asking once the order is paid', async () => {
+      await open(orderWith({ method: 'khqr', qr_payload: khqrText }, 'paid'));
+
+      jasmine.clock().tick(12_100);
+      http.expectNone(`${url}/payment/check`);
+    });
   });
 });

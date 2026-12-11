@@ -22,11 +22,12 @@ import { environment } from '../../environments/environment';
 import { Order } from '../models/order.model';
 import { OrderService } from '../services/order.service';
 import { apiErrorMessage } from '../utils/api-error';
+import { KhqrCard } from './khqr-card/khqr-card';
 import { showToast } from '../utils/toast';
 
 @Component({
   selector: 'app-order-detail',
-  imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, LocalizedPipe],
+  imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, LocalizedPipe, KhqrCard],
   templateUrl: './order-detail.html',
   styleUrl: './order-detail.css',
 })
@@ -89,6 +90,18 @@ export class OrderDetail {
     return link.startsWith('abamobilebank://') ? this.sanitizer.bypassSecurityTrustUrl(link) : null;
   });
 
+  // A real PayWay KHQR: shown in the KHQR frame (the simulated KHQR keeps the plain fake QR)
+  showKhqrCard = computed(() => this.isPayWay() && this.pendingOnlinePayment()?.method === 'khqr');
+
+  // The big "Open in ABA Mobile" button is for ABA payments. KHQR shows a small link inside its card.
+  abaButtonLink = computed(() => (this.showKhqrCard() || this.paymentExpired() ? null : this.abaAppLink()));
+
+  // The payment time is over (on this screen). The QR is hidden and polling stops; the server
+  // still decides: the expiry job asks PayWay one last time before it cancels the order.
+  paymentExpired = computed(
+    () => this.pendingOnlinePayment() !== null && !!this.order()?.payment_expires_at && this.secondsLeft() === 0,
+  );
+
   // Seconds left to pay. This is only for display: the server decides when the time is really up.
   secondsLeft = computed(() => {
     const expires = this.order()?.payment_expires_at;
@@ -137,7 +150,8 @@ export class OrderDetail {
     interval(4000)
       .pipe(
         takeUntilDestroyed(this.destroyRef),
-        filter(() => this.pendingOnlinePayment() !== null),
+        // Only while a payment is waiting and its time is not over (paid or cancelled = no pending payment)
+        filter(() => this.pendingOnlinePayment() !== null && !this.paymentExpired()),
         exhaustMap(() => {
           const id = this.order()?.id;
           if (!id) {

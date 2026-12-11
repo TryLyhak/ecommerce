@@ -366,7 +366,13 @@
     "openAba": "Open in ABA Mobile",
     "checkNow": "I have paid: check now",
     "checking": "Checking...",
-    "notPaidYet": "We have not received the payment yet. It can take a few seconds."
+    "notPaidYet": "We have not received the payment yet. It can take a few seconds.",
+    "khqr": {
+      "merchantFallback": "Scott Shop",
+      "payWithAba": "Pay with ABA Mobile"
+    },
+    "expiredTitle": "The time to pay is over",
+    "expiredText": "This QR code can no longer be paid. If you already paid, tap \"I have paid: check now\". Otherwise the order will be cancelled soon."
   },
   "checkout": {
     "eyebrow": "Almost there",
