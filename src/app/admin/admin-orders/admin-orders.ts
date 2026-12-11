@@ -1,37 +1,31 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { CurrencyPipe, DatePipe } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { finalize } from 'rxjs';
 import { AdminOrder } from '../../models/admin-order.model';
 import {
-  ORDER_STATUS_LABELS,
-  OrderStatus,
-  PAYMENT_METHOD_LABELS,
-  PAYMENT_STATUS_LABELS,
-  PaymentMethod,
-  PaymentStatus,
+  ORDER_STATUSES,
+  PAYMENT_METHODS,
+  PAYMENT_STATUSES,
 } from '../../models/order.model';
+import { LocalDatePipe } from '../../pipes/local-date.pipe';
 import { AdminOrderService } from '../../services/admin-order.service';
 import { apiErrorMessage } from '../../utils/api-error';
 
 @Component({
   selector: 'app-admin-orders',
-  imports: [CurrencyPipe, DatePipe, RouterLink],
+  imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe],
   templateUrl: './admin-orders.html',
   styleUrl: './admin-orders.css',
 })
 export class AdminOrders {
   private orderService = inject(AdminOrderService);
 
-  // Friendly texts and the choices for the filter menus
-  readonly statusLabels = ORDER_STATUS_LABELS;
-  readonly paymentLabels = PAYMENT_STATUS_LABELS;
-  readonly methodLabels = PAYMENT_METHOD_LABELS;
-  readonly statuses = Object.keys(ORDER_STATUS_LABELS) as OrderStatus[];
-  readonly paymentStatuses = Object.keys(
-    PAYMENT_STATUS_LABELS,
-  ) as PaymentStatus[];
-  readonly methods = Object.keys(PAYMENT_METHOD_LABELS) as PaymentMethod[];
+  // The choices for the filter menus (their names come from orders.status.* and so on)
+  readonly statuses = ORDER_STATUSES;
+  readonly paymentStatuses = PAYMENT_STATUSES;
+  readonly methods = PAYMENT_METHODS;
 
   // Signals: the template updates automatically when they change
   orders = signal<AdminOrder[]>([]);

@@ -6,6 +6,7 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
+import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { finalize } from 'rxjs';
 import Swal from 'sweetalert2';
 import { DeliveryZone } from '../../models/address.model';
@@ -22,7 +23,7 @@ type ZoneForm = FormGroup<{
 
 @Component({
   selector: 'app-admin-delivery',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, TranslocoPipe],
   templateUrl: './admin-delivery.html',
   styleUrl: './admin-delivery.css',
 })
@@ -93,10 +94,11 @@ export class AdminDelivery {
       return '';
     }
 
-    if (control.errors['required']) return 'Please enter a fee.';
-    if (control.errors['min']) return 'The value cannot be negative.';
-    if (control.errors['max']) return 'The value is too high.';
-    return 'Please check this value.';
+    // The template calls this on every render, so the message follows a language switch
+    if (control.errors['required']) return translate('admin.delivery.enterFee');
+    if (control.errors['min']) return translate('admin.common.negative');
+    if (control.errors['max']) return translate('admin.common.tooHigh');
+    return translate('admin.common.checkValue');
   }
 
   // Put the zone's saved values back into its form
@@ -122,12 +124,13 @@ export class AdminDelivery {
     // Switching a zone off stops checkout for its provinces, so ask first
     if (zone.is_active && !value.is_active) {
       Swal.fire({
-        title: `Switch off ${zone.name}?`,
-        text: 'Customers in these provinces will not be able to check out until you switch it back on.',
+        title: translate('admin.categories.switchOffTitle', { name: zone.name }),
+        text: translate('admin.delivery.switchOffText'),
         icon: 'warning',
         showCancelButton: true,
         confirmButtonColor: '#d33',
-        confirmButtonText: 'Yes, switch it off',
+        confirmButtonText: translate('admin.categories.switchOffConfirm'),
+        cancelButtonText: translate('common.cancel'),
       }).then((result) => {
         if (result.isConfirmed) {
           this.send(zone);
@@ -160,7 +163,7 @@ export class AdminDelivery {
             zones.map((item) => (item.id === updated.id ? updated : item)),
           );
           this.reset(updated);
-          showToast('success', `${updated.name} saved`);
+          showToast('success', translate('admin.delivery.saved', { name: updated.name }));
         },
         error: (err) => {
           if (

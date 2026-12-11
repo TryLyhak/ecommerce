@@ -1,10 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { finalize } from 'rxjs';
 import Swal from 'sweetalert2';
 import { AdminReview, ReviewCounts } from '../../models/admin-review.model';
 import { ReviewStatus } from '../../models/review.model';
+import { LocalDatePipe } from '../../pipes/local-date.pipe';
 import { AdminReviewService } from '../../services/admin-review.service';
 import { StarRating } from '../../star-rating/star-rating';
 import { showToast } from '../../utils/toast';
@@ -12,16 +13,9 @@ import { apiErrorMessage } from '../../utils/api-error';
 
 type StatusFilter = ReviewStatus | '';
 
-// Words shown to staff
-const STATUS_LABELS: Record<ReviewStatus, string> = {
-  pending: 'Pending',
-  approved: 'Approved',
-  hidden: 'Hidden',
-};
-
 @Component({
   selector: 'app-admin-reviews',
-  imports: [DatePipe, RouterLink, StarRating],
+  imports: [LocalDatePipe, RouterLink, StarRating, TranslocoPipe],
   templateUrl: './admin-reviews.html',
   styleUrl: './admin-reviews.css',
 })
@@ -116,7 +110,7 @@ export class AdminReviews {
       .pipe(finalize(() => this.busyId.set(null)))
       .subscribe({
         next: () => {
-          showToast('success', `Review ${STATUS_LABELS[status].toLowerCase()}`);
+          showToast('success', translate(`admin.reviews.done.${status}`));
           // Reload: the review may belong to another tab now, and the counts change
           this.load(this.currentPage());
         },
@@ -130,11 +124,12 @@ export class AdminReviews {
     }
 
     Swal.fire({
-      title: 'Delete this review?',
-      text: 'The customer will be able to write a new one. This cannot be undone.',
+      title: translate('admin.reviews.deleteTitle'),
+      text: translate('admin.reviews.deleteText'),
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonText: 'Delete',
+      confirmButtonText: translate('common.delete'),
+      cancelButtonText: translate('common.cancel'),
     }).then((result) => {
       if (!result.isConfirmed) {
         return;
@@ -146,7 +141,7 @@ export class AdminReviews {
         .pipe(finalize(() => this.busyId.set(null)))
         .subscribe({
           next: () => {
-            showToast('success', 'Review deleted');
+            showToast('success', translate('admin.reviews.deleted'));
             // If this was the last review of the page, go one page back
             const page =
               this.reviews().length === 1 && this.currentPage() > 1
@@ -157,9 +152,5 @@ export class AdminReviews {
           error: (err) => showToast('error', apiErrorMessage(err)),
         });
     });
-  }
-
-  statusLabel(status: ReviewStatus): string {
-    return STATUS_LABELS[status];
   }
 }

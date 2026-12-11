@@ -1,39 +1,38 @@
 <div class="page-heading">
-  <h1>Audit trail</h1>
-  <span class="count-text">{{ total() }} entry(ies)</span>
+  <h1>{{ 'admin.menu.audit' | transloco }}</h1>
+  <span class="count-text">{{ 'admin.audit.count' | transloco: { count: total() } }}</span>
 </div>
 <p class="intro">
-  A record of sensitive actions: who did what, and when. Entries can never be edited or deleted. Passwords are
-  never recorded.
+  {{ 'admin.audit.intro' | transloco }}
 </p>
 
 <div class="filters-bar">
   <label class="search-box">
-    <span>Search</span>
+    <span>{{ 'admin.common.search' | transloco }}</span>
     <input
       #searchBox
       type="text"
-      placeholder="Words in the description"
+      [placeholder]="'admin.audit.searchPlaceholder' | transloco"
       [value]="search()"
       (keyup.enter)="applySearch(searchBox.value)"
     />
   </label>
 
   <label>
-    <span>Action</span>
+    <span>{{ 'admin.audit.actionLabel' | transloco }}</span>
     <select (change)="setAction($event)">
-      <option value="" [selected]="actionFilter() === ''">All actions</option>
-      @for (item of actions; track item.value) {
-        <option [value]="item.value" [selected]="actionFilter() === item.value">{{ item.label }}</option>
+      <option value="" [selected]="actionFilter() === ''">{{ 'admin.audit.allActions' | transloco }}</option>
+      @for (action of actions; track action) {
+        <option [value]="action" [selected]="actionFilter() === action">{{ actionLabel(action) }}</option>
       }
     </select>
   </label>
 
   @if (staff().length > 0) {
     <label>
-      <span>Who did it</span>
+      <span>{{ 'admin.audit.who' | transloco }}</span>
       <select (change)="setActor($event)">
-        <option value="" [selected]="actorFilter() === ''">Everyone</option>
+        <option value="" [selected]="actorFilter() === ''">{{ 'admin.audit.everyone' | transloco }}</option>
         @for (member of staff(); track member.id) {
           <option [value]="member.id" [selected]="actorFilter() === '' + member.id">{{ member.name }}</option>
         }
@@ -42,60 +41,60 @@
   }
 
   <label>
-    <span>From</span>
+    <span>{{ 'admin.audit.from' | transloco }}</span>
     <input #fromBox type="date" [value]="dateFrom()" (change)="setDates(fromBox.value, toBox.value)" />
   </label>
 
   <label>
-    <span>To</span>
+    <span>{{ 'admin.audit.to' | transloco }}</span>
     <input #toBox type="date" [value]="dateTo()" (change)="setDates(fromBox.value, toBox.value)" />
   </label>
 
-  <button type="button" class="search-button" (click)="applySearch(searchBox.value)">Search</button>
+  <button type="button" class="search-button" (click)="applySearch(searchBox.value)">{{ 'admin.common.search' | transloco }}</button>
   @if (hasFilters()) {
-    <button type="button" class="clear-button" (click)="clearFilters(searchBox, fromBox, toBox)">Clear filters</button>
+    <button type="button" class="clear-button" (click)="clearFilters(searchBox, fromBox, toBox)">{{ 'admin.common.clearFilters' | transloco }}</button>
   }
 </div>
 
 @if (dateError()) {
-  <p class="date-error">{{ dateError() }}</p>
+  <p class="date-error">{{ dateError() | transloco }}</p>
 }
 
 @if (loading()) {
-  <p class="state-text">Loading the audit trail...</p>
+  <p class="state-text">{{ 'admin.audit.loading' | transloco }}</p>
 } @else if (errorMessage()) {
   <p class="state-text error">{{ errorMessage() }}</p>
 } @else if (entries().length === 0) {
-  <p class="state-text">No entries match these filters.</p>
+  <p class="state-text">{{ 'admin.audit.noMatch' | transloco }}</p>
 } @else {
   <div class="table-wrap">
     <table class="audit-table">
       <thead>
         <tr>
-          <th>When</th>
-          <th>Who</th>
-          <th>Action</th>
-          <th>What happened</th>
+          <th>{{ 'admin.audit.when' | transloco }}</th>
+          <th>{{ 'admin.audit.whoCol' | transloco }}</th>
+          <th>{{ 'admin.audit.actionLabel' | transloco }}</th>
+          <th>{{ 'admin.audit.what' | transloco }}</th>
           <th class="actions-col"></th>
         </tr>
       </thead>
       <tbody>
         @for (entry of entries(); track entry.id) {
           <tr>
-            <td class="when">{{ entry.created_at | date: 'medium' }}</td>
+            <td class="when">{{ entry.created_at | localDate: 'medium' }}</td>
             <td>
               @if (entry.actor) {
                 <strong>{{ entry.actor.name }}</strong>
                 <small>{{ entry.actor.email }}</small>
               } @else {
-                <span class="muted">Deleted account</span>
+                <span class="muted">{{ 'admin.common.deletedAccount' | transloco }}</span>
               }
             </td>
             <td><span class="action-badge">{{ actionLabel(entry.action) }}</span></td>
             <td>{{ entry.description }}</td>
             <td class="actions-col">
               <button type="button" class="link-button" (click)="toggle(entry.id)">
-                {{ isOpen(entry.id) ? 'Hide' : 'Details' }}
+                {{ (isOpen(entry.id) ? 'admin.audit.hide' : 'admin.audit.details') | transloco }}
               </button>
             </td>
           </tr>
@@ -108,15 +107,15 @@
                     <p>{{ line }}</p>
                   }
                   <p class="muted">
-                    Entry number {{ entry.id }}
-                    @if (entry.ip_address) { · from IP address {{ entry.ip_address }} }
+                    {{ 'admin.audit.entryNumber' | transloco: { id: entry.id } }}
+                    @if (entry.ip_address) { · {{ 'admin.audit.fromIp' | transloco: { ip: entry.ip_address } }} }
                   </p>
 
                   @if (entry.subject_type === 'user' && entry.action.startsWith('customer.') && entry.subject_id && canOpenCustomers()) {
-                    <a [routerLink]="['/admin/customers', entry.subject_id]" class="detail-link">View this customer</a>
+                    <a [routerLink]="['/admin/customers', entry.subject_id]" class="detail-link">{{ 'admin.audit.viewCustomer' | transloco }}</a>
                   }
                   @if (entry.subject_type === 'delivery_zone' && canOpenDelivery()) {
-                    <a routerLink="/admin/delivery" class="detail-link">Open Delivery fees</a>
+                    <a routerLink="/admin/delivery" class="detail-link">{{ 'admin.audit.openDelivery' | transloco }}</a>
                   }
                 </div>
               </td>
@@ -130,16 +129,16 @@
   @if (lastPage() > 1) {
     <nav class="pagination-bar">
       <button type="button" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1">
-        <i class="bi bi-arrow-left"></i> Previous
+        <i class="bi bi-arrow-left"></i> {{ 'common.previous' | transloco }}
       </button>
-      <span>Page {{ currentPage() }} of {{ lastPage() }}</span>
+      <span>{{ 'common.pageOf' | transloco: { page: currentPage(), last: lastPage() } }}</span>
       <button type="button" (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === lastPage()">
-        Next <i class="bi bi-arrow-right"></i>
+        {{ 'common.next' | transloco }} <i class="bi bi-arrow-right"></i>
       </button>
     </nav>
   }
 
   <p class="footnote">
-    Times are shown in your browser's time zone. The date filters use the server's day (UTC for now).
+    {{ 'admin.audit.timeNote' | transloco }}
   </p>
 }

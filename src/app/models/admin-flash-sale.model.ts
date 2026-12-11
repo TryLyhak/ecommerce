@@ -3,12 +3,7 @@ export type FlashDiscountType = 'percent' | 'fixed';
 // One word for the state of a flash sale (worked out by the server)
 export type FlashSaleStatus = 'live' | 'scheduled' | 'ended' | 'inactive';
 
-export const FLASH_SALE_STATUS_LABELS: Record<FlashSaleStatus, string> = {
-  live: 'Live now',
-  scheduled: 'Scheduled',
-  ended: 'Ended',
-  inactive: 'Switched off',
-};
+// Its name on screen comes from the translation files: admin.flash.status.*
 
 // One product inside a flash sale, as the admin API returns it
 export interface AdminFlashSaleProduct {

@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Translation, TranslocoLoader } from '@jsverse/transloco';
 
 // Loads a translation file from the public folder, e.g. /i18n/km.json
-// (and /i18n/admin/km.json for the admin area, later).
+// and /i18n/admin/km.json for the admin area (the "admin" scope).
 @Injectable({ providedIn: 'root' })
 export class TranslocoHttpLoader implements TranslocoLoader {
   private http = inject(HttpClient);

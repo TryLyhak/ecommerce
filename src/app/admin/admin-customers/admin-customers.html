@@ -1,63 +1,63 @@
 <div class="page-heading">
-  <h1>Customers</h1>
-  <span class="count-text">{{ total() }} customer(s)</span>
+  <h1>{{ 'admin.menu.customers' | transloco }}</h1>
+  <span class="count-text">{{ 'admin.customers.count' | transloco: { count: total() } }}</span>
 </div>
 
 <div class="filters-bar">
   <label class="search-box">
-    <span>Search</span>
+    <span>{{ 'admin.common.search' | transloco }}</span>
     <input
       #searchBox
       type="text"
-      placeholder="Name, email or phone"
+      [placeholder]="'admin.customers.searchPlaceholder' | transloco"
       [value]="search()"
       (keyup.enter)="applySearch(searchBox.value)"
     />
   </label>
 
   <label>
-    <span>Account</span>
+    <span>{{ 'admin.customers.account' | transloco }}</span>
     <select (change)="setActiveFilter($event)">
-      <option value="" [selected]="activeFilter() === ''">All accounts</option>
-      <option value="1" [selected]="activeFilter() === '1'">Active</option>
-      <option value="0" [selected]="activeFilter() === '0'">Deactivated</option>
+      <option value="" [selected]="activeFilter() === ''">{{ 'admin.customers.allAccounts' | transloco }}</option>
+      <option value="1" [selected]="activeFilter() === '1'">{{ 'admin.common.active' | transloco }}</option>
+      <option value="0" [selected]="activeFilter() === '0'">{{ 'admin.common.deactivated' | transloco }}</option>
     </select>
   </label>
 
   <label>
-    <span>Sort by</span>
+    <span>{{ 'admin.common.sortBy' | transloco }}</span>
     <select (change)="setSort($event)">
-      <option value="newest" [selected]="sort() === 'newest'">Newest</option>
-      <option value="oldest" [selected]="sort() === 'oldest'">Oldest</option>
-      <option value="name" [selected]="sort() === 'name'">Name</option>
-      <option value="ordered_desc" [selected]="sort() === 'ordered_desc'">Most ordered</option>
+      <option value="newest" [selected]="sort() === 'newest'">{{ 'admin.common.newest' | transloco }}</option>
+      <option value="oldest" [selected]="sort() === 'oldest'">{{ 'admin.common.oldest' | transloco }}</option>
+      <option value="name" [selected]="sort() === 'name'">{{ 'admin.common.name' | transloco }}</option>
+      <option value="ordered_desc" [selected]="sort() === 'ordered_desc'">{{ 'admin.customers.mostOrdered' | transloco }}</option>
     </select>
   </label>
 
-  <button type="button" class="search-button" (click)="applySearch(searchBox.value)">Search</button>
+  <button type="button" class="search-button" (click)="applySearch(searchBox.value)">{{ 'admin.common.search' | transloco }}</button>
   @if (hasFilters()) {
-    <button type="button" class="clear-button" (click)="clearFilters(searchBox)">Clear filters</button>
+    <button type="button" class="clear-button" (click)="clearFilters(searchBox)">{{ 'admin.common.clearFilters' | transloco }}</button>
   }
 </div>
 
 @if (loading()) {
-  <p class="state-text">Loading customers...</p>
+  <p class="state-text">{{ 'admin.customers.loading' | transloco }}</p>
 } @else if (errorMessage()) {
   <p class="state-text error">{{ errorMessage() }}</p>
 } @else if (customers().length === 0) {
-  <p class="state-text">No customers match these filters.</p>
+  <p class="state-text">{{ 'admin.customers.noMatch' | transloco }}</p>
 } @else {
   <div class="table-wrap">
     <table class="customers-table">
       <thead>
         <tr>
-          <th>Customer</th>
-          <th>Phone</th>
-          <th class="num">Orders</th>
-          <th class="num">Ordered</th>
-          <th>Last order</th>
-          <th>Joined</th>
-          <th>Status</th>
+          <th>{{ 'admin.common.customer' | transloco }}</th>
+          <th>{{ 'admin.common.phone' | transloco }}</th>
+          <th class="num">{{ 'admin.common.orders' | transloco }}</th>
+          <th class="num">{{ 'admin.customers.ordered' | transloco }}</th>
+          <th>{{ 'admin.common.lastOrder' | transloco }}</th>
+          <th>{{ 'admin.customers.joined' | transloco }}</th>
+          <th>{{ 'admin.common.status' | transloco }}</th>
         </tr>
       </thead>
       <tbody>
@@ -72,15 +72,15 @@
             <td class="num">{{ customer.total_ordered | currency }}</td>
             <td>
               @if (customer.last_order_at) {
-                {{ customer.last_order_at | date: 'mediumDate' }}
+                {{ customer.last_order_at | localDate: 'mediumDate' }}
               } @else {
                 —
               }
             </td>
-            <td>{{ customer.created_at | date: 'mediumDate' }}</td>
+            <td>{{ customer.created_at | localDate: 'mediumDate' }}</td>
             <td>
               <span class="state-badge" [class.state-off]="!customer.is_active">
-                {{ customer.is_active ? 'Active' : 'Deactivated' }}
+                {{ (customer.is_active ? 'admin.common.active' : 'admin.common.deactivated') | transloco }}
               </span>
             </td>
           </tr>
@@ -89,16 +89,16 @@
     </table>
   </div>
 
-  <p class="footnote">"Ordered" is the value of orders without cancelled and returned ones.</p>
+  <p class="footnote">{{ 'admin.customers.orderedNote' | transloco }}</p>
 
   @if (lastPage() > 1) {
     <nav class="pagination-bar">
       <button type="button" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1">
-        <i class="bi bi-arrow-left"></i> Previous
+        <i class="bi bi-arrow-left"></i> {{ 'common.previous' | transloco }}
       </button>
-      <span>Page {{ currentPage() }} of {{ lastPage() }}</span>
+      <span>{{ 'common.pageOf' | transloco: { page: currentPage(), last: lastPage() } }}</span>
       <button type="button" (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === lastPage()">
-        Next <i class="bi bi-arrow-right"></i>
+        {{ 'common.next' | transloco }} <i class="bi bi-arrow-right"></i>
       </button>
     </nav>
   }

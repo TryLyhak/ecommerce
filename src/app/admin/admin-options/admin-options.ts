@@ -1,4 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
+import { TranslocoPipe, translate } from '@jsverse/transloco';
 import Swal from 'sweetalert2';
 import {
   AttributeValueItem,
@@ -16,7 +17,7 @@ interface TwoTexts {
 
 @Component({
   selector: 'app-admin-options',
-  imports: [],
+  imports: [TranslocoPipe],
   templateUrl: './admin-options.html',
   styleUrl: './admin-options.css',
 })
@@ -52,9 +53,9 @@ export class AdminOptions {
 
   async addAttribute(): Promise<void> {
     const texts = await this.askTwoTexts(
-      'New option type',
-      'Name (for example Size)',
-      'Khmer name (optional)',
+      translate('admin.options.newType'),
+      translate('admin.options.namePlaceholder'),
+      translate('admin.options.khmerName'),
     );
     if (!texts) {
       return;
@@ -65,15 +66,15 @@ export class AdminOptions {
         name: texts.first,
         name_km: texts.second || null,
       }),
-      'Option type created',
+      translate('admin.options.typeCreated'),
     );
   }
 
   async editAttribute(attribute: ProductAttribute): Promise<void> {
     const texts = await this.askTwoTexts(
-      'Rename option type',
-      'Name',
-      'Khmer name (optional)',
+      translate('admin.options.renameType'),
+      translate('admin.common.name'),
+      translate('admin.options.khmerName'),
       attribute.name,
       attribute.name_km ?? '',
     );
@@ -86,23 +87,24 @@ export class AdminOptions {
         name: texts.first,
         name_km: texts.second || null,
       }),
-      'Option type updated',
+      translate('admin.options.typeUpdated'),
     );
   }
 
   deleteAttribute(attribute: ProductAttribute): void {
     Swal.fire({
-      title: `Delete "${attribute.name}"?`,
-      text: 'Its values are deleted too. This is refused while a variant uses one of them.',
+      title: translate('admin.flash.deleteTitle', { name: attribute.name }),
+      text: translate('admin.options.deleteTypeText'),
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d33',
-      confirmButtonText: 'Yes, delete it',
+      confirmButtonText: translate('admin.common.deleteConfirm'),
+      cancelButtonText: translate('common.cancel'),
     }).then((result) => {
       if (result.isConfirmed) {
         this.run(
           this.variantService.deleteAttribute(attribute.id),
-          'Option type deleted',
+          translate('admin.options.typeDeleted'),
         );
       }
     });
@@ -112,9 +114,9 @@ export class AdminOptions {
 
   async addValue(attribute: ProductAttribute): Promise<void> {
     const texts = await this.askTwoTexts(
-      `New value for ${attribute.name}`,
-      'Value (for example M)',
-      'Khmer name (optional)',
+      translate('admin.options.newValue', { name: attribute.name }),
+      translate('admin.options.valuePlaceholder'),
+      translate('admin.options.khmerName'),
     );
     if (!texts) {
       return;
@@ -125,7 +127,7 @@ export class AdminOptions {
         value: texts.first,
         value_km: texts.second || null,
       }),
-      'Value added',
+      translate('admin.options.valueAdded'),
     );
   }
 
@@ -134,9 +136,9 @@ export class AdminOptions {
     value: AttributeValueItem,
   ): Promise<void> {
     const texts = await this.askTwoTexts(
-      `Edit value of ${attribute.name}`,
-      'Value',
-      'Khmer name (optional)',
+      translate('admin.options.editValue', { name: attribute.name }),
+      translate('admin.options.value'),
+      translate('admin.options.khmerName'),
       value.value,
       value.value_km ?? '',
     );
@@ -149,23 +151,24 @@ export class AdminOptions {
         value: texts.first,
         value_km: texts.second || null,
       }),
-      'Value updated',
+      translate('admin.options.valueUpdated'),
     );
   }
 
   deleteValue(attribute: ProductAttribute, value: AttributeValueItem): void {
     Swal.fire({
-      title: `Delete "${value.value}"?`,
-      text: 'This is refused while a variant uses it.',
+      title: translate('admin.flash.deleteTitle', { name: value.value }),
+      text: translate('admin.options.deleteValueText'),
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d33',
-      confirmButtonText: 'Yes, delete it',
+      confirmButtonText: translate('admin.common.deleteConfirm'),
+      cancelButtonText: translate('common.cancel'),
     }).then((result) => {
       if (result.isConfirmed) {
         this.run(
           this.variantService.deleteValue(attribute.id, value.id),
-          'Value deleted',
+          translate('admin.options.valueDeleted'),
         );
       }
     });
@@ -211,7 +214,8 @@ export class AdminOptions {
         `<input id="opt-first" class="swal2-input" placeholder="${firstLabel}" maxlength="100">` +
         `<input id="opt-second" class="swal2-input" placeholder="${secondLabel}" maxlength="100">`,
       showCancelButton: true,
-      confirmButtonText: 'Save',
+      confirmButtonText: translate('common.save'),
+      cancelButtonText: translate('common.cancel'),
       // The old values are put in with code (not typed into the HTML), so odd characters are safe
       didOpen: () => {
         (document.getElementById('opt-first') as HTMLInputElement).value =
@@ -228,7 +232,7 @@ export class AdminOptions {
         ).value.trim();
 
         if (!firstText) {
-          Swal.showValidationMessage('The first field is required.');
+          Swal.showValidationMessage(translate('admin.options.firstRequired'));
           return false;
         }
         return { first: firstText, second: secondText };

@@ -1,13 +1,12 @@
 <div class="page-heading">
-  <h1>Delivery fees</h1>
+  <h1>{{ 'admin.menu.delivery' | transloco }}</h1>
 </div>
 <p class="intro">
-  The delivery fee is worked out by the server from the customer's province. Changes apply to new orders at once.
-  Orders that were already placed keep the fee they had.
+  {{ 'admin.delivery.intro' | transloco }}
 </p>
 
 @if (loading()) {
-  <p class="state-text">Loading the zones...</p>
+  <p class="state-text">{{ 'admin.delivery.loading' | transloco }}</p>
 } @else if (errorMessage()) {
   <p class="state-text error">{{ errorMessage() }}</p>
 } @else {
@@ -22,7 +21,7 @@
             }
           </div>
           <span class="state-badge" [class.state-off]="!zone.is_active">
-            {{ zone.is_active ? 'Active' : 'Switched off' }}
+            {{ (zone.is_active ? 'admin.common.active' : 'admin.flash.status.inactive') | transloco }}
           </span>
         </div>
 
@@ -35,7 +34,7 @@
         <form [formGroup]="forms()[zone.id]" (ngSubmit)="save(zone)" novalidate>
           <div class="form-grid">
             <label>
-              <span>Delivery fee ($)</span>
+              <span>{{ 'admin.delivery.fee' | transloco }}</span>
               <input type="number" min="0" step="0.01" formControlName="fee" />
               @if (errorFor(zone, 'fee')) {
                 <small class="field-error">{{ errorFor(zone, 'fee') }}</small>
@@ -43,9 +42,9 @@
             </label>
 
             <label>
-              <span>Free delivery from ($)</span>
-              <input type="number" min="0" step="0.01" formControlName="free_delivery_min" placeholder="Never free" />
-              <small class="hint">Leave empty for "never free". 0 means always free.</small>
+              <span>{{ 'admin.delivery.freeFrom' | transloco }}</span>
+              <input type="number" min="0" step="0.01" formControlName="free_delivery_min" [placeholder]="'admin.delivery.neverFree' | transloco" />
+              <small class="hint">{{ 'admin.delivery.freeHint' | transloco }}</small>
               @if (errorFor(zone, 'free_delivery_min')) {
                 <small class="field-error">{{ errorFor(zone, 'free_delivery_min') }}</small>
               }
@@ -53,7 +52,7 @@
 
             <label class="check-row">
               <input type="checkbox" formControlName="is_active" />
-              <span>We deliver to this zone</span>
+              <span>{{ 'admin.delivery.weDeliver' | transloco }}</span>
             </label>
           </div>
 
@@ -63,11 +62,11 @@
               class="save-button"
               [disabled]="savingId() !== null || forms()[zone.id].pristine"
             >
-              {{ savingId() === zone.id ? 'Saving...' : 'Save changes' }}
+              {{ (savingId() === zone.id ? 'common.saving' : 'common.saveChanges') | transloco }}
             </button>
             @if (forms()[zone.id].dirty) {
               <button type="button" class="ghost-button" (click)="reset(zone)" [disabled]="savingId() !== null">
-                Undo
+                {{ 'admin.delivery.undo' | transloco }}
               </button>
             }
           </div>

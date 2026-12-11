@@ -1,10 +1,11 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, computed, inject, input, output, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { finalize } from 'rxjs';
-import { LOYALTY_TYPE_LABELS, LoyaltyTransaction } from '../../models/loyalty.model';
+import { LoyaltyTransaction } from '../../models/loyalty.model';
+import { LocalDatePipe } from '../../pipes/local-date.pipe';
 import { AdminCustomerService } from '../../services/admin-customer.service';
 import { AuthService } from '../../services/auth.service';
 import { apiErrorMessage } from '../../utils/api-error';
@@ -13,7 +14,7 @@ import { showToast } from '../../utils/toast';
 // The "Loyalty points" card on the admin customer page: balance, history and manual adjustment
 @Component({
   selector: 'app-admin-customer-loyalty',
-  imports: [DatePipe, RouterLink, ReactiveFormsModule],
+  imports: [LocalDatePipe, RouterLink, ReactiveFormsModule, TranslocoPipe],
   templateUrl: './admin-customer-loyalty.html',
   styleUrl: './admin-customer-loyalty.css',
 })
@@ -26,8 +27,6 @@ export class AdminCustomerLoyalty implements OnInit {
   readonly customerId = input.required<number>();
   // Tells the page the new balance after an adjustment
   readonly balanceChanged = output<number>();
-
-  readonly typeLabels = LOYALTY_TYPE_LABELS;
 
   // Only staff with loyalty.adjust see the form (the API checks again)
   readonly canAdjust = computed(() => this.auth.hasPermission('loyalty.adjust'));
@@ -109,7 +108,7 @@ export class AdminCustomerLoyalty implements OnInit {
       .pipe(finalize(() => this.saving.set(false)))
       .subscribe({
         next: (result) => {
-          showToast('success', 'Points updated');
+          showToast('success', translate('admin.loyalty.updated'));
           this.formOpen.set(false);
           this.balanceChanged.emit(result.balance);
           // Show the new row at the top of the history
@@ -127,17 +126,18 @@ export class AdminCustomerLoyalty implements OnInit {
       });
   }
 
-  // The message under a field (our own checks; the server checks again)
+  // The message under a field (our own checks; the server checks again).
+  // The template calls it on every render, so it follows a language switch.
   errorFor(name: 'points' | 'note'): string {
     const control = this.form.controls[name];
     if (!control.errors || !(control.touched || this.submitted())) {
       return '';
     }
     if (control.errors['required']) {
-      return name === 'note' ? 'Please write the reason for this change.' : 'Enter the number of points.';
+      return translate(name === 'note' ? 'admin.loyalty.reasonRequired' : 'admin.loyalty.pointsRequired');
     }
-    if (control.errors['pattern']) return 'Use a whole number like 50 or -50 (not 0).';
-    if (control.errors['minlength']) return 'Please write a few words.';
-    return 'This text is too long.';
+    if (control.errors['pattern']) return translate('admin.loyalty.wholeNumber');
+    if (control.errors['minlength']) return translate('admin.loyalty.fewWords');
+    return translate('admin.loyalty.tooLong');
   }
 }

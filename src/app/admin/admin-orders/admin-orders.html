@@ -1,84 +1,84 @@
 <div class="page-heading">
-  <h1>Orders</h1>
-  <span class="count-text">{{ total() }} order(s)</span>
+  <h1>{{ 'admin.menu.orders' | transloco }}</h1>
+  <span class="count-text">{{ 'admin.dashboard.ordersCount' | transloco: { count: total() } }}</span>
 </div>
 
 <div class="filters-bar">
   <label class="search-box">
-    <span>Search</span>
+    <span>{{ 'admin.common.search' | transloco }}</span>
     <input
       #searchBox
       type="text"
-      placeholder="Order number, name, email or phone"
+      [placeholder]="'admin.orders.searchPlaceholder' | transloco"
       [value]="search()"
       (keyup.enter)="applySearch(searchBox.value)"
     />
   </label>
 
   <label>
-    <span>Status</span>
+    <span>{{ 'admin.common.status' | transloco }}</span>
     <select (change)="setStatus($event)">
-      <option value="" [selected]="status() === ''">All statuses</option>
+      <option value="" [selected]="status() === ''">{{ 'admin.orders.allStatuses' | transloco }}</option>
       @for (value of statuses; track value) {
-        <option [value]="value" [selected]="status() === value">{{ statusLabels[value] }}</option>
+        <option [value]="value" [selected]="status() === value">{{ ('orders.status.' + value) | transloco }}</option>
       }
     </select>
   </label>
 
   <label>
-    <span>Payment</span>
+    <span>{{ 'admin.orders.payment' | transloco }}</span>
     <select (change)="setPaymentStatus($event)">
-      <option value="" [selected]="paymentStatus() === ''">All payments</option>
+      <option value="" [selected]="paymentStatus() === ''">{{ 'admin.orders.allPayments' | transloco }}</option>
       @for (value of paymentStatuses; track value) {
-        <option [value]="value" [selected]="paymentStatus() === value">{{ paymentLabels[value] }}</option>
+        <option [value]="value" [selected]="paymentStatus() === value">{{ ('orders.payment.' + value) | transloco }}</option>
       }
     </select>
   </label>
 
   <label>
-    <span>Method</span>
+    <span>{{ 'admin.orders.method' | transloco }}</span>
     <select (change)="setPaymentMethod($event)">
-      <option value="" [selected]="paymentMethod() === ''">All methods</option>
+      <option value="" [selected]="paymentMethod() === ''">{{ 'admin.orders.allMethods' | transloco }}</option>
       @for (value of methods; track value) {
-        <option [value]="value" [selected]="paymentMethod() === value">{{ methodLabels[value] }}</option>
+        <option [value]="value" [selected]="paymentMethod() === value">{{ ('orders.method.' + value) | transloco }}</option>
       }
     </select>
   </label>
 
   <label>
-    <span>Sort by</span>
+    <span>{{ 'admin.common.sortBy' | transloco }}</span>
     <select (change)="setSort($event)">
-      <option value="newest" [selected]="sort() === 'newest'">Newest</option>
-      <option value="oldest" [selected]="sort() === 'oldest'">Oldest</option>
-      <option value="total_desc" [selected]="sort() === 'total_desc'">Total: high to low</option>
-      <option value="total_asc" [selected]="sort() === 'total_asc'">Total: low to high</option>
+      <option value="newest" [selected]="sort() === 'newest'">{{ 'admin.common.newest' | transloco }}</option>
+      <option value="oldest" [selected]="sort() === 'oldest'">{{ 'admin.common.oldest' | transloco }}</option>
+      <option value="total_desc" [selected]="sort() === 'total_desc'">{{ 'admin.orders.totalDesc' | transloco }}</option>
+      <option value="total_asc" [selected]="sort() === 'total_asc'">{{ 'admin.orders.totalAsc' | transloco }}</option>
     </select>
   </label>
 
-  <button type="button" class="search-button" (click)="applySearch(searchBox.value)">Search</button>
+  <button type="button" class="search-button" (click)="applySearch(searchBox.value)">{{ 'admin.common.search' | transloco }}</button>
   @if (hasFilters()) {
-    <button type="button" class="clear-button" (click)="clearFilters(searchBox)">Clear filters</button>
+    <button type="button" class="clear-button" (click)="clearFilters(searchBox)">{{ 'admin.common.clearFilters' | transloco }}</button>
   }
 </div>
 
 @if (loading()) {
-  <p class="state-text">Loading orders...</p>
+  <p class="state-text">{{ 'admin.orders.loading' | transloco }}</p>
 } @else if (errorMessage()) {
   <p class="state-text error">{{ errorMessage() }}</p>
 } @else if (orders().length === 0) {
-  <p class="state-text">No orders match these filters.</p>
+  <p class="state-text">{{ 'admin.orders.noMatch' | transloco }}</p>
 } @else {
   <div class="table-wrap">
     <table class="orders-table">
       <thead>
         <tr>
-          <th>Order</th>
-          <th>Customer</th>
-          <th>Date</th>
-          <th>Items</th>
-          <th>Status</th>
-          <th>Payment</th>
-          <th class="num">Total</th>
+          <th>{{ 'admin.orders.order' | transloco }}</th>
+          <th>{{ 'admin.common.customer' | transloco }}</th>
+          <th>{{ 'admin.common.date' | transloco }}</th>
+          <th>{{ 'admin.orders.items' | transloco }}</th>
+          <th>{{ 'admin.common.status' | transloco }}</th>
+          <th>{{ 'admin.orders.payment' | transloco }}</th>
+          <th class="num">{{ 'admin.common.total' | transloco }}</th>
         </tr>
       </thead>
       <tbody>
@@ -91,14 +91,14 @@
               {{ order.customer?.name }}
               <small>{{ order.customer?.email }}</small>
             </td>
-            <td>{{ order.created_at | date: 'medium' }}</td>
+            <td>{{ order.created_at | localDate: 'medium' }}</td>
             <td>{{ order.items_count }}</td>
             <td>
-              <span class="status-badge status-{{ order.status }}">{{ statusLabels[order.status] }}</span>
+              <span class="status-badge status-{{ order.status }}">{{ ('orders.status.' + order.status) | transloco }}</span>
             </td>
             <td>
-              {{ methodLabels[order.payment_method] }}
-              <small>{{ paymentLabels[order.payment_status] }}</small>
+              {{ ('orders.method.' + order.payment_method) | transloco }}
+              <small>{{ ('orders.payment.' + order.payment_status) | transloco }}</small>
             </td>
             <td class="num">{{ order.total | currency }}</td>
           </tr>
@@ -110,11 +110,11 @@
   @if (lastPage() > 1) {
     <nav class="pagination-bar">
       <button type="button" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1">
-        <i class="bi bi-arrow-left"></i> Previous
+        <i class="bi bi-arrow-left"></i> {{ 'common.previous' | transloco }}
       </button>
-      <span>Page {{ currentPage() }} of {{ lastPage() }}</span>
+      <span>{{ 'common.pageOf' | transloco: { page: currentPage(), last: lastPage() } }}</span>
       <button type="button" (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === lastPage()">
-        Next <i class="bi bi-arrow-right"></i>
+        {{ 'common.next' | transloco }} <i class="bi bi-arrow-right"></i>
       </button>
     </nav>
   }

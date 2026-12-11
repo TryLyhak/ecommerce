@@ -11,20 +11,20 @@
             [routerLinkActiveOptions]="{ exact: item.exact }"
             class="menu-link"
           >
-            <i class="bi {{ item.icon }}"></i> {{ item.label }}
+            <i class="bi {{ item.icon }}"></i> {{ item.labelKey | transloco }}
           </a>
         } @else {
           <span class="menu-link disabled">
-            <i class="bi {{ item.icon }}"></i> {{ item.label }} <em>Soon</em>
+            <i class="bi {{ item.icon }}"></i> {{ item.labelKey | transloco }} <em>{{ 'admin.menu.soon' | transloco }}</em>
           </span>
         }
       }
     </nav>
 
     <div class="sidebar-footer">
-      <a routerLink="/" class="menu-link"><i class="bi bi-shop"></i> Back to shop</a>
+      <a routerLink="/" class="menu-link"><i class="bi bi-shop"></i> {{ 'admin.menu.backToShop' | transloco }}</a>
       <button type="button" class="menu-link logout" (click)="logout()">
-        <i class="bi bi-box-arrow-right"></i> Logout
+        <i class="bi bi-box-arrow-right"></i> {{ 'admin.menu.logout' | transloco }}
       </button>
     </div>
   </aside>
@@ -34,8 +34,12 @@
       <!-- Language and light / dark mode (the same choices as in the shop) -->
       <app-language-switcher />
       <app-theme-toggle />
-      <span class="topbar-name">{{ auth.user()?.name ?? 'Staff' }}</span>
-      <small class="topbar-role">{{ roleLabel() }}</small>
+      <span class="topbar-name">{{ auth.user()?.name ?? ('admin.menu.staff' | transloco) }}</span>
+      <small class="topbar-role">
+        @for (role of auth.roles(); track role; let last = $last) {
+          {{ ('admin.roles.' + role) | transloco }}{{ last ? '' : ', ' }}
+        }
+      </small>
     </header>
 
     <main class="admin-main">

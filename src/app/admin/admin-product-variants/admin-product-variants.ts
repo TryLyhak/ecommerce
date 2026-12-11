@@ -10,6 +10,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { finalize, forkJoin, map, of, switchMap } from 'rxjs';
 import Swal from 'sweetalert2';
 import { AdminProduct } from '../../models/admin-product.model';
@@ -33,7 +34,7 @@ function wholeNumber(control: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-admin-product-variants',
-  imports: [ReactiveFormsModule, RouterLink, CurrencyPipe],
+  imports: [ReactiveFormsModule, RouterLink, CurrencyPipe, TranslocoPipe],
   templateUrl: './admin-product-variants.html',
   styleUrl: './admin-product-variants.css',
 })
@@ -173,7 +174,7 @@ export class AdminProductVariants {
       .subscribe({
         next: (product) => {
           this.product.set(product);
-          showToast('success', value ? 'Variants are on' : 'Variants are off');
+          showToast('success', translate(value ? 'admin.variants.onToast' : 'admin.variants.offToast'));
         },
         // For example: the API refuses to turn it off while variants exist
         error: (err) => showToast('error', apiErrorMessage(err)),
@@ -230,14 +231,14 @@ export class AdminProductVariants {
       .filter((id): id is number => typeof id === 'number');
 
     if (chosenIds.length === 0) {
-      this.formError.set(
-        'Choose at least one option, for example a Size or a Color.',
-      );
+      this.formError.set(translate('admin.variants.chooseOne'));
       return;
     }
     if (required && chosenIds.length !== list.length) {
       this.formError.set(
-        `Choose a value for every option: ${list.map((attribute) => attribute.name).join(', ')}.`,
+        translate('admin.variants.chooseEvery', {
+          options: list.map((attribute) => attribute.name).join(', '),
+        }),
       );
       return;
     }
@@ -247,7 +248,7 @@ export class AdminProductVariants {
     // A sale price must be lower than the price that applies (the variant's or the product's)
     const basePrice = value.price ?? this.product()?.price ?? 0;
     if (value.sale_price !== null && value.sale_price >= basePrice) {
-      this.formError.set('The sale price must be lower than the price.');
+      this.formError.set(translate('admin.productForm.saleTooHigh'));
       return;
     }
 
@@ -275,7 +276,7 @@ export class AdminProductVariants {
       next: () => {
         showToast(
           'success',
-          editingId === null ? 'Variant added' : 'Variant updated',
+          translate(editingId === null ? 'admin.variants.added' : 'admin.variants.updated'),
         );
         this.reload();
       },
@@ -306,13 +307,14 @@ export class AdminProductVariants {
       return '';
     }
 
+    // The template calls this on every render, so the message follows a language switch
     const errors = control.errors;
-    if (errors['required']) return 'This field is required.';
-    if (errors['whole']) return 'Please enter a whole number.';
-    if (errors['min']) return 'The value cannot be negative.';
-    if (errors['max']) return 'The value is too high.';
-    if (errors['maxlength']) return 'This text is too long.';
-    return 'Please check this value.';
+    if (errors['required']) return translate('admin.common.required');
+    if (errors['whole']) return translate('admin.common.wholeNumber');
+    if (errors['min']) return translate('admin.common.negative');
+    if (errors['max']) return translate('admin.common.tooHigh');
+    if (errors['maxlength']) return translate('admin.common.tooLong');
+    return translate('admin.common.checkValue');
   }
 
   // ---- Deleting ----
@@ -323,13 +325,13 @@ export class AdminProductVariants {
     }
 
     Swal.fire({
-      title: 'Delete this variant?',
-      text: `"${this.optionsText(variant)}" (${variant.sku}) will be removed. This cannot be undone.`,
+      title: translate('admin.variants.deleteTitle'),
+      text: translate('admin.variants.deleteText', { options: this.optionsText(variant), sku: variant.sku }),
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d33',
-      confirmButtonText: 'Yes, delete it',
-      cancelButtonText: 'Keep it',
+      confirmButtonText: translate('admin.common.deleteConfirm'),
+      cancelButtonText: translate('admin.common.keepIt'),
     }).then((result) => {
       if (!result.isConfirmed) {
         return;
@@ -344,9 +346,7 @@ export class AdminProductVariants {
             // After the last variant the product is a simple product again
             showToast(
               'success',
-              response.has_variants
-                ? 'Variant deleted'
-                : 'Last variant deleted. Variants are off.',
+              translate(response.has_variants ? 'admin.variants.deleted' : 'admin.variants.lastDeleted'),
             );
             this.reload();
           },

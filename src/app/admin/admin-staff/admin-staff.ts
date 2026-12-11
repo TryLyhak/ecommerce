@@ -1,6 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import {
   AbstractControl,
   FormBuilder,
@@ -8,6 +7,7 @@ import {
   ValidationErrors,
   Validators,
 } from '@angular/forms';
+import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { finalize, firstValueFrom } from 'rxjs';
 import Swal from 'sweetalert2';
 import {
@@ -15,6 +15,7 @@ import {
   StaffInput,
   StaffMember,
 } from '../../models/admin-staff.model';
+import { LocalDatePipe } from '../../pipes/local-date.pipe';
 import { AdminStaffService } from '../../services/admin-staff.service';
 import { apiErrorMessage } from '../../utils/api-error';
 import { showToast } from '../../utils/toast';
@@ -31,7 +32,7 @@ function strongPassword(control: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-admin-staff',
-  imports: [ReactiveFormsModule, DatePipe],
+  imports: [ReactiveFormsModule, LocalDatePipe, TranslocoPipe],
   templateUrl: './admin-staff.html',
   styleUrl: './admin-staff.css',
 })
@@ -254,7 +255,7 @@ export class AdminStaff {
       next: () => {
         showToast(
           'success',
-          editing === null ? 'Staff account created' : 'Staff account updated',
+          translate(editing === null ? 'admin.staff.created' : 'admin.staff.updated'),
         );
         this.closeForm();
         this.load(editing === null ? 1 : this.currentPage());
@@ -274,16 +275,15 @@ export class AdminStaff {
     const activate = !member.is_active;
 
     Swal.fire({
-      title: activate
-        ? `Activate ${member.name}?`
-        : `Deactivate ${member.name}?`,
-      text: activate
-        ? 'They will be able to sign in again.'
-        : 'They will be signed out everywhere at once, and cannot sign in until you activate the account again.',
+      title: translate(activate ? 'admin.staff.activateTitle' : 'admin.staff.deactivateTitle', {
+        name: member.name,
+      }),
+      text: translate(activate ? 'admin.staff.activateText' : 'admin.staff.deactivateText'),
       icon: activate ? 'question' : 'warning',
       showCancelButton: true,
       confirmButtonColor: activate ? undefined : '#d33',
-      confirmButtonText: activate ? 'Yes, activate' : 'Yes, deactivate',
+      confirmButtonText: translate(activate ? 'admin.common.activateConfirm' : 'admin.common.deactivateConfirm'),
+      cancelButtonText: translate('common.cancel'),
     }).then((result) => {
       if (!result.isConfirmed) {
         return;
@@ -298,7 +298,7 @@ export class AdminStaff {
           next: () => {
             showToast(
               'success',
-              activate ? 'Account activated' : 'Account deactivated',
+              translate(activate ? 'admin.common.activated' : 'admin.common.deactivatedToast'),
             );
             this.load(this.currentPage());
           },
@@ -306,8 +306,9 @@ export class AdminStaff {
           error: (err) =>
             Swal.fire({
               icon: 'info',
-              title: 'Could not change the account',
+              title: translate('admin.staff.couldNotChange'),
               text: apiErrorMessage(err),
+              confirmButtonText: translate('common.ok'),
             }),
         });
     });
@@ -319,22 +320,20 @@ export class AdminStaff {
     }
 
     Swal.fire({
-      title: `Reset the password of ${member.name}?`,
-      text: 'They will be signed out everywhere and must sign in with the new password.',
+      title: translate('admin.staff.resetTitle', { name: member.name }),
+      text: translate('admin.staff.resetText'),
       input: 'password',
-      inputLabel:
-        'New password (at least 10 characters, with letters and numbers)',
+      inputLabel: translate('admin.staff.newPasswordLabel'),
       inputAttributes: { autocapitalize: 'off', autocomplete: 'new-password' },
       showCancelButton: true,
-      confirmButtonText: 'Reset password',
+      confirmButtonText: translate('admin.staff.resetPassword'),
+      cancelButtonText: translate('common.cancel'),
       showLoaderOnConfirm: true,
       allowOutsideClick: () => !Swal.isLoading(),
       // The request runs inside the prompt, so the server's answer is shown there
       preConfirm: async (password: string) => {
         if (!isStrongPassword(password)) {
-          Swal.showValidationMessage(
-            'Use at least 10 characters, with letters and numbers.',
-          );
+          Swal.showValidationMessage(translate('admin.staff.weakPassword'));
           return false;
         }
 
@@ -350,7 +349,7 @@ export class AdminStaff {
       },
     }).then((result) => {
       if (result.isConfirmed) {
-        showToast('success', 'Password reset');
+        showToast('success', translate('admin.staff.passwordReset'));
       }
     });
   }
@@ -371,7 +370,7 @@ export class AdminStaff {
     ) {
       // Validation errors from Laravel, grouped by field name
       this.serverErrors.set(err.error.errors);
-      this.formError.set('Please check the fields marked in red.');
+      this.formError.set(translate('admin.common.checkFields'));
     } else {
       this.formError.set(apiErrorMessage(err));
     }
@@ -396,12 +395,12 @@ export class AdminStaff {
     }
 
     const errors = control.errors;
-    if (errors['required']) return 'This field is required.';
-    if (errors['email']) return 'Please enter a valid email address.';
-    if (errors['weak'])
-      return 'Use at least 10 characters, with letters and numbers.';
-    if (errors['maxlength']) return 'This text is too long.';
-    return 'Please check this value.';
+    // Our own messages are translated; the template calls this on every render
+    if (errors['required']) return translate('admin.common.required');
+    if (errors['email']) return translate('admin.common.invalidEmail');
+    if (errors['weak']) return translate('admin.staff.weakPassword');
+    if (errors['maxlength']) return translate('admin.common.tooLong');
+    return translate('admin.common.checkValue');
   }
 
   // The message to show under the roles (the server's keys can be "roles" or "roles.0")
@@ -415,7 +414,7 @@ export class AdminStaff {
     return this.submitted() &&
       !this.rolesLocked() &&
       this.selectedRoles().length === 0
-      ? 'Choose at least one role.'
+      ? translate('admin.staff.chooseRole')
       : '';
   }
 }

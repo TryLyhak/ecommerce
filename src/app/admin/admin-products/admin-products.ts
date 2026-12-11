@@ -1,10 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
+import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { finalize } from 'rxjs';
 import Swal from 'sweetalert2';
 import {
   AdminProduct,
-  PRODUCT_STATUS_LABELS,
+  PRODUCT_STATUSES,
   ProductStatus,
 } from '../../models/admin-product.model';
 import { Category } from '../../models/product.model';
@@ -17,7 +18,7 @@ import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-admin-products',
-  imports: [CurrencyPipe, RouterLink],
+  imports: [CurrencyPipe, RouterLink, TranslocoPipe],
   templateUrl: './admin-products.html',
   styleUrl: './admin-products.css',
 })
@@ -26,9 +27,8 @@ export class AdminProducts {
   private catalog = inject(CatalogService);
   private auth = inject(AuthService);
 
-  // Friendly texts and the choices for the filter menus
-  readonly statusLabels = PRODUCT_STATUS_LABELS;
-  readonly statuses = Object.keys(PRODUCT_STATUS_LABELS) as ProductStatus[];
+  // The choices for the status menu (their names come from admin.products.status.*)
+  readonly statuses = PRODUCT_STATUSES;
 
   // What this person may do (the API checks every action again)
   readonly canUpdate = computed(() =>
@@ -185,31 +185,17 @@ export class AdminProducts {
       return;
     }
 
-    const texts: Record<
-      string,
-      { title: string; text: string; button: string; done: string }
-    > = {
-      active: {
-        title: 'Publish this product?',
-        text: `"${product.name}" will become visible in the shop.`,
-        button: 'Yes, publish',
-        done: 'Product published',
-      },
-      archived: {
-        title: 'Archive this product?',
-        text: `"${product.name}" will be hidden from the shop. Its order history is kept.`,
-        button: 'Yes, archive',
-        done: 'Product archived',
-      },
-    };
-    const wording = texts[status];
+    // The texts live in admin.products.publish.* and admin.products.archive.*
+    const group = status === 'active' ? 'admin.products.publish' : 'admin.products.archive';
+    const done = translate(`${group}.done`);
 
     Swal.fire({
-      title: wording.title,
-      text: wording.text,
+      title: translate(`${group}.title`),
+      text: translate(`${group}.text`, { name: product.name }),
       icon: 'question',
       showCancelButton: true,
-      confirmButtonText: wording.button,
+      confirmButtonText: translate(`${group}.button`),
+      cancelButtonText: translate('common.cancel'),
     }).then((result) => {
       if (!result.isConfirmed) {
         return;
@@ -222,7 +208,7 @@ export class AdminProducts {
         .pipe(finalize(() => this.busyId.set(null)))
         .subscribe({
           next: () => {
-            showToast('success', wording.done);
+            showToast('success', done);
             this.load(this.currentPage());
           },
           error: (err) => showToast('error', apiErrorMessage(err)),
@@ -237,13 +223,13 @@ export class AdminProducts {
     }
 
     Swal.fire({
-      title: 'Delete this product?',
-      text: `"${product.name}" and its images will be removed for good. This cannot be undone.`,
+      title: translate('admin.products.deleteTitle'),
+      text: translate('admin.products.deleteText', { name: product.name }),
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d33',
-      confirmButtonText: 'Yes, delete it',
-      cancelButtonText: 'Keep it',
+      confirmButtonText: translate('admin.common.deleteConfirm'),
+      cancelButtonText: translate('admin.order.keepIt'),
     }).then((result) => {
       if (!result.isConfirmed) {
         return;
@@ -256,15 +242,16 @@ export class AdminProducts {
         .pipe(finalize(() => this.busyId.set(null)))
         .subscribe({
           next: () => {
-            showToast('success', 'Product deleted');
+            showToast('success', translate('admin.products.deleted'));
             this.load(this.currentPage());
           },
           // For example: "This product cannot be deleted because it is used in other records. Archive it instead."
           error: (err) =>
             Swal.fire({
               icon: 'info',
-              title: 'Could not delete',
+              title: translate('admin.products.couldNotDelete'),
               text: apiErrorMessage(err),
+              confirmButtonText: translate('common.ok'),
             }),
         });
     });

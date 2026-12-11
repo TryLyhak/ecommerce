@@ -1,24 +1,23 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { CurrencyPipe, DatePipe } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { finalize } from 'rxjs';
 import { Dashboard } from '../../models/admin-dashboard.model';
-import { ORDER_STATUS_LABELS } from '../../models/order.model';
+import { LocalDatePipe } from '../../pipes/local-date.pipe';
 import { AdminDashboardService } from '../../services/admin-dashboard.service';
 import { AuthService } from '../../services/auth.service';
 import { apiErrorMessage } from '../../utils/api-error';
 
 @Component({
   selector: 'app-admin-home',
-  imports: [CurrencyPipe, DatePipe, RouterLink],
+  imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe],
   templateUrl: './admin-home.html',
   styleUrl: './admin-home.css',
 })
 export class AdminHome {
   readonly auth = inject(AuthService);
   private dashboardService = inject(AdminDashboardService);
-
-  readonly statusLabels = ORDER_STATUS_LABELS;
 
   // What this person may see and open (the API checks everything again)
   readonly canSeeDashboard = computed(() =>

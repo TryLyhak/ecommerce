@@ -1,6 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { CurrencyPipe, DatePipe } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import {
   FormArray,
   FormBuilder,
@@ -9,15 +9,16 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
+import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { finalize } from 'rxjs';
 import Swal from 'sweetalert2';
 import {
   AdminFlashSale,
-  FLASH_SALE_STATUS_LABELS,
   FlashDiscountType,
   FlashSaleInput,
 } from '../../models/admin-flash-sale.model';
 import { AdminProduct } from '../../models/admin-product.model';
+import { LocalDatePipe } from '../../pipes/local-date.pipe';
 import { AdminFlashSaleService } from '../../services/admin-flash-sale.service';
 import { AdminProductService } from '../../services/admin-product.service';
 import { showToast } from '../../utils/toast';
@@ -35,7 +36,7 @@ type ProductLine = FormGroup<{
 
 @Component({
   selector: 'app-admin-flash-sales',
-  imports: [ReactiveFormsModule, CurrencyPipe, DatePipe],
+  imports: [ReactiveFormsModule, CurrencyPipe, LocalDatePipe, TranslocoPipe],
   templateUrl: './admin-flash-sales.html',
   styleUrl: './admin-flash-sales.css',
 })
@@ -43,8 +44,6 @@ export class AdminFlashSales implements OnInit {
   private fb = inject(FormBuilder);
   private flashSaleService = inject(AdminFlashSaleService);
   private productService = inject(AdminProductService);
-
-  readonly statusLabels = FLASH_SALE_STATUS_LABELS;
 
   // Signals: the template updates automatically when they change
   sales = signal<AdminFlashSale[]>([]);
@@ -204,7 +203,7 @@ export class AdminFlashSales implements OnInit {
     }
 
     if (this.lines.length === 0) {
-      this.formError.set('Add at least one product.');
+      this.formError.set(translate('admin.flash.addOne'));
       return;
     }
 
@@ -215,7 +214,7 @@ export class AdminFlashSales implements OnInit {
       (line) => line.discount_type === 'percent' && (line.discount_value ?? 0) > 100,
     );
     if (badPercent) {
-      this.formError.set(`${badPercent.name}: a percent discount cannot be more than 100.`);
+      this.formError.set(translate('admin.flash.percentMax', { name: badPercent.name }));
       return;
     }
 
@@ -223,7 +222,7 @@ export class AdminFlashSales implements OnInit {
     const endsAt = this.toIso(raw.ends_at);
 
     if (new Date(endsAt) <= new Date(startsAt)) {
-      this.formError.set('The end time must be after the start time.');
+      this.formError.set(translate('admin.flash.endAfterStart'));
       return;
     }
 
@@ -249,7 +248,7 @@ export class AdminFlashSales implements OnInit {
     this.saving.set(true);
     request.pipe(finalize(() => this.saving.set(false))).subscribe({
       next: () => {
-        showToast('success', editing ? 'Flash sale updated' : 'Flash sale created');
+        showToast('success', translate(editing ? 'admin.flash.updated' : 'admin.flash.created'));
         this.formOpen.set(false);
         this.load();
       },
@@ -277,10 +276,11 @@ export class AdminFlashSales implements OnInit {
     }
 
     const errors = control.errors;
-    if (errors['required']) return 'This field is required.';
-    if (errors['maxlength']) return 'This text is too long.';
-    if (errors['min']) return 'The value must be more than 0.';
-    return 'Please check this value.';
+    // The template calls this on every render, so the message follows a language switch
+    if (errors['required']) return translate('admin.common.required');
+    if (errors['maxlength']) return translate('admin.common.tooLong');
+    if (errors['min']) return translate('admin.flash.moreThanZero');
+    return translate('admin.common.checkValue');
   }
 
   // The error of one product line's discount input
@@ -291,7 +291,7 @@ export class AdminFlashSales implements OnInit {
     if (!shown || !control.errors) {
       return '';
     }
-    return control.errors['required'] ? 'Enter a discount.' : 'Must be more than 0.';
+    return translate(control.errors['required'] ? 'admin.flash.enterDiscount' : 'admin.flash.mustBeMore');
   }
 
   // ---- The product picker ----
@@ -386,7 +386,7 @@ export class AdminFlashSales implements OnInit {
       .pipe(finalize(() => this.busy.set(false)))
       .subscribe({
         next: () => {
-          showToast('success', sale.is_active ? 'Flash sale switched off' : 'Flash sale switched on');
+          showToast('success', translate(sale.is_active ? 'admin.flash.switchedOffToast' : 'admin.flash.switchedOnToast'));
           this.load();
         },
         error: (err) => showToast('error', apiErrorMessage(err)),
@@ -399,12 +399,13 @@ export class AdminFlashSales implements OnInit {
     }
 
     Swal.fire({
-      title: `Delete "${sale.name}"?`,
-      text: 'This cannot be undone. A sale that orders have used cannot be deleted: switch it off instead.',
+      title: translate('admin.flash.deleteTitle', { name: sale.name }),
+      text: translate('admin.flash.deleteText'),
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d33',
-      confirmButtonText: 'Yes, delete it',
+      confirmButtonText: translate('admin.common.deleteConfirm'),
+      cancelButtonText: translate('common.cancel'),
     }).then((result) => {
       if (!result.isConfirmed) {
         return;
@@ -416,7 +417,7 @@ export class AdminFlashSales implements OnInit {
         .pipe(finalize(() => this.busy.set(false)))
         .subscribe({
           next: () => {
-            showToast('success', 'Flash sale deleted');
+            showToast('success', translate('admin.flash.deleted'));
             this.load();
           },
           // For example the 409: "Orders were placed at this flash sale's prices..."

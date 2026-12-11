@@ -1,21 +1,20 @@
 <div class="page-heading">
-  <h1>Product options</h1>
-  <span class="count-text">{{ attributes().length }} option type(s)</span>
+  <h1>{{ 'admin.menu.options' | transloco }}</h1>
+  <span class="count-text">{{ 'admin.options.count' | transloco: { count: attributes().length } }}</span>
   <button type="button" class="new-button" (click)="addAttribute()" [disabled]="busy()">
-    <i class="bi bi-plus-lg"></i> New option type
+    <i class="bi bi-plus-lg"></i> {{ 'admin.options.newType' | transloco }}
   </button>
 </div>
 <p class="intro">
-  The library of options (Size, Color, Storage...) shared by all products. A product's variants pick their values from
-  here, for example Size M and Color Black.
+  {{ 'admin.options.intro' | transloco }}
 </p>
 
 @if (loading()) {
-  <p class="state-text">Loading options...</p>
+  <p class="state-text">{{ 'admin.options.loading' | transloco }}</p>
 } @else if (errorMessage()) {
   <p class="state-text error">{{ errorMessage() }}</p>
 } @else if (attributes().length === 0) {
-  <p class="state-text">No option types yet. Create one, for example "Size".</p>
+  <p class="state-text">{{ 'admin.options.empty' | transloco }}</p>
 } @else {
   <div class="attribute-list">
     @for (attribute of attributes(); track attribute.id) {
@@ -28,9 +27,9 @@
             }
           </h2>
           <div class="head-actions">
-            <button type="button" class="link-button" (click)="editAttribute(attribute)" [disabled]="busy()">Rename</button>
+            <button type="button" class="link-button" (click)="editAttribute(attribute)" [disabled]="busy()">{{ 'admin.options.rename' | transloco }}</button>
             <button type="button" class="link-button danger" (click)="deleteAttribute(attribute)" [disabled]="busy()">
-              Delete
+              {{ 'common.delete' | transloco }}
             </button>
           </div>
         </div>
@@ -42,19 +41,19 @@
               @if (value.value_km) {
                 <small>{{ value.value_km }}</small>
               }
-              <button type="button" aria-label="Edit value" (click)="editValue(attribute, value)" [disabled]="busy()">
+              <button type="button" [attr.aria-label]="'admin.options.editValueLabel' | transloco" (click)="editValue(attribute, value)" [disabled]="busy()">
                 <i class="bi bi-pencil"></i>
               </button>
-              <button type="button" aria-label="Delete value" (click)="deleteValue(attribute, value)" [disabled]="busy()">
+              <button type="button" [attr.aria-label]="'admin.options.deleteValueLabel' | transloco" (click)="deleteValue(attribute, value)" [disabled]="busy()">
                 <i class="bi bi-x-lg"></i>
               </button>
             </span>
           } @empty {
-            <span class="muted">No values yet.</span>
+            <span class="muted">{{ 'admin.options.noValues' | transloco }}</span>
           }
         </div>
 
-        <button type="button" class="small-button" (click)="addValue(attribute)" [disabled]="busy()">+ Add value</button>
+        <button type="button" class="small-button" (click)="addValue(attribute)" [disabled]="busy()">+ {{ 'admin.options.addValue' | transloco }}</button>
       </section>
     }
   </div>

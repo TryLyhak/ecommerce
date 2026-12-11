@@ -1,19 +1,18 @@
 <div class="page-heading">
-  <h1>Categories</h1>
+  <h1>{{ 'admin.menu.categories' | transloco }}</h1>
   @if (canCreate()) {
     <button type="button" class="new-button" (click)="openAdd(null)">
-      <i class="bi bi-plus-lg"></i> New category
+      <i class="bi bi-plus-lg"></i> {{ 'admin.categories.new' | transloco }}
     </button>
   }
 </div>
 <p class="intro">
-  Categories have two levels: a top-level category, and sub-categories inside it. Switching a category off removes it
-  from the shop menu, but its products stay in the shop. To hide a product, change its status.
+  {{ 'admin.categories.intro' | transloco }}
 </p>
 
 @if (showForm()) {
   <section class="card">
-    <h2>{{ editingId() === null ? 'New category' : 'Edit category' }}</h2>
+    <h2>{{ (editingId() === null ? 'admin.categories.new' : 'admin.categories.edit') | transloco }}</h2>
 
     @if (formError()) {
       <div class="error-box" role="alert">{{ formError() }}</div>
@@ -22,56 +21,56 @@
     <form [formGroup]="form" (ngSubmit)="save()" novalidate>
       <div class="form-grid">
         <label>
-          <span>Name</span>
+          <span>{{ 'admin.common.name' | transloco }}</span>
           <input type="text" formControlName="name" />
           @if (errorFor('name')) { <small class="field-error">{{ errorFor('name') }}</small> }
         </label>
 
         <label>
-          <span>Name in Khmer (optional)</span>
+          <span>{{ 'admin.productForm.nameKm' | transloco }}</span>
           <input type="text" formControlName="name_km" />
           @if (errorFor('name_km')) { <small class="field-error">{{ errorFor('name_km') }}</small> }
         </label>
 
         <label>
-          <span>Parent category</span>
+          <span>{{ 'admin.categories.parent' | transloco }}</span>
           <select formControlName="parent_id">
-            <option [ngValue]="null">None (top-level category)</option>
+            <option [ngValue]="null">{{ 'admin.categories.none' | transloco }}</option>
             @for (option of parentOptions(); track option.id) {
               <option [ngValue]="option.id">{{ option.name }}</option>
             }
           </select>
           @if (editingHasChildren()) {
-            <small class="hint">This category has sub-categories, so it must stay top-level.</small>
+            <small class="hint">{{ 'admin.categories.mustStayTop' | transloco }}</small>
           }
           @if (errorFor('parent_id')) { <small class="field-error">{{ errorFor('parent_id') }}</small> }
         </label>
 
         <label>
-          <span>Shop address (slug)</span>
-          <input type="text" formControlName="slug" placeholder="Made from the name if left empty" />
+          <span>{{ 'admin.productForm.slug' | transloco }}</span>
+          <input type="text" formControlName="slug" [placeholder]="'admin.productForm.slugPlaceholder' | transloco" />
           @if (editingId() !== null) {
-            <small class="hint">Changing it breaks old links to this category.</small>
+            <small class="hint">{{ 'admin.categories.slugHint' | transloco }}</small>
           }
           @if (errorFor('slug')) { <small class="field-error">{{ errorFor('slug') }}</small> }
         </label>
 
         <label>
-          <span>Position</span>
+          <span>{{ 'admin.categories.position' | transloco }}</span>
           <input type="number" min="0" step="1" formControlName="sort_order" />
           <small class="hint">
-            @if (editingId() === null) { Leave empty to put it last. } @else { Lower numbers come first. }
+            @if (editingId() === null) { {{ 'admin.categories.positionNew' | transloco }} } @else { {{ 'admin.categories.positionEdit' | transloco }} }
           </small>
           @if (errorFor('sort_order')) { <small class="field-error">{{ errorFor('sort_order') }}</small> }
         </label>
 
         <label class="check-row">
           <input type="checkbox" formControlName="is_active" />
-          <span>Show in the shop menu</span>
+          <span>{{ 'admin.categories.showInMenu' | transloco }}</span>
         </label>
 
         <label class="full-row">
-          <span>Description (optional)</span>
+          <span>{{ 'admin.flash.description' | transloco }}</span>
           <textarea rows="3" formControlName="description"></textarea>
           @if (errorFor('description')) { <small class="field-error">{{ errorFor('description') }}</small> }
         </label>
@@ -79,9 +78,9 @@
 
       <div class="form-actions">
         <button type="submit" class="save-button" [disabled]="saving()">
-          {{ saving() ? 'Saving...' : editingId() === null ? 'Create category' : 'Save changes' }}
+          {{ (saving() ? 'common.saving' : editingId() === null ? 'admin.categories.create' : 'common.saveChanges') | transloco }}
         </button>
-        <button type="button" class="ghost-button" (click)="closeForm()" [disabled]="saving()">Cancel</button>
+        <button type="button" class="ghost-button" (click)="closeForm()" [disabled]="saving()">{{ 'common.cancel' | transloco }}</button>
       </div>
     </form>
   </section>
@@ -99,29 +98,29 @@
     <td class="num">{{ category.sort_order }}</td>
     <td>
       <span class="state-badge" [class.state-off]="!category.is_active">
-        {{ category.is_active ? 'Active' : 'Switched off' }}
+        {{ (category.is_active ? 'admin.common.active' : 'admin.flash.status.inactive') | transloco }}
       </span>
     </td>
     <td class="actions-col">
       @if (canCreate() && !isChild) {
         <button type="button" class="link-button" (click)="openAdd(category.id)" [disabled]="busyId() !== null">
-          Add sub-category
+          {{ 'admin.categories.addSub' | transloco }}
         </button>
       }
       @if (canUpdate()) {
-        <button type="button" class="link-button" (click)="openEdit(category)" [disabled]="busyId() !== null">Edit</button>
+        <button type="button" class="link-button" (click)="openEdit(category)" [disabled]="busyId() !== null">{{ 'common.edit' | transloco }}</button>
         <button
           type="button"
           class="link-button"
           (click)="setActive(category, !category.is_active)"
           [disabled]="busyId() !== null"
         >
-          {{ category.is_active ? 'Switch off' : 'Switch on' }}
+          {{ (category.is_active ? 'admin.flash.switchOff' : 'admin.flash.switchOn') | transloco }}
         </button>
       }
       @if (canDelete()) {
         <button type="button" class="link-button danger" (click)="deleteCategory(category)" [disabled]="busyId() !== null">
-          Delete
+          {{ 'common.delete' | transloco }}
         </button>
       }
     </td>
@@ -129,22 +128,22 @@
 </ng-template>
 
 @if (loading()) {
-  <p class="state-text">Loading categories...</p>
+  <p class="state-text">{{ 'admin.categories.loading' | transloco }}</p>
 } @else if (loadError()) {
   <p class="state-text error">{{ loadError() }}</p>
 } @else if (categories().length === 0) {
-  <p class="state-text">There are no categories yet.</p>
+  <p class="state-text">{{ 'admin.categories.empty' | transloco }}</p>
 } @else {
   <div class="table-wrap">
     <table class="categories-table">
       <thead>
         <tr>
-          <th>Category</th>
-          <th>Shop address</th>
-          <th class="num">Products</th>
-          <th class="num">Position</th>
-          <th>Status</th>
-          <th class="actions-col">Actions</th>
+          <th>{{ 'admin.products.category' | transloco }}</th>
+          <th>{{ 'admin.categories.shopAddress' | transloco }}</th>
+          <th class="num">{{ 'admin.menu.products' | transloco }}</th>
+          <th class="num">{{ 'admin.categories.position' | transloco }}</th>
+          <th>{{ 'admin.common.status' | transloco }}</th>
+          <th class="actions-col">{{ 'admin.common.actions' | transloco }}</th>
         </tr>
       </thead>
       <tbody>

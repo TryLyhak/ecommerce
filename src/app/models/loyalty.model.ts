@@ -8,15 +8,7 @@ export type LoyaltyTransactionType =
   | 'expired'
   | 'adjusted';
 
-// Friendly words for the history table
-export const LOYALTY_TYPE_LABELS: Record<LoyaltyTransactionType, string> = {
-  earned: 'Earned',
-  redeemed: 'Used',
-  refunded: 'Given back',
-  reversed: 'Taken back',
-  expired: 'Expired',
-  adjusted: 'Adjusted',
-};
+// The names of the types on screen come from the translation files: loyalty.type.*
 
 // GET /loyalty: the balance and the rules of the programme
 export interface LoyaltyInfo {

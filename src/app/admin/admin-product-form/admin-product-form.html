@@ -1,20 +1,20 @@
-<a routerLink="/admin/products" class="back-link"><i class="bi bi-arrow-left"></i> All products</a>
+<a routerLink="/admin/products" class="back-link"><i class="bi bi-arrow-left"></i> {{ 'admin.productForm.all' | transloco }}</a>
 
 @if (loading()) {
-  <p class="state-text">Loading...</p>
+  <p class="state-text">{{ 'common.loading' | transloco }}</p>
 } @else if (notFound()) {
   <section class="card text-center">
-    <h2>Product not found</h2>
+    <h2>{{ 'admin.productForm.notFound' | transloco }}</h2>
   </section>
 } @else if (loadError()) {
   <p class="state-text error">{{ loadError() }}</p>
 } @else {
   <div class="form-heading">
-    <h1>{{ productId() === null ? 'New product' : 'Edit product' }}</h1>
+    <h1>{{ (productId() === null ? 'admin.products.new' : 'admin.productForm.edit') | transloco }}</h1>
     @if (product(); as p) {
       @if (p.status === 'active') {
         <a [routerLink]="['/product', p.slug]" target="_blank" class="shop-link">
-          View in the shop <i class="bi bi-box-arrow-up-right"></i>
+          {{ 'admin.productForm.viewInShop' | transloco }} <i class="bi bi-box-arrow-up-right"></i>
         </a>
       }
     }
@@ -26,24 +26,24 @@
 
   <form [formGroup]="form" (ngSubmit)="save()" novalidate>
     <section class="card">
-      <h2>Basic information</h2>
+      <h2>{{ 'admin.productForm.basic' | transloco }}</h2>
       <div class="form-grid">
         <label class="full-row">
-          <span>Name</span>
+          <span>{{ 'admin.common.name' | transloco }}</span>
           <input type="text" formControlName="name" />
           @if (errorFor('name')) { <small class="field-error">{{ errorFor('name') }}</small> }
         </label>
 
         <label class="full-row">
-          <span>Name in Khmer (optional)</span>
+          <span>{{ 'admin.productForm.nameKm' | transloco }}</span>
           <input type="text" formControlName="name_km" />
           @if (errorFor('name_km')) { <small class="field-error">{{ errorFor('name_km') }}</small> }
         </label>
 
         <label>
-          <span>Category</span>
+          <span>{{ 'admin.products.category' | transloco }}</span>
           <select formControlName="category_id">
-            <option [ngValue]="null" disabled>Choose a category</option>
+            <option [ngValue]="null" disabled>{{ 'admin.productForm.chooseCategory' | transloco }}</option>
             @for (option of categoryOptions(); track option.id) {
               <option [ngValue]="option.id">{{ option.label }}</option>
             }
@@ -52,34 +52,34 @@
         </label>
 
         <label>
-          <span>Brand (optional)</span>
+          <span>{{ 'admin.productForm.brand' | transloco }}</span>
           <input type="text" formControlName="brand" />
           @if (errorFor('brand')) { <small class="field-error">{{ errorFor('brand') }}</small> }
         </label>
 
         <label>
-          <span>SKU (optional)</span>
-          <input type="text" formControlName="sku" placeholder="For example PH-NOVA-001" />
+          <span>{{ 'admin.productForm.sku' | transloco }}</span>
+          <input type="text" formControlName="sku" [placeholder]="'admin.productForm.skuPlaceholder' | transloco" />
           @if (errorFor('sku')) { <small class="field-error">{{ errorFor('sku') }}</small> }
         </label>
 
         <label>
-          <span>Shop address (slug)</span>
-          <input type="text" formControlName="slug" placeholder="Made from the name if left empty" />
+          <span>{{ 'admin.productForm.slug' | transloco }}</span>
+          <input type="text" formControlName="slug" [placeholder]="'admin.productForm.slugPlaceholder' | transloco" />
           @if (productId() !== null) {
-            <small class="hint">Changing it breaks old links to this product.</small>
+            <small class="hint">{{ 'admin.productForm.slugHint' | transloco }}</small>
           }
           @if (errorFor('slug')) { <small class="field-error">{{ errorFor('slug') }}</small> }
         </label>
 
         <label class="full-row">
-          <span>Description (optional)</span>
+          <span>{{ 'admin.flash.description' | transloco }}</span>
           <textarea rows="4" formControlName="description"></textarea>
           @if (errorFor('description')) { <small class="field-error">{{ errorFor('description') }}</small> }
         </label>
 
         <label class="full-row">
-          <span>Description in Khmer (optional)</span>
+          <span>{{ 'admin.productForm.descriptionKm' | transloco }}</span>
           <textarea rows="4" formControlName="description_km"></textarea>
           @if (errorFor('description_km')) { <small class="field-error">{{ errorFor('description_km') }}</small> }
         </label>
@@ -87,28 +87,28 @@
     </section>
 
     <section class="card">
-      <h2>Price and stock</h2>
+      <h2>{{ 'admin.productForm.priceStock' | transloco }}</h2>
       <div class="form-grid">
         <label>
-          <span>Price ($)</span>
+          <span>{{ 'admin.productForm.price' | transloco }}</span>
           <input type="number" min="0" step="0.01" formControlName="price" />
           @if (errorFor('price')) { <small class="field-error">{{ errorFor('price') }}</small> }
         </label>
 
         <label>
-          <span>Sale price ($, optional)</span>
+          <span>{{ 'admin.productForm.salePrice' | transloco }}</span>
           <input type="number" min="0" step="0.01" formControlName="sale_price" />
           @if (errorFor('sale_price')) { <small class="field-error">{{ errorFor('sale_price') }}</small> }
         </label>
 
         <label>
-          <span>Stock quantity</span>
+          <span>{{ 'admin.productForm.stockQuantity' | transloco }}</span>
           <input type="number" min="0" step="1" formControlName="stock_quantity" />
           @if (errorFor('stock_quantity')) { <small class="field-error">{{ errorFor('stock_quantity') }}</small> }
         </label>
 
         <label>
-          <span>Low stock warning at</span>
+          <span>{{ 'admin.productForm.lowStockAt' | transloco }}</span>
           <input type="number" min="0" step="1" formControlName="low_stock_threshold" />
           @if (errorFor('low_stock_threshold')) { <small class="field-error">{{ errorFor('low_stock_threshold') }}</small> }
         </label>
@@ -116,70 +116,69 @@
     </section>
 
     <section class="card">
-      <h2>Visibility</h2>
+      <h2>{{ 'admin.productForm.visibility' | transloco }}</h2>
       <div class="form-grid">
         <label>
-          <span>Status</span>
+          <span>{{ 'admin.common.status' | transloco }}</span>
           <select formControlName="status">
             @for (value of statuses; track value) {
-              <option [value]="value">{{ statusLabels[value] }}</option>
+              <option [value]="value">{{ ('admin.products.status.' + value) | transloco }}</option>
             }
           </select>
-          <small class="hint">Only active products appear in the shop.</small>
+          <small class="hint">{{ 'admin.productForm.onlyActive' | transloco }}</small>
           @if (errorFor('status')) { <small class="field-error">{{ errorFor('status') }}</small> }
         </label>
 
         <label class="check-row">
           <input type="checkbox" formControlName="is_featured" />
-          <span>Featured product</span>
+          <span>{{ 'admin.productForm.featured' | transloco }}</span>
         </label>
       </div>
     </section>
 
-        <section class="card">
-      <h2>Pictures</h2>
+    <section class="card">
+      <h2>{{ 'admin.productForm.pictures' | transloco }}</h2>
 
       @if (productId() === null) {
-        <p class="hint">Save the product first, then add its pictures here.</p>
+        <p class="hint">{{ 'admin.productForm.saveFirst' | transloco }}</p>
       } @else {
         <p class="hint">
-          Pictures are saved as soon as you add, change or remove them. JPG, PNG or WebP, up to 4 MB each.
-          The main picture is the one shown on product cards.
+          {{ 'admin.productForm.picturesHint' | transloco }}
         </p>
 
         @if (images().length > 0) {
           <div class="image-grid">
             @for (image of images(); track image.id) {
               <figure class="image-tile" [class.is-main]="image.is_main">
-                <img [src]="image.url" [alt]="image.alt_text || 'Product picture'" />
+                <img [src]="image.url" [alt]="image.alt_text || ('admin.productForm.pictureAlt' | transloco)" />
                 @if (image.is_main) {
-                  <span class="main-badge">Main</span>
+                  <span class="main-badge">{{ 'admin.productForm.main' | transloco }}</span>
                 }
                 <figcaption>
                   @if (!image.is_main) {
                     <button type="button" class="tile-button" (click)="setMainImage(image)" [disabled]="imageBusy()">
-                      Make main
+                      {{ 'admin.productForm.makeMain' | transloco }}
                     </button>
                   }
                   <button type="button" class="tile-button danger" (click)="deleteImage(image)" [disabled]="imageBusy()">
-                    Delete
+                    {{ 'common.delete' | transloco }}
                   </button>
                 </figcaption>
               </figure>
             }
           </div>
         } @else {
-          <p class="hint">No pictures yet.</p>
+          <p class="hint">{{ 'admin.productForm.noPictures' | transloco }}</p>
         }
 
         <div class="upload-box">
           <label class="alt-input">
-            <span>Description of the pictures (optional)</span>
+            <span>{{ 'admin.productForm.altLabel' | transloco }}</span>
             <input type="text" maxlength="255" [value]="altText()" (input)="onAltInput($event)" />
           </label>
 
           <label class="upload-button" [class.disabled]="imageBusy()">
-            {{ imageBusy() ? 'Working...' : 'Add pictures' }}
+            {{ (imageBusy() ? 'admin.productForm.working' : 'admin.productForm.addPictures') | transloco }}
             <input
               type="file"
               accept="image/jpeg,image/png,image/webp"
@@ -199,9 +198,9 @@
 
     <div class="form-actions">
       <button type="submit" class="save-button" [disabled]="saving()">
-        {{ saving() ? 'Saving...' : productId() === null ? 'Create product' : 'Save changes' }}
+        {{ (saving() ? 'common.saving' : productId() === null ? 'admin.productForm.create' : 'common.saveChanges') | transloco }}
       </button>
-      <a routerLink="/admin/products" class="cancel-link">Cancel</a>
+      <a routerLink="/admin/products" class="cancel-link">{{ 'common.cancel' | transloco }}</a>
     </div>
   </form>
 }

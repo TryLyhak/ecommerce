@@ -1,11 +1,27 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { ResolveFn, Routes } from '@angular/router';
+import { TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
+import { catchError, of } from 'rxjs';
 import { permissionGuard } from '../guards/permission.guard';
+
+// Loads the admin texts (public/i18n/admin/en.json or km.json) before the first admin page shows.
+// They live in their own "admin" scope, so customers in the shop never download them.
+// In the templates the keys start with "admin.", e.g. 'admin.menu.orders' | transloco
+const adminTranslations: ResolveFn<unknown> = () => {
+  const transloco = inject(TranslocoService);
+  return transloco
+    .load(`admin/${transloco.getActiveLang()}`)
+    // If the file cannot load, the page still opens (the keys show instead of the text)
+    .pipe(catchError(() => of(null)));
+};
 
 export const ADMIN_ROUTES: Routes = [
   {
     path: '',
     // Any staff member may enter. Each page added later asks for its own permission.
     canActivate: [permissionGuard()],
+    providers: [provideTranslocoScope('admin')],
+    resolve: { translations: adminTranslations },
     loadComponent: () =>
       import('./admin-layout/admin-layout').then((m) => m.AdminLayout),
     children: [

@@ -1,14 +1,16 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { CurrencyPipe, DatePipe } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { finalize } from 'rxjs';
 import { AdminCustomer } from '../../models/admin-customer.model';
+import { LocalDatePipe } from '../../pipes/local-date.pipe';
 import { AdminCustomerService } from '../../services/admin-customer.service';
 import { apiErrorMessage } from '../../utils/api-error';
 
 @Component({
   selector: 'app-admin-customers',
-  imports: [CurrencyPipe, DatePipe, RouterLink],
+  imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe],
   templateUrl: './admin-customers.html',
   styleUrl: './admin-customers.css',
 })

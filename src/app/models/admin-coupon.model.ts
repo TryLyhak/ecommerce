@@ -8,13 +8,7 @@ export type CouponStatus =
   | 'expired'
   | 'used_up';
 
-export const COUPON_STATUS_LABELS: Record<CouponStatus, string> = {
-  active: 'Active',
-  inactive: 'Inactive',
-  scheduled: 'Scheduled',
-  expired: 'Expired',
-  used_up: 'Fully used',
-};
+// Its name on screen comes from the translation files: admin.coupons.status.*
 
 // A coupon as the admin API returns it
 export interface AdminCoupon {

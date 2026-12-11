@@ -1,10 +1,10 @@
 <section class="loyalty-card">
   <div class="loyalty-head">
-    <h2>Loyalty points</h2>
-    <span class="balance" [class.negative]="balance() < 0">{{ balance() }} pts</span>
+    <h2>{{ 'admin.loyalty.title' | transloco }}</h2>
+    <span class="balance" [class.negative]="balance() < 0">{{ 'admin.loyalty.pts' | transloco: { points: balance() } }}</span>
     @if (canAdjust() && !formOpen()) {
       <button type="button" class="action-button" (click)="openForm()">
-        <i class="bi bi-plus-slash-minus"></i> Adjust points
+        <i class="bi bi-plus-slash-minus"></i> {{ 'admin.loyalty.adjust' | transloco }}
       </button>
     }
   </div>
@@ -16,40 +16,40 @@
         <p class="form-error" role="alert">{{ formError() }}</p>
       }
       <label class="field">
-        <span>Points (+ to add, - to remove)</span>
-        <input type="number" step="1" formControlName="points" placeholder="50 or -50" />
+        <span>{{ 'admin.loyalty.pointsLabel' | transloco }}</span>
+        <input type="number" step="1" formControlName="points" [placeholder]="'admin.loyalty.pointsPlaceholder' | transloco" />
         @if (errorFor('points')) {
           <small class="field-error">{{ errorFor('points') }}</small>
         }
       </label>
       <label class="field">
-        <span>Reason (required, saved in the audit trail)</span>
-        <input type="text" formControlName="note" maxlength="255" placeholder="For example: sorry for the late delivery" />
+        <span>{{ 'admin.loyalty.reasonLabel' | transloco }}</span>
+        <input type="text" formControlName="note" maxlength="255" [placeholder]="'admin.loyalty.reasonPlaceholder' | transloco" />
         @if (errorFor('note')) {
           <small class="field-error">{{ errorFor('note') }}</small>
         }
       </label>
       <div class="form-actions">
         <button type="submit" class="action-button" [disabled]="saving()">
-          {{ saving() ? 'Saving...' : 'Save' }}
+          {{ (saving() ? 'common.saving' : 'common.save') | transloco }}
         </button>
-        <button type="button" class="plain-button" (click)="cancelForm()" [disabled]="saving()">Cancel</button>
+        <button type="button" class="plain-button" (click)="cancelForm()" [disabled]="saving()">{{ 'common.cancel' | transloco }}</button>
       </div>
     </form>
   }
 
   <!-- History -->
   @if (loading()) {
-    <p class="muted-text">Loading points...</p>
+    <p class="muted-text">{{ 'admin.loyalty.loading' | transloco }}</p>
   } @else if (errorMessage()) {
     <p class="muted-text error">{{ errorMessage() }}</p>
   } @else if (transactions().length === 0) {
-    <p class="muted-text">No points history yet.</p>
+    <p class="muted-text">{{ 'admin.loyalty.empty' | transloco }}</p>
   } @else {
     @for (row of transactions(); track row.id) {
       <div class="history-row">
         <div>
-          <span class="type-badge type-{{ row.type }}">{{ typeLabels[row.type] }}</span>
+          <span class="type-badge type-{{ row.type }}">{{ ('loyalty.type.' + row.type) | transloco }}</span>
           @if (row.order) {
             @if (canOpenOrders()) {
               <a [routerLink]="['/admin/orders', row.order.id]">{{ row.order.order_number }}</a>
@@ -58,8 +58,8 @@
             }
           }
           <small>
-            {{ row.created_at | date: 'medium' }}
-            @if (row.created_by) { · by {{ row.created_by }} }
+            {{ row.created_at | localDate: 'medium' }}
+            @if (row.created_by) { · {{ 'admin.order.by' | transloco: { name: row.created_by } }} }
             @if (row.note) { · {{ row.note }} }
           </small>
         </div>
@@ -73,10 +73,10 @@
     }
 
     @if (lastPage() > 1) {
-      <nav class="pager" aria-label="Points history pages">
-        <button type="button" (click)="goToPage(page() - 1)" [disabled]="page() === 1">Previous</button>
+      <nav class="pager" [attr.aria-label]="'loyalty.pages' | transloco">
+        <button type="button" (click)="goToPage(page() - 1)" [disabled]="page() === 1">{{ 'common.previous' | transloco }}</button>
         <span>{{ page() }} / {{ lastPage() }}</span>
-        <button type="button" (click)="goToPage(page() + 1)" [disabled]="page() === lastPage()">Next</button>
+        <button type="button" (click)="goToPage(page() + 1)" [disabled]="page() === lastPage()">{{ 'common.next' | transloco }}</button>
       </nav>
     }
   }

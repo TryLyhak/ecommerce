@@ -9,6 +9,7 @@ import {
   ValidationErrors,
   Validators,
 } from '@angular/forms';
+import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { finalize } from 'rxjs';
 import Swal from 'sweetalert2';
 import {
@@ -30,7 +31,7 @@ function wholeNumber(control: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-admin-categories',
-  imports: [ReactiveFormsModule, NgTemplateOutlet],
+  imports: [ReactiveFormsModule, NgTemplateOutlet, TranslocoPipe],
   templateUrl: './admin-categories.html',
   styleUrl: './admin-categories.css',
 })
@@ -183,7 +184,7 @@ export class AdminCategories {
       next: () => {
         showToast(
           'success',
-          id === null ? 'Category created' : 'Category updated',
+          translate(id === null ? 'admin.categories.created' : 'admin.categories.updated'),
         );
         this.closeForm();
         this.load();
@@ -230,16 +231,16 @@ export class AdminCategories {
 
     // Switching off changes the shop menu, so explain what happens first
     Swal.fire({
-      title: `Switch off ${category.name}?`,
-      text:
-        'It will disappear from the shop menu' +
-        ((category.children?.length ?? 0) > 0
-          ? ', and so will its sub-categories'
-          : '') +
-        '. Its products stay in the shop. To hide a product, change its status instead.',
+      title: translate('admin.categories.switchOffTitle', { name: category.name }),
+      text: translate(
+        (category.children?.length ?? 0) > 0
+          ? 'admin.categories.switchOffTextChildren'
+          : 'admin.categories.switchOffText',
+      ),
       icon: 'question',
       showCancelButton: true,
-      confirmButtonText: 'Yes, switch it off',
+      confirmButtonText: translate('admin.categories.switchOffConfirm'),
+      cancelButtonText: translate('common.cancel'),
     }).then((result) => {
       if (result.isConfirmed) {
         this.sendActive(category, false);
@@ -257,7 +258,7 @@ export class AdminCategories {
         next: () => {
           showToast(
             'success',
-            active ? 'Category switched on' : 'Category switched off',
+            translate(active ? 'admin.categories.switchedOn' : 'admin.categories.switchedOff'),
           );
           this.load();
         },
@@ -272,13 +273,13 @@ export class AdminCategories {
     }
 
     Swal.fire({
-      title: 'Delete this category?',
-      text: `"${category.name}" will be removed for good. This cannot be undone.`,
+      title: translate('admin.categories.deleteTitle'),
+      text: translate('admin.categories.deleteText', { name: category.name }),
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d33',
-      confirmButtonText: 'Yes, delete it',
-      cancelButtonText: 'Keep it',
+      confirmButtonText: translate('admin.common.deleteConfirm'),
+      cancelButtonText: translate('admin.common.keepIt'),
     }).then((result) => {
       if (!result.isConfirmed) {
         return;
@@ -291,15 +292,16 @@ export class AdminCategories {
         .pipe(finalize(() => this.busyId.set(null)))
         .subscribe({
           next: () => {
-            showToast('success', 'Category deleted');
+            showToast('success', translate('admin.categories.deleted'));
             this.load();
           },
           // The server explains why, for example "This category has 2 product(s). Move them..."
           error: (err) =>
             Swal.fire({
               icon: 'info',
-              title: 'Could not delete',
+              title: translate('admin.products.couldNotDelete'),
               text: apiErrorMessage(err),
+              confirmButtonText: translate('common.ok'),
             }),
         });
     });
@@ -313,7 +315,7 @@ export class AdminCategories {
     ) {
       // Validation errors from Laravel, grouped by field name
       this.serverErrors.set(err.error.errors);
-      this.formError.set('Please check the fields marked in red.');
+      this.formError.set(translate('admin.common.checkFields'));
     } else {
       this.formError.set(apiErrorMessage(err));
     }
@@ -337,14 +339,14 @@ export class AdminCategories {
       return '';
     }
 
+    // The template calls this on every render, so the message follows a language switch
     const errors = control.errors;
-    if (errors['required']) return 'This field is required.';
-    if (errors['whole']) return 'Please enter a whole number.';
-    if (errors['min']) return 'The value cannot be negative.';
-    if (errors['max']) return 'The value is too high.';
-    if (errors['maxlength']) return 'This text is too long.';
-    if (errors['pattern'])
-      return 'Use only letters, numbers, dashes and underscores.';
-    return 'Please check this value.';
+    if (errors['required']) return translate('admin.common.required');
+    if (errors['whole']) return translate('admin.common.wholeNumber');
+    if (errors['min']) return translate('admin.common.negative');
+    if (errors['max']) return translate('admin.common.tooHigh');
+    if (errors['maxlength']) return translate('admin.common.tooLong');
+    if (errors['pattern']) return translate('admin.common.slugPattern');
+    return translate('admin.common.checkValue');
   }
 }

@@ -8,6 +8,7 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { routes } from './app/app.routes';
 import { App } from './app/app';
 import { authInterceptor } from './app/interceptors/auth.interceptor';
+import { languageInterceptor } from './app/interceptors/language.interceptor';
 import { TranslocoHttpLoader } from './app/i18n/transloco-loader';
 import { LanguageService } from './app/services/language.service';
 
@@ -17,7 +18,8 @@ registerLocaleData(localeKm, 'km');
 bootstrapApplication(App, {
   providers: [
     provideRouter(routes),
-    provideHttpClient(withInterceptors([authInterceptor])),
+    // The language goes first, so every API request carries Accept-Language (en or km)
+    provideHttpClient(withInterceptors([languageInterceptor, authInterceptor])),
     // Translations: English and Khmer, switched at runtime from public/i18n/*.json
     provideTransloco({
       config: {

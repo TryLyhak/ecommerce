@@ -1,16 +1,13 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
-import { CurrencyPipe, DatePipe } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { finalize } from 'rxjs';
 import Swal from 'sweetalert2';
 import { AdminOrder } from '../../models/admin-order.model';
-import {
-  ORDER_STATUS_LABELS,
-  OrderStatus,
-  PAYMENT_METHOD_LABELS,
-  PAYMENT_STATUS_LABELS,
-} from '../../models/order.model';
+import { OrderStatus } from '../../models/order.model';
+import { LocalDatePipe } from '../../pipes/local-date.pipe';
 import { AdminOrderService } from '../../services/admin-order.service';
 import { AuthService } from '../../services/auth.service';
 import { apiErrorMessage } from '../../utils/api-error';
@@ -18,7 +15,7 @@ import { showToast } from '../../utils/toast';
 
 @Component({
   selector: 'app-admin-order-detail',
-  imports: [CurrencyPipe, DatePipe, RouterLink],
+  imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe],
   templateUrl: './admin-order-detail.html',
   styleUrl: './admin-order-detail.css',
 })
@@ -26,11 +23,6 @@ export class AdminOrderDetail {
   private route = inject(ActivatedRoute);
   private orderService = inject(AdminOrderService);
   private auth = inject(AuthService);
-
-  // Friendly texts for the screen
-  readonly statusLabels = ORDER_STATUS_LABELS;
-  readonly paymentLabels = PAYMENT_STATUS_LABELS;
-  readonly methodLabels = PAYMENT_METHOD_LABELS;
 
   // Signals: the template updates automatically when they change
   order = signal<AdminOrder | null>(null);
@@ -153,15 +145,19 @@ export class AdminOrderDetail {
       return;
     }
 
+    // The status name in the chosen language, e.g. "Shipped" or "បានបញ្ជូនចេញ"
+    const statusName = translate(`orders.status.${status}`);
+
     Swal.fire({
-      title: `Mark as ${this.statusLabels[status]}?`,
-      text: `Order ${order.order_number} will change to "${this.statusLabels[status]}".`,
+      title: translate('admin.order.statusTitle', { status: statusName }),
+      text: translate('admin.order.statusText', { number: order.order_number, status: statusName }),
       icon: 'question',
       showCancelButton: true,
-      confirmButtonText: 'Yes, change it',
+      confirmButtonText: translate('admin.order.statusConfirm'),
+      cancelButtonText: translate('common.cancel'),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.sendStatus(order, status, 'Status updated');
+        this.sendStatus(order, status, translate('admin.order.statusUpdated'));
       }
     });
   }
@@ -173,16 +169,16 @@ export class AdminOrderDetail {
     }
 
     Swal.fire({
-      title: 'Cancel this order?',
-      text: 'The stock will be put back. This cannot be undone.',
+      title: translate('orders.cancelTitle'),
+      text: translate('admin.order.cancelText'),
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d33',
-      confirmButtonText: 'Yes, cancel the order',
-      cancelButtonText: 'Keep it',
+      confirmButtonText: translate('admin.order.cancelConfirm'),
+      cancelButtonText: translate('admin.order.keepIt'),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.sendStatus(order, 'cancelled', 'Order cancelled');
+        this.sendStatus(order, 'cancelled', translate('orders.cancelledDone'));
       }
     });
   }
@@ -220,21 +216,23 @@ export class AdminOrderDetail {
 
     const amount = Number(this.cashAmount());
     if (!this.cashAmount().trim() || isNaN(amount) || amount <= 0) {
-      showToast('error', 'Please enter the amount of cash collected.');
+      showToast('error', translate('admin.order.cashRequired'));
       return;
     }
 
+    // Prices keep the $12.50 format in both languages
     const money = new Intl.NumberFormat('en-US', {
       style: 'currency',
       currency: 'USD',
     }).format(amount);
 
     Swal.fire({
-      title: `Record ${money} as collected?`,
-      text: `Order ${order.order_number} will be marked as paid.`,
+      title: translate('admin.order.cashTitle', { money }),
+      text: translate('admin.order.cashText', { number: order.order_number }),
       icon: 'question',
       showCancelButton: true,
-      confirmButtonText: 'Yes, record it',
+      confirmButtonText: translate('admin.order.cashConfirm'),
+      cancelButtonText: translate('common.cancel'),
     }).then((result) => {
       if (!result.isConfirmed) {
         return;
@@ -249,7 +247,7 @@ export class AdminOrderDetail {
           next: (updated) => {
             this.applyOrder(updated);
             this.note.set('');
-            showToast('success', 'Cash payment recorded');
+            showToast('success', translate('admin.order.cashRecorded'));
           },
           error: (err) => {
             // For example, the amount is not exactly the order total

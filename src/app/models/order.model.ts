@@ -17,33 +17,29 @@ export type PaymentStatus =
   | 'refunded';
 export type PaymentMethod = 'cod' | 'khqr' | 'aba' | 'acleda';
 
-// Friendly texts for the screens (never show the raw codes to customers)
-export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
-  pending: 'Pending',
-  confirmed: 'Confirmed',
-  processing: 'Processing',
-  ready_to_ship: 'Ready to ship',
-  shipped: 'Shipped',
-  delivered: 'Delivered',
-  cancelled: 'Cancelled',
-  returned: 'Returned',
-};
+// Every value, in order (for filter menus). Their names on screen come from the
+// translation files: orders.status.*, orders.payment.* and orders.method.* (public/i18n).
+export const ORDER_STATUSES: OrderStatus[] = [
+  'pending',
+  'confirmed',
+  'processing',
+  'ready_to_ship',
+  'shipped',
+  'delivered',
+  'cancelled',
+  'returned',
+];
 
-export const PAYMENT_STATUS_LABELS: Record<PaymentStatus, string> = {
-  pending: 'Unpaid',
-  processing: 'Processing',
-  paid: 'Paid',
-  failed: 'Failed',
-  cancelled: 'Cancelled',
-  refunded: 'Refunded',
-};
+export const PAYMENT_STATUSES: PaymentStatus[] = [
+  'pending',
+  'processing',
+  'paid',
+  'failed',
+  'cancelled',
+  'refunded',
+];
 
-export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
-  cod: 'Cash on Delivery',
-  khqr: 'KHQR',
-  aba: 'ABA',
-  acleda: 'ACLEDA',
-};
+export const PAYMENT_METHODS: PaymentMethod[] = ['cod', 'khqr', 'aba', 'acleda'];
 
 // One option chosen at purchase time, e.g. Size: M (a copy, so old orders never change)
 export interface OrderItemOption {

@@ -1,52 +1,41 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { finalize } from 'rxjs';
 import { AuditEntry } from '../../models/admin-audit.model';
 import { StaffMember } from '../../models/admin-staff.model';
+import { LocalDatePipe } from '../../pipes/local-date.pipe';
 import { AdminAuditService } from '../../services/admin-audit.service';
 import { AdminStaffService } from '../../services/admin-staff.service';
 import { AuthService } from '../../services/auth.service';
 import { apiErrorMessage } from '../../utils/api-error';
 
-// Friendly names of the actions we record
-const ACTION_LABELS: Record<string, string> = {
-  'customer.activated': 'Customer activated',
-  'customer.deactivated': 'Customer deactivated',
-  'staff.created': 'Staff created',
-  'staff.updated': 'Staff edited',
-  'staff.roles_changed': 'Roles changed',
-  'staff.activated': 'Staff activated',
-  'staff.deactivated': 'Staff deactivated',
-  'staff.password_reset': 'Password reset',
-  'delivery_zone.updated': 'Delivery zone changed',
-  'product.deleted': 'Product deleted',
-  'review.status_changed': 'Review status changed',
-  'review.deleted': 'Review deleted',
-};
+// The actions we record, for the filter menu.
+// Their names are translation keys: admin.audit.action.customer.activated and so on.
+const ACTIONS = [
+  'customer.activated',
+  'customer.deactivated',
+  'staff.created',
+  'staff.updated',
+  'staff.roles_changed',
+  'staff.activated',
+  'staff.deactivated',
+  'staff.password_reset',
+  'delivery_zone.updated',
+  'product.deleted',
+  'review.status_changed',
+  'review.deleted',
+];
 
-const ROLE_LABELS: Record<string, string> = {
-  super_admin: 'Super Administrator',
-  store_manager: 'Store Manager',
-  product_manager: 'Product Manager',
-  order_staff: 'Order Staff',
-  customer_support: 'Customer Support',
-};
-
-// Friendly names of the fields that appear in "old to new" details
-const FIELD_LABELS: Record<string, string> = {
-  name: 'Name',
-  email: 'Email',
-  phone: 'Phone',
-  name_km: 'Name in Khmer',
-  fee: 'Delivery fee',
-  free_delivery_min: 'Free delivery from',
-  is_active: 'Active',
-};
+// A translated text, or the fallback when there is no key for it (e.g. a new action or field)
+function translateOr(key: string, fallback: string): string {
+  const text = translate(key);
+  return text === key ? fallback : text;
+}
 
 @Component({
   selector: 'app-admin-audit',
-  imports: [DatePipe, RouterLink],
+  imports: [LocalDatePipe, RouterLink, TranslocoPipe],
   templateUrl: './admin-audit.html',
   styleUrl: './admin-audit.css',
 })
@@ -56,10 +45,7 @@ export class AdminAudit {
   private auth = inject(AuthService);
 
   // The actions for the filter menu
-  readonly actions = Object.entries(ACTION_LABELS).map(([value, label]) => ({
-    value,
-    label,
-  }));
+  readonly actions = ACTIONS;
 
   // What this person may open from here (the API checks again)
   readonly canOpenCustomers = computed(() =>
@@ -161,7 +147,7 @@ export class AdminAudit {
 
   setDates(from: string, to: string): void {
     if (from && to && to < from) {
-      this.dateError.set('The end date cannot be before the start date.');
+      this.dateError.set('admin.audit.dateError'); // a translation key, so it follows a language switch
       return;
     }
 
@@ -202,8 +188,9 @@ export class AdminAudit {
 
   // ---- Showing an entry ----
 
+  // The template calls these on every render, so the texts follow a language switch
   actionLabel(action: string): string {
-    return ACTION_LABELS[action] ?? action;
+    return translateOr(`admin.audit.action.${action}`, action);
   }
 
   isOpen(id: number): boolean {
@@ -231,7 +218,7 @@ export class AdminAudit {
       for (const [field, change] of Object.entries(
         changes as Record<string, { from: unknown; to: unknown }>,
       )) {
-        const label = FIELD_LABELS[field] ?? field;
+        const label = translateOr(`admin.audit.field.${field}`, field);
         lines.push(
           `${label}: ${this.formatValue(field, change.from)} → ${this.formatValue(field, change.to)}`,
         );
@@ -239,39 +226,43 @@ export class AdminAudit {
     }
 
     if (entry.action === 'staff.roles_changed') {
+      const roles = translate('admin.audit.roles');
       lines.push(
-        `Roles: ${this.formatRoles(metadata['from'])} → ${this.formatRoles(metadata['to'])}`,
+        `${roles}: ${this.formatRoles(metadata['from'])} → ${this.formatRoles(metadata['to'])}`,
       );
     }
 
     if (entry.action === 'staff.created') {
-      lines.push(`Roles: ${this.formatRoles(metadata['roles'])}`);
+      lines.push(`${translate('admin.audit.roles')}: ${this.formatRoles(metadata['roles'])}`);
     }
 
     if (entry.action === 'product.deleted') {
-      lines.push(`Product: ${this.formatValue('name', metadata['name'])}`);
+      lines.push(`${translate('admin.audit.product')}: ${this.formatValue('name', metadata['name'])}`);
       lines.push(`SKU: ${this.formatValue('sku', metadata['sku'])}`);
       lines.push(
-        `Product number: ${this.formatValue('id', metadata['product_id'])}`,
+        `${translate('admin.audit.productNumber')}: ${this.formatValue('id', metadata['product_id'])}`,
       );
     }
-        if (entry.action === 'review.status_changed') {
-          lines.push(`Status: ${metadata['from']} → ${metadata['to']}`);
-        }
 
-        if (entry.action === 'review.deleted') {
-          lines.push(`Rating: ${metadata['rating']} star(s)`);
-        }
+    if (entry.action === 'review.status_changed') {
+      const from = this.reviewStatus(metadata['from']);
+      const to = this.reviewStatus(metadata['to']);
+      lines.push(`${translate('admin.common.status')}: ${from} → ${to}`);
+    }
+
+    if (entry.action === 'review.deleted') {
+      lines.push(translate('admin.audit.rating', { count: metadata['rating'] }));
+    }
 
     return lines;
   }
 
   private formatValue(field: string, value: unknown): string {
     if (value === null || value === undefined || value === '') {
-      return 'empty';
+      return translate('admin.audit.empty');
     }
     if (typeof value === 'boolean') {
-      return value ? 'Yes' : 'No';
+      return translate(value ? 'admin.audit.yes' : 'admin.audit.no');
     }
     if (
       typeof value === 'number' &&
@@ -284,10 +275,14 @@ export class AdminAudit {
 
   private formatRoles(value: unknown): string {
     if (!Array.isArray(value) || value.length === 0) {
-      return 'none';
+      return translate('admin.audit.none');
     }
     return value
-      .map((role) => ROLE_LABELS[String(role)] ?? String(role))
+      .map((role) => translateOr(`admin.roles.${role}`, String(role)))
       .join(', ');
+  }
+
+  private reviewStatus(value: unknown): string {
+    return translateOr(`admin.reviews.status.${value}`, String(value));
   }
 }

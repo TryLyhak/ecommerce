@@ -9,11 +9,12 @@ import {
   FormBuilder,
 } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { finalize, forkJoin, of, switchMap } from 'rxjs';
 import {
   AdminProduct,
   AdminProductInput,
-  PRODUCT_STATUS_LABELS,
+  PRODUCT_STATUSES,
   ProductStatus,
 } from '../../models/admin-product.model';
 import { AdminProductService } from '../../services/admin-product.service';
@@ -42,7 +43,7 @@ function salePriceBelowPrice(group: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-admin-product-form',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, TranslocoPipe],
   templateUrl: './admin-product-form.html',
   styleUrl: './admin-product-form.css',
 })
@@ -53,8 +54,8 @@ export class AdminProductForm {
   private productService = inject(AdminProductService);
   private catalog = inject(CatalogService);
 
-  readonly statusLabels = PRODUCT_STATUS_LABELS;
-  readonly statuses = Object.keys(PRODUCT_STATUS_LABELS) as ProductStatus[];
+  // The status menu (its names come from admin.products.status.*)
+  readonly statuses = PRODUCT_STATUSES;
 
   // The form and its rules (checked in the browser before anything is sent)
   form = this.fb.group(
@@ -277,10 +278,10 @@ export class AdminProductForm {
       next: (saved) => {
         if (id === null) {
           // A new product: go to its edit page (images are added there in the next step)
-          showToast('success', 'Product created');
+          showToast('success', translate('admin.productForm.created'));
           this.router.navigate(['/admin/products', saved.id, 'edit']);
         } else {
-          showToast('success', 'Product updated');
+          showToast('success', translate('admin.productForm.updated'));
           this.product.set(saved);
           this.fillForm(saved);
         }
@@ -297,7 +298,7 @@ export class AdminProductForm {
     ) {
       // Validation errors from Laravel, grouped by field name
       this.serverErrors.set(err.error.errors);
-      this.formError.set('Please check the fields marked in red.');
+      this.formError.set(translate('admin.common.checkFields'));
     } else {
       this.formError.set(apiErrorMessage(err));
     }
@@ -324,21 +325,21 @@ export class AdminProductForm {
       shown &&
       this.form.hasError('salePriceTooHigh')
     ) {
-      return 'The sale price must be lower than the price.';
+      return translate('admin.productForm.saleTooHigh');
     }
     if (!control || !shown || !control.errors) {
       return '';
     }
 
+    // The template calls this on every render, so the message follows a language switch
     const errors = control.errors;
-    if (errors['required']) return 'This field is required.';
-    if (errors['whole']) return 'Please enter a whole number.';
-    if (errors['min']) return 'The value cannot be negative.';
-    if (errors['max']) return 'The value is too high.';
-    if (errors['maxlength']) return 'This text is too long.';
-    if (errors['pattern'])
-      return 'Use only letters, numbers, dashes and underscores.';
-    return 'Please check this value.';
+    if (errors['required']) return translate('admin.common.required');
+    if (errors['whole']) return translate('admin.common.wholeNumber');
+    if (errors['min']) return translate('admin.common.negative');
+    if (errors['max']) return translate('admin.common.tooHigh');
+    if (errors['maxlength']) return translate('admin.common.tooLong');
+    if (errors['pattern']) return translate('admin.common.slugPattern');
+    return translate('admin.common.checkValue');
   }
 
   onAltInput(event: Event): void {
@@ -359,7 +360,7 @@ export class AdminProductForm {
     // Check the files here first, so a bad file never leaves the browser
     if (files.length > this.maxFilesPerUpload) {
       this.imageError.set(
-        `You can add at most ${this.maxFilesPerUpload} pictures at once.`,
+        translate('admin.productForm.tooManyFiles', { count: this.maxFilesPerUpload }),
       );
       return;
     }
@@ -367,11 +368,9 @@ export class AdminProductForm {
     const problems: string[] = [];
     for (const file of files) {
       if (!this.allowedImageTypes.includes(file.type)) {
-        problems.push(
-          `${file.name}: only JPG, PNG or WebP pictures are allowed.`,
-        );
+        problems.push(translate('admin.productForm.badType', { name: file.name }));
       } else if (file.size > this.maxImageBytes) {
-        problems.push(`${file.name}: the file is larger than 4 MB.`);
+        problems.push(translate('admin.productForm.tooBig', { name: file.name }));
       }
     }
     if (problems.length > 0) {
@@ -395,7 +394,7 @@ export class AdminProductForm {
           this.altText.set('');
           showToast(
             'success',
-            files.length === 1 ? 'Picture added' : 'Pictures added',
+            translate(files.length === 1 ? 'admin.productForm.pictureAdded' : 'admin.productForm.picturesAdded'),
           );
         },
         error: (err) => this.imageError.set(apiErrorMessage(err)),
@@ -417,7 +416,7 @@ export class AdminProductForm {
       .subscribe({
         next: (images) => {
           this.images.set(images);
-          showToast('success', 'Main picture updated');
+          showToast('success', translate('admin.productForm.mainUpdated'));
         },
         error: (err) => this.imageError.set(apiErrorMessage(err)),
       });
@@ -430,13 +429,13 @@ export class AdminProductForm {
     }
 
     Swal.fire({
-      title: 'Delete this picture?',
-      text: 'The picture will be removed for good.',
+      title: translate('admin.productForm.deletePictureTitle'),
+      text: translate('admin.productForm.deletePictureText'),
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d33',
-      confirmButtonText: 'Yes, delete it',
-      cancelButtonText: 'Keep it',
+      confirmButtonText: translate('admin.common.deleteConfirm'),
+      cancelButtonText: translate('admin.common.keepIt'),
     }).then((result) => {
       if (!result.isConfirmed) {
         return;
@@ -455,7 +454,7 @@ export class AdminProductForm {
         .subscribe({
           next: (product) => {
             this.images.set(product.images ?? []);
-            showToast('success', 'Picture deleted');
+            showToast('success', translate('admin.productForm.pictureDeleted'));
           },
           error: (err) => this.imageError.set(apiErrorMessage(err)),
         });

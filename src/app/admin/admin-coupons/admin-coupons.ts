@@ -1,35 +1,34 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
-import { CurrencyPipe, DatePipe } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import {
   FormBuilder,
   FormControl,
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
+import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { finalize } from 'rxjs';
 import Swal from 'sweetalert2';
 import {
   AdminCoupon,
-  COUPON_STATUS_LABELS,
   CouponInput,
   CouponType,
 } from '../../models/admin-coupon.model';
+import { LocalDatePipe } from '../../pipes/local-date.pipe';
 import { AdminCouponService } from '../../services/admin-coupon.service';
 import { showToast } from '../../utils/toast';
 import { apiErrorMessage } from '../../utils/api-error';
 
 @Component({
   selector: 'app-admin-coupons',
-  imports: [ReactiveFormsModule, CurrencyPipe, DatePipe],
+  imports: [ReactiveFormsModule, CurrencyPipe, LocalDatePipe, TranslocoPipe],
   templateUrl: './admin-coupons.html',
   styleUrl: './admin-coupons.css',
 })
 export class AdminCoupons {
   private fb = inject(FormBuilder);
   private couponService = inject(AdminCouponService);
-
-  readonly statusLabels = COUPON_STATUS_LABELS;
 
   // Signals: the template updates automatically when they change
   coupons = signal<AdminCoupon[]>([]);
@@ -174,7 +173,7 @@ export class AdminCoupons {
     const raw = this.form.getRawValue();
 
     if (raw.type === 'percent' && (raw.value ?? 0) > 100) {
-      this.formError.set('A percent discount cannot be more than 100.');
+      this.formError.set(translate('admin.coupons.percentMax'));
       return;
     }
 
@@ -182,7 +181,7 @@ export class AdminCoupons {
     const expiresAt = this.toIso(raw.expires_at);
 
     if (startsAt && expiresAt && new Date(expiresAt) <= new Date(startsAt)) {
-      this.formError.set('The end date must be after the start date.');
+      this.formError.set(translate('admin.common.endAfterStart'));
       return;
     }
 
@@ -212,7 +211,7 @@ export class AdminCoupons {
     this.saving.set(true);
     request.pipe(finalize(() => this.saving.set(false))).subscribe({
       next: () => {
-        showToast('success', editing ? 'Coupon updated' : 'Coupon created');
+        showToast('success', translate(editing ? 'admin.coupons.updated' : 'admin.coupons.created'));
         this.formOpen.set(false);
         this.load();
       },
@@ -244,13 +243,13 @@ export class AdminCoupons {
     }
 
     const errors = control.errors;
-    if (errors['required']) return 'This field is required.';
-    if (errors['minlength']) return 'The code needs at least 3 characters.';
-    if (errors['maxlength']) return 'This text is too long.';
-    if (errors['pattern'])
-      return 'Use only letters, numbers, dashes and underscores.';
-    if (errors['min']) return 'The value is too low.';
-    return 'Please check this value.';
+    // The template calls this on every render, so the message follows a language switch
+    if (errors['required']) return translate('admin.common.required');
+    if (errors['minlength']) return translate('admin.coupons.codeMin');
+    if (errors['maxlength']) return translate('admin.common.tooLong');
+    if (errors['pattern']) return translate('admin.coupons.codePattern');
+    if (errors['min']) return translate('admin.common.tooLow');
+    return translate('admin.common.checkValue');
   }
 
   // ---- Switch and delete ----
@@ -282,7 +281,7 @@ export class AdminCoupons {
         next: () => {
           showToast(
             'success',
-            coupon.is_active ? 'Coupon deactivated' : 'Coupon activated',
+            translate(coupon.is_active ? 'admin.coupons.deactivated' : 'admin.coupons.activated'),
           );
           this.load();
         },
@@ -296,12 +295,13 @@ export class AdminCoupons {
     }
 
     Swal.fire({
-      title: `Delete "${coupon.code}"?`,
-      text: 'This cannot be undone. A coupon that orders have used cannot be deleted: deactivate it instead.',
+      title: translate('admin.coupons.deleteTitle', { code: coupon.code }),
+      text: translate('admin.coupons.deleteText'),
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d33',
-      confirmButtonText: 'Yes, delete it',
+      confirmButtonText: translate('admin.common.deleteConfirm'),
+      cancelButtonText: translate('common.cancel'),
     }).then((result) => {
       if (!result.isConfirmed) {
         return;
@@ -313,7 +313,7 @@ export class AdminCoupons {
         .pipe(finalize(() => this.busy.set(false)))
         .subscribe({
           next: () => {
-            showToast('success', 'Coupon deleted');
+            showToast('success', translate('admin.coupons.deleted'));
             this.load();
           },
           // For example the 409: "This coupon was used by orders..."

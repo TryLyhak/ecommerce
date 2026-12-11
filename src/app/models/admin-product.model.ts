@@ -2,12 +2,8 @@ import { Category, ProductImage } from './product.model';
 
 export type ProductStatus = 'draft' | 'active' | 'archived';
 
-// Friendly texts for the screens
-export const PRODUCT_STATUS_LABELS: Record<ProductStatus, string> = {
-  draft: 'Draft',
-  active: 'Active',
-  archived: 'Archived',
-};
+// Every status, in order (for menus). Their names come from admin.products.status.*
+export const PRODUCT_STATUSES: ProductStatus[] = ['draft', 'active', 'archived'];
 
 // A product as the admin API returns it (staff see everything)
 export interface AdminProduct {

@@ -8,20 +8,14 @@ import {
 import { AuthService } from '../../services/auth.service';
 import { CartStore } from '../../services/cart-store.service';
 
-// The friendly names of the roles
-const ROLE_LABELS: Record<string, string> = {
-  super_admin: 'Super Administrator',
-  store_manager: 'Store Manager',
-  product_manager: 'Product Manager',
-  order_staff: 'Order Staff',
-  customer_support: 'Customer Support',
-};
-
+import { TranslocoPipe } from '@jsverse/transloco';
 import { LanguageSwitcher } from '../../language-switcher/language-switcher';
 import { ThemeToggle } from '../../theme-toggle/theme-toggle';
+
+// The role names are translation keys: admin.roles.super_admin and so on (public/i18n/admin/*.json)
 @Component({
   selector: 'app-admin-layout',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, ThemeToggle, LanguageSwitcher],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, ThemeToggle, LanguageSwitcher, TranslocoPipe],
   templateUrl: './admin-layout.html',
   styleUrl: './admin-layout.css',
 })
@@ -33,7 +27,7 @@ export class AdminLayout {
   // Every menu item. "ready" is false until its page is built in a later step.
   private menu = [
     {
-      label: 'Dashboard',
+      labelKey: 'admin.menu.dashboard',
       path: '/admin',
       icon: 'bi-speedometer2',
       permission: null,
@@ -41,7 +35,7 @@ export class AdminLayout {
       ready: true,
     },
     {
-      label: 'Orders',
+      labelKey: 'admin.menu.orders',
       path: '/admin/orders',
       icon: 'bi-receipt',
       permission: 'orders.view',
@@ -49,7 +43,7 @@ export class AdminLayout {
       ready: true,
     },
     {
-      label: 'Customers',
+      labelKey: 'admin.menu.customers',
       path: '/admin/customers',
       icon: 'bi-people',
       permission: 'customers.view',
@@ -57,7 +51,7 @@ export class AdminLayout {
       ready: true,
     },
     {
-      label: 'Staff',
+      labelKey: 'admin.menu.staff',
       path: '/admin/staff',
       icon: 'bi-person-badge',
       permission: 'staff.manage',
@@ -65,7 +59,7 @@ export class AdminLayout {
       ready: true,
     },
     {
-      label: 'Audit trail',
+      labelKey: 'admin.menu.audit',
       path: '/admin/audit',
       icon: 'bi-journal-text',
       permission: 'audit.view',
@@ -73,7 +67,7 @@ export class AdminLayout {
       ready: true,
     },
     {
-      label: 'Reviews',
+      labelKey: 'admin.menu.reviews',
       path: '/admin/reviews',
       icon: 'bi-star',
       permission: 'reviews.moderate',
@@ -81,7 +75,7 @@ export class AdminLayout {
       ready: true,
     },
     {
-      label: 'Coupons',
+      labelKey: 'admin.menu.coupons',
       path: '/admin/coupons',
       icon: 'bi-ticket-perforated',
       permission: 'promotions.manage',
@@ -89,7 +83,7 @@ export class AdminLayout {
       ready: true,
     },
     {
-      label: 'Flash sales',
+      labelKey: 'admin.menu.flashSales',
       path: '/admin/flash-sales',
       icon: 'bi-lightning-charge',
       permission: 'promotions.manage',
@@ -97,7 +91,7 @@ export class AdminLayout {
       ready: true,
     },
     {
-      label: 'Products',
+      labelKey: 'admin.menu.products',
       path: '/admin/products',
       icon: 'bi-box-seam',
       permission: 'products.view',
@@ -105,7 +99,7 @@ export class AdminLayout {
       ready: true,
     },
     {
-      label: 'Product options',
+      labelKey: 'admin.menu.options',
       path: '/admin/options',
       icon: 'bi-sliders',
       permission: 'products.update',
@@ -113,7 +107,7 @@ export class AdminLayout {
       ready: true,
     },
     {
-      label: 'Categories',
+      labelKey: 'admin.menu.categories',
       path: '/admin/categories',
       icon: 'bi-diagram-3',
       permission: 'categories.view',
@@ -121,7 +115,7 @@ export class AdminLayout {
       ready: true,
     },
     {
-      label: 'Delivery fees',
+      labelKey: 'admin.menu.delivery',
       path: '/admin/delivery',
       icon: 'bi-truck',
       permission: 'settings.manage',
@@ -136,13 +130,6 @@ export class AdminLayout {
       (item) =>
         item.permission === null || this.auth.hasPermission(item.permission),
     ),
-  );
-
-  roleLabel = computed(() =>
-    this.auth
-      .roles()
-      .map((role) => ROLE_LABELS[role] ?? role)
-      .join(', '),
   );
 
   logout(): void {
