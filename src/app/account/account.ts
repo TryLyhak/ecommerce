@@ -8,6 +8,7 @@ import { finalize } from 'rxjs';
 import { AuthService } from '../services/auth.service';
 import { apiErrorMessage } from '../utils/api-error';
 import { showToast } from '../utils/toast';
+import { newPasswordValidators, passwordsMatch } from '../utils/password-rules';
 import { TranslocoPipe, translate } from '@jsverse/transloco';
 
 @Component({
@@ -44,6 +45,21 @@ export class Account {
     const saved = this.auth.user()?.email ?? '';
     return this.editing() && this.emailValue().trim().toLowerCase() !== saved.toLowerCase();
   });
+
+  // ---- Change password (PATCH /auth/password) ----
+  readonly changingPassword = signal(false); // the form is open
+  readonly savingPassword = signal(false);
+  readonly passwordFormError = signal('');
+  readonly passwordServerErrors = signal<Record<string, string[]>>({});
+
+  readonly passwordForm = this.fb.nonNullable.group(
+    {
+      current_password: ['', [Validators.required]],
+      password: ['', newPasswordValidators], // 8+ characters, a letter and a number (like the API)
+      password_confirmation: ['', [Validators.required]],
+    },
+    { validators: passwordsMatch },
+  );
 
   ngOnInit(): void {
     if (!this.auth.user()) {
@@ -126,6 +142,51 @@ export class Account {
 
   serverError(field: string): string {
     return this.serverErrors()[field]?.[0] ?? '';
+  }
+
+  startChangingPassword(): void {
+    this.passwordForm.reset();
+    this.passwordFormError.set('');
+    this.passwordServerErrors.set({});
+    this.changingPassword.set(true);
+  }
+
+  cancelChangingPassword(): void {
+    this.changingPassword.set(false);
+    this.passwordForm.reset(); // never keep typed passwords around
+  }
+
+  passwordServerError(field: string): string {
+    return this.passwordServerErrors()[field]?.[0] ?? '';
+  }
+
+  savePassword(): void {
+    if (this.passwordForm.invalid) {
+      this.passwordForm.markAllAsTouched();
+      return;
+    }
+
+    this.savingPassword.set(true);
+    this.passwordFormError.set('');
+    this.passwordServerErrors.set({});
+
+    this.auth
+      .changePassword(this.passwordForm.getRawValue())
+      .pipe(finalize(() => this.savingPassword.set(false)))
+      .subscribe({
+        next: (response) => {
+          // This device stays signed in; the API signed out the others
+          this.cancelChangingPassword();
+          showToast('success', response.message);
+        },
+        error: (err: unknown) => {
+          if (err instanceof HttpErrorResponse && err.status === 422 && err.error?.errors) {
+            this.passwordServerErrors.set(err.error.errors); // e.g. "The current password is not correct."
+          } else {
+            this.passwordFormError.set(apiErrorMessage(err));
+          }
+        },
+      });
   }
 
   private handleUpdateError(err: unknown): void {

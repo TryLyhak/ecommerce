@@ -28,6 +28,9 @@
       @if (form.controls.password.touched && form.controls.password.invalid) {
       <p class="field-error">{{ 'auth.errors.password' | transloco }}</p>
       }
+      <p class="forgot-link">
+        <a routerLink="/forgot-password">{{ 'auth.login.forgotPassword' | transloco }}</a>
+      </p>
       <!-- A message from the server is shown as it is; our own messages are translation keys -->
       @if (serverMessage()) {
       <p class="form-error" role="alert">{{ serverMessage() }}</p>

@@ -50,3 +50,23 @@ export interface MeResponse {
   roles: string[]; // e.g. ["customer"] or ["super_admin"]
   permissions: string[]; // e.g. ["products.create", ...]
 }
+
+// POST /auth/reset-password: the token and email come from the emailed link
+export interface ResetPasswordRequest {
+  token: string;
+  email: string;
+  password: string;
+  password_confirmation: string;
+}
+
+// PATCH /auth/password: change the password while signed in
+export interface ChangePasswordRequest {
+  current_password: string;
+  password: string;
+  password_confirmation: string;
+}
+
+// Answers that only carry a (translated) message
+export interface MessageResponse {
+  message: string;
+}

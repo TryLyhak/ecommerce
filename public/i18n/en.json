@@ -81,7 +81,8 @@
       "createAccount": "Create an account",
       "failed": "Sign in failed.",
       "checkCredentials": "Please check your email and password.",
-      "mergeFailed": "Signed in, but your cart could not be merged. Please try again."
+      "mergeFailed": "Signed in, but your cart could not be merged. Please try again.",
+      "forgotPassword": "Forgot password?"
     },
     "register": {
       "eyebrow": "Join Scott.",
@@ -99,6 +100,26 @@
         "passwordMin": "Your password needs at least 8 characters, with at least one letter and one number.",
         "mismatch": "The two passwords do not match."
       }
+    },
+    "forgot": {
+      "eyebrow": "Password help",
+      "title": "Forgot your password?",
+      "intro": "Enter the email address of your account. We will send you a link to choose a new password.",
+      "submit": "Send the link",
+      "submitting": "Sending...",
+      "sentHint": "The link works once and expires after 60 minutes.",
+      "tryAgain": "Use another email or send again",
+      "backToLogin": "Back to sign in"
+    },
+    "reset": {
+      "eyebrow": "Password help",
+      "title": "Choose a new password",
+      "intro": "Choose a new password for",
+      "newPassword": "New password",
+      "submit": "Save the new password",
+      "submitting": "Saving...",
+      "incompleteLink": "This link is incomplete. Please open the whole link from the email, or ask for a new one.",
+      "requestNew": "Ask for a new link"
     }
   },
   "cart": {
@@ -419,7 +440,12 @@
     "pleaseRetry": "Please try again.",
     "updated": "Account details updated",
     "currentPassword": "Current password",
-    "currentPasswordHint": "You are changing your email address. Enter your current password to confirm it is you. Other devices will be signed out."
+    "currentPasswordHint": "You are changing your email address. Enter your current password to confirm it is you. Other devices will be signed out.",
+    "security": "Security",
+    "passwordTitle": "Password",
+    "passwordText": "Change your password regularly, and never share it with anyone.",
+    "changePassword": "Change password",
+    "changePasswordHint": "At least 8 characters, with a letter and a number. You stay signed in here; other devices are signed out."
   },
   "addresses": {
     "title": "My addresses",
@@ -585,7 +611,9 @@
     "orders": "My orders",
     "order": "Order details",
     "wishlist": "My wishlist",
-    "notFound": "Page not found"
+    "notFound": "Page not found",
+    "forgotPassword": "Forgot password",
+    "resetPassword": "Choose a new password"
   },
   "notFound": {
     "code": "404",

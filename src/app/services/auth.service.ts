@@ -11,6 +11,9 @@ import {
   ProfileUpdateRequest,
   ProfileUpdateResponse,
   RegisterRequest,
+  ResetPasswordRequest,
+  ChangePasswordRequest,
+  MessageResponse,
 } from '../models/auth.model';
 
 @Injectable({
@@ -81,6 +84,23 @@ export class AuthService {
     return this.http
       .patch<ProfileUpdateResponse>(`${this.apiUrl}/auth/me`, profile)
       .pipe(tap((response) => this.user.set(response.user)));
+  }
+
+  // POST /auth/forgot-password: the API emails a reset link.
+  // The answer is the same whether or not the email has an account.
+  forgotPassword(email: string): Observable<MessageResponse> {
+    return this.http.post<MessageResponse>(`${this.apiUrl}/auth/forgot-password`, { email });
+  }
+
+  // POST /auth/reset-password: a new password with the token from the email.
+  // The API logs out every device, so the customer signs in again afterwards.
+  resetPassword(data: ResetPasswordRequest): Observable<MessageResponse> {
+    return this.http.post<MessageResponse>(`${this.apiUrl}/auth/reset-password`, data);
+  }
+
+  // PATCH /auth/password: this device stays signed in, the others are signed out
+  changePassword(data: ChangePasswordRequest): Observable<MessageResponse> {
+    return this.http.patch<MessageResponse>(`${this.apiUrl}/auth/password`, data);
   }
 
   // POST /auth/logout. The session is cleared even if the request fails.

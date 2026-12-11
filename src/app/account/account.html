@@ -115,6 +115,76 @@
       </div>
     </section>
 
+    <!-- Change password: this device stays signed in, the API signs out the others -->
+    <section class="profile-card security-card" aria-labelledby="password-title">
+      <div class="profile-avatar" aria-hidden="true">
+        <i class="bi bi-shield-lock"></i>
+      </div>
+      <div class="profile-content">
+        <div class="profile-heading">
+          <div>
+            <p class="eyebrow">{{ 'account.security' | transloco }}</p>
+            <h2 id="password-title">{{ 'account.passwordTitle' | transloco }}</h2>
+          </div>
+          @if (!changingPassword()) {
+            <button type="button" class="edit-button" (click)="startChangingPassword()">
+              <i class="bi bi-key" aria-hidden="true"></i>
+              {{ 'account.changePassword' | transloco }}
+            </button>
+          }
+        </div>
+
+        @if (changingPassword()) {
+          <form class="profile-form" [formGroup]="passwordForm" (ngSubmit)="savePassword()" novalidate>
+            @if (passwordFormError()) {
+              <p class="form-error full-row" role="alert">{{ passwordFormError() }}</p>
+            }
+
+            <div class="form-field full-row">
+              <label for="pw-current">{{ 'account.currentPassword' | transloco }}</label>
+              <input id="pw-current" type="password" formControlName="current_password" autocomplete="current-password" />
+              @if (passwordForm.controls.current_password.touched && passwordForm.controls.current_password.invalid) {
+                <small class="field-error">{{ 'auth.errors.password' | transloco }}</small>
+              } @else if (passwordServerError('current_password')) {
+                <small class="field-error">{{ passwordServerError('current_password') }}</small>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="pw-new">{{ 'auth.reset.newPassword' | transloco }}</label>
+              <input id="pw-new" type="password" formControlName="password" autocomplete="new-password" />
+              @if (passwordForm.controls.password.touched && passwordForm.controls.password.invalid) {
+                <small class="field-error">{{ 'auth.register.errors.passwordMin' | transloco }}</small>
+              } @else if (passwordServerError('password')) {
+                <small class="field-error">{{ passwordServerError('password') }}</small>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="pw-confirm">{{ 'auth.register.confirmPassword' | transloco }}</label>
+              <input id="pw-confirm" type="password" formControlName="password_confirmation" autocomplete="new-password" />
+              @if (passwordForm.controls.password_confirmation.touched && passwordForm.hasError('passwordMismatch')) {
+                <small class="field-error">{{ 'auth.register.errors.mismatch' | transloco }}</small>
+              }
+            </div>
+
+            <small class="field-hint full-row">{{ 'account.changePasswordHint' | transloco }}</small>
+
+            <div class="form-actions">
+              <button type="button" class="cancel-button" [disabled]="savingPassword()" (click)="cancelChangingPassword()">
+                {{ 'common.cancel' | transloco }}
+              </button>
+              <button type="submit" class="save-button" [disabled]="savingPassword()">
+                {{ (savingPassword() ? 'common.saving' : 'account.changePassword') | transloco }}
+              </button>
+            </div>
+          </form>
+        } @else {
+          <p class="field-hint security-text">{{ 'account.passwordText' | transloco }}</p>
+        }
+      </div>
+    </section>
+
     <section class="account-section" aria-labelledby="account-links-title">
       <div class="section-heading">
         <div>

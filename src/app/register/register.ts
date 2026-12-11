@@ -1,12 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
-import {
-  AbstractControl,
-  FormBuilder,
-  ReactiveFormsModule,
-  ValidationErrors,
-  Validators,
-} from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { AuthService } from '../services/auth.service';
@@ -14,13 +8,7 @@ import { CartStore } from '../services/cart-store.service';
 import { LanguageService } from '../services/language.service';
 import { showMergeNotice } from '../utils/merge-notice';
 import { showToast } from '../utils/toast';
-
-// Group-level check: the two password boxes must match
-function passwordsMatch(group: AbstractControl): ValidationErrors | null {
-  const password = group.get('password')?.value;
-  const confirmation = group.get('password_confirmation')?.value;
-  return password === confirmation ? null : { passwordMismatch: true };
-}
+import { newPasswordValidators, passwordsMatch } from '../utils/password-rules';
 
 @Component({
   selector: 'app-register',
@@ -41,7 +29,7 @@ export class Register {
       email: ['', [Validators.required, Validators.email]],
       phone: ['', [Validators.maxLength(20)]],
       // Same rule as the API: at least 8 characters, with a letter and a number
-      password: ['', [Validators.required, Validators.minLength(8), Validators.pattern(/(?=.*\p{L})(?=.*\p{N})/u)]],
+      password: ['', newPasswordValidators], // 8+ characters, a letter and a number (like the API)
       password_confirmation: ['', [Validators.required]],
     },
     { validators: passwordsMatch },

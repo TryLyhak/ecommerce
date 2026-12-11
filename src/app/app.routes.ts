@@ -16,6 +16,8 @@ import { Wishlist } from './wishlist/wishlist';
 import { LoyaltyPage } from './loyalty/loyalty';
 import { NotificationsPage } from './notifications-page/notifications-page';
 import { NotFound } from './not-found/not-found';
+import { ForgotPassword } from './forgot-password/forgot-password';
+import { ResetPassword } from './reset-password/reset-password';
 
 // "title" is a translation key: TranslatedTitleStrategy turns it into the tab title
 export const routes: Routes = [
@@ -26,6 +28,9 @@ export const routes: Routes = [
   { path: 'product/:slug', component: ProductDetail, title: 'titles.product' },
   { path: 'login', component: Login, title: 'titles.login' },
   { path: 'register', component: Register, title: 'titles.register' },
+  // Forgot password: ask for a link, then the page the emailed link opens (?token=...&email=...)
+  { path: 'forgot-password', component: ForgotPassword, title: 'titles.forgotPassword' },
+  { path: 'reset-password', component: ResetPassword, title: 'titles.resetPassword' },
   { path: 'account', component: Account, canActivate: [authGuard], title: 'titles.account' },
   { path: 'account/addresses', component: Addresses, canActivate: [authGuard], title: 'titles.addresses' },
   { path: 'account/loyalty', component: LoyaltyPage, canActivate: [authGuard], title: 'titles.loyalty' },

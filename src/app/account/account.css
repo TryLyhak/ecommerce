@@ -210,6 +210,21 @@
   overflow-wrap: anywhere;
 }
 
+/* The "Password" card */
+.security-card {
+  margin-top: 1.25rem;
+}
+
+/* The short text under the heading: grey like .field-hint, with space above */
+.security-text {
+  margin: 0.75rem 0 0;
+}
+
+/* Uses both columns of the form */
+.full-row {
+  grid-column: 1 / -1;
+}
+
 .account-section {
   margin-top: 2.5rem;
 }
