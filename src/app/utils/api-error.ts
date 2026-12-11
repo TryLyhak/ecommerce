@@ -10,6 +10,10 @@ export function apiErrorMessages(error: unknown): string[] {
     if (error.status === 404) {
       return [translate('common.errors.notFound')];
     }
+    // A rate limit (e.g. too many chat messages in a minute): Laravel's own text is English only
+    if (error.status === 429) {
+      return [translate('common.errors.tooMany')];
+    }
     // Laravel validation errors: { errors: { cart: ["Only 3 of Pixel Lite in stock."] } }
     const errors = error.error?.errors;
     if (errors && typeof errors === 'object') {

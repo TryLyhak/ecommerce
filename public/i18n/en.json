@@ -543,5 +543,25 @@
       "loyalty_adjusted_add": "The store added {{ points }} points to your account. Balance: {{ balance }}.",
       "loyalty_adjusted_remove": "The store removed {{ points }} points from your account. Balance: {{ balance }}."
     }
+  },
+  "chat": {
+    "open": "Chat with us",
+    "close": "Close chat",
+    "title": "Chat with Scott Shop",
+    "subtitle": "We usually reply within a few hours.",
+    "loginPrompt": "Log in to chat with our team about products, orders or delivery.",
+    "login": "Log in",
+    "register": "Create an account",
+    "empty": "Ask us anything about products, orders or delivery.",
+    "loading": "Loading...",
+    "loadOlder": "Load older messages",
+    "placeholder": "Write a message...",
+    "send": "Send",
+    "team": "Scott Shop",
+    "sent": "Sent",
+    "read": "Read",
+    "newMessages": "New messages",
+    "closedNotice": "This chat was closed. Send a message to start a new one.",
+    "reconnecting": "Reconnecting... new messages may arrive a little late."
   }
 }

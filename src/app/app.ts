@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { ChatWidget } from './chat-widget/chat-widget';
 import { Footer } from './footer/footer';
 import { Navbar } from './navbar/navbar';
 import { AuthService } from './services/auth.service';
@@ -10,7 +11,7 @@ import { ThemeService } from './services/theme.service';
 
 @Component({
   selector: 'app-root',
-  imports: [Footer, RouterOutlet, Navbar],
+  imports: [Footer, RouterOutlet, Navbar, ChatWidget],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

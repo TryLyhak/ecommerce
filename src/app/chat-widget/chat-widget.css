@@ -1,0 +1,46 @@
+/* Colours come from the theme variables, so dark mode just works */
+.chat-widget{position:fixed;right:1.25rem;bottom:1.25rem;z-index:1040;display:flex;flex-direction:column;align-items:flex-end;gap:.75rem}
+.chat-fab{position:relative;width:3.5rem;height:3.5rem;border:0;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:1.4rem;box-shadow:var(--shadow-card),0 8px 24px rgb(0 0 0/.18)}
+.chat-fab:hover{background:var(--accent-dark)}
+.chat-fab:focus-visible,.icon-btn:focus-visible,.send:focus-visible{outline:var(--focus-outline);outline-offset:2px}
+.fab-badge{position:absolute;top:-.2rem;right:-.2rem;min-width:1.35rem;padding:.15rem .35rem;border:2px solid var(--surface);border-radius:999px;background:var(--danger-text);color:#fff;font-size:.7rem;font-weight:700;line-height:1}
+.chat-panel{display:flex;flex-direction:column;width:22.5rem;height:32.5rem;max-height:calc(100vh - 7rem);overflow:hidden;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-panel);box-shadow:var(--shadow-card),0 18px 48px rgb(0 0 0/.18)}
+.chat-head{display:flex;align-items:center;gap:.7rem;padding:.8rem 1rem;background:var(--inverse-bg);color:#fff}
+.head-icon{display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--accent);color:var(--on-accent)}
+.head-text{display:flex;flex:1;flex-direction:column;min-width:0}
+.head-text small{opacity:.75;font-size:.75rem}
+.icon-btn{border:0;background:none;color:inherit;font-size:1rem;padding:.3rem}
+.chat-status{margin:0;padding:.4rem 1rem;background:var(--warning-bg);color:var(--warning-text);font-size:.78rem}
+.chat-body{flex:1;overflow-y:auto;padding:.9rem;display:flex;flex-direction:column;gap:.55rem;background:var(--cream)}
+.older{align-self:center;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:.78rem;padding:.25rem .8rem}
+.chat-note{margin:auto 0;color:var(--muted);font-size:.85rem;text-align:center}
+.chat-note.closed{margin:.5rem 0 0;padding:.6rem;border-radius:var(--radius-card);background:var(--neutral-bg);color:var(--neutral-text)}
+.day{text-align:center;font-size:.72rem;color:var(--muted)}
+.day span{padding:.1rem .6rem;border-radius:999px;background:var(--surface)}
+.msg{display:flex;flex-direction:column;align-items:flex-start;max-width:82%}
+.msg.mine{align-self:flex-end;align-items:flex-end}
+.who{font-size:.72rem;color:var(--muted);margin:0 0 .15rem .3rem}
+.bubble{margin:0;padding:.5rem .75rem;border-radius:14px 14px 14px 4px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font-size:.88rem;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
+.mine .bubble{border-radius:14px 14px 4px 14px;background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.meta{font-size:.68rem;color:var(--muted);margin-top:.15rem;display:flex;gap:.25rem;align-items:center}
+.tick.read{color:var(--info-text)}
+.new-pill{position:absolute;left:50%;bottom:5.2rem;transform:translateX(-50%);border:0;border-radius:999px;padding:.3rem .8rem;background:var(--ink);color:var(--on-ink);font-size:.78rem;box-shadow:var(--shadow-card)}
+.chat-form{display:flex;gap:.5rem;align-items:flex-end;padding:.6rem;border-top:1px solid var(--line);background:var(--surface)}
+.chat-form textarea{flex:1;resize:none;max-height:7rem;padding:.5rem .7rem;border:1px solid var(--line);border-radius:var(--radius-control);background:var(--input-bg);color:var(--ink);font-size:.88rem}
+.chat-form textarea:focus{outline:none;border-color:var(--accent)}
+.send{width:2.5rem;height:2.5rem;border:0;border-radius:50%;background:var(--accent);color:var(--on-accent)}
+.send:disabled{opacity:.45}
+.chat-error,.chat-count{margin:0;padding:0 .8rem .5rem;font-size:.76rem;background:var(--surface)}
+.chat-error{color:var(--danger-text)}
+.chat-count{color:var(--muted);text-align:right}
+.chat-guest{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;padding:1.5rem;text-align:center;color:var(--ink)}
+.chat-guest .bi{font-size:2.4rem;color:var(--accent)}
+.btn-main{padding:.5rem 1.4rem;border-radius:var(--radius-control);background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none}
+.link{color:var(--accent);font-size:.85rem}
+/* Phones: the open chat fills the screen; the round button hides behind it */
+@media (max-width:575.98px){
+.chat-widget{right:1rem;bottom:1rem}
+.chat-widget.is-open{inset:0}
+.chat-panel{width:100vw;height:100dvh;max-height:none;border:0;border-radius:0}
+.chat-widget.is-open .chat-fab{display:none}
+}

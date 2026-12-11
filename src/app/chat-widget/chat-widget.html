@@ -1,0 +1,118 @@
+@if (visible()) {
+  <div class="chat-widget" [class.is-open]="open()">
+    @if (open()) {
+      <section class="chat-panel" role="dialog" [attr.aria-label]="'chat.title' | transloco">
+        <header class="chat-head">
+          <span class="head-icon" aria-hidden="true"><i class="bi bi-chat-dots"></i></span>
+          <div class="head-text">
+            <strong>{{ 'chat.title' | transloco }}</strong>
+            <small>{{ 'chat.subtitle' | transloco }}</small>
+          </div>
+          <button type="button" class="icon-btn" (click)="toggle()" [attr.aria-label]="'chat.close' | transloco">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+          </button>
+        </header>
+
+        @if (isGuest()) {
+          <!-- Visitors: the chat needs an account, so the store knows who is asking -->
+          <div class="chat-guest">
+            <i class="bi bi-chat-heart" aria-hidden="true"></i>
+            <p>{{ 'chat.loginPrompt' | transloco }}</p>
+            <a routerLink="/login" class="btn-main" (click)="toggle()">{{ 'chat.login' | transloco }}</a>
+            <a routerLink="/register" class="link" (click)="toggle()">{{ 'chat.register' | transloco }}</a>
+          </div>
+        } @else {
+          @if (reconnecting()) {
+            <p class="chat-status" role="status">
+              <i class="bi bi-wifi-off" aria-hidden="true"></i> {{ 'chat.reconnecting' | transloco }}
+            </p>
+          }
+
+          <div class="chat-body" #scroller (scroll)="onScroll()" aria-live="polite">
+            @if (hasOlder()) {
+              <button type="button" class="older" (click)="loadOlder()" [disabled]="loadingOlder()">
+                {{ (loadingOlder() ? 'chat.loading' : 'chat.loadOlder') | transloco }}
+              </button>
+            }
+
+            @if (loading()) {
+              <p class="chat-note">{{ 'chat.loading' | transloco }}</p>
+            } @else if (messages().length === 0) {
+              <p class="chat-note"><i class="bi bi-chat-text" aria-hidden="true"></i> {{ 'chat.empty' | transloco }}</p>
+            }
+
+            @for (row of rows(); track row.message.id) {
+              @if (row.newDay) {
+                <div class="day"><span>{{ row.message.created_at | localDate: 'mediumDate' }}</span></div>
+              }
+              <div class="msg" [class.mine]="row.message.sender_role === 'customer'">
+                @if (row.message.sender_role === 'staff') {
+                  <span class="who">{{ row.message.sender_name || ('chat.team' | transloco) }}</span>
+                }
+                <!-- Plain text interpolation: a message can never become HTML -->
+                <p class="bubble">{{ row.message.body }}</p>
+                <span class="meta">
+                  {{ row.message.created_at | localDate: 'h:mm a' }}
+                  @if (row.message.sender_role === 'customer') {
+                    <i
+                      class="bi tick"
+                      [class.bi-check2]="!row.message.read"
+                      [class.bi-check2-all]="row.message.read"
+                      [class.read]="row.message.read"
+                      role="img"
+                      [attr.aria-label]="(row.message.read ? 'chat.read' : 'chat.sent') | transloco"
+                    ></i>
+                  }
+                </span>
+              </div>
+            }
+
+            @if (isClosed()) {
+              <p class="chat-note closed"><i class="bi bi-lock" aria-hidden="true"></i> {{ 'chat.closedNotice' | transloco }}</p>
+            }
+          </div>
+
+          @if (showNewPill()) {
+            <button type="button" class="new-pill" (click)="scrollToBottom()">
+              {{ 'chat.newMessages' | transloco }} <i class="bi bi-arrow-down" aria-hidden="true"></i>
+            </button>
+          }
+
+          <form class="chat-form" (submit)="$event.preventDefault(); send()">
+            <textarea
+              #input
+              rows="2"
+              [value]="draft()"
+              (input)="draft.set(input.value)"
+              (keydown.enter)="onEnter($event)"
+              [attr.maxlength]="maxLength"
+              [placeholder]="'chat.placeholder' | transloco"
+              [attr.aria-label]="'chat.placeholder' | transloco"
+            ></textarea>
+            <button type="submit" class="send" [disabled]="sending() || !draft().trim()" [attr.aria-label]="'chat.send' | transloco">
+              <i class="bi bi-send-fill" aria-hidden="true"></i>
+            </button>
+          </form>
+          @if (error()) {
+            <p class="chat-error" role="alert">{{ error() }}</p>
+          } @else if (draft().length > maxLength - 200) {
+            <p class="chat-count">{{ draft().length }} / {{ maxLength }}</p>
+          }
+        }
+      </section>
+    }
+
+    <button
+      type="button"
+      class="chat-fab"
+      (click)="toggle()"
+      [attr.aria-expanded]="open()"
+      [attr.aria-label]="(open() ? 'chat.close' : 'chat.open') | transloco"
+    >
+      <i class="bi" [class.bi-chat-dots-fill]="!open()" [class.bi-x-lg]="open()" aria-hidden="true"></i>
+      @if (unreadCount() > 0 && !open()) {
+        <span class="fab-badge" aria-hidden="true">{{ unreadCount() > 9 ? '9+' : unreadCount() }}</span>
+      }
+    </button>
+  </div>
+}
