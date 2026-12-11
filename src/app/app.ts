@@ -16,7 +16,6 @@ import { ThemeService } from './services/theme.service';
   styleUrl: './app.css',
 })
 export class App {
-  protected title = 'ng_web';
   private auth = inject(AuthService);
   private cartStore = inject(CartStore);
   private router = inject(Router);
@@ -33,10 +32,6 @@ export class App {
   );
 
   ngOnInit(): void {
-    // One-time cleanup of data saved by the old FakeStore version of the shop
-    localStorage.removeItem('myCart');
-    localStorage.removeItem('products');
-
     // After a page reload we still have the token, but not the user's details.
     // If the token is no longer valid, the interceptor clears the session by itself.
     if (this.auth.isLoggedIn()) {

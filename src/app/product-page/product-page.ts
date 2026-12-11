@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LocalizedPipe } from '../pipes/localized.pipe';
 import { ProductCard } from '../product-card/product-card';
@@ -8,7 +8,7 @@ import { Category, Product, ProductFilters } from '../models/product.model';
 
 @Component({
   selector: 'app-product-page',
-  imports: [ProductCard, RouterLink, TranslocoPipe, LocalizedPipe],
+  imports: [ProductCard, TranslocoPipe, LocalizedPipe],
   templateUrl: './product-page.html',
   styleUrl: './product-page.css',
 })

@@ -5,7 +5,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 import { routes } from './app.routes';
-import { Address } from './models/address.model';
+import { Address, DeliveryQuote } from './models/address.model';
 import { AuthUser } from './models/auth.model';
 import { Order, OrderResponse } from './models/order.model';
 import { AddressService } from './services/address.service';
@@ -19,6 +19,7 @@ import { Checkout } from './checkout/checkout';
 import { OrderDetail } from './order-detail/order-detail';
 import { Orders } from './orders/orders';
 import { ProductPage } from './product-page/product-page';
+import { translocoTesting } from '../testing/transloco-testing';
 
 describe('checkout order navigation', () => {
   const address: Address = {
@@ -101,6 +102,7 @@ describe('checkout order navigation', () => {
     };
 
     TestBed.configureTestingModule({
+      imports: [translocoTesting()], // the pages show translated texts
       providers: [
         provideRouter(routes),
         {
@@ -117,11 +119,22 @@ describe('checkout order navigation', () => {
         {
           provide: DeliveryService,
           useValue: {
+            // Typed, so the test fails to compile if the quote shape changes again
             getQuote: () =>
-              of({
+              of<DeliveryQuote>({
                 address_id: address.id,
                 province: address.province,
                 subtotal: 20,
+                discount: null,
+                loyalty: {
+                  enabled: true,
+                  balance: 0,
+                  min_redeem: 100,
+                  max_points: 0,
+                  point_value: 0.01,
+                  points: 0,
+                  amount: 0,
+                },
                 delivery: {
                   zone_id: 1,
                   zone: 'Central',

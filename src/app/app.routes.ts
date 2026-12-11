@@ -2,7 +2,6 @@ import { Routes } from '@angular/router';
 import { cart } from './cart/cart';
 import { Home } from './home/home';
 import { Contact } from './contact/contact';
-import { ProductCard } from './product-card/product-card';
 import { ProductPage } from './product-page/product-page';
 import { ProductDetail } from './product-detail/product-detail';
 import { Login } from './login/login';

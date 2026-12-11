@@ -3,7 +3,6 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { LanguageSwitcher } from '../language-switcher/language-switcher';
 import { ThemeToggle } from '../theme-toggle/theme-toggle';
 import { NotificationBell } from '../notification-bell/notification-bell';
-import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CartStore } from '../services/cart-store.service';

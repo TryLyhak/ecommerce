@@ -1,0 +1,195 @@
+import { TestBed } from '@angular/core/testing';
+import { signal } from '@angular/core';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { firstValueFrom } from 'rxjs';
+import { environment } from '../../environments/environment';
+import { Cart } from '../models/cart.model';
+import { Product, ProductVariant } from '../models/product.model';
+import { translocoTesting } from '../../testing/transloco-testing';
+import { AuthService } from './auth.service';
+import { CartStore } from './cart-store.service';
+
+const GUEST_KEY = 'scott_guest_cart';
+
+function product(overrides: Partial<Product> = {}): Product {
+  return {
+    id: 1,
+    name: 'Mug',
+    name_km: null,
+    slug: 'mug',
+    description: null,
+    description_km: null,
+    brand: null,
+    price: 10,
+    sale_price: null,
+    current_price: 10,
+    on_sale: false,
+    stock_status: 'in_stock',
+    is_featured: false,
+    main_image: null,
+    ...overrides,
+  };
+}
+
+function variant(overrides: Partial<ProductVariant> = {}): ProductVariant {
+  return {
+    id: 7,
+    sku: 'TS-M',
+    price: null,
+    sale_price: null,
+    current_price: 12.5,
+    on_sale: false,
+    stock_status: 'in_stock',
+    options: [],
+    ...overrides,
+  };
+}
+
+const emptyServerCart: Cart = { items: [], items_count: 0, subtotal: 0, has_issues: false };
+
+describe('CartStore', () => {
+  let store: CartStore;
+  let http: HttpTestingController;
+  const isLoggedIn = signal(false);
+
+  beforeEach(() => {
+    localStorage.removeItem(GUEST_KEY);
+    isLoggedIn.set(false);
+
+    TestBed.configureTestingModule({
+      imports: [translocoTesting()],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: AuthService, useValue: { isLoggedIn } },
+      ],
+    });
+    store = TestBed.inject(CartStore);
+    http = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => {
+    http.verify(); // no unexpected API calls
+    localStorage.removeItem(GUEST_KEY);
+  });
+
+  describe('guest cart (not signed in)', () => {
+    it('keeps the cart in the browser and adds up the quantities of the same product', async () => {
+      await firstValueFrom(store.add(product(), 2));
+      await firstValueFrom(store.add(product(), 1));
+
+      expect(store.lines().length).toBe(1);
+      expect(store.itemsCount()).toBe(3);
+      expect(store.subtotal()).toBe(30);
+      expect(JSON.parse(localStorage.getItem(GUEST_KEY)!)[0].quantity).toBe(3);
+    });
+
+    it('works out the subtotal in cents (no 0.1 + 0.2 rounding errors)', async () => {
+      await firstValueFrom(store.add(product({ id: 1, current_price: 0.1 }), 1));
+      await firstValueFrom(store.add(product({ id: 2, current_price: 0.2 }), 1));
+
+      expect(store.subtotal()).toBe(0.3);
+    });
+
+    it('keeps two variants of one product as two lines', async () => {
+      const shirt = product({ id: 5, has_variants: true });
+
+      await firstValueFrom(store.add(shirt, 1, variant({ id: 7 })));
+      await firstValueFrom(store.add(shirt, 1, variant({ id: 8, sku: 'TS-L' })));
+
+      expect(store.lines().length).toBe(2);
+      expect(store.subtotal()).toBe(25);
+    });
+
+    it('needs a chosen variant for a product with options', async () => {
+      await expectAsync(firstValueFrom(store.add(product({ has_variants: true }), 1))).toBeRejected();
+      expect(store.lines().length).toBe(0);
+    });
+
+    it('refuses an out-of-stock product and more than 20 of one product', async () => {
+      await expectAsync(firstValueFrom(store.add(product({ stock_status: 'out_of_stock' }), 1))).toBeRejected();
+
+      await firstValueFrom(store.add(product(), 20));
+      await expectAsync(firstValueFrom(store.add(product(), 1))).toBeRejected();
+      expect(store.itemsCount()).toBe(20);
+    });
+
+    it('changes and removes lines', async () => {
+      await firstValueFrom(store.add(product(), 1));
+      const lineId = store.lines()[0].id;
+
+      await firstValueFrom(store.setQuantity(lineId, 4));
+      expect(store.itemsCount()).toBe(4);
+
+      await firstValueFrom(store.remove(lineId));
+      expect(store.lines().length).toBe(0);
+    });
+
+    it('starts empty when the saved data is damaged', async () => {
+      localStorage.setItem(GUEST_KEY, '{not json');
+
+      await firstValueFrom(store.refresh());
+
+      expect(store.lines()).toEqual([]);
+    });
+
+    it('never calls the API', async () => {
+      await firstValueFrom(store.add(product(), 1));
+      await firstValueFrom(store.refresh());
+      // http.verify() in afterEach fails if any request was made
+    });
+  });
+
+  describe('merge after signing in', () => {
+    it('sends the browser cart to the server, then forgets it', async () => {
+      await firstValueFrom(store.add(product({ id: 1 }), 2));
+      await firstValueFrom(store.add(product({ id: 5, has_variants: true }), 1, variant({ id: 7 })));
+      isLoggedIn.set(true);
+
+      const done = firstValueFrom(store.syncAfterSignIn());
+      const request = http.expectOne(`${environment.apiUrl}/cart/merge`);
+
+      expect(request.request.method).toBe('POST');
+      // Only ids and quantities: the server decides the prices
+      expect(request.request.body).toEqual({
+        items: [
+          { product_id: 1, quantity: 2 },
+          { product_id: 5, variant_id: 7, quantity: 1 },
+        ],
+      });
+
+      request.flush({
+        data: { items: [], items_count: 3, subtotal: 34.5, has_issues: false },
+        merged: 2,
+        adjusted: [],
+        skipped: [],
+      });
+      await done;
+
+      expect(localStorage.getItem(GUEST_KEY)).toBeNull();
+      expect(store.subtotal()).toBe(34.5); // the server's total, not the browser's
+    });
+
+    it('keeps the browser cart when the merge fails, so nothing is lost', async () => {
+      await firstValueFrom(store.add(product(), 2));
+      isLoggedIn.set(true);
+
+      const done = firstValueFrom(store.syncAfterSignIn());
+      http.expectOne(`${environment.apiUrl}/cart/merge`).flush({ message: 'Server Error' }, { status: 500, statusText: 'Error' });
+
+      await expectAsync(done).toBeRejected();
+      expect(JSON.parse(localStorage.getItem(GUEST_KEY)!).length).toBe(1);
+    });
+
+    it('with an empty browser cart, just loads the account cart', async () => {
+      isLoggedIn.set(true);
+
+      const done = firstValueFrom(store.syncAfterSignIn());
+      http.expectOne(`${environment.apiUrl}/cart`).flush({ data: emptyServerCart });
+
+      expect(await done).toBeNull();
+      http.expectNone(`${environment.apiUrl}/cart/merge`);
+    });
+  });
+});
