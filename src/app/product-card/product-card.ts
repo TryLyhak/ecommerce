@@ -36,14 +36,12 @@ export class ProductCard {
   // Is this product in the customer's wishlist?
   isSaved = computed(() => this.wishlist.has(this.product().id));
 
-  // Products with options (size, colour...): the cheapest ACTIVE variant, shown as "From $15".
-  // null for a normal product. The prices come from the server; we only pick the lowest.
+  // Products with options (size, colour...): shown as "From $15". The server already sends the
+  // price of the cheapest active option in current_price (with its normal price and sale state),
+  // so the card, its sale price and the product page always agree. null for a normal product.
   fromPrice = computed(() => {
-    const { has_variants, variants } = this.product();
-    const prices = (variants ?? [])
-      .filter((variant) => variant.is_active !== false)
-      .map((variant) => variant.current_price);
-    return has_variants && prices.length > 0 ? Math.min(...prices) : null;
+    const { has_variants, current_price } = this.product();
+    return has_variants ? current_price : null;
   });
 
   // "-20%": how much cheaper than the normal price (0 when not on sale)

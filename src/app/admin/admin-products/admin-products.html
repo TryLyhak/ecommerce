@@ -130,7 +130,7 @@
           } @else { {{ product.price | currency }} }
         </td>
         <td class="num">
-          {{ product.stock_quantity }} @if (product.stock_quantity === 0) {
+          {{ product.total_stock }} @if (product.total_stock === 0) {
           <small class="stock-out">{{ 'admin.dashboard.outOfStock' | transloco }}</small>
           } @else if (isLowStock(product)) {
           <small class="stock-low">{{ 'admin.products.low' | transloco }}</small>

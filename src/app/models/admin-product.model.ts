@@ -18,7 +18,9 @@ export interface AdminProduct {
   price: number;
   sale_price: number | null;
   sku: string | null;
-  stock_quantity: number;
+  stock_quantity: number; // the product's own stock field (simple products)
+  total_stock: number; // what to show: own stock, or the total of the active options
+  is_low_stock: boolean; // decided by the server (any active option at or under the warning level)
   low_stock_threshold: number;
   is_featured: boolean;
   has_variants: boolean;

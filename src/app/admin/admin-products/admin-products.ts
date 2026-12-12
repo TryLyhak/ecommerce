@@ -172,11 +172,10 @@ export class AdminProducts {
     return product.sale_price !== null && product.sale_price < product.price;
   }
 
+  // The server decides (for a product with options: any active option at or under the warning level).
+  // Out of stock gets its own label, so "Low" is only for products that still have some.
   isLowStock(product: AdminProduct): boolean {
-    return (
-      product.stock_quantity > 0 &&
-      product.stock_quantity <= product.low_stock_threshold
-    );
+    return product.total_stock > 0 && product.is_low_stock;
   }
 
   // Publish or archive

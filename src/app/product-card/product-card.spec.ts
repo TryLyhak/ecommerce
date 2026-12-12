@@ -58,29 +58,20 @@ describe('ProductCard', () => {
     expect(card.querySelector('button.add-button')).toBeNull();
   });
 
-  it('shows "From" the cheapest active option, without a crossed-out price', () => {
-    const option = (id: number, current_price: number, is_active = true) => ({
-      id,
-      sku: `TS-${id}`,
-      price: current_price,
-      sale_price: null,
-      current_price,
-      on_sale: false,
-      stock_status: 'in_stock' as const,
-      is_active,
-      options: [],
-    });
-    const card = render(
-      product({
-        has_variants: true,
-        price: 12,
-        on_sale: true, // even then: no old price next to "From"
-        variants: [option(1, 20), option(2, 15), option(3, 5, false)], // the $5 one is switched off
-      }),
-    );
+  // The server sends the cheapest active option's prices on the product itself
+  it('shows "From" the price the server gives for the cheapest option', () => {
+    const card = render(product({ has_variants: true, price: 15, current_price: 15, on_sale: false }));
 
     expect(card.querySelector('.price')?.textContent?.trim()).toBe('From $15.00');
     expect(card.querySelector('.old-price')).toBeNull();
+  });
+
+  it('crosses out the normal price when the cheapest option is on sale', () => {
+    const card = render(product({ has_variants: true, price: 11, sale_price: 8, current_price: 8, on_sale: true }));
+
+    expect(card.querySelector('.price')?.textContent?.trim()).toBe('From $8.00');
+    expect(card.querySelector('.old-price')?.textContent?.trim()).toBe('$11.00');
+    expect(card.querySelector('.discount-pill')?.textContent?.trim()).toBe('-27%');
   });
 
   it('shows the normal price for a product without options', () => {

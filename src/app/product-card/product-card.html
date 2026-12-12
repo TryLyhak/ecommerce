@@ -48,7 +48,7 @@
 
       <div class="price-row">
         @if (fromPrice() !== null) {
-          <!-- Options with different prices: "From $15" (no crossed-out price, it differs per option) -->
+          <!-- Options: "From $15", the cheapest option (its normal price is crossed out below when on sale) -->
           <span class="price">
             {{ 'product.priceFrom' | transloco: { price: (fromPrice() | currency) } }}
           </span>
@@ -58,7 +58,7 @@
         </span>
         }
 
-        @if (product().on_sale && fromPrice() === null) {
+        @if (product().on_sale) {
           <span class="old-price">
             {{ product().price | currency }}
           </span>
