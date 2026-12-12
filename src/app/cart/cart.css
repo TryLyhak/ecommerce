@@ -406,6 +406,13 @@ h1 {
   margin: 0.4rem 0 0;
 }
 
+/* A calm note (not an error): why "+" is switched off */
+.item-limit {
+  color: var(--muted);
+  font-size: 0.76rem;
+  margin: 0.4rem 0 0;
+}
+
 .cart-item.has-issue {
   background: var(--accent-soft);
 }

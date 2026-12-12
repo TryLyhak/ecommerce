@@ -55,7 +55,7 @@
               <div class="bar" [style.height.%]="barHeight(day.sales)"></div>
             </div>
             <span class="bar-label">{{ day.date | localDate: 'EEE d' }}</span>
-            <small>{{ 'admin.dashboard.ordersCount' | transloco: { count: day.orders } }}</small>
+            <small>{{ 'admin.dashboard.ordersCount' | pluralKey: day.orders | transloco: { count: day.orders } }}</small>
           </div>
         }
       </div>

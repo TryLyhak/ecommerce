@@ -1,6 +1,6 @@
 <div class="page-heading">
   <h1>{{ 'admin.menu.options' | transloco }}</h1>
-  <span class="count-text">{{ 'admin.options.count' | transloco: { count: attributes().length } }}</span>
+  <span class="count-text">{{ 'admin.options.count' | pluralKey: attributes().length | transloco: { count: attributes().length } }}</span>
   <button type="button" class="new-button" (click)="addAttribute()" [disabled]="busy()">
     <i class="bi bi-plus-lg"></i> {{ 'admin.options.newType' | transloco }}
   </button>

@@ -11,9 +11,10 @@ import { LocalizedPipe } from '../pipes/localized.pipe';
 import { apiErrorMessage } from '../utils/api-error';
 import { reloadWhenFlashSaleEnds } from '../utils/flash-sale-end';
 
+import { PluralKeyPipe } from '../pipes/plural-key.pipe';
 @Component({
   selector: 'app-wishlist',
-  imports: [CurrencyPipe, RouterLink, TranslocoPipe, LocalizedPipe],
+  imports: [PluralKeyPipe, CurrencyPipe, RouterLink, TranslocoPipe, LocalizedPipe],
   templateUrl: './wishlist.html',
   styleUrl: './wishlist.css',
 })

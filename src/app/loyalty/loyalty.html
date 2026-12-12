@@ -23,7 +23,7 @@
 
       @if (i.enabled) {
         <ul class="rules">
-          <li><i class="bi bi-bag-check"></i> {{ 'loyalty.ruleEarn' | transloco: { rate: i.earn_rate } }}</li>
+          <li><i class="bi bi-bag-check"></i> {{ 'loyalty.ruleEarn' | pluralKey: i.earn_rate | transloco: { rate: i.earn_rate } }}</li>
           <li><i class="bi bi-cash-coin"></i> {{ 'loyalty.ruleValue' | transloco: { points: pointsPerDollar() } }}</li>
           <li><i class="bi bi-sliders"></i> {{ 'loyalty.ruleLimits' | transloco: { min: i.min_redeem, percent: i.max_redeem_percent } }}</li>
           @if (i.expiry_months) {

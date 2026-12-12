@@ -80,4 +80,30 @@ describe('Navbar', () => {
 
     expect(auth.logout).toHaveBeenCalled();
   });
+
+  it('shows "Clear search" only when there is a search to clear', () => {
+    TestBed.configureTestingModule({
+      imports: [Navbar, translocoTesting()],
+      providers: [
+        provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: AuthService, useValue: fakeAuth({ loggedIn: false }) },
+      ],
+    });
+    const fixture = TestBed.createComponent(Navbar);
+    const clearButton = () => fixture.nativeElement.querySelector('.clear-search');
+    fixture.detectChanges();
+    expect(clearButton()).toBeNull();
+
+    fixture.componentInstance.searchTerm = '   '; // spaces alone are not a search
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    expect(clearButton()).toBeNull();
+
+    fixture.componentInstance.searchTerm = 'mug';
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    expect(clearButton().getAttribute('aria-label')).toBe('Clear search');
+  });
 });

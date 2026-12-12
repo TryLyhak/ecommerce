@@ -8,9 +8,10 @@ import { LocalDatePipe } from '../../pipes/local-date.pipe';
 import { AdminCustomerService } from '../../services/admin-customer.service';
 import { apiErrorMessage } from '../../utils/api-error';
 
+import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
 @Component({
   selector: 'app-admin-customers',
-  imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe],
+  imports: [PluralKeyPipe, CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe],
   templateUrl: './admin-customers.html',
   styleUrl: './admin-customers.css',
 })

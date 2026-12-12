@@ -1,6 +1,6 @@
 <div class="page-heading">
   <h1>{{ 'admin.menu.customers' | transloco }}</h1>
-  <span class="count-text">{{ 'admin.customers.count' | transloco: { count: total() } }}</span>
+  <span class="count-text">{{ 'admin.customers.count' | pluralKey: total() | transloco: { count: total() } }}</span>
 </div>
 
 <div class="filters-bar">

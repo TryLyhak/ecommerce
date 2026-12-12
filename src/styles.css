@@ -57,6 +57,7 @@
   --warning-text: #92400e;
   --danger-bg: #fdecea;
   --danger-text: #b42318;
+  --on-danger: #ffffff; /* text on a button whose background is var(--color-danger) */
   --info-bg: #dbeafe;
   --info-text: #1e40af;
   --neutral-bg: #eef1f5;
@@ -105,6 +106,7 @@ html[lang='km'] body {
   --warning-text: #fcd34d;
   --danger-bg: #3f1d1d;
   --danger-text: #fca5a5;
+  --on-danger: #14161a;
   --info-bg: #1b2a4a;
   --info-text: #93c5fd;
   --neutral-bg: #2a2f38;
@@ -129,6 +131,14 @@ body {
   background: var(--cream);
   color: var(--ink);
   font-family: var(--font-body);
+}
+
+/* Phones: room below the page for the round chat button (bottom-right),
+   so it never covers the last links or buttons (set by the chat widget) */
+@media (max-width: 575.98px) {
+  body.has-chat-button {
+    padding-bottom: 5rem;
+  }
 }
 
 button,
@@ -518,6 +528,33 @@ a:active {
 
 [data-theme='dark'] app-product-detail .no-reviews {
   color: var(--muted);
+}
+
+/* ---- sweetalert2 buttons in the shop colours (light and dark) ----
+   The library reads its colours from these variables (it has its own purple by default).
+   A delete or other risky action adds customClass: { confirmButton: 'swal2-danger' }. */
+.swal2-popup {
+  --swal2-confirm-button-background-color: var(--accent);
+  --swal2-confirm-button-color: var(--on-accent);
+  --swal2-confirm-button-border-radius: var(--radius-control);
+  --swal2-cancel-button-background-color: var(--surface);
+  --swal2-cancel-button-color: var(--ink);
+  --swal2-cancel-button-border-radius: var(--radius-control);
+  /* a clear ring on the focused button: Cancel gets focus first */
+  --swal2-action-button-focus-box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--accent);
+}
+
+.swal2-popup .swal2-styled.swal2-cancel {
+  border: 1px solid var(--line);
+}
+
+.swal2-popup .swal2-styled.swal2-confirm.swal2-danger {
+  --swal2-confirm-button-background-color: var(--color-danger);
+  --swal2-confirm-button-color: var(--on-danger);
+}
+
+.swal2-popup .swal2-styled.swal2-confirm.swal2-danger:focus-visible {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--color-danger);
 }
 
 /* ---- Dark mode for sweetalert2 (confirm dialogs and toasts, shop and admin) ---- */

@@ -1,6 +1,6 @@
 <div class="page-heading">
   <h1>{{ 'admin.menu.products' | transloco }}</h1>
-  <span class="count-text">{{ 'admin.products.count' | transloco: { count: total() } }}</span>
+  <span class="count-text">{{ 'admin.products.count' | pluralKey: total() | transloco: { count: total() } }}</span>
   @if (canCreate()) {
   <a routerLink="/admin/products/new" class="new-button"
     ><i class="bi bi-plus-lg"></i> {{ 'admin.products.new' | transloco }}</a

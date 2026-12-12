@@ -43,7 +43,7 @@
       </button>
     </form>
     <p class="auth-switch">
-      {{ 'auth.login.newHere' | transloco }} <a routerLink="/register">{{ 'auth.login.createAccount' | transloco }}</a>
+      {{ 'auth.login.newHere' | transloco }} <a routerLink="/register" [queryParams]="returnUrl ? { returnUrl } : {}">{{ 'auth.login.createAccount' | transloco }}</a>
     </p>
   </section>
 </main>

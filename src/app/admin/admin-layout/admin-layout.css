@@ -19,6 +19,18 @@
   top: 0;
 }
 
+.sidebar-head {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* The menu button (top bar) and the close button (drawer) exist for phones only */
+.menu-toggle,
+.drawer-close {
+  display: none;
+}
+
 .admin-brand {
   color: white;
   font-size: 1.3rem;
@@ -140,26 +152,86 @@
   padding: 1.75rem 1.5rem;
 }
 
-@media (max-width: 767px) {
+/* Phones: the menu becomes a drawer that slides in from the left */
+@media (max-width: 767.98px) {
   .admin-shell {
     grid-template-columns: 1fr;
   }
 
   .admin-sidebar {
-    gap: 0.75rem;
-    height: auto;
-    overflow: visible;
-    padding: 1rem;
-    position: static;
+    box-shadow: 0 0 40px rgb(0 0 0 / 0.35);
+    left: 0;
+    position: fixed;
+    top: 0;
+    transform: translateX(-100%);
+    /* hidden also takes the closed menu out of the Tab order and screen readers */
+    transition:
+      transform 0.25s ease,
+      visibility 0s linear 0.25s;
+    visibility: hidden;
+    width: min(280px, 85vw);
+    z-index: 1050;
   }
 
-  .admin-menu,
-  .sidebar-footer {
-    flex-direction: row;
+  .admin-sidebar.open {
+    transform: translateX(0);
+    transition: transform 0.25s ease;
+    visibility: visible;
+  }
+
+  .drawer-backdrop {
+    background: rgb(0 0 0 / 0.5);
+    inset: 0;
+    position: fixed;
+    z-index: 1040;
+  }
+
+  .menu-toggle,
+  .drawer-close {
+    align-items: center;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--ink);
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 1.35rem;
+    height: 2.5rem;
+    justify-content: center;
+    width: 2.5rem;
+  }
+
+  /* The menu button sits on the left of the top bar */
+  .menu-toggle {
+    align-self: center;
+    margin-right: auto;
+  }
+
+  .drawer-close {
+    border-color: rgb(255 255 255 / 0.2);
+    color: white;
+    font-size: 1rem;
+  }
+
+  .admin-topbar {
+    align-items: center;
     flex-wrap: wrap;
+    padding: 0.6rem 1rem;
   }
 
-  .menu-link {
-    width: auto;
+  /* Not enough room for the role next to the name */
+  .topbar-role {
+    display: none;
+  }
+
+  .admin-main {
+    padding: 1.25rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-sidebar,
+  .admin-sidebar.open {
+    transition: none;
   }
 }

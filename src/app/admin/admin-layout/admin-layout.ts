@@ -1,5 +1,19 @@
-import { Component, computed, effect, inject, untracked } from '@angular/core';
 import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  HostListener,
+  computed,
+  effect,
+  inject,
+  signal,
+  untracked,
+  viewChild,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { filter } from 'rxjs';
+import {
+  NavigationEnd,
   Router,
   RouterLink,
   RouterLinkActive,
@@ -40,7 +54,27 @@ export class AdminLayout {
   // Unread customer chat messages: the badge on the "Support chat" menu item
   readonly chatUnread = this.adminChat.unreadTotal;
 
+  // Phones: is the menu drawer open? (On wider screens the menu is always shown.)
+  readonly menuOpen = signal(false);
+  private sidebar = viewChild.required<ElementRef<HTMLElement>>('sidebar');
+  private menuButton = viewChild.required<ElementRef<HTMLButtonElement>>('menuButton');
+  private destroyRef = inject(DestroyRef);
+
   constructor() {
+    // A chosen page closes the drawer
+    this.router.events
+      .pipe(
+        filter((event) => event instanceof NavigationEnd),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe(() => this.closeMenu(false));
+
+    // While the drawer is open, the page behind it does not scroll
+    effect(() => {
+      document.body.style.overflow = this.menuOpen() ? 'hidden' : '';
+    });
+    this.destroyRef.onDestroy(() => (document.body.style.overflow = ''));
+
     // Staff who can see chats join the live staff channel (it feeds the menu badge)
     effect(() => {
       if (this.auth.hasPermission('chat.view')) {
@@ -164,6 +198,52 @@ export class AdminLayout {
         item.permission === null || this.auth.hasPermission(item.permission),
     ),
   );
+
+  openMenu(): void {
+    this.menuOpen.set(true);
+    // Move keyboard focus into the drawer (after it has become visible)
+    setTimeout(() => this.focusables()[0]?.focus());
+  }
+
+  // returnFocus: give focus back to the menu button (not after a navigation,
+  // where the new page should take over)
+  closeMenu(returnFocus = true): void {
+    if (!this.menuOpen()) {
+      return;
+    }
+    this.menuOpen.set(false);
+    if (returnFocus) {
+      this.menuButton().nativeElement.focus();
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.closeMenu();
+  }
+
+  // Tab and Shift+Tab stay inside the open drawer (the page behind it is covered)
+  trapFocus(event: KeyboardEvent): void {
+    if (!this.menuOpen() || event.key !== 'Tab') {
+      return;
+    }
+    const items = this.focusables();
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  private focusables(): HTMLElement[] {
+    return Array.from(
+      this.sidebar().nativeElement.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
+    ).filter((element) => element.offsetParent !== null);
+  }
 
   logout(): void {
     const finish = () => {

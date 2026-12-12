@@ -6,9 +6,10 @@ import { ProductCard } from '../product-card/product-card';
 import { CatalogService } from '../services/catalog.service';
 import { Category, Product, ProductFilters } from '../models/product.model';
 
+import { PluralKeyPipe } from '../pipes/plural-key.pipe';
 @Component({
   selector: 'app-product-page',
-  imports: [ProductCard, TranslocoPipe, LocalizedPipe],
+  imports: [PluralKeyPipe, ProductCard, TranslocoPipe, LocalizedPipe],
   templateUrl: './product-page.html',
   styleUrl: './product-page.css',
 })
@@ -40,7 +41,9 @@ export class ProductPage {
       error: (err) => console.error('Error loading categories:', err),
     });
 
-    // Runs on first load and whenever the address query (?search=, ?category=, ?sort=) changes
+    // Runs on first load and whenever the address query changes
+    // (?search=, ?category=, ?sort=, ?min_price=, ?max_price=, ?page=), so Back, refresh
+    // and a shared link show the same list
     this.route.queryParamMap.subscribe((params) => {
       this.searchTerm.set(params.get('search')?.trim() ?? '');
       this.selectedCategory.set(params.get('category') ?? '');
@@ -53,7 +56,9 @@ export class ProductPage {
         sort === 'price_asc' || sort === 'price_desc' ? sort : 'newest',
       );
 
-      this.currentPage.set(1); // any filter change starts on page 1
+      // A missing or broken ?page= means page 1
+      const page = Number(params.get('page'));
+      this.currentPage.set(Number.isInteger(page) && page > 1 ? page : 1);
       this.loadProducts();
     });
   }
@@ -99,14 +104,16 @@ export class ProductPage {
     this.updateFilters({ sort: sort === 'newest' ? null : sort });
   }
 
-  // "Clear filters" keeps the search word but removes category and sort
-  clearFilters(): void {
+  // "Clear filters" in the filter bar keeps the search word but removes category, sort and price.
+  // On the "nothing found" screen it also clears the search word (includeSearch = true).
+  clearFilters(includeSearch = false): void {
     this.priceError.set('');
     this.updateFilters({
       category: null,
       sort: null,
       min_price: null,
       max_price: null,
+      ...(includeSearch ? { search: null } : {}),
     });
   }
 
@@ -134,10 +141,11 @@ export class ProductPage {
   }
 
   // Changes only the given parts of the address. A null value removes that part.
+  // Any filter change starts again on page 1 (so ?page= is removed).
   private updateFilters(changes: Record<string, string | null>): void {
     this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: changes,
+      queryParams: { page: null, ...changes },
       queryParamsHandling: 'merge',
     });
   }
@@ -147,8 +155,11 @@ export class ProductPage {
     if (page < 1 || page > this.lastPage()) {
       return;
     }
-    this.currentPage.set(page);
-    this.loadProducts();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // The page goes into the address (?page=2); the router then loads it and scrolls to the top
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { page: page > 1 ? page : null },
+      queryParamsHandling: 'merge',
+    });
   }
 }

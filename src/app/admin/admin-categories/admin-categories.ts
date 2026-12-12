@@ -239,6 +239,7 @@ export class AdminCategories {
       ),
       icon: 'question',
       showCancelButton: true,
+      focusCancel: true, // Cancel is the safe choice for Enter
       confirmButtonText: translate('admin.categories.switchOffConfirm'),
       cancelButtonText: translate('common.cancel'),
     }).then((result) => {
@@ -277,7 +278,8 @@ export class AdminCategories {
       text: translate('admin.categories.deleteText', { name: category.name }),
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#d33',
+      focusCancel: true, // Cancel is the safe choice for Enter
+      customClass: { confirmButton: 'swal2-danger' },
       confirmButtonText: translate('admin.common.deleteConfirm'),
       cancelButtonText: translate('admin.common.keepIt'),
     }).then((result) => {

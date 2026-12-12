@@ -1,8 +1,25 @@
 <!-- Styles shared by the admin pages (see admin-shared.css) -->
 <app-admin-shared-styles />
 <div class="admin-shell">
-  <aside class="admin-sidebar">
-    <a routerLink="/admin" class="admin-brand">Scott. <small>Admin</small></a>
+  <!-- Phones: the menu is a drawer that slides in over the page -->
+  <aside
+    #sidebar
+    id="admin-sidebar"
+    class="admin-sidebar"
+    [class.open]="menuOpen()"
+    (keydown)="trapFocus($event)"
+  >
+    <div class="sidebar-head">
+      <a routerLink="/admin" class="admin-brand">Scott. <small>Admin</small></a>
+      <button
+        type="button"
+        class="drawer-close"
+        (click)="closeMenu()"
+        [attr.aria-label]="'admin.menu.close' | transloco"
+      >
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </div>
 
     <nav class="admin-menu">
       @for (item of visibleMenu(); track item.path) {
@@ -34,8 +51,25 @@
     </div>
   </aside>
 
+  <!-- The dark layer behind the open drawer: a tap on it closes the menu -->
+  @if (menuOpen()) {
+    <div class="drawer-backdrop" (click)="closeMenu()" aria-hidden="true"></div>
+  }
+
   <section class="admin-content">
     <header class="admin-topbar">
+      <!-- Phones only: opens the menu drawer -->
+      <button
+        #menuButton
+        type="button"
+        class="menu-toggle"
+        aria-controls="admin-sidebar"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="'admin.menu.open' | transloco"
+        (click)="openMenu()"
+      >
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
       <!-- Language and light / dark mode (the same choices as in the shop) -->
       <app-language-switcher />
       <app-theme-toggle />

@@ -8,6 +8,7 @@ import { Login } from './login/login';
 import { Register } from './register/register';
 import { Addresses } from './addresses/addresses';
 import { authGuard } from './guards/auth.guard';
+import { guestGuard } from './guards/guest.guard';
 import { Checkout } from './checkout/checkout';
 import { Orders } from './orders/orders';
 import { OrderDetail } from './order-detail/order-detail';
@@ -26,10 +27,10 @@ export const routes: Routes = [
   { path: 'contact', component: Contact, title: 'titles.contact' },
   { path: 'product-page', component: ProductPage, title: 'titles.products' },
   { path: 'product/:slug', component: ProductDetail, title: 'titles.product' },
-  { path: 'login', component: Login, title: 'titles.login' },
-  { path: 'register', component: Register, title: 'titles.register' },
+  { path: 'login', component: Login, canActivate: [guestGuard], title: 'titles.login' },
+  { path: 'register', component: Register, canActivate: [guestGuard], title: 'titles.register' },
   // Forgot password: ask for a link, then the page the emailed link opens (?token=...&email=...)
-  { path: 'forgot-password', component: ForgotPassword, title: 'titles.forgotPassword' },
+  { path: 'forgot-password', component: ForgotPassword, canActivate: [guestGuard], title: 'titles.forgotPassword' },
   { path: 'reset-password', component: ResetPassword, title: 'titles.resetPassword' },
   { path: 'account', component: Account, canActivate: [authGuard], title: 'titles.account' },
   { path: 'account/addresses', component: Addresses, canActivate: [authGuard], title: 'titles.addresses' },

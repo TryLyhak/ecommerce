@@ -25,6 +25,7 @@ import { StarRating } from '../star-rating/star-rating';
 import { showToast } from '../utils/toast';
 import { apiErrorMessage } from '../utils/api-error';
 
+import { PluralKeyPipe } from '../pipes/plural-key.pipe';
 // What a customer sees next to their own review (translation keys)
 const STATUS_LABELS: Record<ReviewStatus, string> = {
   pending: 'reviews.status.pending',
@@ -34,7 +35,7 @@ const STATUS_LABELS: Record<ReviewStatus, string> = {
 
 @Component({
   selector: 'app-product-reviews',
-  imports: [LocalDatePipe, ReactiveFormsModule, RouterLink, StarRating, TranslocoPipe],
+  imports: [PluralKeyPipe, LocalDatePipe, ReactiveFormsModule, RouterLink, StarRating, TranslocoPipe],
   templateUrl: './product-reviews.html',
   styleUrl: './product-reviews.css',
 })
@@ -208,6 +209,8 @@ export class ProductReviews {
       text: translate('common.cannotUndo'),
       icon: 'warning',
       showCancelButton: true,
+      focusCancel: true, // Cancel is the safe choice for Enter
+      customClass: { confirmButton: 'swal2-danger' },
       confirmButtonText: translate('common.delete'),
       cancelButtonText: translate('common.cancel'),
     }).then((result) => {

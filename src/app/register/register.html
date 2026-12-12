@@ -62,6 +62,6 @@
       </button>
     </form>
 
-    <p class="auth-switch">{{ 'auth.register.haveAccount' | transloco }} <a routerLink="/login">{{ 'auth.register.signIn' | transloco }}</a></p>
+    <p class="auth-switch">{{ 'auth.register.haveAccount' | transloco }} <a routerLink="/login" [queryParams]="returnUrl ? { returnUrl } : {}">{{ 'auth.register.signIn' | transloco }}</a></p>
   </section>
 </main>

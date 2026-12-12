@@ -97,7 +97,8 @@ export class AdminCustomerDetail {
       text: translate(active ? 'admin.customers.activateText' : 'admin.customers.deactivateText'),
       icon: active ? 'question' : 'warning',
       showCancelButton: true,
-      confirmButtonColor: active ? undefined : '#d33',
+      focusCancel: true, // Cancel is the safe choice for Enter
+      customClass: { confirmButton: active ? '' : 'swal2-danger' },
       confirmButtonText: translate(active ? 'admin.customers.activateConfirm' : 'admin.customers.deactivateConfirm'),
       cancelButtonText: translate('common.cancel'),
     }).then((result) => {

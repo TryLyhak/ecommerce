@@ -24,6 +24,7 @@ import { OrderService } from '../services/order.service';
 import { apiErrorMessage } from '../utils/api-error';
 import { KhqrCard } from './khqr-card/khqr-card';
 import { showToast } from '../utils/toast';
+import { TranslatedTitleStrategy } from '../i18n/translated-title.strategy';
 
 @Component({
   selector: 'app-order-detail',
@@ -121,6 +122,14 @@ export class OrderDetail {
     const seconds = total % 60;
     return `${minutes}:${String(seconds).padStart(2, '0')}`;
   });
+
+  constructor() {
+    // Tab title: the order number, e.g. "Order SS-20261213-EQ6P5P | Scott Shop"
+    inject(TranslatedTitleStrategy).useDataTitle(() => {
+      const order = this.order();
+      return order ? () => translate('titles.orderNumber', { number: order.order_number }) : null;
+    });
+  }
 
   ngOnInit(): void {
     this.justPlaced.set(
@@ -294,7 +303,8 @@ export class OrderDetail {
       text: translate('orders.cancelText', { number: order.order_number }),
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#d33',
+      focusCancel: true, // Cancel is the safe choice for Enter
+      customClass: { confirmButton: 'swal2-danger' },
       confirmButtonText: translate('orders.cancelConfirm'),
       cancelButtonText: translate('orders.keepOrder'),
     }).then((result) => {

@@ -1,6 +1,6 @@
 <div class="page-heading">
   <h1>{{ 'admin.menu.flashSales' | transloco }}</h1>
-  <span class="count-text">{{ 'admin.flash.count' | transloco: { count: total() } }}</span>
+  <span class="count-text">{{ 'admin.flash.count' | pluralKey: total() | transloco: { count: total() } }}</span>
   @if (!formOpen()) {
     <button type="button" class="primary-button push-right" (click)="openForm()">
       <i class="bi bi-plus-lg"></i> {{ 'admin.flash.new' | transloco }}

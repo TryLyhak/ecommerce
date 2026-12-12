@@ -24,6 +24,7 @@ import { AdminVariantService } from '../../services/admin-variant.service';
 import { showToast } from '../../utils/toast';
 import { apiErrorMessage } from '../../utils/api-error';
 
+import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
 // The stock must be a whole number
 function wholeNumber(control: AbstractControl): ValidationErrors | null {
   const value = control.value;
@@ -34,7 +35,7 @@ function wholeNumber(control: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-admin-product-variants',
-  imports: [ReactiveFormsModule, RouterLink, CurrencyPipe, TranslocoPipe],
+  imports: [PluralKeyPipe, ReactiveFormsModule, RouterLink, CurrencyPipe, TranslocoPipe],
   templateUrl: './admin-product-variants.html',
   styleUrl: './admin-product-variants.css',
 })
@@ -329,7 +330,8 @@ export class AdminProductVariants {
       text: translate('admin.variants.deleteText', { options: this.optionsText(variant), sku: variant.sku }),
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#d33',
+      focusCancel: true, // Cancel is the safe choice for Enter
+      customClass: { confirmButton: 'swal2-danger' },
       confirmButtonText: translate('admin.common.deleteConfirm'),
       cancelButtonText: translate('admin.common.keepIt'),
     }).then((result) => {

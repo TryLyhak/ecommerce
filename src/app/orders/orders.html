@@ -29,7 +29,7 @@
             <span class="status-badge status-{{ order.status }}">{{ ('orders.status.' + order.status) | transloco }}</span>
           </div>
           <p class="order-meta">
-            {{ order.created_at | localDate: 'medium' }} · {{ 'orders.itemCount' | transloco: { count: itemCount(order) } }}
+            {{ order.created_at | localDate: 'medium' }} · {{ 'orders.itemCount' | pluralKey: itemCount(order) | transloco: { count: itemCount(order) } }}
           </p>
           <div class="order-bottom">
             <span class="payment-text">{{ ('orders.payment.' + order.payment_status) | transloco }}</span>

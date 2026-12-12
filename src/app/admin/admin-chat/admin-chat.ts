@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { finalize } from 'rxjs';
 import {
   AdminChatFilters,
@@ -26,6 +26,7 @@ import { AdminChatService } from '../../services/admin-chat.service';
 import { AuthService } from '../../services/auth.service';
 import { RealtimeService } from '../../services/realtime.service';
 import { apiErrorMessage } from '../../utils/api-error';
+import { showToast } from '../../utils/toast';
 
 // While the WebSocket is down, refresh the list and the open chat this often
 const POLL_MS = 8_000;
@@ -201,15 +202,18 @@ export class AdminChat {
   }
 
   assignTo(staffId: number | null): void {
-    this.runAction((id) => this.chatApi.assign(id, staffId));
+    this.runAction(
+      (id) => this.chatApi.assign(id, staffId),
+      staffId === null ? 'admin.chat.unassignedToast' : 'admin.chat.assignedToast',
+    );
   }
 
   close(): void {
-    this.runAction((id) => this.chatApi.close(id));
+    this.runAction((id) => this.chatApi.close(id), 'admin.chat.closedToast');
   }
 
   reopen(): void {
-    this.runAction((id) => this.chatApi.reopen(id));
+    this.runAction((id) => this.chatApi.reopen(id), 'admin.chat.reopenedToast');
   }
 
   loadOlder(): void {
@@ -489,7 +493,11 @@ export class AdminChat {
   }
 
   // Assign / close / reopen: the same steps for each
-  private runAction(action: (id: number) => ReturnType<AdminChatService['close']>): void {
+  // successKey: the translation key of the "done" toast
+  private runAction(
+    action: (id: number) => ReturnType<AdminChatService['close']>,
+    successKey: string,
+  ): void {
     const id = this.selectedId();
     if (!id || this.busy()) {
       return;
@@ -503,8 +511,12 @@ export class AdminChat {
         next: (conversation) => {
           this.selected.set(conversation);
           this.upsertRow(conversation);
+          showToast('success', translate(successKey));
         },
-        error: (err) => this.panelError.set(apiErrorMessage(err)),
+        error: (err) => {
+          this.panelError.set(apiErrorMessage(err));
+          showToast('error', apiErrorMessage(err));
+        },
       });
   }
 

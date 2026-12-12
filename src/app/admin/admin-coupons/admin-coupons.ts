@@ -20,9 +20,10 @@ import { AdminCouponService } from '../../services/admin-coupon.service';
 import { showToast } from '../../utils/toast';
 import { apiErrorMessage } from '../../utils/api-error';
 
+import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
 @Component({
   selector: 'app-admin-coupons',
-  imports: [ReactiveFormsModule, CurrencyPipe, LocalDatePipe, TranslocoPipe],
+  imports: [PluralKeyPipe, ReactiveFormsModule, CurrencyPipe, LocalDatePipe, TranslocoPipe],
   templateUrl: './admin-coupons.html',
   styleUrl: './admin-coupons.css',
 })
@@ -299,7 +300,8 @@ export class AdminCoupons {
       text: translate('admin.coupons.deleteText'),
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#d33',
+      focusCancel: true, // Cancel is the safe choice for Enter
+      customClass: { confirmButton: 'swal2-danger' },
       confirmButtonText: translate('admin.common.deleteConfirm'),
       cancelButtonText: translate('common.cancel'),
     }).then((result) => {

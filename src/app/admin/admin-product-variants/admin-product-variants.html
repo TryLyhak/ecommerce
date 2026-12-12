@@ -36,7 +36,7 @@
 
   @if (item.has_variants) {
     <div class="table-head">
-      <h2>{{ 'admin.variants.count' | transloco: { count: variants().length } }}</h2>
+      <h2>{{ 'admin.variants.count' | pluralKey: variants().length | transloco: { count: variants().length } }}</h2>
       @if (!formOpen()) {
         <button type="button" class="primary-button" (click)="openForm()">
           <i class="bi bi-plus-lg"></i> {{ 'admin.variants.add' | transloco }}

@@ -11,10 +11,11 @@ import {
 import { LoyaltyService } from '../services/loyalty.service';
 import { apiErrorMessage } from '../utils/api-error';
 
+import { PluralKeyPipe } from '../pipes/plural-key.pipe';
 // /account/loyalty: the customer's points balance, the rules and the history
 @Component({
   selector: 'app-loyalty',
-  imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe],
+  imports: [PluralKeyPipe, CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe],
   templateUrl: './loyalty.html',
   styleUrl: './loyalty.css',
 })

@@ -11,6 +11,7 @@ import { CartStore } from '../services/cart-store.service';
 import { WishlistStore } from '../services/wishlist-store.service';
 import { AuthService } from '../services/auth.service';
 import { showToast } from '../utils/toast';
+import { loginUrlTree } from '../utils/safe-return-url';
 import { apiErrorMessage } from '../utils/api-error';
 import { CatalogService } from '../services/catalog.service';
 import { ProductCard } from '../product-card/product-card';
@@ -22,6 +23,7 @@ import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { LocalizedPipe, localizedField } from '../pipes/localized.pipe';
 import { LanguageService } from '../services/language.service';
 import { GalleryImage, ProductGallery } from '../product-gallery/product-gallery';
+import { TranslatedTitleStrategy } from '../i18n/translated-title.strategy';
 
 // One option type with its values, e.g. Size: S, M, L
 interface OptionGroup {
@@ -169,6 +171,14 @@ export class ProductDetail {
       'out_of_stock',
   );
 
+  constructor() {
+    // Tab title: the product's name in the chosen language, e.g. "Wireless Earbuds | Scott Shop"
+    inject(TranslatedTitleStrategy).useDataTitle(() => {
+      const product = this.product();
+      return product ? (lang) => localizedField(product, 'name', lang) : null;
+    });
+  }
+
   ngOnInit(): void {
     // Subscribing (instead of reading once) means the page also reloads when
     // you click a related product, because the slug in the address changes
@@ -234,6 +244,23 @@ export class ProductDetail {
   }
 
   // The "Save to wishlist" button: save the product, or remove it if it is already saved
+  // The address of this page's reviews, e.g. /product/t-shirt#reviews
+  // (a plain href="#reviews" would point to the home page because of <base href="/">)
+  reviewsHref(): string {
+    return this.router.url.split('#')[0] + '#reviews';
+  }
+
+  // The star rating link: scroll to the reviews and move keyboard focus there
+  goToReviews(event: Event): void {
+    event.preventDefault();
+    const section = document.getElementById('reviews');
+    if (!section) {
+      return;
+    }
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    section.focus({ preventScroll: true });
+  }
+
   toggleWishlist(): void {
     const product = this.product();
     if (!product) {
@@ -241,9 +268,11 @@ export class ProductDetail {
     }
 
     // Visitors need an account, because the wishlist is stored in the database
+    // The heart is remembered and saved right after signing in, then they come back here
     if (!this.auth.isLoggedIn()) {
-      showToast('error', translate('product.signInToSave'));
-      this.router.navigateByUrl('/login');
+      this.wishlist.rememberForAfterSignIn(product.id);
+      showToast('info', translate('product.signInToSave'));
+      this.router.navigateByUrl(loginUrlTree(this.router, this.router.url));
       return;
     }
 

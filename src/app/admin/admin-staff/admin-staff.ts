@@ -20,6 +20,7 @@ import { AdminStaffService } from '../../services/admin-staff.service';
 import { apiErrorMessage } from '../../utils/api-error';
 import { showToast } from '../../utils/toast';
 
+import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
 // A strong password: at least 10 characters, with letters and numbers (the same rule as the server)
 function isStrongPassword(value: string): boolean {
   return value.length >= 10 && /\p{L}/u.test(value) && /\p{N}/u.test(value);
@@ -32,7 +33,7 @@ function strongPassword(control: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-admin-staff',
-  imports: [ReactiveFormsModule, LocalDatePipe, TranslocoPipe],
+  imports: [PluralKeyPipe, ReactiveFormsModule, LocalDatePipe, TranslocoPipe],
   templateUrl: './admin-staff.html',
   styleUrl: './admin-staff.css',
 })
@@ -281,7 +282,8 @@ export class AdminStaff {
       text: translate(activate ? 'admin.staff.activateText' : 'admin.staff.deactivateText'),
       icon: activate ? 'question' : 'warning',
       showCancelButton: true,
-      confirmButtonColor: activate ? undefined : '#d33',
+      focusCancel: true, // Cancel is the safe choice for Enter
+      customClass: { confirmButton: activate ? '' : 'swal2-danger' },
       confirmButtonText: translate(activate ? 'admin.common.activateConfirm' : 'admin.common.deactivateConfirm'),
       cancelButtonText: translate('common.cancel'),
     }).then((result) => {

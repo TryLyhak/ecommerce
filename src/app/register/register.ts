@@ -1,10 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { AuthService } from '../services/auth.service';
 import { CartStore } from '../services/cart-store.service';
+import { PostSignIn } from '../services/post-sign-in.service';
 import { LanguageService } from '../services/language.service';
 import { showMergeNotice } from '../utils/merge-notice';
 import { showToast } from '../utils/toast';
@@ -19,7 +20,8 @@ import { newPasswordValidators, passwordsMatch } from '../utils/password-rules';
 export class Register {
   private fb = inject(FormBuilder);
   private auth = inject(AuthService);
-  private router = inject(Router);
+  private route = inject(ActivatedRoute);
+  private postSignIn = inject(PostSignIn);
   private cart = inject(CartStore);
   private language = inject(LanguageService);
 
@@ -41,12 +43,10 @@ export class Register {
   // Messages from the API for each field, e.g. { email: ['The email has already been taken.'] }
   serverErrors = signal<Record<string, string[]>>({});
 
-  ngOnInit(): void {
-    // Someone who is already signed in has no reason to see this page
-    if (this.auth.isLoggedIn()) {
-      this.router.navigateByUrl('/');
-    }
-  }
+  // Where to go after signing in (checked by PostSignIn before it is used).
+  // Also passed on to the "Create account" / "Sign in" link, so it is not lost.
+  // (A signed-in user never sees this page: guestGuard sends them on.)
+  readonly returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
 
   submit(): void {
     if (this.form.invalid) {
@@ -96,7 +96,7 @@ export class Register {
 
   private finishSignIn(): void {
     this.submitting.set(false);
-    this.router.navigateByUrl('/');
+    this.postSignIn.finish(this.returnUrl);
   }
 
   // First API message for a field, or an empty text

@@ -1,5 +1,18 @@
 .reviews-section {
   margin-top: 3rem;
+  /* stop below the sticky shop header when scrolled to */
+  scroll-margin-top: 96px;
+}
+
+/* Focus comes from the rating link; only keyboard users need to see it */
+.reviews-section:focus {
+  outline: none;
+}
+
+.reviews-section:focus-visible {
+  border-radius: var(--radius-card);
+  outline: var(--focus-outline);
+  outline-offset: 6px;
 }
 
 .reviews-section h2 {

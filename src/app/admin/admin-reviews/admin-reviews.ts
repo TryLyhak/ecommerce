@@ -128,6 +128,8 @@ export class AdminReviews {
       text: translate('admin.reviews.deleteText'),
       icon: 'warning',
       showCancelButton: true,
+      focusCancel: true, // Cancel is the safe choice for Enter
+      customClass: { confirmButton: 'swal2-danger' },
       confirmButtonText: translate('common.delete'),
       cancelButtonText: translate('common.cancel'),
     }).then((result) => {

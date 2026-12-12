@@ -16,9 +16,10 @@ import { apiErrorMessage } from '../../utils/api-error';
 import { showToast } from '../../utils/toast';
 import { RouterLink } from '@angular/router';
 
+import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
 @Component({
   selector: 'app-admin-products',
-  imports: [CurrencyPipe, RouterLink, TranslocoPipe],
+  imports: [PluralKeyPipe, CurrencyPipe, RouterLink, TranslocoPipe],
   templateUrl: './admin-products.html',
   styleUrl: './admin-products.css',
 })
@@ -193,6 +194,7 @@ export class AdminProducts {
       text: translate(`${group}.text`, { name: product.name }),
       icon: 'question',
       showCancelButton: true,
+      focusCancel: true, // Cancel is the safe choice for Enter
       confirmButtonText: translate(`${group}.button`),
       cancelButtonText: translate('common.cancel'),
     }).then((result) => {
@@ -226,7 +228,8 @@ export class AdminProducts {
       text: translate('admin.products.deleteText', { name: product.name }),
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#d33',
+      focusCancel: true, // Cancel is the safe choice for Enter
+      customClass: { confirmButton: 'swal2-danger' },
       confirmButtonText: translate('admin.common.deleteConfirm'),
       cancelButtonText: translate('admin.order.keepIt'),
     }).then((result) => {

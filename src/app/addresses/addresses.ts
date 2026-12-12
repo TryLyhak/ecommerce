@@ -182,7 +182,8 @@ export class Addresses {
       text: `${address.label}: ${address.address_line}`,
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#d33',
+      focusCancel: true, // Cancel is the safe choice for Enter
+      customClass: { confirmButton: 'swal2-danger' },
       confirmButtonText: translate('addresses.deleteConfirm'),
       cancelButtonText: translate('common.cancel'),
     }).then((result) => {

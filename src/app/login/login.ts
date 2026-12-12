@@ -1,10 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { AuthService } from '../services/auth.service';
 import { CartStore } from '../services/cart-store.service';
+import { PostSignIn } from '../services/post-sign-in.service';
 import { showMergeNotice } from '../utils/merge-notice';
 import { showToast } from '../utils/toast';
 
@@ -17,7 +18,8 @@ import { showToast } from '../utils/toast';
 export class Login {
   private fb = inject(FormBuilder);
   private auth = inject(AuthService);
-  private router = inject(Router);
+  private route = inject(ActivatedRoute);
+  private postSignIn = inject(PostSignIn);
   private cart = inject(CartStore);
 
   // The form and its rules (checked in the browser before anything is sent)
@@ -32,12 +34,10 @@ export class Login {
   // An error text sent by the API, shown as it is
   serverMessage = signal('');
 
-  ngOnInit(): void {
-    // Someone who is already signed in has no reason to see this page
-    if (this.auth.isLoggedIn()) {
-      this.router.navigateByUrl('/');
-    }
-  }
+  // Where to go after signing in (checked by PostSignIn before it is used).
+  // Also passed on to the "Create account" / "Sign in" link, so it is not lost.
+  // (A signed-in user never sees this page: guestGuard sends them on.)
+  readonly returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
 
   submit(): void {
     if (this.form.invalid) {
@@ -74,7 +74,7 @@ export class Login {
 
   private finishSignIn(): void {
     this.submitting.set(false);
-    this.router.navigateByUrl('/');
+    this.postSignIn.finish(this.returnUrl);
   }
 
   // Turns an API error into a friendly message

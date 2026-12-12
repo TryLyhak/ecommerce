@@ -12,10 +12,14 @@
       [onSale]="shownOnSale()"
     />
     <div class="product-info">
-      <p class="eyebrow">{{ item.brand || ('product.defaultBrand' | transloco) }}</p>
+      <!-- Only a real brand: a product without one shows nothing here -->
+      @if (item.brand) {
+        <p class="eyebrow">{{ item.brand }}</p>
+      }
       <h1>{{ item | localized }}</h1>
       @if ((item.reviews_count ?? 0) > 0) {
-      <a href="#reviews" class="rating-link">
+      <!-- A real link (so "open in new tab" works); a click scrolls to the reviews on this page -->
+      <a [attr.href]="reviewsHref()" class="rating-link" (click)="goToReviews($event)">
         <app-star-rating
           [rating]="item.rating_average ?? 0"
           [count]="item.reviews_count ?? 0"

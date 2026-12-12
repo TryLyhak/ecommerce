@@ -8,9 +8,10 @@ import { Order } from '../models/order.model';
 import { OrderService } from '../services/order.service';
 import { apiErrorMessage } from '../utils/api-error';
 
+import { PluralKeyPipe } from '../pipes/plural-key.pipe';
 @Component({
   selector: 'app-orders',
-  imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe],
+  imports: [PluralKeyPipe, CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe],
   templateUrl: './orders.html',
   styleUrl: './orders.css',
 })

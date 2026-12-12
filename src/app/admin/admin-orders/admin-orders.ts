@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { finalize } from 'rxjs';
 import { AdminOrder } from '../../models/admin-order.model';
@@ -13,14 +13,17 @@ import { LocalDatePipe } from '../../pipes/local-date.pipe';
 import { AdminOrderService } from '../../services/admin-order.service';
 import { apiErrorMessage } from '../../utils/api-error';
 
+import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
 @Component({
   selector: 'app-admin-orders',
-  imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe],
+  imports: [PluralKeyPipe, CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe],
   templateUrl: './admin-orders.html',
   styleUrl: './admin-orders.css',
 })
 export class AdminOrders {
   private orderService = inject(AdminOrderService);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
 
   // The choices for the filter menus (their names come from orders.status.* and so on)
   readonly statuses = ORDER_STATUSES;
@@ -54,8 +57,43 @@ export class AdminOrders {
   // Used to ignore an old answer when the filters change quickly
   private requestNumber = 0;
 
+  // The sorts the API knows; anything else in the address means the default
+  private readonly sorts = ['newest', 'oldest', 'total_desc', 'total_asc'];
+
   ngOnInit(): void {
-    this.load(1);
+    // The filters live in the address (?status=shipped&page=2...), so Back, refresh
+    // and a shared link keep them. Runs on first load and on every change.
+    this.route.queryParamMap.subscribe((params) => {
+      this.readFilters(params);
+      const page = Number(params.get('page'));
+      this.load(Number.isInteger(page) && page > 1 ? page : 1);
+    });
+  }
+
+  // Address -> signals. Unknown values are ignored (someone may edit the address by hand).
+  private readFilters(params: ParamMap): void {
+    const pick = (name: string, allowed: readonly string[]) => {
+      const value = params.get(name) ?? '';
+      return allowed.includes(value) ? value : '';
+    };
+    this.search.set(params.get('search')?.trim() ?? '');
+    this.status.set(pick('status', this.statuses));
+    this.paymentStatus.set(pick('payment_status', this.paymentStatuses));
+    this.paymentMethod.set(pick('payment_method', this.methods));
+    this.sort.set(pick('sort', this.sorts) || 'newest');
+  }
+
+  // Changes only the given parts of the address. A null (or empty) value removes that part.
+  // A filter change starts again on page 1, unless the page itself is what changes.
+  private updateUrl(changes: Record<string, string | number | null>): void {
+    const clean = Object.fromEntries(
+      Object.entries(changes).map(([key, value]) => [key, value === '' ? null : value]),
+    );
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { page: null, ...clean },
+      queryParamsHandling: 'merge',
+    });
   }
 
   load(page: number): void {
@@ -97,47 +135,42 @@ export class AdminOrders {
       });
   }
 
-  // Any filter change starts again from page 1
+  // Each change writes the address; the queryParamMap subscription above then loads the list
   setStatus(event: Event): void {
-    this.status.set(this.valueOf(event));
-    this.load(1);
+    this.updateUrl({ status: this.valueOf(event) });
   }
 
   setPaymentStatus(event: Event): void {
-    this.paymentStatus.set(this.valueOf(event));
-    this.load(1);
+    this.updateUrl({ payment_status: this.valueOf(event) });
   }
 
   setPaymentMethod(event: Event): void {
-    this.paymentMethod.set(this.valueOf(event));
-    this.load(1);
+    this.updateUrl({ payment_method: this.valueOf(event) });
   }
 
   setSort(event: Event): void {
-    this.sort.set(this.valueOf(event));
-    this.load(1);
+    const sort = this.valueOf(event);
+    this.updateUrl({ sort: sort === 'newest' ? null : sort });
   }
 
   applySearch(text: string): void {
-    this.search.set(text.trim());
-    this.load(1);
+    this.updateUrl({ search: text.trim() });
   }
 
   clearFilters(searchBox: HTMLInputElement): void {
     searchBox.value = '';
-    this.search.set('');
-    this.status.set('');
-    this.paymentStatus.set('');
-    this.paymentMethod.set('');
-    this.sort.set('newest');
-    this.load(1);
+    this.updateUrl({ search: null, status: null, payment_status: null, payment_method: null, sort: null });
   }
 
   goToPage(page: number): void {
     if (page < 1 || page > this.lastPage()) {
       return;
     }
-    this.load(page);
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { page: page > 1 ? page : null },
+      queryParamsHandling: 'merge',
+    });
   }
 
   private valueOf(event: Event): string {

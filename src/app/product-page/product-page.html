@@ -194,7 +194,7 @@
       <!-- Results toolbar -->
       <div class="products-toolbar">
         <span>
-          {{ 'catalog.showing' | transloco: { count: products().length } }}
+          {{ 'catalog.showing' | pluralKey: products().length | transloco: { count: products().length } }}
         </span>
       </div>
 
@@ -250,7 +250,7 @@
         <button
           type="button"
           class="clear-results"
-          (click)="clearFilters()"
+          (click)="clearFilters(true)"
         >
           <i class="bi bi-arrow-counterclockwise"></i>
           {{ 'catalog.clearFilters' | transloco }}

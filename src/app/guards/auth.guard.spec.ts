@@ -7,10 +7,10 @@ import { authGuard } from './auth.guard';
 describe('authGuard', () => {
   const isLoggedIn = signal(false);
 
-  // Runs the guard the way the router does
-  const runGuard = () =>
+  // Runs the guard the way the router does, for the page at this address
+  const runGuard = (url = '/checkout') =>
     TestBed.runInInjectionContext(() =>
-      authGuard({} as ActivatedRouteSnapshot, {} as RouterStateSnapshot),
+      authGuard({} as ActivatedRouteSnapshot, { url } as RouterStateSnapshot),
     );
 
   beforeEach(() => {
@@ -19,13 +19,13 @@ describe('authGuard', () => {
     });
   });
 
-  it('sends a signed-out visitor to the login page', () => {
+  it('sends a signed-out visitor to the login page, remembering where they wanted to go', () => {
     isLoggedIn.set(false);
 
-    const result = runGuard();
+    const result = runGuard('/orders/12');
 
     expect(result instanceof UrlTree).toBeTrue();
-    expect(TestBed.inject(Router).serializeUrl(result as UrlTree)).toBe('/login');
+    expect(TestBed.inject(Router).serializeUrl(result as UrlTree)).toBe('/login?returnUrl=%2Forders%2F12');
   });
 
   it('lets a signed-in user through', () => {

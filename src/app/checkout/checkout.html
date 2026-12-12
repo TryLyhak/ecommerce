@@ -155,7 +155,8 @@
         @if (quote()?.discount; as d) { @if (d.max_discount !== null) {
         <small class="coupon-hint coupon-cap">
           {{ 'checkout.couponCap' | transloco: { percent: d.value, max: (d.max_discount | currency) } }}
-          @if (d.capped) { {{ 'checkout.couponCapReached' | transloco }} }
+          <!-- On its own line, so the two sentences do not run together -->
+          @if (d.capped) { <span class="coupon-cap-reached">{{ 'checkout.couponCapReached' | transloco }}</span> }
         </small>
         } }
         } @else {

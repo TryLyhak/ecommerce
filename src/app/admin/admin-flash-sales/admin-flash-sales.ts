@@ -24,6 +24,7 @@ import { AdminProductService } from '../../services/admin-product.service';
 import { showToast } from '../../utils/toast';
 import { apiErrorMessage } from '../../utils/api-error';
 
+import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
 // One product line of the form. name, price and has_variants are only for display.
 type ProductLine = FormGroup<{
   product_id: FormControl<number>;
@@ -36,7 +37,7 @@ type ProductLine = FormGroup<{
 
 @Component({
   selector: 'app-admin-flash-sales',
-  imports: [ReactiveFormsModule, CurrencyPipe, LocalDatePipe, TranslocoPipe],
+  imports: [PluralKeyPipe, ReactiveFormsModule, CurrencyPipe, LocalDatePipe, TranslocoPipe],
   templateUrl: './admin-flash-sales.html',
   styleUrl: './admin-flash-sales.css',
 })
@@ -403,7 +404,8 @@ export class AdminFlashSales implements OnInit {
       text: translate('admin.flash.deleteText'),
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#d33',
+      focusCancel: true, // Cancel is the safe choice for Enter
+      customClass: { confirmButton: 'swal2-danger' },
       confirmButtonText: translate('admin.common.deleteConfirm'),
       cancelButtonText: translate('common.cancel'),
     }).then((result) => {

@@ -12,10 +12,11 @@ import { CartLine } from '../models/cart.model';
 import { showToast } from '../utils/toast';
 import { reloadWhenFlashSaleEnds } from '../utils/flash-sale-end';
 
+import { PluralKeyPipe } from '../pipes/plural-key.pipe';
 @Component({
   selector: 'app-cart',
   standalone: true,
-  imports: [CurrencyPipe, RouterLink, TranslocoPipe, LocalizedPipe],
+  imports: [PluralKeyPipe, CurrencyPipe, RouterLink, TranslocoPipe, LocalizedPipe],
   templateUrl: './cart.html',
   styleUrls: ['./cart.css'],
 })
@@ -42,6 +43,8 @@ export class cart {
     this.store.refresh().subscribe();
   }
 
+  readonly maxPerItem = CartStore.MAX_PER_ITEM;
+
   // The most the customer can have of this line (stock or the limit of 20)
   maxFor(line: CartLine): number {
     return Math.min(
@@ -63,7 +66,8 @@ export class cart {
       text: localizedField(line.product, 'name', this.language.lang()),
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#d33',
+      focusCancel: true, // Cancel is the safe choice for Enter
+      customClass: { confirmButton: 'swal2-danger' },
       confirmButtonText: translate('cart.removeConfirm'),
       cancelButtonText: translate('common.cancel'),
     }).then((result) => {
@@ -79,7 +83,8 @@ export class cart {
       text: translate('cart.clearText'),
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#e76f51',
+      focusCancel: true, // Cancel is the safe choice for Enter
+      customClass: { confirmButton: 'swal2-danger' },
       confirmButtonText: translate('cart.clear'),
       cancelButtonText: translate('common.cancel'),
     }).then((result) => {

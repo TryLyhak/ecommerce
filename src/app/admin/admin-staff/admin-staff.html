@@ -1,6 +1,6 @@
 <div class="page-heading">
   <h1>{{ 'admin.menu.staff' | transloco }}</h1>
-  <span class="count-text">{{ 'admin.staff.count' | transloco: { count: total() } }}</span>
+  <span class="count-text">{{ 'admin.staff.count' | pluralKey: total() | transloco: { count: total() } }}</span>
   <button type="button" class="new-button" (click)="openAdd()">
     <i class="bi bi-plus-lg"></i> {{ 'admin.staff.new' | transloco }}
   </button>
@@ -202,7 +202,7 @@
     <details class="role-details">
       <summary>
         <strong>{{ ('admin.roles.' + role.name) | transloco }}</strong>
-        <span class="member-count">{{ 'admin.staff.memberCount' | transloco: { count: role.users_count } }}</span>
+        <span class="member-count">{{ 'admin.staff.memberCount' | pluralKey: role.users_count | transloco: { count: role.users_count } }}</span>
       </summary>
       <p class="role-description">{{ ('admin.roleDescriptions.' + role.name) | transloco }}</p>
       <div class="chips">

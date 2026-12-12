@@ -433,7 +433,8 @@ export class AdminProductForm {
       text: translate('admin.productForm.deletePictureText'),
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#d33',
+      focusCancel: true, // Cancel is the safe choice for Enter
+      customClass: { confirmButton: 'swal2-danger' },
       confirmButtonText: translate('admin.common.deleteConfirm'),
       cancelButtonText: translate('admin.common.keepIt'),
     }).then((result) => {

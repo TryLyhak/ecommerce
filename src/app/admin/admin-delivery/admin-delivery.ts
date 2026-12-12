@@ -128,7 +128,8 @@ export class AdminDelivery {
         text: translate('admin.delivery.switchOffText'),
         icon: 'warning',
         showCancelButton: true,
-        confirmButtonColor: '#d33',
+        focusCancel: true, // Cancel is the safe choice for Enter
+        customClass: { confirmButton: 'swal2-danger' },
         confirmButtonText: translate('admin.categories.switchOffConfirm'),
         cancelButtonText: translate('common.cancel'),
       }).then((result) => {

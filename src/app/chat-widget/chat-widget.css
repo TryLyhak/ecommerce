@@ -40,7 +40,8 @@
 /* Phones: the open chat fills the screen; the round button hides behind it */
 @media (max-width:575.98px){
 .chat-widget{right:1rem;bottom:1rem}
-.chat-widget.is-open{inset:0}
-.chat-panel{width:100vw;height:100dvh;max-height:none;border:0;border-radius:0}
+/* 100% (not 100vw) so a scrollbar can never push the panel past the left edge */
+.chat-widget.is-open{inset:0;gap:0;align-items:stretch}
+.chat-panel{width:100%;height:100%;max-height:none;border:0;border-radius:0}
 .chat-widget.is-open .chat-fab{display:none}
 }

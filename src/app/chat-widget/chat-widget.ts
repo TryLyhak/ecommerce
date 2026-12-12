@@ -2,6 +2,7 @@ import {
   Component,
   DestroyRef,
   ElementRef,
+  HostListener,
   computed,
   effect,
   inject,
@@ -48,6 +49,7 @@ export class ChatWidget {
 
   private scroller = viewChild<ElementRef<HTMLElement>>('scroller');
   private input = viewChild<ElementRef<HTMLTextAreaElement>>('input');
+  private fab = viewChild<ElementRef<HTMLButtonElement>>('fab');
 
   readonly maxLength = 2000;
 
@@ -71,6 +73,16 @@ export class ChatWidget {
   readonly visible = computed(() => this.isGuest() || this.isCustomer());
   readonly isClosed = computed(() => this.conversation()?.status === 'closed');
 
+  // Escape closes the open panel and gives focus back to the round chat button
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (!this.open()) {
+      return;
+    }
+    this.toggle();
+    setTimeout(() => this.fab()?.nativeElement.focus());
+  }
+
   // Shown while real-time is switched on but not working (the chat polls meanwhile)
   readonly reconnecting = computed(
     () => this.realtime.enabled && this.isCustomer() && !this.realtime.live(),
@@ -91,6 +103,11 @@ export class ChatWidget {
   private markingRead = false;
 
   constructor() {
+    // Phones: while the round chat button is shown, the page gets extra room at the bottom
+    // (see body.has-chat-button in styles.css), so the button never hides the last content
+    effect(() => document.body.classList.toggle('has-chat-button', this.visible()));
+    inject(DestroyRef).onDestroy(() => document.body.classList.remove('has-chat-button'));
+
     // A customer signs in -> load the badge and listen; signs out -> forget everything
     effect(() => {
       const customer = this.isCustomer();

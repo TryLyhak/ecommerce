@@ -10,6 +10,7 @@ import { AdminStaffService } from '../../services/admin-staff.service';
 import { AuthService } from '../../services/auth.service';
 import { apiErrorMessage } from '../../utils/api-error';
 
+import { pluralKey } from '../../utils/plural';
 // The actions we record, for the filter menu.
 // Their names are translation keys: admin.audit.action.customer.activated and so on.
 const ACTIONS = [
@@ -319,7 +320,7 @@ export class AdminAudit {
     }
 
     if (entry.action === 'review.deleted') {
-      lines.push(translate('admin.audit.rating', { count: metadata['rating'] }));
+      lines.push(translate(pluralKey('admin.audit.rating', metadata['rating'] as number), { count: metadata['rating'] }));
     }
 
     // Published / archived / back to draft: the product status before and after

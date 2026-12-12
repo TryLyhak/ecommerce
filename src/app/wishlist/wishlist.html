@@ -1,7 +1,7 @@
-<div class="container wishlist-page">
+<main class="wishlist-page container py-4 py-lg-5">
   <div class="wishlist-heading">
     <h1>{{ 'nav.wishlist' | transloco }}</h1>
-    <span class="count-text">{{ 'wishlist.count' | transloco: { count: wishlist.products().length } }}</span>
+    <span class="count-text">{{ 'wishlist.count' | pluralKey: wishlist.products().length | transloco: { count: wishlist.products().length } }}</span>
   </div>
 
   @if (loading()) {
@@ -63,4 +63,4 @@
       }
     </div>
   }
-</div>
+</main>

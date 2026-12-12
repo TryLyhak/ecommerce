@@ -128,20 +128,30 @@
     "merge": {
       "success": "Your cart was added to your account",
       "updatedTitle": "Your cart was updated",
-      "skipped": "{{ count }} item(s) could not be added (unavailable, out of stock or already at the maximum)",
-      "adjusted": "{{ count }} item(s) were reduced to the available stock"
+      "skipped": {
+        "one": "{{ count }} item could not be added (unavailable, out of stock or already at the maximum)",
+        "other": "{{ count }} items could not be added (unavailable, out of stock or already at the maximum)"
+      },
+      "adjusted": {
+        "one": "{{ count }} item was reduced to the available stock",
+        "other": "{{ count }} items were reduced to the available stock"
+      }
     },
     "eyebrow": "Your selection",
     "title": "Shopping cart",
     "subtitle": "Review your items before checking out.",
     "continue": "Continue shopping",
     "loading": "Loading your cart",
-    "itemsInCart": "{{ count }} item(s) in your cart",
+    "itemsInCart": {
+      "one": "{{ count }} item in your cart",
+      "other": "{{ count }} items in your cart"
+    },
     "clear": "Clear cart",
     "each": "{{ price }} each",
     "issueOutOfStock": "Out of stock. Remove it to check out.",
     "issueUnavailable": "No longer available. Remove it to check out.",
     "issueOnly": "Only {{ count }} in stock.",
+    "maxPerItem": "You can buy up to {{ max }} of one item.",
     "setTo": "Set to {{ count }}",
     "decrease": "Decrease quantity",
     "increase": "Increase quantity",
@@ -208,7 +218,7 @@
     "outOfStock": "Out of stock",
     "addToCart": "Add to cart",
     "added": "Added to cart",
-    "signInToSave": "Please sign in to save products.",
+    "signInToSave": "Sign in and we will save this product to your wishlist.",
     "savedToWishlist": "Saved to your wishlist",
     "removedFromWishlist": "Removed from your wishlist",
     "starsLabel": "{{ rating }} out of 5 stars",
@@ -217,7 +227,6 @@
     "backToProducts": "Back to products",
     "onSale": "On sale",
     "showPicture": "Show picture {{ number }}",
-    "defaultBrand": "Scott. collection",
     "noReviews": "No reviews yet",
     "inStock": "In stock",
     "inStockNote": "Packed with care from Phnom Penh",
@@ -257,7 +266,10 @@
     "loadError": "Could not load products. Please try again later.",
     "priceInvalid": "Please enter a valid price (0 or more).",
     "priceOrder": "The minimum price cannot be higher than the maximum price.",
-    "showing": "Showing {{ count }} products",
+    "showing": {
+      "one": "Showing {{ count }} product",
+      "other": "Showing {{ count }} products"
+    },
     "pagination": "Product pagination",
     "emptyTitle": "No products found",
     "emptyText": "We couldn't find anything matching your search or filters. Try changing your search or filter criteria.",
@@ -265,7 +277,10 @@
   },
   "reviews": {
     "title": "Customer reviews",
-    "count": "{{ count }} review(s)",
+    "count": {
+      "one": "{{ count }} review",
+      "other": "{{ count }} reviews"
+    },
     "signInLink": "Sign in",
     "signInToWrite": "to write a review.",
     "yours": "Your review",
@@ -323,7 +338,10 @@
     "loading": "Loading your orders...",
     "emptyTitle": "No orders yet",
     "emptyText": "When you place an order, it will appear here.",
-    "itemCount": "{{ count }} item(s)",
+    "itemCount": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} items"
+    },
     "allOrders": "All orders",
     "loadingOne": "Loading your order...",
     "notFoundTitle": "Order not found",
@@ -423,7 +441,7 @@
     "payCod": "You pay in cash when your order arrives.",
     "payNext": "You will pay in the next step.",
     "couponToast": "Coupon applied",
-    "couponCap": "{{ percent }}% off, up to {{ max }} off",
+    "couponCap": "{{ percent }}% off, up to {{ max }} off.",
     "couponCapReached": "You get the biggest discount this coupon gives.",
     "pointsToast": "Points applied",
     "sandboxNotePayway": "Test mode (ABA PayWay sandbox): no real money is charged."
@@ -504,7 +522,10 @@
     "balance": "Your balance",
     "points": "{{ points }} points",
     "worth": "Worth {{ value }} at checkout",
-    "ruleEarn": "Earn {{ rate }} point(s) for every $1 you spend, when your order is delivered.",
+    "ruleEarn": {
+      "one": "Earn {{ rate }} point for every $1 you spend, when your order is delivered.",
+      "other": "Earn {{ rate }} points for every $1 you spend, when your order is delivered."
+    },
     "ruleValue": "{{ points }} points = $1 off your order.",
     "ruleLimits": "Use at least {{ min }} points, for up to {{ percent }}% of the goods.",
     "ruleExpiry": "Points expire {{ months }} months after you earn them.",
@@ -532,7 +553,10 @@
     "pages": "History pages"
   },
   "wishlist": {
-    "count": "{{ count }} product(s)",
+    "count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    },
     "loading": "Loading your wishlist...",
     "empty": "Your wishlist is empty.",
     "lowStock": "Low stock",
@@ -628,6 +652,7 @@
     "checkout": "Checkout",
     "orders": "My orders",
     "order": "Order details",
+    "orderNumber": "Order {{ number }}",
     "wishlist": "My wishlist",
     "notFound": "Page not found",
     "forgotPassword": "Forgot password",

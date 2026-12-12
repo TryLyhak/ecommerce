@@ -12,6 +12,7 @@ import { AdminOrderService } from '../../services/admin-order.service';
 import { AuthService } from '../../services/auth.service';
 import { apiErrorMessage } from '../../utils/api-error';
 import { showToast } from '../../utils/toast';
+import { TranslatedTitleStrategy } from '../../i18n/translated-title.strategy';
 
 @Component({
   selector: 'app-admin-order-detail',
@@ -86,6 +87,14 @@ export class AdminOrderDetail {
       this.auth.hasPermission('payments.verify'),
   );
 
+  constructor() {
+    // Tab title: the order number, e.g. "Order SS-20261213-EQ6P5P | Scott Shop"
+    inject(TranslatedTitleStrategy).useDataTitle(() => {
+      const order = this.order();
+      return order ? () => translate('admin.titles.orderNumber', { number: order.order_number }) : null;
+    });
+  }
+
   ngOnInit(): void {
     this.route.paramMap.subscribe((params) => {
       const id = Number(params.get('id'));
@@ -153,6 +162,7 @@ export class AdminOrderDetail {
       text: translate('admin.order.statusText', { number: order.order_number, status: statusName }),
       icon: 'question',
       showCancelButton: true,
+      focusCancel: true, // Cancel is the safe choice for Enter
       confirmButtonText: translate('admin.order.statusConfirm'),
       cancelButtonText: translate('common.cancel'),
     }).then((result) => {
@@ -173,7 +183,8 @@ export class AdminOrderDetail {
       text: translate('admin.order.cancelText'),
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#d33',
+      focusCancel: true, // Cancel is the safe choice for Enter
+      customClass: { confirmButton: 'swal2-danger' },
       confirmButtonText: translate('admin.order.cancelConfirm'),
       cancelButtonText: translate('admin.order.keepIt'),
     }).then((result) => {
@@ -231,6 +242,7 @@ export class AdminOrderDetail {
       text: translate('admin.order.cashText', { number: order.order_number }),
       icon: 'question',
       showCancelButton: true,
+      focusCancel: true, // Cancel is the safe choice for Enter
       confirmButtonText: translate('admin.order.cashConfirm'),
       cancelButtonText: translate('common.cancel'),
     }).then((result) => {

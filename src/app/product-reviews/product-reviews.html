@@ -1,4 +1,5 @@
-<section class="reviews-section" id="reviews">
+<!-- tabindex="-1": the rating link can move keyboard focus here -->
+<section class="reviews-section" id="reviews" tabindex="-1">
   <h2>{{ 'reviews.title' | transloco }}</h2>
 
   <!-- Average and the 5-to-1 star bars -->
@@ -7,7 +8,7 @@
       <div class="average-box">
         <strong class="average-number">{{ summary().average }}</strong>
         <app-star-rating [rating]="summary().average" />
-        <span class="average-count">{{ 'reviews.count' | transloco: { count: summary().count } }}</span>
+        <span class="average-count">{{ 'reviews.count' | pluralKey: summary().count | transloco: { count: summary().count } }}</span>
       </div>
 
       <div class="bars">

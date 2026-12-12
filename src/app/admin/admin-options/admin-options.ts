@@ -9,6 +9,7 @@ import { AdminVariantService } from '../../services/admin-variant.service';
 import { showToast } from '../../utils/toast';
 import { apiErrorMessage } from '../../utils/api-error';
 
+import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
 // What the two-field prompt returns
 interface TwoTexts {
   first: string;
@@ -17,7 +18,7 @@ interface TwoTexts {
 
 @Component({
   selector: 'app-admin-options',
-  imports: [TranslocoPipe],
+  imports: [PluralKeyPipe, TranslocoPipe],
   templateUrl: './admin-options.html',
   styleUrl: './admin-options.css',
 })
@@ -97,7 +98,8 @@ export class AdminOptions {
       text: translate('admin.options.deleteTypeText'),
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#d33',
+      focusCancel: true, // Cancel is the safe choice for Enter
+      customClass: { confirmButton: 'swal2-danger' },
       confirmButtonText: translate('admin.common.deleteConfirm'),
       cancelButtonText: translate('common.cancel'),
     }).then((result) => {
@@ -161,7 +163,8 @@ export class AdminOptions {
       text: translate('admin.options.deleteValueText'),
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#d33',
+      focusCancel: true, // Cancel is the safe choice for Enter
+      customClass: { confirmButton: 'swal2-danger' },
       confirmButtonText: translate('admin.common.deleteConfirm'),
       cancelButtonText: translate('common.cancel'),
     }).then((result) => {

@@ -7,6 +7,7 @@ import { WishlistStore } from '../services/wishlist-store.service';
 import { AuthService } from '../services/auth.service';
 import { Product } from '../models/product.model';
 import { showToast } from '../utils/toast';
+import { loginUrlTree } from '../utils/safe-return-url';
 import { apiErrorMessage } from '../utils/api-error';
 import { StarRating } from '../star-rating/star-rating';
 import { Countdown } from '../countdown/countdown';
@@ -60,9 +61,11 @@ export class ProductCard {
   // The heart button: save the product, or remove it if it is already saved
   toggleWishlist(): void {
     // Visitors need an account, because the wishlist is stored in the database
+    // The heart is remembered and saved right after signing in, then they come back here
     if (!this.auth.isLoggedIn()) {
-      showToast('error', translate('product.signInToSave'));
-      this.router.navigateByUrl('/login');
+      this.wishlist.rememberForAfterSignIn(this.product().id);
+      showToast('info', translate('product.signInToSave'));
+      this.router.navigateByUrl(loginUrlTree(this.router, this.router.url));
       return;
     }
 

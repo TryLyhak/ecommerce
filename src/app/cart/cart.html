@@ -41,7 +41,7 @@
     <section class="items-panel">
       <div class="items-toolbar">
         <span class="select-control"
-          >{{ 'cart.itemsInCart' | transloco: { count: store.itemsCount() } }}</span
+          >{{ 'cart.itemsInCart' | pluralKey: store.itemsCount() | transloco: { count: store.itemsCount() } }}</span
         >
         <button
           type="button"
@@ -103,6 +103,17 @@
             </button>
           </p>
           } }
+
+          <!-- Why "+" is switched off: the stock, or the limit per item -->
+          @if (!line.issue && line.quantity >= maxFor(line)) {
+          <p class="item-limit" [id]="'limit-' + line.id">
+            @if ((line.available_quantity ?? maxPerItem) < maxPerItem) {
+              {{ 'cart.issueOnly' | transloco: { count: line.available_quantity } }}
+            } @else {
+              {{ 'cart.maxPerItem' | transloco: { max: maxPerItem } }}
+            }
+          </p>
+          }
         </div>
 
         <div class="quantity-control">
@@ -120,6 +131,7 @@
             (click)="changeQuantity(line, line.quantity + 1)"
             [disabled]="busy() || line.quantity >= maxFor(line)"
             [attr.aria-label]="'cart.increase' | transloco"
+            [attr.aria-describedby]="!line.issue && line.quantity >= maxFor(line) ? 'limit-' + line.id : null"
           >
             +
           </button>

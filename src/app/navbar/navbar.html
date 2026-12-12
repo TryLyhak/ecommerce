@@ -38,6 +38,7 @@
         <label class="search-box">
           <i class="bi bi-search" aria-hidden="true"></i>
           <input
+            #searchInput
             type="search"
             [ngModel]="searchTerm"
             (ngModelChange)="search($event)"
@@ -45,14 +46,16 @@
             [placeholder]="'nav.searchPlaceholder' | transloco"
             [attr.aria-label]="'nav.searchLabel' | transloco"
           />
-          @if (searchTerm) {
+          <!-- Only when there is something to clear (spaces alone are not a search).
+               Focus goes back to the box, because this button disappears. -->
+          @if (searchTerm.trim()) {
           <button
             type="button"
             class="clear-search"
-            (click)="search('')"
+            (click)="search(''); searchInput.focus()"
             [attr.aria-label]="'nav.clearSearch' | transloco"
           >
-            <i class="bi bi-x"></i>
+            <i class="bi bi-x" aria-hidden="true"></i>
           </button>
           }
         </label>

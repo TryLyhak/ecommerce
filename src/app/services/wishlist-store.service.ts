@@ -7,10 +7,13 @@ import {
   untracked,
 } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, tap } from 'rxjs';
+import { Observable, catchError, map, of, tap } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { AuthService } from './auth.service';
 import { Product } from '../models/product.model';
+
+// Where a visitor's heart tap waits while they sign in
+const PENDING_KEY = 'scott-pending-wishlist';
 
 @Injectable({
   providedIn: 'root',
@@ -66,6 +69,28 @@ export class WishlistStore {
         this.products.set(response.data);
         this.ids.set(response.data.map((product) => product.id));
       }),
+    );
+  }
+
+  // A visitor tapped a heart: remember the product until they have signed in.
+  // sessionStorage: kept for this tab only, and gone when the tab is closed.
+  rememberForAfterSignIn(productId: number): void {
+    sessionStorage.setItem(PENDING_KEY, String(productId));
+  }
+
+  // After signing in: save the remembered product (if any), then forget it.
+  // Emits true when a product was saved. A failure is not shown: the heart simply stays empty.
+  savePendingAfterSignIn(): Observable<boolean> {
+    const productId = Number(sessionStorage.getItem(PENDING_KEY));
+    sessionStorage.removeItem(PENDING_KEY);
+
+    if (!Number.isInteger(productId) || productId <= 0) {
+      return of(false);
+    }
+
+    return this.add(productId).pipe(
+      map(() => true),
+      catchError(() => of(false)),
     );
   }
 

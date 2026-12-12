@@ -15,7 +15,9 @@
     "soon": "Soon",
     "backToShop": "Back to shop",
     "logout": "Logout",
-    "chat": "Support chat"
+    "chat": "Support chat",
+    "open": "Open menu",
+    "close": "Close menu"
   },
   "roles": {
     "super_admin": "Super Administrator",
@@ -41,7 +43,10 @@
     "lowStock": "Low stock",
     "lowStockHint": "Active products to restock",
     "last7": "Last 7 days",
-    "ordersCount": "{{ count }} order(s)",
+    "ordersCount": {
+      "one": "{{ count }} order",
+      "other": "{{ count }} orders"
+    },
     "chartNote": "Sales per day, without cancelled and returned orders.",
     "recentOrders": "Recent orders",
     "noOrders": "No orders yet.",
@@ -161,7 +166,10 @@
     "pointsEarned": "The customer earned {{ points }} points with this order."
   },
   "customers": {
-    "count": "{{ count }} customer(s)",
+    "count": {
+      "one": "{{ count }} customer",
+      "other": "{{ count }} customers"
+    },
     "searchPlaceholder": "Name, email or phone",
     "account": "Account",
     "allAccounts": "All accounts",
@@ -220,7 +228,10 @@
     "customer_support": "Answers customer chats and order questions"
   },
   "staff": {
-    "count": "{{ count }} staff account(s)",
+    "count": {
+      "one": "{{ count }} staff account",
+      "other": "{{ count }} staff accounts"
+    },
     "new": "New staff account",
     "edit": "Edit staff account",
     "password": "Password",
@@ -237,7 +248,10 @@
     "resetPassword": "Reset password",
     "whatRolesDo": "What each role can do",
     "rolesFixed": "These roles are fixed for now. Roles are given to staff above.",
-    "memberCount": "{{ count }} member(s)",
+    "memberCount": {
+      "one": "{{ count }} member",
+      "other": "{{ count }} members"
+    },
     "created": "Staff account created",
     "updated": "Staff account updated",
     "activateTitle": "Activate {{ name }}?",
@@ -278,7 +292,10 @@
     "roles": "Roles",
     "product": "Product",
     "productNumber": "Product number",
-    "rating": "Rating: {{ count }} star(s)",
+    "rating": {
+      "one": "Rating: {{ count }} star",
+      "other": "Rating: {{ count }} stars"
+    },
     "empty": "empty",
     "yes": "Yes",
     "no": "No",
@@ -424,7 +441,10 @@
     "deleted": "Review deleted"
   },
   "coupons": {
-    "count": "{{ count }} coupon(s)",
+    "count": {
+      "one": "{{ count }} coupon",
+      "other": "{{ count }} coupons"
+    },
     "new": "New coupon",
     "edit": "Edit {{ code }}",
     "code": "Code",
@@ -477,7 +497,10 @@
     "deleted": "Coupon deleted"
   },
   "flash": {
-    "count": "{{ count }} sale(s)",
+    "count": {
+      "one": "{{ count }} sale",
+      "other": "{{ count }} sales"
+    },
     "new": "New flash sale",
     "edit": "Edit {{ name }}",
     "namePlaceholder": "For example 12.12 Flash Sale",
@@ -530,7 +553,10 @@
     "deleted": "Flash sale deleted"
   },
   "products": {
-    "count": "{{ count }} product(s)",
+    "count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    },
     "new": "New product",
     "searchPlaceholder": "Name, SKU or brand",
     "category": "Category",
@@ -622,7 +648,10 @@
     "turnOff": "Turn off variants",
     "onTitle": "Variants are on.",
     "onText": "Stock is kept per variant, so the product's own stock number is no longer used. A variant without its own price uses the product price of {{ price }}.",
-    "count": "{{ count }} variant(s)",
+    "count": {
+      "one": "{{ count }} variant",
+      "other": "{{ count }} variants"
+    },
     "add": "Add variant",
     "new": "New variant",
     "edit": "Edit variant",
@@ -650,7 +679,10 @@
     "lastDeleted": "Last variant deleted. Variants are off."
   },
   "options": {
-    "count": "{{ count }} option type(s)",
+    "count": {
+      "one": "{{ count }} option type",
+      "other": "{{ count }} option types"
+    },
     "newType": "New option type",
     "intro": "The library of options (Size, Color, Storage...) shared by all products. A product's variants pick their values from here, for example Size M and Color Black.",
     "loading": "Loading options...",
@@ -759,6 +791,10 @@
     "newMessages": "New messages",
     "readOnly": "You can read chats, but not reply. Ask a manager for the chat.reply permission.",
     "closedNote": "This chat is closed. Reopen it to reply.",
+    "assignedToast": "Chat assigned.",
+    "unassignedToast": "Chat unassigned.",
+    "closedToast": "Chat closed.",
+    "reopenedToast": "Chat reopened.",
     "replyPlaceholder": "Write a reply... (Enter sends, Shift+Enter for a new line)",
     "send": "Send",
     "offline": "Live updates paused, refreshing every few seconds"
@@ -768,6 +804,7 @@
     "dashboard": "Dashboard",
     "orders": "Orders",
     "order": "Order details",
+    "orderNumber": "Order {{ number }}",
     "customers": "Customers",
     "customer": "Customer details",
     "staff": "Staff",
