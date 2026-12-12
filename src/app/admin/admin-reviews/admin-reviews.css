@@ -187,10 +187,16 @@
   padding: 0.5rem 1rem;
 }
 
+/* Solid green in both themes: --color-success is darker in light mode and lighter in dark mode,
+   and --on-ink is white in light mode and near-black in dark mode, so the text stays readable */
 .action-button.approve {
-  background: var(--success);
-  border-color: var(--success);
+  background: var(--color-success);
+  border-color: var(--color-success);
   color: var(--on-ink);
+}
+
+.action-button.approve:hover:not(:disabled) {
+  filter: brightness(1.08);
 }
 
 .action-button.danger {

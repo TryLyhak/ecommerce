@@ -90,9 +90,9 @@
   border-radius: 999px;
   color: var(--muted);
   display: flex;
-  flex: 1;
+  flex: 1 1 auto;
   max-width: 290px;
-  min-width: 190px;
+  min-width: 140px; /* can shrink, so the account menu always fits */
   padding: 0.55rem 0.9rem;
   transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -167,7 +167,8 @@
   width: 22px;
 }
 
-@media (max-width: 991px) {
+/* Folded menu (below 1200 px, see navbar-expand-xl) */
+@media (max-width: 1199.98px) {
   .nav-actions {
     align-items: stretch !important;
     flex-direction: column;
@@ -181,6 +182,23 @@
 
   .cart-button {
     justify-content: center;
+  }
+
+  /* Language, theme and account sit on one row that can wrap */
+  .auth-actions {
+    flex-wrap: wrap;
+    margin: 0 0 0.75rem;
+  }
+
+  .account-menu {
+    margin-left: auto;
+  }
+}
+
+/* Full menu: slightly tighter links so everything fits from 1200 px */
+@media (min-width: 1200px) {
+  .menu-link {
+    padding: 0.55rem 0.75rem !important;
   }
 }
 
@@ -208,10 +226,10 @@
   align-items: center;
   display: inline-flex;
   gap: 0.4rem;
-  max-width: 190px;
+  max-width: 170px;
 }
 
-.account-button > span {
+.account-name {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -276,4 +294,34 @@
   min-width: 1.15rem;
   padding: 0.1rem 0.35rem;
   text-align: center;
+}
+
+/* Account menu (Bootstrap dropdown) in the shop colours, light and dark */
+.account-menu .dropdown-menu {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgb(23 32 51 / 0.12);
+  min-width: 12rem;
+  padding: 0.35rem;
+}
+
+.account-menu .dropdown-item {
+  border-radius: 7px;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.5rem 0.75rem;
+}
+
+.account-menu .dropdown-item:hover,
+.account-menu .dropdown-item:focus-visible,
+.account-menu .dropdown-item.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.account-menu .dropdown-divider {
+  border-color: var(--line);
+  margin: 0.3rem 0;
 }
