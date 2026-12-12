@@ -21,6 +21,7 @@ export interface AuditEntry {
 // The filters the audit list accepts
 export interface AuditFilters {
   search?: string;
+  area?: string; // a group of actions, e.g. "product" (products, options and images)
   action?: string;
   user_id?: string | number;
   date_from?: string;

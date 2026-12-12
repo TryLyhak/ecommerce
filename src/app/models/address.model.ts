@@ -49,6 +49,10 @@ export interface AppliedDiscount {
   code: string;
   description: string | null;
   amount: number; // the money taken off the goods
+  type: 'percent' | 'fixed';
+  value: number; // 20 = 20% (percent) or $20 (fixed)
+  max_discount: number | null; // the cap of a percent coupon ("up to $5 off"), null = no cap
+  capped: boolean; // true when the cap made the discount smaller than the percentage
 }
 // Returned by GET /delivery/quote: everything is worked out by the server
 export interface DeliveryQuote {

@@ -423,6 +423,8 @@
     "payCod": "You pay in cash when your order arrives.",
     "payNext": "You will pay in the next step.",
     "couponToast": "Coupon applied",
+    "couponCap": "{{ percent }}% off, up to {{ max }} off",
+    "couponCapReached": "You get the biggest discount this coupon gives.",
     "pointsToast": "Points applied",
     "sandboxNotePayway": "Test mode (ABA PayWay sandbox): no real money is charged."
   },

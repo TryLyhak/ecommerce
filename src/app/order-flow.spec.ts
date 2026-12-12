@@ -5,7 +5,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 import { routes } from './app.routes';
-import { Address, DeliveryQuote } from './models/address.model';
+import { Address, AppliedDiscount, DeliveryQuote } from './models/address.model';
 import { AuthUser } from './models/auth.model';
 import { Order, OrderResponse } from './models/order.model';
 import { AddressService } from './services/address.service';
@@ -22,6 +22,9 @@ import { ProductPage } from './product-page/product-page';
 import { translocoTesting } from '../testing/transloco-testing';
 
 describe('checkout order navigation', () => {
+  // The coupon part of the quote (a test can set one before opening the checkout)
+  let quoteDiscount: AppliedDiscount | null = null;
+
   const address: Address = {
     id: 8,
     label: 'Home',
@@ -125,7 +128,7 @@ describe('checkout order navigation', () => {
                 address_id: address.id,
                 province: address.province,
                 subtotal: 20,
-                discount: null,
+                discount: quoteDiscount,
                 loyalty: {
                   enabled: true,
                   balance: 0,
@@ -243,5 +246,25 @@ describe('checkout order navigation', () => {
     expect(harness.routeDebugElement?.componentInstance).toEqual(
       jasmine.any(ProductPage),
     );
+  });
+  it('explains the cap of a percent coupon ("up to $5.00 off")', async () => {
+    quoteDiscount = {
+      code: 'QAPCT20',
+      description: null,
+      amount: 5,
+      type: 'percent',
+      value: 20,
+      max_discount: 5,
+      capped: true,
+    };
+    const harness = await RouterTestingHarness.create();
+    const checkout = await harness.navigateByUrl('/checkout', Checkout);
+    checkout.appliedCoupon.set('QAPCT20');
+    harness.detectChanges();
+
+    const cap = harness.routeNativeElement?.querySelector('.coupon-cap')?.textContent ?? '';
+    expect(cap).toContain('20% off, up to $5.00 off');
+    expect(cap).toContain('You get the biggest discount this coupon gives.');
+    quoteDiscount = null;
   });
 });

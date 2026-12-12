@@ -13,6 +13,30 @@ import { apiErrorMessage } from '../../utils/api-error';
 // The actions we record, for the filter menu.
 // Their names are translation keys: admin.audit.action.customer.activated and so on.
 const ACTIONS = [
+  'product.created',
+  'product.updated',
+  'product.published',
+  'product.archived',
+  'product.unpublished',
+  'product.deleted',
+  'product_variant.created',
+  'product_variant.updated',
+  'product_variant.deleted',
+  'product_image.uploaded',
+  'product_image.deleted',
+  'product_image.main_set',
+  'category.created',
+  'category.updated',
+  'category.deleted',
+  'order.status_changed',
+  'order.cod_recorded',
+  'coupon.created',
+  'coupon.updated',
+  'coupon.deleted',
+  'flash_sale.created',
+  'flash_sale.updated',
+  'flash_sale.deleted',
+  'loyalty.adjusted',
   'customer.activated',
   'customer.deactivated',
   'staff.created',
@@ -21,11 +45,34 @@ const ACTIONS = [
   'staff.activated',
   'staff.deactivated',
   'staff.password_reset',
-  'delivery_zone.updated',
-  'product.deleted',
   'review.status_changed',
   'review.deleted',
+  'chat.assigned',
+  'chat.closed',
+  'chat.reopened',
+  'delivery_zone.updated',
+  'system.timestamps_fixed',
 ];
+
+// The areas for the "Area" filter (the same list as AuditLog::AREAS in the API).
+// "product" also covers the product's options and images.
+const AREAS: Record<string, string[]> = {
+  product: ['product.', 'product_variant.', 'product_image.'],
+  category: ['category.'],
+  order: ['order.'],
+  coupon: ['coupon.'],
+  flash_sale: ['flash_sale.'],
+  loyalty: ['loyalty.'],
+  customer: ['customer.'],
+  staff: ['staff.'],
+  review: ['review.'],
+  chat: ['chat.'],
+  delivery_zone: ['delivery_zone.'],
+  system: ['system.'],
+};
+
+// Fields that hold money, shown as $12.00
+const MONEY_FIELDS = ['fee', 'free_delivery_min', 'price', 'sale_price', 'amount'];
 
 // A translated text, or the fallback when there is no key for it (e.g. a new action or field)
 function translateOr(key: string, fallback: string): string {
@@ -44,8 +91,14 @@ export class AdminAudit {
   private staffService = inject(AdminStaffService);
   private auth = inject(AuthService);
 
-  // The actions for the filter menu
-  readonly actions = ACTIONS;
+  // The areas, and the actions of the chosen area (all of them when no area is chosen)
+  readonly areas = Object.keys(AREAS);
+  readonly actions = computed(() => {
+    const prefixes = AREAS[this.areaFilter()];
+    return prefixes
+      ? ACTIONS.filter((action) => prefixes.some((prefix) => action.startsWith(prefix)))
+      : ACTIONS;
+  });
 
   // What this person may open from here (the API checks again)
   readonly canOpenCustomers = computed(() =>
@@ -59,6 +112,7 @@ export class AdminAudit {
   entries = signal<AuditEntry[]>([]);
   staff = signal<StaffMember[]>([]);
   search = signal('');
+  areaFilter = signal('');
   actionFilter = signal('');
   actorFilter = signal('');
   dateFrom = signal('');
@@ -75,6 +129,7 @@ export class AdminAudit {
     () =>
       !!(
         this.search() ||
+        this.areaFilter() ||
         this.actionFilter() ||
         this.actorFilter() ||
         this.dateFrom() ||
@@ -103,6 +158,7 @@ export class AdminAudit {
     this.auditService
       .list({
         search: this.search(),
+        area: this.areaFilter(),
         action: this.actionFilter(),
         user_id: this.actorFilter(),
         date_from: this.dateFrom(),
@@ -134,7 +190,14 @@ export class AdminAudit {
       });
   }
 
-  // Any filter change starts again from page 1
+  // Any filter change starts again from page 1.
+  // A new area also clears the action, which may belong to another area.
+  setArea(event: Event): void {
+    this.areaFilter.set((event.target as HTMLSelectElement).value);
+    this.actionFilter.set('');
+    this.load(1);
+  }
+
   setAction(event: Event): void {
     this.actionFilter.set((event.target as HTMLSelectElement).value);
     this.load(1);
@@ -171,6 +234,7 @@ export class AdminAudit {
     from.value = '';
     to.value = '';
     this.search.set('');
+    this.areaFilter.set('');
     this.actionFilter.set('');
     this.actorFilter.set('');
     this.dateFrom.set('');
@@ -191,6 +255,10 @@ export class AdminAudit {
   // The template calls these on every render, so the texts follow a language switch
   actionLabel(action: string): string {
     return translateOr(`admin.audit.action.${action}`, action);
+  }
+
+  areaLabel(area: string): string {
+    return translateOr(`admin.audit.area.${area}`, area);
   }
 
   isOpen(id: number): boolean {
@@ -254,6 +322,42 @@ export class AdminAudit {
       lines.push(translate('admin.audit.rating', { count: metadata['rating'] }));
     }
 
+    // Published / archived / back to draft: the product status before and after
+    if (['product.published', 'product.archived', 'product.unpublished'].includes(entry.action)) {
+      const from = translateOr(`admin.products.status.${metadata['from']}`, String(metadata['from']));
+      const to = translateOr(`admin.products.status.${metadata['to']}`, String(metadata['to']));
+      lines.push(`${translate('admin.common.status')}: ${from} → ${to}`);
+    }
+
+    if (entry.action === 'order.status_changed') {
+      const from = translateOr(`orders.status.${metadata['from']}`, String(metadata['from']));
+      const to = translateOr(`orders.status.${metadata['to']}`, String(metadata['to']));
+      lines.push(`${translate('admin.audit.order')}: ${this.formatValue('order_number', metadata['order_number'])}`);
+      lines.push(`${translate('admin.common.status')}: ${from} → ${to}`);
+      if (metadata['note']) {
+        lines.push(`${translate('admin.audit.note')}: ${metadata['note']}`);
+      }
+    }
+
+    if (entry.action === 'order.cod_recorded') {
+      lines.push(`${translate('admin.audit.order')}: ${this.formatValue('order_number', metadata['order_number'])}`);
+      lines.push(`${translate('admin.audit.amount')}: ${this.formatValue('amount', metadata['amount'])}`);
+    }
+
+    if (entry.action.startsWith('product_variant.') && metadata['options']) {
+      lines.push(
+        `${translate('admin.audit.option')}: ${metadata['options']} (SKU ${this.formatValue('sku', metadata['sku'])})`,
+      );
+    }
+
+    // Edits of long texts (e.g. a description) keep no old/new values: name the changed fields
+    const fields = metadata['fields'];
+    const valuesShown = changes && typeof changes === 'object' ? Object.keys(changes).length : 0;
+    if (Array.isArray(fields) && fields.length > valuesShown) {
+      const names = fields.map((field) => translateOr(`admin.audit.field.${field}`, String(field)));
+      lines.push(translate('admin.audit.changedFields', { fields: names.join(', ') }));
+    }
+
     return lines;
   }
 
@@ -264,11 +368,9 @@ export class AdminAudit {
     if (typeof value === 'boolean') {
       return translate(value ? 'admin.audit.yes' : 'admin.audit.no');
     }
-    if (
-      typeof value === 'number' &&
-      (field === 'fee' || field === 'free_delivery_min')
-    ) {
-      return `$${value.toFixed(2)}`;
+    // Money: the API sends numbers, or decimal text such as "19.90"
+    if (MONEY_FIELDS.includes(field) && !Number.isNaN(Number(value))) {
+      return `$${Number(value).toFixed(2)}`;
     }
     return String(value);
   }

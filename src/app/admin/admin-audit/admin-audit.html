@@ -19,10 +19,20 @@
   </label>
 
   <label>
+    <span>{{ 'admin.audit.areaLabel' | transloco }}</span>
+    <select (change)="setArea($event)">
+      <option value="" [selected]="areaFilter() === ''">{{ 'admin.audit.allAreas' | transloco }}</option>
+      @for (area of areas; track area) {
+        <option [value]="area" [selected]="areaFilter() === area">{{ areaLabel(area) }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
     <span>{{ 'admin.audit.actionLabel' | transloco }}</span>
     <select (change)="setAction($event)">
       <option value="" [selected]="actionFilter() === ''">{{ 'admin.audit.allActions' | transloco }}</option>
-      @for (action of actions; track action) {
+      @for (action of actions(); track action) {
         <option [value]="action" [selected]="actionFilter() === action">{{ actionLabel(action) }}</option>
       }
     </select>

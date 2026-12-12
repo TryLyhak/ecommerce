@@ -300,11 +300,56 @@
         "updated": "Delivery zone changed"
       },
       "product": {
-        "deleted": "Product deleted"
+        "deleted": "Product deleted",
+        "created": "Product created",
+        "updated": "Product edited",
+        "published": "Product published",
+        "archived": "Product archived",
+        "unpublished": "Product back to draft"
       },
       "review": {
         "status_changed": "Review status changed",
         "deleted": "Review deleted"
+      },
+      "product_variant": {
+        "created": "Option added",
+        "updated": "Option edited",
+        "deleted": "Option deleted"
+      },
+      "product_image": {
+        "uploaded": "Images uploaded",
+        "deleted": "Image deleted",
+        "main_set": "Main image changed"
+      },
+      "category": {
+        "created": "Category created",
+        "updated": "Category edited",
+        "deleted": "Category deleted"
+      },
+      "order": {
+        "status_changed": "Order status changed",
+        "cod_recorded": "Cash payment recorded"
+      },
+      "coupon": {
+        "created": "Coupon created",
+        "updated": "Coupon edited",
+        "deleted": "Coupon deleted"
+      },
+      "flash_sale": {
+        "created": "Flash sale created",
+        "updated": "Flash sale edited",
+        "deleted": "Flash sale deleted"
+      },
+      "loyalty": {
+        "adjusted": "Points adjusted"
+      },
+      "chat": {
+        "assigned": "Chat assigned",
+        "closed": "Chat closed",
+        "reopened": "Chat reopened"
+      },
+      "system": {
+        "timestamps_fixed": "Times moved to UTC"
       }
     },
     "field": {
@@ -314,8 +359,44 @@
       "name_km": "Name in Khmer",
       "fee": "Delivery fee",
       "free_delivery_min": "Free delivery from",
-      "is_active": "Active"
-    }
+      "is_active": "Active",
+      "sku": "SKU",
+      "price": "Price",
+      "sale_price": "Sale price",
+      "stock_quantity": "Stock",
+      "low_stock_threshold": "Low stock warning",
+      "category_id": "Category number",
+      "is_featured": "Featured",
+      "has_variants": "Has options",
+      "status": "Status",
+      "brand": "Brand",
+      "slug": "Web address",
+      "parent_id": "Parent category number",
+      "sort_order": "Position",
+      "description": "Description",
+      "description_km": "Description (Khmer)"
+    },
+    "area": {
+      "product": "Products",
+      "category": "Categories",
+      "order": "Orders",
+      "coupon": "Coupons",
+      "flash_sale": "Flash sales",
+      "loyalty": "Loyalty points",
+      "customer": "Customers",
+      "staff": "Staff",
+      "review": "Reviews",
+      "chat": "Support chat",
+      "delivery_zone": "Delivery fees",
+      "system": "System"
+    },
+    "areaLabel": "Area",
+    "allAreas": "All areas",
+    "order": "Order",
+    "amount": "Amount",
+    "note": "Note",
+    "option": "Option",
+    "changedFields": "Changed: {{ fields }}"
   },
   "reviews": {
     "inList": "{{ count }} in this list",

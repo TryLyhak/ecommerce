@@ -151,6 +151,13 @@
             {{ 'common.remove' | transloco }}
           </button>
         </div>
+        <!-- A percent coupon with a cap: "20% off, up to $5.00 off" (the server sends the numbers) -->
+        @if (quote()?.discount; as d) { @if (d.max_discount !== null) {
+        <small class="coupon-hint coupon-cap">
+          {{ 'checkout.couponCap' | transloco: { percent: d.value, max: (d.max_discount | currency) } }}
+          @if (d.capped) { {{ 'checkout.couponCapReached' | transloco }} }
+        </small>
+        } }
         } @else {
         <label class="coupon-label" for="coupon-code">{{ 'checkout.haveCoupon' | transloco }}</label>
         <div class="coupon-row">
