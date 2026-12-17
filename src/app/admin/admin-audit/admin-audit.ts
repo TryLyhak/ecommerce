@@ -33,6 +33,8 @@ const ACTIONS = [
   'order.cod_recorded',
   'payment.refunded',
   'payment.refund_completed',
+  'payment.flag_reviewed',
+  'payment.confirmed_manually',
   'coupon.created',
   'coupon.updated',
   'coupon.deleted',

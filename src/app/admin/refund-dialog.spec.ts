@@ -20,6 +20,7 @@ function payment(overrides: Partial<AdminOrderPayment> = {}): AdminOrderPayment 
     note: null,
     gateway: 'simulated',
     refund_channel: 'simulated',
+    flag: null,
     can_refund: true,
     refund: null,
     ...overrides,

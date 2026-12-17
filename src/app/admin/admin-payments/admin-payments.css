@@ -228,3 +228,15 @@
   font-weight: 600;
   margin-top: 0.3rem;
 }
+
+/* Money not accepted, waiting for a decision: red */
+.reminder.danger {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.payments-table small.flag-open {
+  color: var(--danger-text);
+  font-weight: 700;
+  margin-top: 0.3rem;
+}

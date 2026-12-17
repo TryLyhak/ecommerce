@@ -23,6 +23,59 @@
       </div>
     </div>
 
+    <!-- FLAGGED: the provider says "paid", but we did not accept it. Never paid until staff decide. -->
+    @if (p.flag; as flag) {
+      <section class="flag-box" [class.open]="flag.open" role="region" [attr.aria-label]="'admin.flag.title' | transloco">
+        <h2>
+          <i class="bi" [class.bi-exclamation-octagon]="flag.open" [class.bi-check2-circle]="!flag.open" aria-hidden="true"></i>
+          {{ (flag.open ? 'admin.flag.openTitle' : 'admin.flag.closedTitle') | transloco }}
+        </h2>
+        <p class="flag-reason">{{ ('admin.flag.reason.' + flag.reason) | transloco }}</p>
+        <p class="flag-meta">
+          {{ 'admin.flag.flaggedOn' | transloco: { date: (flag.flagged_at | localDate: 'medium') } }}
+          @if (flag.received_amount !== null) {
+            · {{ 'admin.flag.receivedWas' | transloco: { money: moneyIn(flag.received_amount, flag.received_currency) } }}
+          } @else {
+            · {{ 'admin.flag.receivedUnknown' | transloco }}
+          }
+        </p>
+        @if (flag.message) {
+          <p class="flag-message">{{ flag.message }}</p>
+        }
+
+        @if (flag.open) {
+          <p class="flag-help">{{ 'admin.flag.help' | transloco }}</p>
+          @if (flagActions(p); as actions) {
+            @if (actions.length > 0) {
+              <div class="flag-actions">
+                @for (action of actions; track action) {
+                  <button
+                    type="button"
+                    [class]="'flag-' + action"
+                    (click)="decide(action)"
+                    [disabled]="busy()"
+                  >
+                    {{ ('admin.flag.action.' + action) | transloco }}
+                  </button>
+                }
+              </div>
+            } @else {
+              <p class="flag-help">{{ 'admin.flag.noRights' | transloco }}</p>
+            }
+          }
+        } @else {
+          <p class="flag-meta">
+            {{ ('admin.flag.decided.' + flag.review_action) | transloco }}
+            @if (flag.reviewed_at) { · {{ flag.reviewed_at | localDate: 'medium' }} }
+            @if (flag.reviewed_by) { · {{ 'admin.order.by' | transloco: { name: flag.reviewed_by } }} }
+          </p>
+          @if (flag.review_note) {
+            <p class="flag-meta">{{ 'admin.order.note' | transloco: { note: flag.review_note } }}</p>
+          }
+        }
+      </section>
+    }
+
     <div class="detail-layout">
       <div class="column">
         <section class="card">
@@ -58,7 +111,7 @@
               <dd>{{ p.confirmed_by }}</dd>
             }
 
-            @if (p.note) {
+            @if (p.note && !p.flag) {
               <dt>{{ 'admin.payments.note' | transloco }}</dt>
               <dd>{{ p.note }}</dd>
             }
@@ -159,7 +212,7 @@
             </div>
           } @else {
             <p class="muted">{{ 'admin.payments.noRefund' | transloco }}</p>
-            @if (p.status === 'paid' && p.order) {
+            @if (p.status === 'paid' && p.order && !p.flag) {
               <p class="hint">{{ 'admin.payments.refundFromOrder' | transloco }}</p>
             }
           }

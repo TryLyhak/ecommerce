@@ -6,6 +6,7 @@ import { finalize } from 'rxjs';
 import {
   AdminPayment,
   AdminPaymentFilters,
+  FLAG_FILTERS,
   PAYMENT_GATEWAYS,
   REFUND_FILTERS,
 } from '../../models/admin-payment.model';
@@ -32,6 +33,7 @@ export class AdminPayments {
   readonly methods = PAYMENT_METHODS;
   readonly gateways = PAYMENT_GATEWAYS;
   readonly refundFilters = REFUND_FILTERS;
+  readonly flagFilters = FLAG_FILTERS;
   private readonly sorts = ['newest', 'oldest', 'amount_desc', 'amount_asc'];
 
   // The filters (they live in the address, so Back, refresh and a shared link keep them)
@@ -40,12 +42,14 @@ export class AdminPayments {
   method = signal('');
   gateway = signal('');
   refund = signal('');
+  flag = signal('');
   dateFrom = signal('');
   dateTo = signal('');
   sort = signal('newest');
 
   payments = signal<AdminPayment[]>([]);
   awaitingRefunds = signal(0); // refunds approved but not sent in the PayWay portal yet
+  openFlags = signal(0); // flagged payments waiting for a staff decision
   currentPage = signal(1);
   lastPage = signal(1);
   total = signal(0);
@@ -60,6 +64,7 @@ export class AdminPayments {
         this.method() ||
         this.gateway() ||
         this.refund() ||
+        this.flag() ||
         this.dateFrom() ||
         this.dateTo() ||
         this.sort() !== 'newest'
@@ -93,6 +98,7 @@ export class AdminPayments {
     this.method.set(oneOf('method', this.methods));
     this.gateway.set(oneOf('gateway', this.gateways));
     this.refund.set(oneOf('refund', this.refundFilters));
+    this.flag.set(oneOf('flag', this.flagFilters));
     this.dateFrom.set(day('date_from'));
     this.dateTo.set(day('date_to'));
     this.sort.set(oneOf('sort', this.sorts) || 'newest');
@@ -109,6 +115,7 @@ export class AdminPayments {
       method: this.method(),
       gateway: this.gateway(),
       refund: this.refund(),
+      flag: this.flag(),
       date_from: this.dateFrom(),
       date_to: this.dateTo(),
       sort: this.sort() === 'newest' ? undefined : this.sort(),
@@ -131,6 +138,7 @@ export class AdminPayments {
           }
           this.payments.set(response.data);
           this.awaitingRefunds.set(response.meta.awaiting_refunds);
+          this.openFlags.set(response.meta.open_flags);
           this.currentPage.set(response.meta.current_page);
           this.lastPage.set(response.meta.last_page);
           this.total.set(response.meta.total);
@@ -148,7 +156,7 @@ export class AdminPayments {
     this.updateUrl({ search: text.trim() });
   }
 
-  setFilter(name: 'status' | 'method' | 'gateway' | 'refund' | 'sort', event: Event): void {
+  setFilter(name: 'status' | 'method' | 'gateway' | 'refund' | 'flag' | 'sort', event: Event): void {
     const value = (event.target as HTMLSelectElement).value;
     this.updateUrl({ [name]: name === 'sort' && value === 'newest' ? null : value });
   }
@@ -162,6 +170,11 @@ export class AdminPayments {
     this.updateUrl({ refund: 'awaiting_manual', status: null });
   }
 
+  // The warning's button: only the flagged payments still waiting for a decision
+  showOpenFlags(): void {
+    this.updateUrl({ flag: 'open', status: null, refund: null });
+  }
+
   clearFilters(...boxes: HTMLInputElement[]): void {
     boxes.forEach((box) => (box.value = ''));
     this.updateUrl({
@@ -170,6 +183,7 @@ export class AdminPayments {
       method: null,
       gateway: null,
       refund: null,
+      flag: null,
       date_from: null,
       date_to: null,
       sort: null,

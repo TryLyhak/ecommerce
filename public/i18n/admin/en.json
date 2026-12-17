@@ -375,7 +375,9 @@
       },
       "payment": {
         "refunded": "Payment refunded",
-        "refund_completed": "Refund marked as sent"
+        "refund_completed": "Refund marked as sent",
+        "flag_reviewed": "Flagged payment reviewed",
+        "confirmed_manually": "Payment confirmed by hand"
       }
     },
     "field": {
@@ -769,7 +771,8 @@
       "staff_payment_received": "Payment received for order {{ order_number }}: {{ amount }} by {{ method }}.",
       "staff_stock_low": "Low stock: {{ product }}, only {{ stock }} left.",
       "staff_stock_out": "Out of stock: {{ product }}.",
-      "staff_chat_message": "New chat message from {{ customer_name }}: “{{ preview }}”"
+      "staff_chat_message": "New chat message from {{ customer_name }}: “{{ preview }}”",
+      "staff_payment_flagged": "A payment for order {{ order_number }} arrived but was not accepted. It needs a staff decision."
     }
   },
   "chat": {
@@ -982,7 +985,7 @@
       "check": "Status check",
       "callback": "Message from the provider",
       "close": "Payment closed",
-      "refused": "Refused: needs staff"
+      "refused": "Refused"
     },
     "noRefund": "No refund.",
     "refundFromOrder": "To refund this payment, open its order.",
@@ -994,6 +997,64 @@
     "eventCount": {
       "one": "{{ count }} message, newest first.",
       "other": "{{ count }} messages, newest first."
-    }
+    },
+    "flagLabel": "Flag",
+    "flagFilter": {
+      "all": "All",
+      "open": "Needs a decision",
+      "resolved": "Decided",
+      "any": "Any flag"
+    },
+    "flagReminder": {
+      "one": "{{ count }} payment arrived but was not accepted. It needs a decision.",
+      "other": "{{ count }} payments arrived but were not accepted. They need a decision."
+    },
+    "needsDecision": "Needs a decision"
+  },
+  "flag": {
+    "title": "Flagged payment",
+    "openTitle": "Money arrived but was not accepted",
+    "closedTitle": "This flagged payment was decided",
+    "reason": {
+      "paid_after_cancel": "Paid after the order was cancelled",
+      "wrong_currency": "Paid in another currency (or none)",
+      "no_amount": "The provider did not say how much was paid",
+      "amount_mismatch": "A different amount was paid",
+      "not_accepted": "The payment was not accepted"
+    },
+    "flaggedOn": "Flagged on {{ date }}",
+    "receivedWas": "The provider says it received {{ money }}.",
+    "receivedUnknown": "The provider did not say how much it received.",
+    "help": "The order is NOT marked as paid. Check the payment in the PayWay portal, then choose what to do.",
+    "noRights": "Your role cannot decide on this payment. Ask a manager.",
+    "action": {
+      "confirm": "Confirm as paid",
+      "refund": "Refund the customer",
+      "review": "Mark as reviewed"
+    },
+    "decided": {
+      "reviewed": "Marked as reviewed",
+      "refunded": "Refunded",
+      "confirmed": "Confirmed as paid by hand"
+    },
+    "done": {
+      "review": "Marked as reviewed.",
+      "confirm": "Payment confirmed. The order is now paid.",
+      "refund": "Refund approved. Now send it in the PayWay portal."
+    },
+    "decideLink": "Decide",
+    "viewLink": "View",
+    "reviewTitle": "Mark as reviewed?",
+    "reviewText": "The flag is closed and nothing else changes: the payment stays unpaid and no money moves.",
+    "reviewWaitingHint": "Use this only when nothing else is needed. The order then expires as usual if it is not paid.",
+    "reviewCancelledHint": "Use this only when the money was already handled, for example refunded directly in the PayWay portal.",
+    "reviewConfirm": "Yes, mark as reviewed",
+    "noteLabel": "Note (required, kept in the audit trail)",
+    "confirmTitle": "Confirm this payment by hand?",
+    "confirmText": "Order {{ number }} will be marked as paid ({{ money }}), and the customer is told. Only do this after checking in the PayWay portal that the right money arrived.",
+    "confirmButton": "Yes, mark as paid",
+    "reasonLabel": "Reason (required, kept in the audit trail)",
+    "refundStaysCancelled": "Order {{ number }} stays cancelled. Its items were already put back in stock.",
+    "orderHint": "A payment of this order arrived but was not accepted. It needs a decision."
   }
 }

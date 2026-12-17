@@ -7,7 +7,7 @@ import { PaginatedResponse } from '../models/product.model';
 
 // The list also says how many refunds still wait to be sent in the PayWay portal
 export type AdminPaymentList = PaginatedResponse<AdminPayment> & {
-  meta: PaginatedResponse<AdminPayment>['meta'] & { awaiting_refunds: number };
+  meta: PaginatedResponse<AdminPayment>['meta'] & { awaiting_refunds: number; open_flags: number };
 };
 
 @Injectable({
@@ -29,6 +29,26 @@ export class AdminPaymentService {
     }
 
     return this.http.get<AdminPaymentList>(`${this.apiUrl}/admin/payments`, { params });
+  }
+
+  // POST /admin/payments/{id}/review (needs payments.verify): "checked, nothing else to do"
+  review(id: number, note: string): Observable<AdminPayment> {
+    return this.http
+      .post<{ data: AdminPayment }>(`${this.apiUrl}/admin/payments/${id}/review`, { note })
+      .pipe(map((response) => response.data));
+  }
+
+  // POST /admin/payments/{id}/confirm (needs payments.confirm_manual): accept it as paid by hand
+  confirm(id: number, note: string): Observable<AdminPayment> {
+    return this.http
+      .post<{ data: AdminPayment }>(`${this.apiUrl}/admin/payments/${id}/confirm`, { note })
+      .pipe(map((response) => response.data));
+  }
+
+  // POST /admin/payments/{id}/refund (needs payments.refund): refunds the money that arrived.
+  // The answer is the order; the payment page loads the payment again afterwards.
+  refund(id: number, reason: string): Observable<unknown> {
+    return this.http.post(`${this.apiUrl}/admin/payments/${id}/refund`, { reason });
   }
 
   // GET /admin/payments/{id} (needs payments.view): one payment with its provider diary

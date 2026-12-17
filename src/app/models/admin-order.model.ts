@@ -59,6 +59,8 @@ export interface AdminOrderPayment {
   note: string | null;
   gateway: string | null; // simulated or payway (null for cash on delivery)
   refund_channel: RefundChannel;
+  // Paid at the provider but not accepted: decided on the payment's own page
+  flag: { reason: string; open: boolean; review_action: string | null } | null;
   can_refund: boolean; // paid, not refunded yet, and the order allows a refund
   refund: AdminRefund | null;
 }

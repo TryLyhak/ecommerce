@@ -7,7 +7,7 @@ import { translocoTesting } from '../../../testing/transloco-testing';
 import { AdminPayment } from '../../models/admin-payment.model';
 import { AdminPaymentService } from '../../services/admin-payment.service';
 import { AuthService } from '../../services/auth.service';
-import { payment } from '../admin-payments/admin-payments.spec';
+import { flagOf, payment } from '../admin-payments/admin-payments.spec';
 import { AdminPaymentDetail } from './admin-payment-detail';
 
 describe('AdminPaymentDetail page', () => {
@@ -93,5 +93,72 @@ describe('AdminPaymentDetail page', () => {
     TestBed.resetTestingModule();
     fixture = render(of(payment()), 'abc');
     expect(text(fixture)).toContain('Payment not found');
+  });
+});
+
+describe('AdminPaymentDetail flagged payment', () => {
+  const render = (value: AdminPayment, permissions: string[]) => {
+    TestBed.configureTestingModule({
+      imports: [AdminPaymentDetail, translocoTesting()],
+      providers: [
+        provideRouter([]),
+        { provide: AuthService, useValue: { hasPermission: (name: string) => permissions.includes(name), user: signal(null) } },
+        { provide: ActivatedRoute, useValue: { paramMap: new BehaviorSubject(convertToParamMap({ id: '7' })) } },
+        { provide: AdminPaymentService, useValue: { get: () => of(value) } },
+      ],
+    });
+    const fixture = TestBed.createComponent(AdminPaymentDetail);
+    fixture.detectChanges();
+    return fixture;
+  };
+
+  const buttons = (fixture: { nativeElement: HTMLElement }) =>
+    [...fixture.nativeElement.querySelectorAll('.flag-actions button')].map((b) => b.textContent!.trim());
+  const open = payment({ status: 'pending', flag: flagOf(), flag_actions: ['review', 'confirm', 'refund'], events: [] });
+
+  it('shows an open flag in red, says the order is not paid, and offers every decision to super_admin', () => {
+    const fixture = render(open, ['payments.verify', 'payments.refund', 'payments.confirm_manual']);
+    const box = fixture.nativeElement.querySelector('.flag-box');
+
+    expect(box.classList).toContain('open');
+    expect(box.textContent).toContain('Money arrived but was not accepted');
+    expect(box.textContent).toContain('Paid in another currency (or none)');
+    expect(box.textContent).toContain('The order is NOT marked as paid');
+    expect(buttons(fixture)).toEqual(['Confirm as paid', 'Refund the customer', 'Mark as reviewed']);
+  });
+
+  it('hides "Confirm as paid" from a store manager, and every button from order staff', () => {
+    let fixture = render(open, ['payments.verify', 'payments.refund']);
+    expect(buttons(fixture)).toEqual(['Refund the customer', 'Mark as reviewed']);
+
+    TestBed.resetTestingModule();
+    fixture = render(open, ['payments.view']);
+    expect(buttons(fixture)).toEqual([]);
+    expect(fixture.nativeElement.querySelector('.flag-box').textContent).toContain('Your role cannot decide on this payment');
+  });
+
+  it('only offers what the server allows (money after the cancel cannot be confirmed)', () => {
+    const fixture = render(
+      payment({ status: 'cancelled', flag: flagOf({ reason: 'paid_after_cancel' }), flag_actions: ['review', 'refund'], events: [] }),
+      ['payments.verify', 'payments.refund', 'payments.confirm_manual'],
+    );
+    expect(buttons(fixture)).toEqual(['Refund the customer', 'Mark as reviewed']);
+  });
+
+  it('shows a decided flag in grey, with who decided and why', () => {
+    const fixture = render(
+      payment({
+        flag: flagOf({ open: false, review_action: 'confirmed', reviewed_by: 'Scott', reviewed_at: '2026-12-13T05:00:00Z', review_note: 'Portal checked' }),
+        events: [],
+      }),
+      ['payments.verify', 'payments.refund', 'payments.confirm_manual'],
+    );
+    const box = fixture.nativeElement.querySelector('.flag-box');
+
+    expect(box.classList).not.toContain('open');
+    expect(box.textContent).toContain('Confirmed as paid by hand');
+    expect(box.textContent).toContain('by Scott');
+    expect(box.textContent).toContain('Portal checked');
+    expect(buttons(fixture)).toEqual([]);
   });
 });

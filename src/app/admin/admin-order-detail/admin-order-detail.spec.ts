@@ -22,6 +22,7 @@ function paidPayment(overrides: Partial<AdminOrderPayment> = {}): AdminOrderPaym
     note: null,
     gateway: 'simulated',
     refund_channel: 'simulated',
+    flag: null,
     can_refund: true,
     refund: null,
     ...overrides,
@@ -165,5 +166,63 @@ describe('AdminOrderDetail after a refund', () => {
 
     const hints = [...fixture.nativeElement.querySelectorAll('.hint')].map((hint: Element) => hint.textContent!.trim());
     expect(hints).toContain('No further actions for this order.');
+  });
+});
+
+describe('AdminOrderDetail flagged payment', () => {
+  const render = (order: AdminOrder, permissions: string[]) => {
+    TestBed.configureTestingModule({
+      imports: [AdminOrderDetail, translocoTesting()],
+      providers: [
+        provideRouter([]),
+        { provide: ActivatedRoute, useValue: { paramMap: new BehaviorSubject(convertToParamMap({ id: '3' })) } },
+        { provide: AdminOrderService, useValue: { get: () => of(order) } },
+        { provide: AuthService, useValue: { hasPermission: (name: string) => permissions.includes(name), user: signal(null) } },
+      ],
+    });
+    const fixture = TestBed.createComponent(AdminOrderDetail);
+    fixture.detectChanges();
+    return fixture;
+  };
+
+  const cancelledWithMoney = makeOrder({
+    status: 'cancelled',
+    payment_status: 'cancelled',
+    allowed_next_statuses: [],
+    refund_plan: null,
+    payments: [
+      paidPayment({ status: 'cancelled', can_refund: false, flag: { reason: 'paid_after_cancel', open: true, review_action: null } }),
+    ],
+  });
+
+  it('shows the open flag under the payment and in Actions, with links to the payment page', () => {
+    const fixture = render(cancelledWithMoney, ['orders.view', 'payments.view']);
+    const page: HTMLElement = fixture.nativeElement;
+
+    const line = page.querySelector('.flag-line')!;
+    expect(line.classList).toContain('open');
+    expect(line.textContent).toContain('Paid after the order was cancelled');
+    expect(line.querySelector('a')!.getAttribute('href')).toBe('/admin/payments/7');
+
+    const hint = page.querySelector('.flag-hint')!;
+    expect(hint.textContent).toContain('arrived but was not accepted');
+    expect(hint.querySelector('a')!.getAttribute('href')).toBe('/admin/payments/7');
+    // Not "No further actions": something still has to be decided
+    expect(page.textContent).not.toContain('No further actions for this order.');
+  });
+
+  it('shows a decided flag in grey, without the Actions hint', () => {
+    const fixture = render(
+      makeOrder({
+        ...cancelledWithMoney,
+        payments: [paidPayment({ status: 'refund_pending', can_refund: false, flag: { reason: 'paid_after_cancel', open: false, review_action: 'refunded' } })],
+      }),
+      ['orders.view', 'payments.view'],
+    );
+    const line = fixture.nativeElement.querySelector('.flag-line');
+
+    expect(line.classList).not.toContain('open');
+    expect(line.textContent).toContain('(Refunded)');
+    expect(fixture.nativeElement.querySelector('.flag-hint')).toBeNull();
   });
 });

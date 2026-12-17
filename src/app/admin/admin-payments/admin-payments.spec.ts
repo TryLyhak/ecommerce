@@ -3,7 +3,7 @@ import { signal } from '@angular/core';
 import { ActivatedRoute, Router, convertToParamMap, provideRouter } from '@angular/router';
 import { BehaviorSubject, of } from 'rxjs';
 import { translocoTesting } from '../../../testing/transloco-testing';
-import { AdminPayment, AdminPaymentFilters } from '../../models/admin-payment.model';
+import { AdminPayment, AdminPaymentFilters, PaymentFlag } from '../../models/admin-payment.model';
 import { AdminPaymentService } from '../../services/admin-payment.service';
 import { AuthService } from '../../services/auth.service';
 import { AdminPayments } from './admin-payments';
@@ -27,6 +27,8 @@ export function payment(overrides: Partial<AdminPayment> = {}): AdminPayment {
     created_at: '2026-12-13T02:00:00Z',
     order: { id: 12, order_number: 'SS-20261213-AAAAAA', status: 'confirmed', payment_status: 'paid' },
     customer: { id: 3, name: 'Sokha Chan', email: 'sokha@example.com' },
+    flag: null,
+    flag_actions: [],
     refund_channel: 'payway_manual',
     refund: null,
     ...overrides,
@@ -36,7 +38,7 @@ export function payment(overrides: Partial<AdminPayment> = {}): AdminPayment {
 describe('AdminPayments page', () => {
   let sentFilters: AdminPaymentFilters[];
 
-  const render = (rows: AdminPayment[], query: Record<string, string> = {}, awaiting = 0) => {
+  const render = (rows: AdminPayment[], query: Record<string, string> = {}, awaiting = 0, openFlags = 0) => {
     sentFilters = [];
     TestBed.configureTestingModule({
       imports: [AdminPayments, translocoTesting()],
@@ -54,7 +56,7 @@ describe('AdminPayments page', () => {
               sentFilters.push(filters);
               return of({
                 data: rows,
-                meta: { current_page: 1, last_page: 1, per_page: 25, total: rows.length, awaiting_refunds: awaiting },
+                meta: { current_page: 1, last_page: 1, per_page: 25, total: rows.length, awaiting_refunds: awaiting, open_flags: openFlags },
               });
             },
           },
@@ -142,4 +144,42 @@ describe('AdminPayments page', () => {
 
     expect(text(fixture.nativeElement.querySelector('.state-text'))).toBe('No payments match these filters.');
   });
+
+  it('warns about flagged payments waiting for a decision, and marks their rows', () => {
+    const fixture = render([payment({ flag: flagOf({ open: true }), flag_actions: ['review'] })], {}, 0, 1);
+    const router = TestBed.inject(Router);
+    const navigate = spyOn(router, 'navigate');
+
+    const warning = fixture.nativeElement.querySelector('.reminder.danger');
+    expect(text(warning)).toContain('1 payment arrived but was not accepted. It needs a decision.');
+    expect(text(fixture.nativeElement.querySelectorAll('tbody td')[4])).toContain('Needs a decision');
+
+    warning.querySelector('button').click();
+    expect(navigate).toHaveBeenCalledWith([], jasmine.objectContaining({
+      queryParams: { page: null, flag: 'open', status: null, refund: null },
+    }));
+  });
+
+  it('sends the flag filter read from the address', () => {
+    render([], { flag: 'open' });
+    expect(sentFilters[0]).toEqual(jasmine.objectContaining({ flag: 'open' }));
+  });
 });
+
+// A flag for the tests: money in riel instead of dollars, still waiting for a decision
+export function flagOf(overrides: Partial<PaymentFlag> = {}): PaymentFlag {
+  return {
+    reason: 'wrong_currency',
+    open: true,
+    flagged_at: '2026-12-13T03:00:00Z',
+    message: 'Paid at the provider in "KHR" instead of USD.',
+    received_amount: 60000,
+    received_currency: 'KHR',
+    reviewed_at: null,
+    reviewed_by: null,
+    review_action: null,
+    review_note: null,
+    ...overrides,
+  };
+}
+

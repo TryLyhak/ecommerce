@@ -78,7 +78,17 @@
                 @if (payment.provider_reference) {
                   <small>{{ 'admin.order.reference' | transloco: { reference: payment.provider_reference } }}</small>
                 }
-                @if (payment.note) {
+                @if (payment.flag; as flag) {
+                  <!-- Paid at the provider but not accepted: decided on the payment's page -->
+                  <div class="flag-line" [class.open]="flag.open">
+                    <i class="bi" [class.bi-exclamation-octagon]="flag.open" [class.bi-check2-circle]="!flag.open" aria-hidden="true"></i>
+                    <span>
+                      {{ ('admin.flag.reason.' + flag.reason) | transloco }}
+                      @if (!flag.open && flag.review_action) { ({{ ('admin.flag.decided.' + flag.review_action) | transloco }}) }
+                    </span>
+                    <a [routerLink]="['/admin/payments', payment.id]">{{ (flag.open ? 'admin.flag.decideLink' : 'admin.flag.viewLink') | transloco }}</a>
+                  </div>
+                } @else if (payment.note) {
                   <small>{{ 'admin.order.note' | transloco: { note: payment.note } }}</small>
                 }
                 <!-- The refund of this payment: who, when, why, and whether the money is really back -->
@@ -131,6 +141,14 @@
         <section class="card">
           <h2>{{ 'admin.common.actions' | transloco }}</h2>
 
+          <!-- Money arrived but was not accepted: decided on the payment's own page -->
+          @if (flaggedPayment(); as flagged) {
+            <p class="hint flag-hint">
+              {{ 'admin.flag.orderHint' | transloco }}
+              <a [routerLink]="['/admin/payments', flagged.id]">{{ 'admin.flag.decideLink' | transloco }}</a>
+            </p>
+          }
+
           @if (canChangeStatus() || canRecordCash() || canRefundNow()) {
             @if (canChangeStatus() && (forwardStatuses().length > 0 || canCancel())) {
               <label class="note-box">
@@ -176,7 +194,7 @@
               <p class="hint">{{ 'admin.order.needsRefund' | transloco }}</p>
             }
 
-            @if (forwardStatuses().length === 0 && !canCancel() && !canRecordCash() && !waitingForPayment() && !paidNeedsRefund() && !canRefundNow()) {
+            @if (forwardStatuses().length === 0 && !canCancel() && !canRecordCash() && !waitingForPayment() && !paidNeedsRefund() && !canRefundNow() && !flaggedPayment()) {
               <p class="hint">{{ 'admin.order.noActions' | transloco }}</p>
             }
           } @else {

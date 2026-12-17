@@ -75,6 +75,9 @@ export class AdminOrderDetail {
     );
   });
 
+  // A payment that arrived but was not accepted, still waiting for a staff decision
+  flaggedPayment = computed(() => this.order()?.payments?.find((payment) => payment.flag?.open) ?? null);
+
   paidNeedsRefund = computed(() => {
     const order = this.order();
     return (

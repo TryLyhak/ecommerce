@@ -166,3 +166,40 @@
 .admin-main .status-returned {
  background: var(--danger-bg); color: var(--danger-text);
 }
+
+/* A flagged payment on the order page: red while it waits for a decision on the payment page */
+.admin-main .flag-line {
+  align-items: baseline;
+  background: var(--neutral-bg);
+  border-radius: 8px;
+  color: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  gap: 0.35rem 0.5rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.admin-main .flag-line.open {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  font-weight: 600;
+}
+
+.admin-main .flag-line a {
+  color: inherit;
+  font-weight: 700;
+  margin-left: auto;
+}
+
+/* The order page's Actions card: a payment waits for a decision */
+.admin-main .flag-hint {
+  color: var(--danger-text);
+  font-weight: 600;
+}
+
+.admin-main .flag-hint a {
+  color: inherit;
+  font-weight: 700;
+}

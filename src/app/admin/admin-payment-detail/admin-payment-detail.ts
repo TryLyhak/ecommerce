@@ -3,15 +3,19 @@ import { Component, inject, signal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslocoPipe, translate } from '@jsverse/transloco';
-import { AdminPayment } from '../../models/admin-payment.model';
+import { AdminPayment, FlagAction } from '../../models/admin-payment.model';
 import { LocalDatePipe } from '../../pipes/local-date.pipe';
 import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
 import { AdminPaymentService } from '../../services/admin-payment.service';
+import { AuthService } from '../../services/auth.service';
 import { apiErrorMessage } from '../../utils/api-error';
+import { showToast } from '../../utils/toast';
+import { moneyIn, openFlagDialog } from '../flag-dialogs';
 import { TranslatedTitleStrategy } from '../../i18n/translated-title.strategy';
 
 // One payment: its facts, its refund and the diary of what the payment provider said.
-// Read only: refunds are done from the order page.
+// A FLAGGED payment (paid at the provider, not accepted) is decided here: review, confirm or refund.
+// Other refunds are done from the order page.
 @Component({
   selector: 'app-admin-payment-detail',
   imports: [CurrencyPipe, LocalDatePipe, PluralKeyPipe, RouterLink, TranslocoPipe],
@@ -21,11 +25,22 @@ import { TranslatedTitleStrategy } from '../../i18n/translated-title.strategy';
 export class AdminPaymentDetail {
   private paymentService = inject(AdminPaymentService);
   private route = inject(ActivatedRoute);
+  private auth = inject(AuthService);
 
   payment = signal<AdminPayment | null>(null);
   loading = signal(true);
   notFound = signal(false);
   errorMessage = signal('');
+  busy = signal(false);
+
+  readonly moneyIn = moneyIn;
+
+  // The permission each decision needs (confirm by hand: super_admin only)
+  private readonly permissionFor: Record<FlagAction, string> = {
+    review: 'payments.verify',
+    confirm: 'payments.confirm_manual',
+    refund: 'payments.refund',
+  };
 
   constructor() {
     // Tab title: the payment's reference, e.g. "Payment SS-PAY-123 | Scott Shop Admin"
@@ -51,8 +66,32 @@ export class AdminPaymentDetail {
     });
   }
 
-  private load(id: number): void {
-    this.loading.set(true);
+  // The decisions the server allows now AND this user's role may make, in a fixed order
+  flagActions(payment: AdminPayment): FlagAction[] {
+    return (['confirm', 'refund', 'review'] as FlagAction[]).filter(
+      (action) => payment.flag_actions.includes(action) && this.auth.hasPermission(this.permissionFor[action]),
+    );
+  }
+
+  async decide(action: FlagAction): Promise<void> {
+    const payment = this.payment();
+    if (!payment || this.busy()) {
+      return;
+    }
+
+    this.busy.set(true);
+    try {
+      if (await openFlagDialog(action, payment, this.paymentService)) {
+        showToast('success', translate('admin.flag.done.' + action));
+        this.load(payment.id, false);
+      }
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  private load(id: number, showLoading = true): void {
+    this.loading.set(showLoading);
     this.notFound.set(false);
     this.errorMessage.set('');
 

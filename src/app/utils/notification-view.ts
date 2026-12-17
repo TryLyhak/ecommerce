@@ -20,6 +20,8 @@ export function notificationIcon(notification: AppNotification): string {
       return 'bi-arrow-counterclockwise';
     case 'staff.stock.low':
       return 'bi-exclamation-triangle';
+    case 'staff.payment.flagged':
+      return 'bi-exclamation-octagon';
     case 'staff.chat.message':
       return 'bi-chat-dots';
     default:
@@ -36,6 +38,8 @@ export function notificationLink(notification: AppNotification): string | null {
     case 'staff.order.new':
     case 'staff.payment.received':
       return p.order_id ? `/admin/orders/${p.order_id}` : null;
+    case 'staff.payment.flagged':
+      return p.payment_id ? `/admin/payments/${p.payment_id}` : '/admin/payments?flag=open';
     case 'staff.stock.low':
       return p.product_id ? `/admin/products/${p.product_id}/edit` : null;
     case 'staff.chat.message':
