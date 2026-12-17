@@ -35,6 +35,7 @@ const ACTIONS = [
   'payment.refund_completed',
   'payment.flag_reviewed',
   'payment.confirmed_manually',
+  'report.exported',
   'coupon.created',
   'coupon.updated',
   'coupon.deleted',
@@ -76,6 +77,7 @@ const AREAS: Record<string, string[]> = {
   chat: ['chat.'],
   delivery_zone: ['delivery_zone.'],
   stock: ['stock.'],
+  report: ['report.'],
   system: ['system.'],
 };
 

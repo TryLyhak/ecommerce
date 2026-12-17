@@ -124,6 +124,19 @@
         }
       </section>
       }
+
+      <!-- The customer paid, but the payment did not match automatically: staff check it -->
+      @if (paymentUnderReview() && o.status === 'pending') {
+      <section class="order-card review-card" role="status">
+        <h2><i class="bi bi-hourglass-split" aria-hidden="true"></i> {{ 'orders.review.title' | transloco }}</h2>
+        <p>{{ 'orders.review.text' | transloco }}</p>
+        <p class="muted-text">
+          {{ 'orders.review.questions' | transloco }}
+          <a routerLink="/contact">{{ 'orders.review.contact' | transloco }}</a>
+        </p>
+      </section>
+      }
+
       <section class="order-card">
         <h2>{{ 'cart.items' | transloco }}</h2>
         @for (item of o.items ?? []; track item.id) {
@@ -148,13 +161,37 @@
 
       <section class="order-card">
         <h2>{{ 'orders.progress' | transloco }}</h2>
+        <!-- Status changes, payments and refunds, oldest first -->
         <ol class="timeline">
-          @for (entry of o.status_history ?? []; track $index) {
-          <li>
-            <strong>{{ ('orders.status.' + entry.to_status) | transloco }}</strong>
-            <small>{{ entry.created_at | localDate: 'medium' }}</small>
-            @if (entry.note) {
-            <small class="timeline-note">{{ entry.note }}</small>
+          @for (step of timeline(); track $index) {
+          <li class="step-{{ step.kind }}">
+            @switch (step.kind) {
+              @case ('status') {
+              <strong>{{ ('orders.status.' + step.status) | transloco }}</strong>
+              <small>{{ step.at | localDate: 'medium' }}</small>
+              @if (step.noteKey) {
+              <small class="timeline-note">{{ ('orders.timelineNote.' + step.noteKey) | transloco }}</small>
+              } @else if (step.note) {
+              <small class="timeline-note">{{ step.note }}</small>
+              }
+              }
+              @case ('payment') {
+              <strong>{{ 'orders.timeline.paymentReceived' | transloco }}</strong>
+              <small>{{ step.at | localDate: 'medium' }}</small>
+              <small class="timeline-note">
+                {{ ('orders.method.' + step.payment.method) | transloco }} · {{ step.payment.amount | currency }}
+              </small>
+              }
+              @case ('refund_approved') {
+              <strong>{{ 'orders.timeline.refundApproved' | transloco }}</strong>
+              <small>{{ step.at | localDate: 'medium' }}</small>
+              <small class="timeline-note">{{ 'orders.timeline.refundApprovedNote' | transloco: { money: moneyText(step.amount, step.currency) } }}</small>
+              }
+              @case ('refunded') {
+              <strong>{{ 'orders.timeline.refunded' | transloco }}</strong>
+              <small>{{ step.at | localDate: 'medium' }}</small>
+              <small class="timeline-note">{{ 'orders.timeline.refundedNote' | transloco: { money: moneyText(step.amount, step.currency) } }}</small>
+              }
             }
           </li>
           }
@@ -207,6 +244,40 @@
         <p class="plain-text note-text">
           {{ 'orders.testPayment' | transloco }}
         </p>
+        }
+
+        <!-- Payment history: each payment received, closed, refunded or being checked -->
+        @if (paymentHistory().length > 0) {
+        <ul class="payment-history" [attr.aria-label]="'orders.history.title' | transloco">
+          @for (payment of paymentHistory(); track payment.id) {
+          <li>
+            <div class="history-head">
+              <span>{{ ('orders.method.' + payment.method) | transloco }}</span>
+              <strong>{{ payment.amount | currency }}</strong>
+            </div>
+            <span class="status-badge history-status history-{{ payment.under_review ? 'review' : payment.status }}">
+              {{ (payment.under_review ? 'orders.history.underReview' : 'orders.payment.' + payment.status) | transloco }}
+            </span>
+            @if (payment.paid_at) {
+            <small>{{ 'orders.history.paidOn' | transloco: { date: (payment.paid_at | localDate: 'medium') } }}</small>
+            }
+            @if (payment.merchant_reference) {
+            <small>{{ 'orders.history.reference' | transloco: { reference: payment.merchant_reference } }}</small>
+            }
+            @if (payment.refund; as refund) {
+              @if (refund.status === 'refunded') {
+              <small class="history-refund">
+                {{ 'orders.history.refunded' | transloco: { money: moneyText(refund.amount, refund.currency), date: (refund.refunded_at | localDate: 'medium') } }}
+              </small>
+              } @else {
+              <small class="history-refund waiting">
+                {{ 'orders.history.refundApproved' | transloco: { money: moneyText(refund.amount, refund.currency), date: (refund.approved_at | localDate: 'medium') } }}
+              </small>
+              }
+            }
+          </li>
+          }
+        </ul>
         }
       </section>
 

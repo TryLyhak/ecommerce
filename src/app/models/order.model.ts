@@ -75,11 +75,25 @@ export interface OrderShipping {
 export interface OrderStatusEntry {
   from_status: OrderStatus | null;
   to_status: OrderStatus;
-  note: string | null;
+  note_key: TimelineNoteKey | null; // a note written by the system: translated by the app
+  note: string | null; // a note written by staff for the customer (shown as written)
   created_at: string;
 }
 
+// The system's own timeline notes (orders.timelineNote.* in the translation files)
+export type TimelineNoteKey = 'placed' | 'cancelled_by_customer' | 'expired' | 'cancelled_by_staff';
+
+// A refund as the customer sees it (never the staff reason or names)
+export interface OrderRefund {
+  status: 'approved' | 'refunded'; // approved = the money still has to be sent back
+  amount: number;
+  currency: string;
+  approved_at: string | null; // only when there was a waiting step (PayWay)
+  refunded_at: string | null;
+}
+
 export interface OrderPayment {
+  id: number;
   method: PaymentMethod;
   status: PaymentStatus;
   amount: number;
@@ -89,6 +103,8 @@ export interface OrderPayment {
   qr_payload: string | null;
   gateway: PaymentGateway | null; // who created the payment: the pretend bank or PayWay
   deeplink: string | null;        // opens the ABA Mobile app (PayWay only)
+  under_review: boolean;          // the customer paid, but staff are checking the payment
+  refund: OrderRefund | null;
 }
 
 // simulated = a pretend bank (demo button); payway = ABA PayWay (real QR, sandbox or live)

@@ -181,4 +181,43 @@ describe('OrderDetail payment card', () => {
       http.expectNone(`${url}/payment/check`);
     });
   });
+
+  it('a payment being checked by staff: no QR or timer, a "we are checking" card instead', async () => {
+    const page = await open(orderWith({ under_review: true, qr_payload: null, deeplink: null }));
+
+    expect(page.querySelector('.pay-card')).toBeNull();
+    expect(page.querySelector('.review-card')?.textContent).toContain('We are checking your payment');
+    expect(page.querySelector('.review-card')?.textContent).toContain('You do not need to pay again');
+    expect(page.querySelector('.payment-history')?.textContent).toContain('Being checked');
+  });
+
+  it('shows payment received and the refund steps on the timeline and in the payment history', async () => {
+    const order = orderWith(
+      {
+        id: 3,
+        status: 'refund_pending',
+        paid_at: '2026-12-11T08:05:00Z',
+        refund: { status: 'approved', amount: 11.5, currency: 'USD', approved_at: '2026-12-11T09:00:00Z', refunded_at: null },
+      },
+      'refund_pending',
+    );
+    order.status = 'cancelled';
+    order.status_history = [
+      { from_status: null, to_status: 'pending', note_key: 'placed', note: null, created_at: '2026-12-11T08:00:00Z' },
+      { from_status: 'pending', to_status: 'cancelled', note_key: null, note: null, created_at: '2026-12-11T09:00:00Z' },
+    ];
+    const page = await open(order);
+
+    const steps = [...page.querySelectorAll('.timeline li')].map((li) => li.querySelector('strong')!.textContent!.trim());
+    expect(steps).toEqual(['Pending', 'Payment received', 'Cancelled', 'Refund approved']);
+    // The system note is translated, not shown as the server wrote it
+    expect(page.querySelector('.timeline li .timeline-note')?.textContent?.trim()).toBe('Order placed');
+    expect(page.querySelector('.timeline li.step-refund_approved')?.textContent).toContain('We will tell you when the money is returned');
+
+    const history = page.querySelector('.payment-history')!.textContent!.replace(/\s+/g, ' ');
+    expect(history).toContain('Refund pending');
+    expect(history).toContain('Reference: PAY-ABC');
+    expect(history).toContain('Refund of $11.50 approved');
+    expect(page.querySelector('.pay-card')).toBeNull();
+  });
 });

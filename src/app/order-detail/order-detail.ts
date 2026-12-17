@@ -22,6 +22,7 @@ import { environment } from '../../environments/environment';
 import { Order } from '../models/order.model';
 import { OrderService } from '../services/order.service';
 import { apiErrorMessage } from '../utils/api-error';
+import { moneyText, orderTimeline } from '../utils/order-timeline';
 import { KhqrCard } from './khqr-card/khqr-card';
 import { showToast } from '../utils/toast';
 import { TranslatedTitleStrategy } from '../i18n/translated-title.strategy';
@@ -70,10 +71,28 @@ export class OrderDetail {
 
     return (
       (order.payments ?? []).find(
-        (payment) => payment.status === 'pending' && payment.method !== 'cod',
+        // A payment under review was already paid by the customer: no QR, no waiting
+        (payment) => payment.status === 'pending' && payment.method !== 'cod' && !payment.under_review,
       ) ?? null
     );
   });
+
+  // The customer paid, but staff are checking the payment (it did not match automatically)
+  paymentUnderReview = computed(() => (this.order()?.payments ?? []).some((payment) => payment.under_review));
+
+  // Status changes, payments and refunds together, oldest first
+  timeline = computed(() => {
+    const order = this.order();
+    return order ? orderTimeline(order) : [];
+  });
+
+  // The payments worth listing: received, closed, refunded or under review
+  // (a payment still waiting for the money is shown in the "Pay" card instead)
+  paymentHistory = computed(() =>
+    (this.order()?.payments ?? []).filter((payment) => payment.status !== 'pending' || payment.under_review),
+  );
+
+  readonly moneyText = moneyText;
 
   // True when PayWay made the payment: the server must ASK PayWay whether it is paid
   isPayWay = computed(() => this.pendingOnlinePayment()?.gateway === 'payway');

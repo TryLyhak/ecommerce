@@ -1,0 +1,102 @@
+<div class="page-heading">
+  <h1>{{ 'admin.menu.reports' | transloco }}</h1>
+  @if (canExport() && report()) {
+    <button type="button" class="primary-button export-button" (click)="exportCsv()" [disabled]="exporting()">
+      <i class="bi bi-download" aria-hidden="true"></i>
+      {{ (exporting() ? 'admin.reports.exporting' : 'admin.reports.export') | transloco }}
+    </button>
+  }
+</div>
+<p class="intro">{{ 'admin.reports.intro' | transloco }}</p>
+
+<!-- One tab per report -->
+<nav class="report-tabs" [attr.aria-label]="'admin.reports.choose' | transloco">
+  @for (value of types; track value) {
+    <button type="button" [class.active]="type() === value" [attr.aria-pressed]="type() === value" (click)="choose({ type: value })">
+      {{ ('admin.reports.type.' + value) | transloco }}
+    </button>
+  }
+</nav>
+
+@if (dated()) {
+  <div class="filters-bar">
+    <label>
+      <span>{{ 'admin.audit.from' | transloco }}</span>
+      <input #fromBox type="date" [value]="dateFrom() || (report()?.date_from ?? '')" (change)="choose({ date_from: fromBox.value, date_to: toBox.value })" />
+    </label>
+    <label>
+      <span>{{ 'admin.audit.to' | transloco }}</span>
+      <input #toBox type="date" [value]="dateTo() || (report()?.date_to ?? '')" (change)="choose({ date_from: fromBox.value, date_to: toBox.value })" />
+    </label>
+    @if (dateFrom() || dateTo()) {
+      <button type="button" class="clear-button" (click)="resetRange(fromBox, toBox)">{{ 'admin.reports.last30' | transloco }}</button>
+    }
+  </div>
+  <p class="hint">{{ 'admin.reports.daysHint' | transloco: { days: maxDays } }}</p>
+} @else {
+  <p class="hint">{{ 'admin.reports.stockNow' | transloco }}</p>
+}
+
+@if (rangeError()) {
+  <p class="state-text error" role="alert">{{ rangeError() }}</p>
+} @else if (loading()) {
+  <p class="state-text">{{ 'admin.reports.loading' | transloco }}</p>
+} @else if (errorMessage()) {
+  <p class="state-text error">{{ errorMessage() }}</p>
+} @else {
+@if (report(); as r) {
+  <!-- The totals of the whole report (all rows, not only the ones shown) -->
+  <div class="summary-cards">
+    @for (item of summaryItems(); track item.key) {
+      <div class="summary-card">
+        <span>{{ ('admin.reports.summary.' + item.key) | transloco }}</span>
+        <strong>@if (item.money) { {{ item.value | currency }} } @else { {{ item.value | number }} }</strong>
+      </div>
+    }
+  </div>
+
+  @if (r.type === 'products') {
+    <p class="hint">{{ 'admin.reports.revenueNote' | transloco }}</p>
+  } @else if (r.type === 'inventory') {
+    <p class="hint">{{ 'admin.reports.valueNote' | transloco }}</p>
+  }
+
+  @if (r.rows.length === 0) {
+    <p class="state-text">{{ 'admin.reports.empty' | transloco }}</p>
+  } @else {
+    <div class="table-wrap">
+      <table class="report-table">
+        <thead>
+          <tr>
+            @for (column of r.columns; track column.key) {
+              <th [class.num]="isNumber(column)">{{ ('admin.reports.col.' + column.key) | transloco }}</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of r.rows; track $index) {
+            <tr>
+              @for (column of r.columns; track column.key) {
+                <td [class.num]="isNumber(column)">
+                  @switch (column.kind) {
+                    @case ('money') { {{ row[column.key] | currency }} }
+                    @case ('int') { {{ row[column.key] | number }} }
+                    @case ('date') { {{ row[column.key] | localDate: 'mediumDate' }} }
+                    @case ('datetime') { {{ row[column.key] | localDate: 'medium' }} }
+                    @default {
+                      @if (textKey(column, row); as key) { {{ key | transloco }} } @else { {{ row[column.key] }} }
+                    }
+                  }
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    @if (r.truncated) {
+      <p class="hint">{{ 'admin.reports.truncated' | transloco: { count: r.rows.length } }}</p>
+    }
+  }
+}
+}

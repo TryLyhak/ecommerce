@@ -133,6 +133,33 @@
   color: var(--ink);
 }
 
+/* Money steps: received (green), refund waiting (amber) */
+.timeline .step-payment::before { background: var(--success-text); }
+.timeline .step-refund_approved::before { background: var(--warning-text); }
+
+/* "We are checking your payment" */
+.review-card,
+.review-card h2 { background: var(--warning-bg); color: var(--warning-text); }
+
+/* Payment history (in the Payment card) */
+.payment-history {
+  border-top: 1px solid var(--line);
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0.8rem 0 0;
+}
+
+.payment-history li { display: flex; flex-direction: column; gap: 0.2rem; margin-bottom: 0.8rem; }
+.payment-history small { color: var(--muted); font-size: 0.78rem; overflow-wrap: anywhere; }
+.history-head { display: flex; font-size: 0.88rem; justify-content: space-between; }
+
+.history-status { align-self: flex-start; }
+.payment-history .history-refund { color: var(--ink); }
+.payment-history .history-paid { background: var(--success-bg); color: var(--success-text); }
+.payment-history .history-refund_pending,
+.payment-history .history-review { background: var(--warning-bg); color: var(--warning-text); }
+.payment-history .waiting { color: var(--warning-text); font-weight: 600; }
+
 .summary-line,
 .summary-total {
   color: var(--ink);

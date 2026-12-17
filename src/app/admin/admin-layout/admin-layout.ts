@@ -110,6 +110,14 @@ export class AdminLayout {
       ready: true,
     },
     {
+      labelKey: 'admin.menu.reports',
+      path: '/admin/reports',
+      icon: 'bi-bar-chart-line',
+      permission: 'reports.view',
+      exact: false,
+      ready: true,
+    },
+    {
       labelKey: 'admin.menu.customers',
       path: '/admin/customers',
       icon: 'bi-people',

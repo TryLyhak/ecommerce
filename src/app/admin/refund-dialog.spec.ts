@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { HttpErrorResponse } from '@angular/common/http';
 import { of, throwError } from 'rxjs';
 import Swal from 'sweetalert2';
+import { confirmAndWait, popupOpen, startTranslations } from '../../testing/popup-testing';
 import { translocoTesting } from '../../testing/transloco-testing';
 import { AdminOrder, AdminOrderPayment, RefundPlan } from '../models/admin-order.model';
 import { AdminOrderService } from '../services/admin-order.service';
@@ -31,8 +32,6 @@ function order(plan: RefundPlan): AdminOrder {
   return { id: 3, order_number: 'SS-20261213-AAAAAA', refund_plan: plan } as AdminOrder;
 }
 
-const tick = (ms = 0) => new Promise((resolve) => setTimeout(resolve, ms));
-
 describe('Refund dialogs', () => {
   let refunds: { paymentId: number; reason: string; restock?: boolean }[];
   let completes: { paymentId: number; reference: string; note: string }[];
@@ -57,6 +56,7 @@ describe('Refund dialogs', () => {
     completes = [];
     answer = () => of(updated);
     TestBed.configureTestingModule({ imports: [translocoTesting()] });
+    startTranslations(); // translate() needs a running TranslocoService
   });
 
   afterEach(() => Swal.close());
@@ -66,7 +66,7 @@ describe('Refund dialogs', () => {
 
   it('before shipping: says the order is cancelled and restocked, with no restock choice', async () => {
     const result = openRefundDialog(order(beforeShipping), payment(), service);
-    await tick();
+    await popupOpen('refund-money');
 
     expect(Swal.getTitle()?.textContent).toBe('Refund $21.50?');
     expect(text('refund-order')).toContain('will be cancelled, and its items go back in stock');
@@ -77,8 +77,7 @@ describe('Refund dialogs', () => {
     expect(Swal.getConfirmButton()?.classList).toContain('swal2-danger');
 
     (document.getElementById('refund-reason') as HTMLTextAreaElement).value = ' Damaged item ';
-    Swal.clickConfirm();
-    await tick(20);
+    await confirmAndWait();
 
     expect(refunds).toEqual([{ paymentId: 7, reason: 'Damaged item', restock: undefined }]);
     expect(await result).toBe(updated);
@@ -86,14 +85,13 @@ describe('Refund dialogs', () => {
 
   it('after delivery: offers the restock choice with the server default, and sends the choice', async () => {
     const result = openRefundDialog(order(delivered), payment(), service);
-    await tick();
+    await popupOpen('refund-money');
 
     const box = document.getElementById('refund-restock') as HTMLInputElement;
     expect(box.checked).toBeFalse();
     box.checked = true;
     (document.getElementById('refund-reason') as HTMLTextAreaElement).value = 'Returned by the customer';
-    Swal.clickConfirm();
-    await tick(20);
+    await confirmAndWait();
 
     expect(refunds[0].restock).toBeTrue();
     await result;
@@ -101,7 +99,7 @@ describe('Refund dialogs', () => {
 
   it('PayWay: says clearly that the money is NOT sent by this button', async () => {
     const result = openRefundDialog(order(delivered), payment({ gateway: 'payway', refund_channel: 'payway_manual' }), service);
-    await tick();
+    await popupOpen('refund-money');
 
     expect(text('refund-money')).toContain('does NOT send the money');
     expect(text('refund-money')).toContain('PayWay portal');
@@ -111,11 +109,10 @@ describe('Refund dialogs', () => {
 
   it('needs a reason, and keeps the pop-up open with the server error', async () => {
     const result = openRefundDialog(order(beforeShipping), payment(), service);
-    await tick();
+    await popupOpen('refund-money');
 
     (document.getElementById('refund-reason') as HTMLTextAreaElement).value = 'ab';
-    Swal.clickConfirm();
-    await tick(20);
+    await confirmAndWait();
     expect(message()).toContain('at least 3 characters');
     expect(refunds).toEqual([]);
 
@@ -124,8 +121,7 @@ describe('Refund dialogs', () => {
         () => new HttpErrorResponse({ status: 422, error: { errors: { payment: ['This payment was already refunded.'] } } }),
       );
     (document.getElementById('refund-reason') as HTMLTextAreaElement).value = 'Damaged item';
-    Swal.clickConfirm();
-    await tick(20);
+    await confirmAndWait();
     expect(message()).toContain('already refunded');
     expect(Swal.isVisible()).toBeTrue();
 
@@ -138,13 +134,12 @@ describe('Refund dialogs', () => {
       payment({ status: 'refund_pending', refund_channel: 'payway_manual' }),
       service,
     );
-    await tick();
+    await popupOpen('complete-text');
 
     expect(text('complete-text')).toContain('after you have sent $21.50 in the PayWay portal');
     (document.getElementById('complete-reference') as HTMLInputElement).value = ' PW-123 ';
     (document.getElementById('complete-note') as HTMLTextAreaElement).value = '';
-    Swal.clickConfirm();
-    await tick(20);
+    await confirmAndWait();
 
     expect(completes).toEqual([{ paymentId: 7, reference: 'PW-123', note: '' }]);
     expect(await result).toBe(updated);

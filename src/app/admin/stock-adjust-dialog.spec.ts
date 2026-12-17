@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { HttpErrorResponse } from '@angular/common/http';
 import { of, throwError } from 'rxjs';
 import Swal from 'sweetalert2';
+import { confirmAndWait, popupOpen, startTranslations } from '../../testing/popup-testing';
 import { translocoTesting } from '../../testing/transloco-testing';
 import { StockAdjustInput, StockMovement } from '../models/stock.model';
 import { AdminStockService } from '../services/admin-stock.service';
@@ -23,24 +24,24 @@ describe('openStockAdjustDialog', () => {
     sent = [];
     answer = () => of({ quantity_after: 15 } as StockMovement);
     TestBed.configureTestingModule({ imports: [translocoTesting()] });
+    startTranslations(); // translate() needs a running TranslocoService
   });
 
   afterEach(() => Swal.close());
 
   // Types into the pop-up and presses "Save change"
   const fill = async (change: string, reason: string) => {
-    await new Promise((resolve) => setTimeout(resolve));
+    await popupOpen('stock-name');
     (document.getElementById('stock-change') as HTMLInputElement).value = change;
     (document.getElementById('stock-reason') as HTMLTextAreaElement).value = reason;
-    Swal.clickConfirm();
-    await new Promise((resolve) => setTimeout(resolve, 20));
+    await confirmAndWait();
   };
 
   const message = () => document.querySelector('.swal2-validation-message')?.textContent ?? '';
 
   it('shows the product name as plain text, never as HTML', async () => {
     const result = openStockAdjustDialog(target, service);
-    await new Promise((resolve) => setTimeout(resolve));
+    await popupOpen('stock-name');
     const name = document.getElementById('stock-name')!;
     expect(name.textContent).toBe('<b>Earbuds</b> (M)');
     expect(name.querySelector('b')).toBeNull();

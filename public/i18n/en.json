@@ -393,7 +393,34 @@
       "payWithAba": "Pay with ABA Mobile"
     },
     "expiredTitle": "The time to pay is over",
-    "expiredText": "This QR code can no longer be paid. If you already paid, tap \"I have paid: check now\". Otherwise the order will be cancelled soon."
+    "expiredText": "This QR code can no longer be paid. If you already paid, tap \"I have paid: check now\". Otherwise the order will be cancelled soon.",
+    "timeline": {
+      "paymentReceived": "Payment received",
+      "refundApproved": "Refund approved",
+      "refundApprovedNote": "{{ money }}. We will tell you when the money is returned.",
+      "refunded": "Refunded",
+      "refundedNote": "{{ money }} was returned to you."
+    },
+    "timelineNote": {
+      "placed": "Order placed",
+      "cancelled_by_customer": "Cancelled by you",
+      "expired": "The time to pay ran out",
+      "cancelled_by_staff": "Cancelled by the shop"
+    },
+    "history": {
+      "title": "Payment history",
+      "paidOn": "Paid on {{ date }}",
+      "reference": "Reference: {{ reference }}",
+      "underReview": "Being checked",
+      "refundApproved": "Refund of {{ money }} approved on {{ date }}. We will tell you when the money is returned.",
+      "refunded": "{{ money }} refunded on {{ date }}."
+    },
+    "review": {
+      "title": "We are checking your payment",
+      "text": "We received a payment for this order, but it did not match automatically. You do not need to pay again: our team is checking it, and we will let you know.",
+      "questions": "Questions?",
+      "contact": "Contact us"
+    }
   },
   "checkout": {
     "eyebrow": "Almost there",

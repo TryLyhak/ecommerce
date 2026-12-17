@@ -3,6 +3,7 @@ import { signal } from '@angular/core';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { BehaviorSubject, of } from 'rxjs';
 import Swal from 'sweetalert2';
+import { waitUntil } from '../../../testing/popup-testing';
 import { translocoTesting } from '../../../testing/transloco-testing';
 import { AdminOrder, AdminOrderPayment, AdminRefund } from '../../models/admin-order.model';
 import { AdminOrderService } from '../../services/admin-order.service';
@@ -128,7 +129,7 @@ describe('AdminOrderDetail refunds', () => {
     const fixture = render(makeOrder(), ['orders.update_status', 'payments.refund']);
 
     fixture.componentInstance.changeStatus('returned');
-    await new Promise((resolve) => setTimeout(resolve));
+    await waitUntil(() => Swal.isVisible() && !!Swal.getDenyButton()?.textContent, 'the "This order was paid" pop-up');
 
     expect(Swal.getTitle()?.textContent).toBe('This order was paid');
     expect(Swal.getConfirmButton()?.textContent).toBe('Refund and return');

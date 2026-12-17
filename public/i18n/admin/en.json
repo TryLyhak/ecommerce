@@ -19,7 +19,8 @@
     "chat": "Support chat",
     "open": "Open menu",
     "close": "Close menu",
-    "stock": "Stock history"
+    "stock": "Stock history",
+    "reports": "Reports"
   },
   "roles": {
     "super_admin": "Super Administrator",
@@ -378,6 +379,9 @@
         "refund_completed": "Refund marked as sent",
         "flag_reviewed": "Flagged payment reviewed",
         "confirmed_manually": "Payment confirmed by hand"
+      },
+      "report": {
+        "exported": "Report exported"
       }
     },
     "field": {
@@ -402,7 +406,10 @@
       "parent_id": "Parent category number",
       "sort_order": "Position",
       "description": "Description",
-      "description_km": "Description (Khmer)"
+      "description_km": "Description (Khmer)",
+      "type": "Report",
+      "date_from": "From",
+      "date_to": "To"
     },
     "area": {
       "product": "Products",
@@ -418,7 +425,8 @@
       "delivery_zone": "Delivery fees",
       "system": "System",
       "stock": "Stock",
-      "payment": "Payments"
+      "payment": "Payments",
+      "report": "Reports"
     },
     "areaLabel": "Area",
     "allAreas": "All areas",
@@ -838,7 +846,8 @@
     "stock": "Stock history",
     "payments": "Payments",
     "payment": "Payment details",
-    "paymentNumber": "Payment {{ number }}"
+    "paymentNumber": "Payment {{ number }}",
+    "reports": "Reports"
   },
   "stock": {
     "adjust": "Adjust stock",
@@ -1056,5 +1065,83 @@
     "reasonLabel": "Reason (required, kept in the audit trail)",
     "refundStaysCancelled": "Order {{ number }} stays cancelled. Its items were already put back in stock.",
     "orderHint": "A payment of this order arrived but was not accepted. It needs a decision."
+  },
+  "reports": {
+    "intro": "Sales, orders, products, stock and customers for the days you choose. Days are Phnom Penh days. Cancelled and returned orders are not counted as sales.",
+    "choose": "Choose a report",
+    "type": {
+      "sales": "Sales",
+      "orders": "Orders by status",
+      "products": "Products",
+      "inventory": "Inventory",
+      "customers": "Customers"
+    },
+    "export": "Export CSV",
+    "exporting": "Exporting...",
+    "exported": "The CSV file was downloaded.",
+    "last30": "Last 30 days",
+    "daysHint": "Empty dates = the last 30 days. One report can cover at most {{ days }} days.",
+    "stockNow": "The stock right now (no dates).",
+    "needBothDays": "Please choose both a start day and an end day.",
+    "endBeforeStart": "The end day cannot be before the start day.",
+    "rangeTooLong": "A report can cover at most {{ days }} days. Please choose a shorter range.",
+    "loading": "Loading the report...",
+    "empty": "Nothing to show for these days.",
+    "truncated": "Only the first {{ count }} rows are shown here. The CSV file has all of them.",
+    "revenueNote": "Revenue is the value of the order lines, before order discounts (coupons and points).",
+    "valueNote": "Stock value is at the selling price (the price in the shop now, sale prices included). The shop does not keep a cost price.",
+    "optionOff": "Option turned off",
+    "stockState": {
+      "ok": "In stock",
+      "low": "Low",
+      "out": "Out of stock"
+    },
+    "col": {
+      "date": "Day",
+      "orders": "Orders",
+      "items": "Items sold",
+      "subtotal": "Subtotal",
+      "discounts": "Discounts",
+      "delivery_fees": "Delivery fees",
+      "sales": "Sales",
+      "paid": "Paid",
+      "status": "Status",
+      "total": "Total",
+      "product_id": "Product ID",
+      "product_name": "Product",
+      "sku": "SKU",
+      "units": "Units sold",
+      "revenue": "Revenue",
+      "option": "Option",
+      "stock": "Stock",
+      "low_stock_threshold": "Low stock level",
+      "stock_state": "Stock state",
+      "unit_price": "Selling price",
+      "stock_value": "Stock value",
+      "customer_id": "Customer ID",
+      "customer_name": "Customer",
+      "total_spent": "Total spent",
+      "last_order_at": "Last order"
+    },
+    "summary": {
+      "orders": "Orders",
+      "items": "Items sold",
+      "subtotal": "Subtotal",
+      "discounts": "Discounts",
+      "delivery_fees": "Delivery fees",
+      "sales": "Sales",
+      "paid": "Paid",
+      "total": "Total",
+      "products": "Products sold",
+      "units": "Units sold",
+      "revenue": "Revenue",
+      "lines": "Stock lines",
+      "stock_value": "Stock value (at selling price)",
+      "low": "Low stock",
+      "out": "Out of stock",
+      "customers": "Customers",
+      "total_spent": "Total spent",
+      "stock_units": "Units in stock"
+    }
   }
 }
