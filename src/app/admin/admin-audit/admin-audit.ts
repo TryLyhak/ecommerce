@@ -31,6 +31,8 @@ const ACTIONS = [
   'category.deleted',
   'order.status_changed',
   'order.cod_recorded',
+  'payment.refunded',
+  'payment.refund_completed',
   'coupon.created',
   'coupon.updated',
   'coupon.deleted',
@@ -52,6 +54,7 @@ const ACTIONS = [
   'chat.closed',
   'chat.reopened',
   'delivery_zone.updated',
+  'stock.adjusted',
   'system.timestamps_fixed',
 ];
 
@@ -61,6 +64,7 @@ const AREAS: Record<string, string[]> = {
   product: ['product.', 'product_variant.', 'product_image.'],
   category: ['category.'],
   order: ['order.'],
+  payment: ['payment.'],
   coupon: ['coupon.'],
   flash_sale: ['flash_sale.'],
   loyalty: ['loyalty.'],
@@ -69,6 +73,7 @@ const AREAS: Record<string, string[]> = {
   review: ['review.'],
   chat: ['chat.'],
   delivery_zone: ['delivery_zone.'],
+  stock: ['stock.'],
   system: ['system.'],
 };
 

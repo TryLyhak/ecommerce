@@ -81,6 +81,45 @@
                 @if (payment.note) {
                   <small>{{ 'admin.order.note' | transloco: { note: payment.note } }}</small>
                 }
+                <!-- The refund of this payment: who, when, why, and whether the money is really back -->
+                @if (payment.refund; as refund) {
+                  <div class="refund-box" [class.waiting]="refund.status === 'awaiting_manual'">
+                    <strong>
+                      <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+                      @if (refund.status === 'awaiting_manual') {
+                        {{ 'admin.refund.awaiting' | transloco: { money: (refund.amount | currency) } }}
+                      } @else {
+                        {{ 'admin.refund.refunded' | transloco: { money: (refund.amount | currency) } }}
+                      }
+                    </strong>
+                    <small>
+                      {{ refund.created_at | localDate: 'medium' }}
+                      @if (refund.created_by) { · {{ 'admin.order.by' | transloco: { name: refund.created_by } }} }
+                      · {{ ('admin.refund.channelName.' + refund.channel) | transloco }}
+                    </small>
+                    <small>{{ 'admin.refund.reasonShown' | transloco: { reason: refund.reason } }}</small>
+                    <small>{{ (refund.restocked ? 'admin.refund.restocked' : 'admin.refund.notRestocked') | transloco }}</small>
+                    @if (refund.status === 'awaiting_manual') {
+                      <small class="refund-warning">{{ 'admin.refund.awaitingHint' | transloco }}</small>
+                      @if (canRefund()) {
+                        <button type="button" class="small-action" (click)="completeRefund(payment)" [disabled]="busy()">
+                          {{ 'admin.refund.markSent' | transloco }}
+                        </button>
+                      }
+                    } @else if (refund.completed_at && refund.channel === 'payway_manual') {
+                      <small>
+                        {{ 'admin.refund.sentOn' | transloco: { date: (refund.completed_at | localDate: 'medium') } }}
+                        @if (refund.completed_by) { · {{ 'admin.order.by' | transloco: { name: refund.completed_by } }} }
+                      </small>
+                      @if (refund.portal_reference) {
+                        <small>{{ 'admin.order.reference' | transloco: { reference: refund.portal_reference } }}</small>
+                      }
+                      @if (refund.completion_note) {
+                        <small>{{ 'admin.order.note' | transloco: { note: refund.completion_note } }}</small>
+                      }
+                    }
+                  </div>
+                }
               </div>
               <strong>{{ payment.amount | currency }}</strong>
             </div>
@@ -92,7 +131,7 @@
         <section class="card">
           <h2>{{ 'admin.common.actions' | transloco }}</h2>
 
-          @if (canChangeStatus() || canRecordCash()) {
+          @if (canChangeStatus() || canRecordCash() || canRefundNow()) {
             @if (canChangeStatus() && (forwardStatuses().length > 0 || canCancel())) {
               <label class="note-box">
                 <span>{{ 'admin.order.noteLabel' | transloco }}</span>
@@ -128,11 +167,16 @@
               </button>
             }
 
-            @if (paidNeedsRefund()) {
+            @if (canRefundNow()) {
+              <button type="button" class="refund-button" (click)="refund()" [disabled]="busy()">
+                <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+                {{ 'admin.refund.button' | transloco: { money: (refundablePayment()!.amount | currency) } }}
+              </button>
+            } @else if (paidNeedsRefund()) {
               <p class="hint">{{ 'admin.order.needsRefund' | transloco }}</p>
             }
 
-            @if (forwardStatuses().length === 0 && !canCancel() && !canRecordCash() && !waitingForPayment() && !paidNeedsRefund()) {
+            @if (forwardStatuses().length === 0 && !canCancel() && !canRecordCash() && !waitingForPayment() && !paidNeedsRefund() && !canRefundNow()) {
               <p class="hint">{{ 'admin.order.noActions' | transloco }}</p>
             }
           } @else {

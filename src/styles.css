@@ -540,11 +540,16 @@ a:active {
   --swal2-cancel-button-background-color: var(--surface);
   --swal2-cancel-button-color: var(--ink);
   --swal2-cancel-button-border-radius: var(--radius-control);
+  /* The third, "other choice" button (e.g. "Return only"): neutral, not red */
+  --swal2-deny-button-background-color: var(--neutral-bg);
+  --swal2-deny-button-color: var(--ink);
+  --swal2-deny-button-border-radius: var(--radius-control);
   /* a clear ring on the focused button: Cancel gets focus first */
   --swal2-action-button-focus-box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--accent);
 }
 
-.swal2-popup .swal2-styled.swal2-cancel {
+.swal2-popup .swal2-styled.swal2-cancel,
+.swal2-popup .swal2-styled.swal2-deny {
   border: 1px solid var(--line);
 }
 
@@ -574,4 +579,68 @@ a:active {
   background: var(--input-bg);
   border-color: var(--line);
   color: var(--ink);
+}
+
+/* The red message under a pop-up's fields (e.g. "Write a reason") */
+[data-theme='dark'] .swal2-validation-message {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+/* ---- The admin "Adjust stock" pop-up (built in admin/stock-adjust-dialog.ts) ---- */
+.stock-dialog-name {
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.stock-dialog-now,
+.stock-dialog-after {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0;
+  min-height: 1.3em;
+}
+
+.stock-dialog-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin: 1rem 0 0;
+  text-align: left;
+}
+
+/* The admin "Refund" pop-up (built in admin/refund-dialog.ts) */
+.refund-dialog-text {
+  margin: 0 0 0.6rem;
+  text-align: left;
+}
+
+.refund-dialog-muted {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0 0 0.6rem;
+  text-align: left;
+}
+
+.refund-dialog-check {
+  align-items: center;
+  display: flex;
+  font-weight: 600;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  text-align: left;
+}
+
+.refund-dialog-check input {
+  height: 1.1rem;
+  width: 1.1rem;
+}
+
+/* The inputs fill the pop-up (sweetalert2 gives them a fixed outer margin) */
+.swal2-html-container .stock-dialog-label + .swal2-input,
+.swal2-html-container .stock-dialog-label + .swal2-textarea {
+  box-sizing: border-box;
+  margin: 0.4rem 0 0;
+  width: 100%;
 }

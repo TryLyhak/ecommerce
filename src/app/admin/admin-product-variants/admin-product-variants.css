@@ -153,6 +153,13 @@ button:disabled {
   font-size: 0.8rem;
 }
 
+/* A read-only field (the stock of an existing option) */
+.field input[readonly] {
+  background: var(--neutral-bg);
+  color: var(--muted);
+  cursor: default;
+}
+
 .form-actions {
   display: flex;
   gap: 0.7rem;
@@ -239,4 +246,9 @@ button:disabled {
   font-weight: 700;
   margin-left: 0.8rem;
   padding: 0;
+  text-decoration: none; /* "Stock history" is a link: it looks like the buttons next to it */
+}
+
+a.link-button:hover {
+  text-decoration: underline;
 }

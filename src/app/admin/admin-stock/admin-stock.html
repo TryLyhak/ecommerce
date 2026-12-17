@@ -1,0 +1,145 @@
+<div class="page-heading">
+  <h1>{{ 'admin.menu.stock' | transloco }}</h1>
+  <span class="count-text">{{ 'admin.stock.count' | pluralKey: total() | transloco: { count: total() } }}</span>
+</div>
+<p class="intro">{{ 'admin.stock.intro' | transloco }}</p>
+
+<div class="filters-bar">
+  <label class="search-box">
+    <span>{{ 'admin.common.search' | transloco }}</span>
+    <input
+      #searchBox
+      type="text"
+      [placeholder]="'admin.stock.searchPlaceholder' | transloco"
+      [value]="search()"
+      (keyup.enter)="applySearch(searchBox.value, orderBox.value)"
+    />
+  </label>
+
+  <label>
+    <span>{{ 'admin.stock.reasonFilter' | transloco }}</span>
+    <select (change)="setReason($event)">
+      <option value="" [selected]="reason() === ''">{{ 'admin.stock.allReasons' | transloco }}</option>
+      @for (value of reasons; track value) {
+        <option [value]="value" [selected]="reason() === value">{{ ('admin.stock.reasons.' + value) | transloco }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    <span>{{ 'admin.stock.orderFilter' | transloco }}</span>
+    <input
+      #orderBox
+      type="text"
+      class="order-box"
+      [placeholder]="'admin.stock.orderPlaceholder' | transloco"
+      [value]="order()"
+      (keyup.enter)="applySearch(searchBox.value, orderBox.value)"
+    />
+  </label>
+
+  <label>
+    <span>{{ 'admin.audit.from' | transloco }}</span>
+    <input #fromBox type="date" [value]="dateFrom()" (change)="setDates(fromBox.value, toBox.value)" />
+  </label>
+
+  <label>
+    <span>{{ 'admin.audit.to' | transloco }}</span>
+    <input #toBox type="date" [value]="dateTo()" (change)="setDates(fromBox.value, toBox.value)" />
+  </label>
+
+  <button type="button" class="search-button" (click)="applySearch(searchBox.value, orderBox.value)">
+    {{ 'admin.common.search' | transloco }}
+  </button>
+  @if (hasFilters()) {
+    <button type="button" class="clear-button" (click)="clearFilters(searchBox, orderBox, fromBox, toBox)">
+      {{ 'admin.common.clearFilters' | transloco }}
+    </button>
+  }
+</div>
+
+@if (productId()) {
+  <p class="product-chip">
+    {{ 'admin.stock.productFilter' | transloco: { name: productName() } }}
+    <button type="button" (click)="removeProductFilter()" [attr.aria-label]="'admin.stock.removeProductFilter' | transloco">
+      <i class="bi bi-x-lg" aria-hidden="true"></i>
+    </button>
+  </p>
+}
+
+@if (loading()) {
+  <p class="state-text">{{ 'admin.stock.loading' | transloco }}</p>
+} @else if (errorMessage()) {
+  <p class="state-text error">{{ errorMessage() }}</p>
+} @else if (movements().length === 0) {
+  <p class="state-text">{{ 'admin.stock.noMatch' | transloco }}</p>
+} @else {
+  <div class="table-wrap">
+    <table class="stock-table">
+      <thead>
+        <tr>
+          <th>{{ 'admin.stock.colDate' | transloco }}</th>
+          <th>{{ 'admin.stock.colProduct' | transloco }}</th>
+          <th class="num">{{ 'admin.stock.colChange' | transloco }}</th>
+          <th class="num">{{ 'admin.stock.colStock' | transloco }}</th>
+          <th>{{ 'admin.stock.colReason' | transloco }}</th>
+          <th>{{ 'admin.stock.colBy' | transloco }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of movements(); track row.id) {
+          <tr>
+            <td class="nowrap">{{ row.created_at | localDate: 'medium' }}</td>
+            <td>
+              @if (row.product) {
+                <a [routerLink]="['/admin/products', row.product.id, 'edit']" class="product-link">{{ row.product.name }}</a>
+                @if (row.variant_label) {
+                  <small>{{ row.variant_label }}</small>
+                } @else if (row.product.sku) {
+                  <small>{{ row.product.sku }}</small>
+                }
+              }
+            </td>
+            <td class="num">
+              <span class="change" [class.up]="row.change > 0" [class.down]="row.change < 0">
+                {{ row.change > 0 ? '+' : '' }}{{ row.change }}
+              </span>
+            </td>
+            <!-- "10 → 7": before and after -->
+            <td class="num nowrap">
+              {{ row.quantity_before }} <span aria-hidden="true">→</span><span class="visually-hidden">,</span> {{ row.quantity_after }}
+            </td>
+            <td>
+              {{ ('admin.stock.reasons.' + row.reason) | transloco }}
+              @if (row.order) {
+                <a [routerLink]="['/admin/orders', row.order.id]" class="order-link">{{ row.order.order_number }}</a>
+              }
+              @if (row.note) {
+                <small class="note">“{{ row.note }}”</small>
+              }
+            </td>
+            <td>
+              @if (row.staff) {
+                {{ row.staff.name }}
+              } @else {
+                <span class="muted">{{ (row.order ? 'admin.stock.byOrder' : 'admin.stock.bySystem') | transloco }}</span>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (lastPage() > 1) {
+    <nav class="pagination-bar">
+      <button type="button" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i> {{ 'common.previous' | transloco }}
+      </button>
+      <span>{{ 'common.pageOf' | transloco: { page: currentPage(), last: lastPage() } }}</span>
+      <button type="button" (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === lastPage()">
+        {{ 'common.next' | transloco }} <i class="bi bi-arrow-right" aria-hidden="true"></i>
+      </button>
+    </nav>
+  }
+}

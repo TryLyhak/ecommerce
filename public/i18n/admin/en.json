@@ -2,6 +2,7 @@
   "menu": {
     "dashboard": "Dashboard",
     "orders": "Orders",
+    "payments": "Payments",
     "customers": "Customers",
     "staff": "Staff",
     "audit": "Audit trail",
@@ -17,7 +18,8 @@
     "logout": "Logout",
     "chat": "Support chat",
     "open": "Open menu",
-    "close": "Close menu"
+    "close": "Close menu",
+    "stock": "Stock history"
   },
   "roles": {
     "super_admin": "Super Administrator",
@@ -367,6 +369,13 @@
       },
       "system": {
         "timestamps_fixed": "Times moved to UTC"
+      },
+      "stock": {
+        "adjusted": "Stock adjusted"
+      },
+      "payment": {
+        "refunded": "Payment refunded",
+        "refund_completed": "Refund marked as sent"
       }
     },
     "field": {
@@ -405,7 +414,9 @@
       "review": "Reviews",
       "chat": "Support chat",
       "delivery_zone": "Delivery fees",
-      "system": "System"
+      "system": "System",
+      "stock": "Stock",
+      "payment": "Payments"
     },
     "areaLabel": "Area",
     "allAreas": "All areas",
@@ -820,6 +831,169 @@
     "categories": "Categories",
     "delivery": "Delivery fees",
     "chat": "Support chat",
-    "notifications": "Notifications"
+    "notifications": "Notifications",
+    "stock": "Stock history",
+    "payments": "Payments",
+    "payment": "Payment details",
+    "paymentNumber": "Payment {{ number }}"
+  },
+  "stock": {
+    "adjust": "Adjust stock",
+    "history": "Stock history",
+    "perOption": "This product's stock is kept per option.",
+    "goToOptions": "Manage options",
+    "useAdjust": "To change it, use \"Adjust stock\" in the list.",
+    "intro": "Every change of stock: orders, cancellations and changes made by hand, with the quantity before and after. Days are in Phnom Penh time.",
+    "count": {
+      "one": "{{ count }} change",
+      "other": "{{ count }} changes"
+    },
+    "searchPlaceholder": "Product name or SKU",
+    "reasonFilter": "Why",
+    "allReasons": "All reasons",
+    "orderFilter": "Order number",
+    "orderPlaceholder": "SS-…",
+    "productFilter": "Product: {{ name }}",
+    "removeProductFilter": "Show all products",
+    "loading": "Loading the stock history...",
+    "noMatch": "No stock changes match these filters.",
+    "colDate": "Date",
+    "colProduct": "Product",
+    "colChange": "Change",
+    "colStock": "Stock",
+    "colReason": "Why",
+    "colOrder": "Order",
+    "colBy": "By",
+    "colNote": "Note",
+    "byOrder": "Order",
+    "bySystem": "System",
+    "adjustTitle": "Adjust stock",
+    "nowInStock": "In stock now: {{ count }}",
+    "changeLabel": "Change (+ adds, - removes)",
+    "changePlaceholder": "e.g. 10 or -2",
+    "newStock": "New stock: {{ count }}",
+    "reasonLabel": "Reason (required)",
+    "reasonPlaceholder": "e.g. Delivery from the supplier, 2 broken in the shop",
+    "save": "Save change",
+    "changeRequired": "Enter a whole number other than 0.",
+    "belowZero": "The stock cannot go below 0 (there are {{ count }} now).",
+    "reasonRequired": "Write a reason (at least 3 characters).",
+    "saved": "Stock updated: {{ count }} in stock.",
+    "reasons": {
+      "order_placed": "Order placed",
+      "order_cancelled": "Order cancelled",
+      "order_expired": "Payment expired",
+      "refund_restock": "Refund: back in stock",
+      "manual_adjust": "Changed by hand",
+      "product_created": "Starting stock (new product)",
+      "variant_created": "Starting stock (new option)"
+    }
+  },
+  "refund": {
+    "button": "Refund {{ money }}",
+    "title": "Refund {{ money }}?",
+    "confirm": "Yes, refund {{ money }}",
+    "willCancel": "Order {{ number }} will be cancelled, and its items go back in stock.",
+    "willReturn": "Order {{ number }} will be marked as returned.",
+    "channel": {
+      "simulated": "The sandbox bank gives back {{ money }} at once.",
+      "cash": "Hand {{ money }} back to the customer in cash.",
+      "payway_manual": "This does NOT send the money. After this, send {{ money }} by hand in the PayWay portal, then press \"Mark as sent\". The customer is told the refund is approved."
+    },
+    "extras": "The coupon can be used again, the points used come back, and points earned are taken back.",
+    "restock": "Put the items back in stock",
+    "reasonLabel": "Reason (required, kept in the audit trail)",
+    "reasonPlaceholder": "e.g. The customer received a damaged item",
+    "reasonRequired": "Write a reason (at least 3 characters).",
+    "doneToast": "Refund done.",
+    "approvedToast": "Refund approved. Now send it in the PayWay portal.",
+    "completedToast": "Refund marked as sent.",
+    "refunded": "Refunded {{ money }}",
+    "awaiting": "Refund of {{ money }} approved: not sent yet",
+    "awaitingHint": "Send this refund by hand in the PayWay portal, then mark it as sent.",
+    "markSent": "Mark as sent",
+    "sentOn": "Sent in PayWay on {{ date }}",
+    "reasonShown": "Reason: {{ reason }}",
+    "restocked": "Items put back in stock.",
+    "notRestocked": "Items not put back in stock.",
+    "channelName": {
+      "simulated": "Sandbox bank",
+      "cash": "Cash",
+      "payway_manual": "PayWay (by hand)"
+    },
+    "completeTitle": "Mark the refund as sent?",
+    "completeText": "Only do this after you have sent {{ money }} in the PayWay portal. The customer is told the money was returned.",
+    "portalReference": "PayWay refund number (optional)",
+    "completeNote": "Note (optional)",
+    "completeConfirm": "Yes, it was sent",
+    "returnTitle": "This order was paid",
+    "returnText": "Order {{ number }} was paid. Refund the customer as well, or only mark it as returned?",
+    "returnAndRefund": "Refund and return",
+    "returnOnly": "Return only"
+  },
+  "payments": {
+    "count": {
+      "one": "{{ count }} payment",
+      "other": "{{ count }} payments"
+    },
+    "intro": "Every payment, newest first: online payments and cash on delivery, with their refunds. Days are in Phnom Penh time.",
+    "searchPlaceholder": "Order number, reference or customer",
+    "gatewayLabel": "Handled by",
+    "allGateways": "All",
+    "gateway": {
+      "simulated": "Sandbox bank",
+      "payway": "ABA PayWay"
+    },
+    "refundLabel": "Refund",
+    "refundFilter": {
+      "all": "All",
+      "awaiting_manual": "Not sent in PayWay yet",
+      "completed": "Refunded",
+      "any": "Any refund",
+      "none": "No refund"
+    },
+    "amount": "Amount",
+    "amountDesc": "Amount: high to low",
+    "amountAsc": "Amount: low to high",
+    "loading": "Loading payments...",
+    "noMatch": "No payments match these filters.",
+    "notSentYet": "Refund not sent yet",
+    "awaitingReminder": {
+      "one": "{{ count }} PayWay refund is approved but not sent yet.",
+      "other": "{{ count }} PayWay refunds are approved but not sent yet."
+    },
+    "showThem": "Show them",
+    "back": "All payments",
+    "loadingOne": "Loading the payment...",
+    "notFound": "Payment not found",
+    "facts": "Details",
+    "ourReference": "Our reference",
+    "bankReference": "Bank reference",
+    "providerStatus": "Last status from the provider",
+    "paidAt": "Paid on",
+    "checkedAt": "Last checked",
+    "recordedBy": "Cash recorded by",
+    "note": "Note",
+    "diary": "Provider messages",
+    "diaryHint": "What we asked the payment provider and what it answered. Only safe fields are shown.",
+    "noEvents": "No messages with the provider for this payment.",
+    "event": {
+      "purchase": "Payment started",
+      "check": "Status check",
+      "callback": "Message from the provider",
+      "close": "Payment closed",
+      "refused": "Refused: needs staff"
+    },
+    "noRefund": "No refund.",
+    "refundFromOrder": "To refund this payment, open its order.",
+    "sendFromOrder": "Send it in the PayWay portal, then press \"Mark as sent\" on the order page.",
+    "showFields": {
+      "one": "Show {{ count }} field",
+      "other": "Show {{ count }} fields"
+    },
+    "eventCount": {
+      "one": "{{ count }} message, newest first.",
+      "other": "{{ count }} messages, newest first."
+    }
   }
 }

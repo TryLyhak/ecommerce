@@ -105,6 +105,41 @@
   font-size: 0.78rem;
 }
 
+/* A read-only field looks like text you cannot type into */
+.form-grid input[readonly] {
+  background: var(--neutral-bg);
+  color: var(--muted);
+  cursor: default;
+}
+
+.stock-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+/* "Adjust stock" and "Stock history" under the stock field */
+.stock-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+
+.link-action {
+  background: none;
+  border: 0;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.2rem 0;
+  text-decoration: none;
+}
+
+.link-action:hover {
+  text-decoration: underline;
+}
+
 .images-note {
   margin: 0 0 1rem;
 }

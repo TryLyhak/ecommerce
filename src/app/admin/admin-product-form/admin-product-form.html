@@ -101,11 +101,37 @@
           @if (errorFor('sale_price')) { <small class="field-error">{{ errorFor('sale_price') }}</small> }
         </label>
 
-        <label>
-          <span>{{ 'admin.productForm.stockQuantity' | transloco }}</span>
-          <input type="number" min="0" step="1" formControlName="stock_quantity" />
-          @if (errorFor('stock_quantity')) { <small class="field-error">{{ errorFor('stock_quantity') }}</small> }
-        </label>
+        <!-- New product: the starting stock. After that it is read-only: changes go through
+             "Adjust stock" (with a reason), so every change is in the stock history.
+             The buttons sit outside the <label>, so the field's name stays "Stock". -->
+        <div class="stock-field">
+          <label>
+            <span>{{ 'admin.productForm.stockQuantity' | transloco }}</span>
+            <input type="number" min="0" step="1" formControlName="stock_quantity" [readonly]="productId() !== null" />
+            @if (errorFor('stock_quantity')) { <small class="field-error">{{ errorFor('stock_quantity') }}</small> }
+          </label>
+          @if (product(); as item) {
+            @if (item.has_variants) {
+              <small class="hint">
+                {{ 'admin.stock.perOption' | transloco }}
+                <a [routerLink]="['/admin/products', item.id, 'variants']">{{ 'admin.stock.goToOptions' | transloco }}</a>
+              </small>
+            } @else {
+              <span class="stock-actions">
+                @if (canAdjustStock) {
+                  <button type="button" class="link-action" (click)="adjustStock(item)">
+                    <i class="bi bi-plus-slash-minus" aria-hidden="true"></i> {{ 'admin.stock.adjust' | transloco }}
+                  </button>
+                }
+                @if (canSeeStockHistory) {
+                  <a class="link-action" routerLink="/admin/stock" [queryParams]="{ product_id: item.id }">
+                    <i class="bi bi-clock-history" aria-hidden="true"></i> {{ 'admin.stock.history' | transloco }}
+                  </a>
+                }
+              </span>
+            }
+          }
+        </div>
 
         <label>
           <span>{{ 'admin.productForm.lowStockAt' | transloco }}</span>

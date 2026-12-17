@@ -15,6 +15,9 @@ export function notificationIcon(notification: AppNotification): string {
         : 'bi-receipt';
     case 'loyalty.points_changed':
       return 'bi-coin';
+    case 'refund.approved':
+    case 'refund.completed':
+      return 'bi-arrow-counterclockwise';
     case 'staff.stock.low':
       return 'bi-exclamation-triangle';
     case 'staff.chat.message':
@@ -40,7 +43,7 @@ export function notificationLink(notification: AppNotification): string | null {
     case 'loyalty.points_changed':
       return '/account/loyalty';
     default:
-      // order.placed, payment.confirmed, order.status_changed: the customer's own order
+      // order.placed, payment.confirmed, order.status_changed, refund.*: the customer's own order
       return p.order_id ? `/orders/${p.order_id}` : null;
   }
 }

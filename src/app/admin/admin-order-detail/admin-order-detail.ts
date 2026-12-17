@@ -5,7 +5,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { finalize } from 'rxjs';
 import Swal from 'sweetalert2';
-import { AdminOrder } from '../../models/admin-order.model';
+import { AdminOrder, AdminOrderPayment } from '../../models/admin-order.model';
 import { OrderStatus } from '../../models/order.model';
 import { LocalDatePipe } from '../../pipes/local-date.pipe';
 import { AdminOrderService } from '../../services/admin-order.service';
@@ -13,6 +13,7 @@ import { AuthService } from '../../services/auth.service';
 import { apiErrorMessage } from '../../utils/api-error';
 import { showToast } from '../../utils/toast';
 import { TranslatedTitleStrategy } from '../../i18n/translated-title.strategy';
+import { openCompleteRefundDialog, openRefundDialog } from '../refund-dialog';
 
 @Component({
   selector: 'app-admin-order-detail',
@@ -39,11 +40,13 @@ export class AdminOrderDetail {
     this.auth.hasPermission('orders.update_status'),
   );
 
-  // An online order that has not been paid cannot move forward (the server enforces this too)
+  // An online order that has not been paid cannot move forward (the server enforces this too).
+  // Only a pending order can be waiting: a cancelled or refunded one is not waiting for anything.
   waitingForPayment = computed(() => {
     const order = this.order();
     return (
       !!order &&
+      order.status === 'pending' &&
       order.payment_method !== 'cod' &&
       order.payment_status !== 'paid'
     );
@@ -80,6 +83,16 @@ export class AdminOrderDetail {
       order.payment_status === 'paid'
     );
   });
+
+  // Refunds need payments.refund (Super Admin and Store Manager by default)
+  canRefund = computed(() => this.auth.hasPermission('payments.refund'));
+
+  // The paid payment a refund would give back (null = nothing to refund)
+  refundablePayment = computed<AdminOrderPayment | null>(
+    () => this.order()?.payments?.find((payment) => payment.can_refund) ?? null,
+  );
+
+  canRefundNow = computed(() => this.canRefund() && this.refundablePayment() !== null);
 
   canRecordCash = computed(
     () =>
@@ -151,6 +164,12 @@ export class AdminOrderDetail {
   changeStatus(status: OrderStatus): void {
     const order = this.order();
     if (!order || this.busy()) {
+      return;
+    }
+
+    // A paid order coming back: offer to refund it as well (a plain return still works as before)
+    if (status === 'returned' && order.payment_status === 'paid' && this.canRefundNow()) {
+      this.returnPaidOrder(order);
       return;
     }
 
@@ -268,5 +287,57 @@ export class AdminOrderDetail {
           },
         });
     });
+  }
+
+  // "Returned" on a paid order: refund and return together, or only mark it returned
+  private returnPaidOrder(order: AdminOrder): void {
+    Swal.fire({
+      title: translate('admin.refund.returnTitle'),
+      text: translate('admin.refund.returnText', { number: order.order_number }),
+      icon: 'question',
+      showCancelButton: true,
+      showDenyButton: true,
+      focusCancel: true,
+      confirmButtonText: translate('admin.refund.returnAndRefund'),
+      denyButtonText: translate('admin.refund.returnOnly'),
+      cancelButtonText: translate('common.cancel'),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.refund();
+      } else if (result.isDenied) {
+        this.sendStatus(order, 'returned', translate('admin.order.statusUpdated'));
+      }
+    });
+  }
+
+  // Refund the paid payment in full (the pop-up sends the request and shows any error)
+  async refund(): Promise<void> {
+    const order = this.order();
+    const payment = this.refundablePayment();
+    if (!order || !payment || this.busy()) {
+      return;
+    }
+
+    const updated = await openRefundDialog(order, payment, this.orderService);
+    if (updated) {
+      this.applyOrder(updated);
+      const refund = updated.payments?.find((row) => row.id === payment.id)?.refund;
+      showToast(
+        'success',
+        translate(refund?.status === 'awaiting_manual' ? 'admin.refund.approvedToast' : 'admin.refund.doneToast'),
+      );
+    }
+  }
+
+  // A PayWay refund was sent by hand in the portal
+  async completeRefund(payment: AdminOrderPayment): Promise<void> {
+    if (this.busy()) {
+      return;
+    }
+    const updated = await openCompleteRefundDialog(payment, this.orderService);
+    if (updated) {
+      this.applyOrder(updated);
+      showToast('success', translate('admin.refund.completedToast'));
+    }
   }
 }

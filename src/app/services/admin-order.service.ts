@@ -69,4 +69,22 @@ export class AdminOrderService {
       )
       .pipe(map((response) => response.data));
   }
+
+  // POST /admin/payments/{id}/refund (needs payments.refund). Always the full payment.
+  // restock: undefined = the server's default for the order's status.
+  refundPayment(paymentId: number, reason: string, restock?: boolean): Observable<AdminOrder> {
+    return this.http
+      .post<{ data: AdminOrder }>(`${this.apiUrl}/admin/payments/${paymentId}/refund`, { reason, restock })
+      .pipe(map((response) => response.data));
+  }
+
+  // POST /admin/payments/{id}/refund/complete: the PayWay refund was sent by hand in the portal
+  completeRefund(paymentId: number, portalReference: string, note: string): Observable<AdminOrder> {
+    return this.http
+      .post<{ data: AdminOrder }>(`${this.apiUrl}/admin/payments/${paymentId}/refund/complete`, {
+        portal_reference: portalReference || undefined,
+        note: note || undefined,
+      })
+      .pipe(map((response) => response.data));
+  }
 }

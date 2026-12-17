@@ -55,7 +55,7 @@ export interface AdminProductInput {
   price: number;
   sale_price: number | null;
   sku: string | null;
-  stock_quantity: number;
+  stock_quantity?: number; // only when creating: after that, stock changes through "Adjust stock"
   low_stock_threshold: number;
   is_featured: boolean;
   has_variants?: boolean;     // only sent by the variants screen when the admin switches variants on or off

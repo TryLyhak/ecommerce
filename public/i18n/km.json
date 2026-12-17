@@ -326,6 +326,7 @@
       "paid": "បានបង់ប្រាក់",
       "failed": "បរាជ័យ",
       "cancelled": "បានលុបចោល",
+      "refund_pending": "កំពុងរង់ចាំការសងប្រាក់",
       "refunded": "បានសងប្រាក់វិញ"
     },
     "method": {
@@ -614,7 +615,9 @@
       "loyalty_refunded": "{{ points }} ពិន្ទុ ពីការបញ្ជាទិញ {{ order_number }} ត្រូវបានប្រគល់ជូនវិញ។ សមតុល្យ៖ {{ balance }}។",
       "loyalty_reversed": "{{ points }} ពិន្ទុ ត្រូវបានដកវិញ ព្រោះការបញ្ជាទិញ {{ order_number }} ត្រូវបានប្រគល់វិញ។ សមតុល្យ៖ {{ balance }}។",
       "loyalty_adjusted_add": "ហាងបានបន្ថែម {{ points }} ពិន្ទុ ទៅក្នុងគណនីរបស់អ្នក។ សមតុល្យ៖ {{ balance }}។",
-      "loyalty_adjusted_remove": "ហាងបានដក {{ points }} ពិន្ទុ ពីគណនីរបស់អ្នក។ សមតុល្យ៖ {{ balance }}។"
+      "loyalty_adjusted_remove": "ហាងបានដក {{ points }} ពិន្ទុ ពីគណនីរបស់អ្នក។ សមតុល្យ៖ {{ balance }}។",
+      "refund_approved": "ការសងប្រាក់ {{ amount }} សម្រាប់ការបញ្ជាទិញ {{ order_number }} របស់អ្នកត្រូវបានអនុម័ត។ យើងនឹងប្រាប់អ្នកនៅពេលប្រាក់ត្រូវបានសងវិញ។",
+      "refund_completed": "ប្រាក់ {{ amount }} សម្រាប់ការបញ្ជាទិញ {{ order_number }} ត្រូវបានសងជូនអ្នកវិញហើយ។"
     }
   },
   "chat": {

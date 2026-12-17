@@ -50,6 +50,22 @@ export const ADMIN_ROUTES: Routes = [
           ),
       },
       {
+        path: 'payments',
+        title: 'admin.titles.payments',
+        canActivate: [permissionGuard('payments.view')],
+        loadComponent: () =>
+          import('./admin-payments/admin-payments').then((m) => m.AdminPayments),
+      },
+      {
+        path: 'payments/:id',
+        title: 'admin.titles.payment',
+        canActivate: [permissionGuard('payments.view')],
+        loadComponent: () =>
+          import('./admin-payment-detail/admin-payment-detail').then(
+            (m) => m.AdminPaymentDetail,
+          ),
+      },
+      {
         path: 'customers',
         title: 'admin.titles.customers',
         canActivate: [permissionGuard('customers.view')],
@@ -73,6 +89,13 @@ export const ADMIN_ROUTES: Routes = [
         canActivate: [permissionGuard('staff.manage')],
         loadComponent: () =>
           import('./admin-staff/admin-staff').then((m) => m.AdminStaff),
+      },
+      {
+        path: 'stock',
+        title: 'admin.titles.stock',
+        canActivate: [permissionGuard('inventory.view')],
+        loadComponent: () =>
+          import('./admin-stock/admin-stock').then((m) => m.AdminStock),
       },
       {
         path: 'audit',

@@ -21,6 +21,32 @@ export interface AdminOrderStatusEntry {
   created_at: string;
 }
 
+// A full refund of one payment (there are no partial refunds)
+export interface AdminRefund {
+  id: number;
+  status: 'completed' | 'awaiting_manual'; // awaiting_manual = must still be sent in the PayWay portal
+  channel: RefundChannel;
+  amount: number;
+  reason: string;
+  restocked: boolean;
+  created_by: string | null;
+  created_at: string;
+  completed_by: string | null;
+  completed_at: string | null;
+  portal_reference: string | null;
+  completion_note: string | null;
+}
+
+// How the money goes back: the pretend bank, cash in hand, or by hand in the PayWay portal
+export type RefundChannel = 'simulated' | 'cash' | 'payway_manual';
+
+// What a refund would do to the order (decided by the server)
+export interface RefundPlan {
+  order_becomes: 'cancelled' | 'returned';
+  restock: 'automatic' | 'choice'; // automatic = before shipping, the stock always comes back
+  restock_default: boolean;
+}
+
 export interface AdminOrderPayment {
   id: number;
   method: PaymentMethod;
@@ -31,6 +57,10 @@ export interface AdminOrderPayment {
   paid_at: string | null;
   confirmed_by: string | null; // who recorded the cash (cash on delivery)
   note: string | null;
+  gateway: string | null; // simulated or payway (null for cash on delivery)
+  refund_channel: RefundChannel;
+  can_refund: boolean; // paid, not refunded yet, and the order allows a refund
+  refund: AdminRefund | null;
 }
 
 // An order as the admin API returns it
@@ -49,6 +79,7 @@ export interface AdminOrder {
   total: number;
   allowed_next_statuses: OrderStatus[]; // where this order may go next
   can_record_cod_payment: boolean; // true when cash can be recorded now
+  refund_plan: RefundPlan | null; // null = no refund possible
   customer?: AdminOrderCustomer;
   shipping: OrderShipping;
   customer_note: string | null;

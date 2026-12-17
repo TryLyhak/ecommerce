@@ -44,7 +44,7 @@ export interface AdminVariantInput {
   sku: string;
   price: number | null;
   sale_price: number | null;
-  stock_quantity: number;
+  stock_quantity?: number; // only when creating: after that, stock changes through "Adjust stock"
   is_active: boolean;
   attribute_value_ids: number[];
 }

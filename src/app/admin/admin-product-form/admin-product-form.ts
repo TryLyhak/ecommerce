@@ -18,6 +18,9 @@ import {
   ProductStatus,
 } from '../../models/admin-product.model';
 import { AdminProductService } from '../../services/admin-product.service';
+import { AdminStockService } from '../../services/admin-stock.service';
+import { AuthService } from '../../services/auth.service';
+import { openStockAdjustDialog } from '../stock-adjust-dialog';
 import { CatalogService } from '../../services/catalog.service';
 import { apiErrorMessage } from '../../utils/api-error';
 import { showToast } from '../../utils/toast';
@@ -53,6 +56,12 @@ export class AdminProductForm {
   private router = inject(Router);
   private productService = inject(AdminProductService);
   private catalog = inject(CatalogService);
+  private stockService = inject(AdminStockService);
+  private auth = inject(AuthService);
+
+  // Stock: "Adjust stock" needs inventory.adjust, the history needs inventory.view
+  readonly canAdjustStock = this.auth.hasPermission('inventory.adjust');
+  readonly canSeeStockHistory = this.auth.hasPermission('inventory.view');
 
   // The status menu (its names come from admin.products.status.*)
   readonly statuses = PRODUCT_STATUSES;
@@ -249,11 +258,33 @@ export class AdminProductForm {
       price: value.price as number,
       sale_price: value.sale_price,
       sku: text(value.sku),
-      stock_quantity: value.stock_quantity as number,
+      // The starting stock only: after that, stock changes through "Adjust stock"
+      ...(this.productId() === null ? { stock_quantity: value.stock_quantity as number } : {}),
       low_stock_threshold: value.low_stock_threshold as number,
       is_featured: value.is_featured,
       status: value.status,
     };
+  }
+
+  // "Adjust stock": a change and a reason. The field then shows the new stock.
+  async adjustStock(item: AdminProduct): Promise<void> {
+    const movement = await openStockAdjustDialog(
+      {
+        productId: item.id,
+        productName: item.name,
+        variantId: null,
+        optionLabel: null,
+        current: item.stock_quantity,
+      },
+      this.stockService,
+    );
+    if (!movement) {
+      return;
+    }
+    const stock = movement.quantity_after;
+    this.product.set({ ...item, stock_quantity: stock, total_stock: stock });
+    this.form.controls.stock_quantity.setValue(stock);
+    this.form.controls.stock_quantity.markAsPristine();
   }
 
   save(): void {

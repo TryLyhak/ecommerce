@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
-import { translateSignal } from '@jsverse/transloco';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { TranslocoService } from '@jsverse/transloco';
 import { ThemeService } from '../services/theme.service';
 
 // The moon / sun button. Used in the shop header and in the admin top bar.
@@ -44,10 +45,13 @@ import { ThemeService } from '../services/theme.service';
 })
 export class ThemeToggle {
   readonly themeService = inject(ThemeService);
+  private transloco = inject(TranslocoService);
 
   readonly isDark = computed(() => this.themeService.theme() === 'dark');
-  // The button says what it WILL do (signals, so the text follows the language)
-  private readonly toLight = translateSignal('theme.toLight');
-  private readonly toDark = translateSignal('theme.toDark');
+  // The button says what it WILL do (signals, so the text follows the language).
+  // selectTranslate reads the SHOP texts (public/i18n), even inside the admin area:
+  // translateSignal would follow the admin scope and look for "admin.theme.toLight", which does not exist.
+  private readonly toLight = toSignal(this.transloco.selectTranslate('theme.toLight'), { initialValue: '' });
+  private readonly toDark = toSignal(this.transloco.selectTranslate('theme.toDark'), { initialValue: '' });
   readonly label = computed(() => (this.isDark() ? this.toLight() : this.toDark()));
 }

@@ -1,0 +1,170 @@
+<a routerLink="/admin/payments" class="back-link"><i class="bi bi-arrow-left" aria-hidden="true"></i> {{ 'admin.payments.back' | transloco }}</a>
+
+@if (loading()) {
+  <p class="state-text">{{ 'admin.payments.loadingOne' | transloco }}</p>
+} @else if (notFound()) {
+  <section class="card text-center">
+    <h2>{{ 'admin.payments.notFound' | transloco }}</h2>
+  </section>
+} @else if (errorMessage()) {
+  <p class="state-text error">{{ errorMessage() }}</p>
+} @else {
+  @if (payment(); as p) {
+    <div class="payment-heading">
+      <div>
+        <h1>{{ p.amount | currency }} <span class="currency">{{ p.currency }}</span></h1>
+        <p class="sub-text">{{ p.created_at | localDate: 'medium' }}</p>
+      </div>
+      <div class="badges">
+        <span class="pay-status pay-{{ p.status }}">{{ ('orders.payment.' + p.status) | transloco }}</span>
+        @if (p.is_sandbox) {
+          <span class="sandbox-badge">Sandbox</span>
+        }
+      </div>
+    </div>
+
+    <div class="detail-layout">
+      <div class="column">
+        <section class="card">
+          <h2>{{ 'admin.payments.facts' | transloco }}</h2>
+          <dl class="facts">
+            <dt>{{ 'admin.orders.method' | transloco }}</dt>
+            <dd>
+              {{ ('orders.method.' + p.method) | transloco }}
+              @if (p.gateway) { · {{ ('admin.payments.gateway.' + p.gateway) | transloco }} }
+            </dd>
+
+            <dt>{{ 'admin.payments.ourReference' | transloco }}</dt>
+            <dd class="code">{{ p.merchant_reference || '—' }}</dd>
+
+            <dt>{{ 'admin.payments.bankReference' | transloco }}</dt>
+            <dd class="code">{{ p.provider_reference || '—' }}</dd>
+
+            @if (p.provider_status) {
+              <dt>{{ 'admin.payments.providerStatus' | transloco }}</dt>
+              <dd>{{ p.provider_status }}</dd>
+            }
+
+            <dt>{{ 'admin.payments.paidAt' | transloco }}</dt>
+            <dd>{{ p.paid_at ? (p.paid_at | localDate: 'medium') : '—' }}</dd>
+
+            @if (p.checked_at) {
+              <dt>{{ 'admin.payments.checkedAt' | transloco }}</dt>
+              <dd>{{ p.checked_at | localDate: 'medium' }}</dd>
+            }
+
+            @if (p.confirmed_by) {
+              <dt>{{ 'admin.payments.recordedBy' | transloco }}</dt>
+              <dd>{{ p.confirmed_by }}</dd>
+            }
+
+            @if (p.note) {
+              <dt>{{ 'admin.payments.note' | transloco }}</dt>
+              <dd>{{ p.note }}</dd>
+            }
+          </dl>
+        </section>
+
+        <section class="card">
+          <h2>{{ 'admin.payments.diary' | transloco }}</h2>
+          <p class="hint">{{ 'admin.payments.diaryHint' | transloco }}</p>
+          @if ((p.events ?? []).length > 0) {
+            <p class="hint">{{ 'admin.payments.eventCount' | pluralKey: p.events!.length | transloco: { count: p.events!.length } }}</p>
+          }
+          @if ((p.events ?? []).length === 0) {
+            <p class="muted">{{ 'admin.payments.noEvents' | transloco }}</p>
+          } @else {
+            <ol class="diary">
+              @for (event of p.events; track event.id) {
+                <li>
+                  <div class="diary-head">
+                    <strong>{{ eventName(event.type) }}</strong>
+                    @if (event.result) {
+                      <span class="result">{{ event.result }}</span>
+                    }
+                    @if (event.http_status) {
+                      <span class="muted">HTTP {{ event.http_status }}</span>
+                    }
+                  </div>
+                  <small class="muted">{{ event.created_at | localDate: 'medium' }}</small>
+                  <!-- The fields are folded: a waiting payment can have many status checks -->
+                  @if (event.details.length > 0) {
+                    <details>
+                      <summary>{{ 'admin.payments.showFields' | pluralKey: event.details.length | transloco: { count: event.details.length } }}</summary>
+                      <dl class="event-details">
+                        @for (detail of event.details; track detail.key) {
+                          <dt>{{ detail.key }}</dt>
+                          <dd>{{ detail.value }}</dd>
+                        }
+                      </dl>
+                    </details>
+                  }
+                </li>
+              }
+            </ol>
+          }
+        </section>
+      </div>
+
+      <div class="column">
+        <section class="card">
+          <h2>{{ 'admin.orders.order' | transloco }}</h2>
+          @if (p.order) {
+            <a [routerLink]="['/admin/orders', p.order.id]" class="order-link">{{ p.order.order_number }}</a>
+            <p class="sub-text">
+              {{ ('orders.status.' + p.order.status) | transloco }} · {{ ('orders.payment.' + p.order.payment_status) | transloco }}
+            </p>
+          }
+          @if (p.customer) {
+            <p class="customer">
+              {{ p.customer.name }}
+              <small>{{ p.customer.email }}</small>
+            </p>
+          }
+        </section>
+
+        <section class="card">
+          <h2>{{ 'admin.payments.refundLabel' | transloco }}</h2>
+          @if (p.refund; as refund) {
+            <div class="refund-box" [class.waiting]="refund.status === 'awaiting_manual'">
+              <strong>
+                <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+                @if (refund.status === 'awaiting_manual') {
+                  {{ 'admin.refund.awaiting' | transloco: { money: (refund.amount | currency) } }}
+                } @else {
+                  {{ 'admin.refund.refunded' | transloco: { money: (refund.amount | currency) } }}
+                }
+              </strong>
+              <small>
+                {{ refund.created_at | localDate: 'medium' }}
+                @if (refund.created_by) { · {{ 'admin.order.by' | transloco: { name: refund.created_by } }} }
+                · {{ ('admin.refund.channelName.' + refund.channel) | transloco }}
+              </small>
+              <small>{{ 'admin.refund.reasonShown' | transloco: { reason: refund.reason } }}</small>
+              <small>{{ (refund.restocked ? 'admin.refund.restocked' : 'admin.refund.notRestocked') | transloco }}</small>
+              @if (refund.status === 'awaiting_manual') {
+                <small class="refund-warning">{{ 'admin.payments.sendFromOrder' | transloco }}</small>
+              } @else if (refund.completed_at && refund.channel === 'payway_manual') {
+                <small>
+                  {{ 'admin.refund.sentOn' | transloco: { date: (refund.completed_at | localDate: 'medium') } }}
+                  @if (refund.completed_by) { · {{ 'admin.order.by' | transloco: { name: refund.completed_by } }} }
+                </small>
+                @if (refund.portal_reference) {
+                  <small>{{ 'admin.order.reference' | transloco: { reference: refund.portal_reference } }}</small>
+                }
+                @if (refund.completion_note) {
+                  <small>{{ 'admin.order.note' | transloco: { note: refund.completion_note } }}</small>
+                }
+              }
+            </div>
+          } @else {
+            <p class="muted">{{ 'admin.payments.noRefund' | transloco }}</p>
+            @if (p.status === 'paid' && p.order) {
+              <p class="hint">{{ 'admin.payments.refundFromOrder' | transloco }}</p>
+            }
+          }
+        </section>
+      </div>
+    </div>
+  }
+}

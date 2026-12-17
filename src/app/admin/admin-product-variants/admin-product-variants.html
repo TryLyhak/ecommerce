@@ -64,7 +64,12 @@
 
           <label class="field">
             <span>{{ 'admin.products.stock' | transloco }}</span>
-            <input type="number" formControlName="stock_quantity" min="0" step="1" />
+            <!-- The starting stock of a new option. After that: "Adjust stock" in the list,
+                 so every change is in the stock history with its reason. -->
+            <input type="number" formControlName="stock_quantity" min="0" step="1" [readonly]="editingId() !== null" />
+            @if (editingId() !== null) {
+              <small class="muted">{{ 'admin.stock.useAdjust' | transloco }}</small>
+            }
             @if (errorFor('stock_quantity')) {
               <small class="field-error">{{ errorFor('stock_quantity') }}</small>
             }
@@ -176,6 +181,14 @@
                 </td>
                 <td class="actions-col">
                   <button type="button" class="link-button" (click)="openForm(variant)" [disabled]="busy()">{{ 'common.edit' | transloco }}</button>
+                  @if (canAdjustStock) {
+                    <button type="button" class="link-button" (click)="adjustStock(item, variant)" [disabled]="busy()">
+                      {{ 'admin.stock.adjust' | transloco }}
+                    </button>
+                  }
+                  @if (canSeeStockHistory) {
+                    <a class="link-button" routerLink="/admin/stock" [queryParams]="{ product_id: item.id }">{{ 'admin.stock.history' | transloco }}</a>
+                  }
                   <button type="button" class="link-button danger" (click)="deleteVariant(variant)" [disabled]="busy()">
                     {{ 'common.delete' | transloco }}
                   </button>

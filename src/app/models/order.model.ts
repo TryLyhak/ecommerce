@@ -14,6 +14,7 @@ export type PaymentStatus =
   | 'paid'
   | 'failed'
   | 'cancelled'
+  | 'refund_pending'
   | 'refunded';
 export type PaymentMethod = 'cod' | 'khqr' | 'aba' | 'acleda';
 
@@ -36,6 +37,7 @@ export const PAYMENT_STATUSES: PaymentStatus[] = [
   'paid',
   'failed',
   'cancelled',
+  'refund_pending',
   'refunded',
 ];
 

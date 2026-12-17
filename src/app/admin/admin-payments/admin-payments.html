@@ -1,0 +1,167 @@
+<div class="page-heading">
+  <h1>{{ 'admin.menu.payments' | transloco }}</h1>
+  <span class="count-text">{{ 'admin.payments.count' | pluralKey: total() | transloco: { count: total() } }}</span>
+</div>
+<p class="intro">{{ 'admin.payments.intro' | transloco }}</p>
+
+<!-- A reminder: approved PayWay refunds that nobody has sent yet -->
+@if (awaitingRefunds() > 0 && refund() !== 'awaiting_manual') {
+  <div class="reminder" role="status">
+    <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+    <span>{{ 'admin.payments.awaitingReminder' | pluralKey: awaitingRefunds() | transloco: { count: awaitingRefunds() } }}</span>
+    <button type="button" (click)="showAwaitingRefunds()">{{ 'admin.payments.showThem' | transloco }}</button>
+  </div>
+}
+
+<div class="filters-bar">
+  <label class="search-box">
+    <span>{{ 'admin.common.search' | transloco }}</span>
+    <input
+      #searchBox
+      type="text"
+      [placeholder]="'admin.payments.searchPlaceholder' | transloco"
+      [value]="search()"
+      (keyup.enter)="applySearch(searchBox.value)"
+    />
+  </label>
+
+  <label>
+    <span>{{ 'admin.common.status' | transloco }}</span>
+    <select (change)="setFilter('status', $event)">
+      <option value="" [selected]="status() === ''">{{ 'admin.orders.allPayments' | transloco }}</option>
+      @for (value of statuses; track value) {
+        <option [value]="value" [selected]="status() === value">{{ ('orders.payment.' + value) | transloco }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    <span>{{ 'admin.orders.method' | transloco }}</span>
+    <select (change)="setFilter('method', $event)">
+      <option value="" [selected]="method() === ''">{{ 'admin.orders.allMethods' | transloco }}</option>
+      @for (value of methods; track value) {
+        <option [value]="value" [selected]="method() === value">{{ ('orders.method.' + value) | transloco }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    <span>{{ 'admin.payments.gatewayLabel' | transloco }}</span>
+    <select (change)="setFilter('gateway', $event)">
+      <option value="" [selected]="gateway() === ''">{{ 'admin.payments.allGateways' | transloco }}</option>
+      @for (value of gateways; track value) {
+        <option [value]="value" [selected]="gateway() === value">{{ ('admin.payments.gateway.' + value) | transloco }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    <span>{{ 'admin.payments.refundLabel' | transloco }}</span>
+    <select (change)="setFilter('refund', $event)">
+      <option value="" [selected]="refund() === ''">{{ 'admin.payments.refundFilter.all' | transloco }}</option>
+      @for (value of refundFilters; track value) {
+        <option [value]="value" [selected]="refund() === value">{{ ('admin.payments.refundFilter.' + value) | transloco }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    <span>{{ 'admin.audit.from' | transloco }}</span>
+    <input #fromBox type="date" [value]="dateFrom()" (change)="setDates(fromBox.value, toBox.value)" />
+  </label>
+
+  <label>
+    <span>{{ 'admin.audit.to' | transloco }}</span>
+    <input #toBox type="date" [value]="dateTo()" (change)="setDates(fromBox.value, toBox.value)" />
+  </label>
+
+  <label>
+    <span>{{ 'admin.common.sortBy' | transloco }}</span>
+    <select (change)="setFilter('sort', $event)">
+      <option value="newest" [selected]="sort() === 'newest'">{{ 'admin.common.newest' | transloco }}</option>
+      <option value="oldest" [selected]="sort() === 'oldest'">{{ 'admin.common.oldest' | transloco }}</option>
+      <option value="amount_desc" [selected]="sort() === 'amount_desc'">{{ 'admin.payments.amountDesc' | transloco }}</option>
+      <option value="amount_asc" [selected]="sort() === 'amount_asc'">{{ 'admin.payments.amountAsc' | transloco }}</option>
+    </select>
+  </label>
+
+  <button type="button" class="search-button" (click)="applySearch(searchBox.value)">{{ 'admin.common.search' | transloco }}</button>
+  @if (hasFilters()) {
+    <button type="button" class="clear-button" (click)="clearFilters(searchBox, fromBox, toBox)">
+      {{ 'admin.common.clearFilters' | transloco }}
+    </button>
+  }
+</div>
+
+@if (loading()) {
+  <p class="state-text">{{ 'admin.payments.loading' | transloco }}</p>
+} @else if (errorMessage()) {
+  <p class="state-text error">{{ errorMessage() }}</p>
+} @else if (payments().length === 0) {
+  <p class="state-text">{{ 'admin.payments.noMatch' | transloco }}</p>
+} @else {
+  <div class="table-wrap">
+    <table class="payments-table">
+      <thead>
+        <tr>
+          <th>{{ 'admin.common.date' | transloco }}</th>
+          <th>{{ 'admin.orders.order' | transloco }}</th>
+          <th>{{ 'admin.common.customer' | transloco }}</th>
+          <th>{{ 'admin.orders.method' | transloco }}</th>
+          <th>{{ 'admin.common.status' | transloco }}</th>
+          <th class="num">{{ 'admin.payments.amount' | transloco }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (payment of payments(); track payment.id) {
+          <tr>
+            <td class="nowrap">
+              <a [routerLink]="['/admin/payments', payment.id]" class="payment-link">{{ payment.created_at | localDate: 'medium' }}</a>
+              @if (payment.merchant_reference) {
+                <small>{{ payment.merchant_reference }}</small>
+              }
+            </td>
+            <td>
+              @if (payment.order) {
+                <a [routerLink]="['/admin/orders', payment.order.id]" class="order-link">{{ payment.order.order_number }}</a>
+                <small>{{ ('orders.status.' + payment.order.status) | transloco }}</small>
+              }
+            </td>
+            <td>
+              {{ payment.customer?.name }}
+              <small>{{ payment.customer?.email }}</small>
+            </td>
+            <td>
+              {{ ('orders.method.' + payment.method) | transloco }}
+              @if (payment.gateway) {
+                <small>
+                  {{ ('admin.payments.gateway.' + payment.gateway) | transloco }}
+                  @if (payment.is_sandbox) { · Sandbox }
+                </small>
+              }
+            </td>
+            <td>
+              <span class="pay-status pay-{{ payment.status }}">{{ ('orders.payment.' + payment.status) | transloco }}</span>
+              @if (payment.refund?.status === 'awaiting_manual') {
+                <small class="refund-waiting">{{ 'admin.payments.notSentYet' | transloco }}</small>
+              }
+            </td>
+            <td class="num">{{ payment.amount | currency }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (lastPage() > 1) {
+    <nav class="pagination-bar">
+      <button type="button" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i> {{ 'common.previous' | transloco }}
+      </button>
+      <span>{{ 'common.pageOf' | transloco: { page: currentPage(), last: lastPage() } }}</span>
+      <button type="button" (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === lastPage()">
+        {{ 'common.next' | transloco }} <i class="bi bi-arrow-right" aria-hidden="true"></i>
+      </button>
+    </nav>
+  }
+}

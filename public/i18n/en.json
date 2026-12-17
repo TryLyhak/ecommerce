@@ -326,6 +326,7 @@
       "paid": "Paid",
       "failed": "Failed",
       "cancelled": "Cancelled",
+      "refund_pending": "Refund pending",
       "refunded": "Refunded"
     },
     "method": {
@@ -613,7 +614,9 @@
       "loyalty_refunded": "{{ points }} points from order {{ order_number }} were given back. Balance: {{ balance }}.",
       "loyalty_reversed": "{{ points }} points were taken back because order {{ order_number }} was returned. Balance: {{ balance }}.",
       "loyalty_adjusted_add": "The store added {{ points }} points to your account. Balance: {{ balance }}.",
-      "loyalty_adjusted_remove": "The store removed {{ points }} points from your account. Balance: {{ balance }}."
+      "loyalty_adjusted_remove": "The store removed {{ points }} points from your account. Balance: {{ balance }}.",
+      "refund_approved": "Your refund of {{ amount }} for order {{ order_number }} is approved. We will tell you when the money is returned.",
+      "refund_completed": "Your refund of {{ amount }} for order {{ order_number }} was returned to you."
     }
   },
   "chat": {

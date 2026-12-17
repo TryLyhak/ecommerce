@@ -21,6 +21,9 @@ import {
 } from '../../models/admin-variant.model';
 import { AdminProductService } from '../../services/admin-product.service';
 import { AdminVariantService } from '../../services/admin-variant.service';
+import { AdminStockService } from '../../services/admin-stock.service';
+import { AuthService } from '../../services/auth.service';
+import { openStockAdjustDialog } from '../stock-adjust-dialog';
 import { showToast } from '../../utils/toast';
 import { apiErrorMessage } from '../../utils/api-error';
 
@@ -44,6 +47,12 @@ export class AdminProductVariants {
   private fb = inject(FormBuilder);
   private productService = inject(AdminProductService);
   private variantService = inject(AdminVariantService);
+  private stockService = inject(AdminStockService);
+  private auth = inject(AuthService);
+
+  // Stock: "Adjust stock" needs inventory.adjust, the history needs inventory.view
+  readonly canAdjustStock = this.auth.hasPermission('inventory.adjust');
+  readonly canSeeStockHistory = this.auth.hasPermission('inventory.view');
 
   // Signals: the template updates automatically when they change
   productId = signal(0);
@@ -257,7 +266,8 @@ export class AdminProductVariants {
       sku: value.sku.trim(),
       price: value.price,
       sale_price: value.sale_price,
-      stock_quantity: value.stock_quantity as number,
+      // The starting stock only: after that, stock changes through "Adjust stock"
+      ...(this.editingId() === null ? { stock_quantity: value.stock_quantity as number } : {}),
       is_active: value.is_active,
       attribute_value_ids: chosenIds,
     };
@@ -358,6 +368,25 @@ export class AdminProductVariants {
   }
 
   // "Size: M · Color: Black"
+  // "Adjust stock" for one option: a change and a reason. The list then shows the new stock.
+  async adjustStock(item: AdminProduct, variant: AdminVariant): Promise<void> {
+    const movement = await openStockAdjustDialog(
+      {
+        productId: item.id,
+        productName: item.name,
+        variantId: variant.id,
+        optionLabel: this.optionsText(variant),
+        current: variant.stock_quantity,
+      },
+      this.stockService,
+    );
+    if (movement) {
+      this.variants.update((list) =>
+        list.map((row) => (row.id === variant.id ? { ...row, stock_quantity: movement.quantity_after } : row)),
+      );
+    }
+  }
+
   optionsText(variant: AdminVariant): string {
     return variant.options
       .map((option) => `${option.attribute}: ${option.value}`)
