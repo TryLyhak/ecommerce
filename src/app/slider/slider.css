@@ -13,6 +13,29 @@
   height: clamp(360px, 42vw, 520px);
 }
 
+/* A soft dark shade behind the text, on every slide (also the banners uploaded in the admin),
+   so white text stays readable (4.5:1 or more) even on a very light photo.
+   Where the text is, the shade is a steady 50% black; it fades out away from the text.
+   Desktop: the caption sits on the left and is never wider than 6rem + 520px,
+   so the shade is solid up to there and fades out to the right. */
+.shop-hero .carousel-item::after {
+  background: linear-gradient(
+    90deg,
+    rgb(0 0 0 / 0.5) 0,
+    rgb(0 0 0 / 0.5) calc(6rem + 520px),
+    transparent calc(6rem + 520px + 25%)
+  );
+  content: '';
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+/* The text sits above the shade */
+.shop-hero .carousel-caption {
+  z-index: 1;
+}
+
 .shop-hero img {
   height: 100%;
   object-fit: cover;
@@ -83,6 +106,12 @@
 @media (max-width: 767px) {
   .shop-hero .carousel-item {
     height: 380px;
+  }
+
+  /* Phones: the caption fills the width and can grow almost to the top (Khmer text and long
+     banner titles are taller), so the shade is a steady 50% over the whole picture */
+  .shop-hero .carousel-item::after {
+    background: rgb(0 0 0 / 0.5);
   }
 
   .shop-hero img {
