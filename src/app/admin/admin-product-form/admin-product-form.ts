@@ -21,6 +21,7 @@ import { AdminProductService } from '../../services/admin-product.service';
 import { AdminStockService } from '../../services/admin-stock.service';
 import { AuthService } from '../../services/auth.service';
 import { openStockAdjustDialog } from '../stock-adjust-dialog';
+import { AdminProductSpecs } from '../admin-product-specs/admin-product-specs';
 import { CatalogService } from '../../services/catalog.service';
 import { apiErrorMessage } from '../../utils/api-error';
 import { showToast } from '../../utils/toast';
@@ -46,7 +47,7 @@ function salePriceBelowPrice(group: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-admin-product-form',
-  imports: [ReactiveFormsModule, RouterLink, TranslocoPipe],
+  imports: [AdminProductSpecs, ReactiveFormsModule, RouterLink, TranslocoPipe],
   templateUrl: './admin-product-form.html',
   styleUrl: './admin-product-form.css',
 })

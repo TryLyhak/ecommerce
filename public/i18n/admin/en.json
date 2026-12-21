@@ -326,7 +326,8 @@
         "updated": "Product edited",
         "published": "Product published",
         "archived": "Product archived",
-        "unpublished": "Product back to draft"
+        "unpublished": "Product back to draft",
+        "specs_updated": "Specifications edited"
       },
       "review": {
         "status_changed": "Review status changed",
@@ -383,6 +384,13 @@
       },
       "report": {
         "exported": "Report exported"
+      },
+      "banner": {
+        "created": "Banner created",
+        "updated": "Banner edited",
+        "image_changed": "Banner picture changed",
+        "reordered": "Banners reordered",
+        "deleted": "Banner deleted"
       }
     },
     "field": {
@@ -427,7 +435,8 @@
       "system": "System",
       "stock": "Stock",
       "payment": "Payments",
-      "report": "Reports"
+      "report": "Reports",
+      "banner": "Banners"
     },
     "areaLabel": "Area",
     "allAreas": "All areas",
@@ -1196,5 +1205,24 @@
       "live": "Showing",
       "ended": "Ended"
     }
+  },
+  "specs": {
+    "title": "Specifications",
+    "count": "{{ count }} of {{ max }}",
+    "hint": "Shown side by side on the Compare page. Use the same names for products of one category (for example Screen, Battery, Weight), so they line up.",
+    "loading": "Loading specifications...",
+    "empty": "No specifications yet.",
+    "name": "Name (English)",
+    "nameKm": "Name (Khmer)",
+    "value": "Value (English)",
+    "valueKm": "Value (Khmer)",
+    "add": "Add a row",
+    "save": "Save specifications",
+    "saved": "Specifications saved.",
+    "unsaved": "Not saved yet.",
+    "duplicate": "Each specification name can be used once.",
+    "moveUp": "Move row {{ number }} up",
+    "moveDown": "Move row {{ number }} down",
+    "removeRow": "Remove row {{ number }}"
   }
 }

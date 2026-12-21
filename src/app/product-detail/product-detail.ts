@@ -10,6 +10,8 @@ import { toKHRPipe } from '../custom-pipe/to-khr-pipe';
 import { CartStore } from '../services/cart-store.service';
 import { WishlistStore } from '../services/wishlist-store.service';
 import { RecentlyViewedStore } from '../services/recently-viewed-store.service';
+import { CompareStore } from '../services/compare-store.service';
+import { toggleCompare } from '../utils/compare-toggle';
 import { AuthService } from '../services/auth.service';
 import { showToast } from '../utils/toast';
 import { loginUrlTree } from '../utils/safe-return-url';
@@ -60,6 +62,19 @@ export class ProductDetail {
   private wishlist = inject(WishlistStore);
   private auth = inject(AuthService);
   private recentlyViewed = inject(RecentlyViewedStore);
+  private compare = inject(CompareStore);
+
+  // The compare button (guests too)
+  inCompare = computed(() => this.compare.ids().includes(this.product()?.id ?? 0));
+  comparing = signal(false);
+
+  toggleCompare(): void {
+    const product = this.product();
+    if (product) {
+      this.comparing.set(true);
+      toggleCompare(this.compare, product.id, () => this.comparing.set(false));
+    }
+  }
 
   // Signals: the template updates automatically when they change
   product = signal<Product | null>(null);

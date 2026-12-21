@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { PaginatedResponse, ProductImage } from '../models/product.model';
+import { PaginatedResponse, ProductImage, ProductSpec } from '../models/product.model';
 import {
   AdminProduct,
   AdminProductFilters,
@@ -73,6 +73,20 @@ export class AdminProductService {
 
   // DELETE /admin/products/{id} (needs products.delete).
   // The server refuses with a 409 when the product is used in an order.
+  // GET /admin/products/{id}/specs: the specifications, in order (needs products.update)
+  getSpecs(id: number): Observable<ProductSpec[]> {
+    return this.http
+      .get<{ data: ProductSpec[] }>(`${this.apiUrl}/admin/products/${id}/specs`)
+      .pipe(map((response) => response.data));
+  }
+
+  // PUT /admin/products/{id}/specs: the whole list (at most 30) replaces the old one
+  saveSpecs(id: number, specs: ProductSpec[]): Observable<ProductSpec[]> {
+    return this.http
+      .put<{ data: ProductSpec[] }>(`${this.apiUrl}/admin/products/${id}/specs`, { specs })
+      .pipe(map((response) => response.data));
+  }
+
   remove(id: number): Observable<unknown> {
     return this.http.delete(`${this.apiUrl}/admin/products/${id}`);
   }

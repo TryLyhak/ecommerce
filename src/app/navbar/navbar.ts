@@ -8,6 +8,7 @@ import { FormsModule } from '@angular/forms';
 import { CartStore } from '../services/cart-store.service';
 import { AuthService } from '../services/auth.service';
 import { WishlistStore } from '../services/wishlist-store.service';
+import { CompareStore } from '../services/compare-store.service';
 @Component({
   selector: 'app-navbar',
   standalone: true,
@@ -23,6 +24,8 @@ export class Navbar {
   cartCount = computed(() => this.cartStore.itemsCount());
   private wishlistStore = inject(WishlistStore);
   wishlistCount = computed(() => this.wishlistStore.count());
+  compareCount = computed(() => this.compareStore.count());
+  private compareStore = inject(CompareStore);
 
   // The shop bell is for customers. Staff have their bell in the admin top bar,
   // where the staff texts (admin translation scope) are loaded.

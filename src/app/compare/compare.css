@@ -1,0 +1,219 @@
+.compare-page {
+  max-width: 1240px;
+}
+
+.compare-heading {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.compare-heading h1 {
+  font-family: var(--font-display);
+  margin: 0;
+}
+
+.count-text,
+.hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.clear-all,
+.link-button {
+  background: none;
+  border: 0;
+  color: var(--accent);
+  font-weight: 700;
+  margin-left: auto;
+  padding: 0;
+}
+
+.state-text {
+  padding: 2.5rem 0;
+  text-align: center;
+}
+
+.state-text.error {
+  color: var(--danger-text);
+}
+
+.empty-box {
+  padding: 3rem 0;
+  text-align: center;
+}
+
+.empty-box i {
+  color: var(--accent);
+  display: block;
+  font-size: 2.5rem;
+}
+
+.shop-link {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* The swipe hint only matters when not all columns fit */
+.swipe-hint {
+  display: none;
+}
+
+/* The table: one column per product; a label line above each row stays at the left */
+.compare-scroll {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  container-type: inline-size; /* lets the columns be sized from this box (cqw) */
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.compare-grid {
+  --col: minmax(220px, 1fr);
+  display: grid;
+  grid-template-columns: repeat(var(--count), var(--col));
+}
+
+.cell {
+  border-left: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+  padding: 0.55rem 0.9rem 0.8rem;
+  scroll-snap-align: start;
+}
+
+.row-label {
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  grid-column: 1 / -1;
+  letter-spacing: 0.05em;
+  padding: 0.4rem 0;
+  text-transform: uppercase;
+}
+
+/* The bar is as wide as the whole table, so only its text stays at the left when swiping */
+.row-label span {
+  display: inline-block;
+  left: 0;
+  padding: 0 0.9rem;
+  position: sticky;
+}
+
+.differs:not(.row-label) {
+  font-weight: 600;
+}
+
+.row-label.differs span::after {
+  color: var(--accent);
+  content: ' •';
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 0.9rem;
+  position: relative;
+}
+
+.head-image {
+  align-items: center;
+  aspect-ratio: 1;
+  background: var(--surface-2);
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.head-image img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.no-image {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.head-name {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.head-price {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.5rem;
+}
+
+.head-price s,
+.head-price small {
+  color: var(--muted);
+}
+
+.remove-button {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  height: 2rem;
+  position: absolute;
+  right: 1.2rem;
+  top: 1.2rem;
+  width: 2rem;
+  z-index: 1;
+}
+
+.stock-badge {
+  align-self: start;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15rem 0.55rem;
+}
+
+.stock-badge.out {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.stock-badge.low {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.stock-badge.in {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.busy-row {
+  opacity: 0.6;
+}
+
+/* A phone: 2 product columns fill the screen, the rest are swiped to */
+@media (max-width: 576px) {
+  .compare-grid {
+    --col: 50cqw; /* half of the table box: exactly 2 columns */
+  }
+
+  .swipe-hint {
+    display: block;
+  }
+
+  .cell {
+    padding: 0.5rem 0.6rem 0.7rem;
+  }
+
+  .remove-button {
+    right: 0.9rem;
+  }
+}

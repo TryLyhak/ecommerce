@@ -1,0 +1,115 @@
+.specs-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin-top: 1.2rem;
+  padding: 1.2rem 1.3rem;
+}
+
+.specs-heading {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.specs-heading h2 {
+  color: var(--ink);
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.count-text,
+.hint {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.form-error {
+  background: var(--danger-bg);
+  border-radius: 8px;
+  color: var(--danger-text);
+  font-size: 0.85rem;
+  padding: 0.6rem 0.8rem;
+}
+
+.spec-list {
+  display: grid;
+  gap: 0.7rem;
+  list-style: none;
+  margin: 0.8rem 0;
+  padding: 0;
+}
+
+/* One row: 4 fields and the buttons; they wrap on a small screen */
+.spec-row {
+  align-items: end;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  padding-bottom: 0.7rem;
+}
+
+.spec-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.spec-row label span {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.spec-row input {
+  background: var(--input-bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 0.88rem;
+  padding: 0.5rem 0.65rem;
+}
+
+.field-error {
+  color: var(--danger-text);
+  font-size: 0.74rem;
+}
+
+.row-buttons {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.row-buttons button {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  height: 36px;
+  width: 36px;
+}
+
+.row-buttons .danger {
+  color: var(--danger-text);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.specs-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.unsaved {
+  color: var(--warning-text);
+}

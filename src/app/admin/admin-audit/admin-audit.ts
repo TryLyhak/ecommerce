@@ -13,13 +13,14 @@ import { apiErrorMessage } from '../../utils/api-error';
 import { pluralKey } from '../../utils/plural';
 // The actions we record, for the filter menu.
 // Their names are translation keys: admin.audit.action.customer.activated and so on.
-const ACTIONS = [
+export const ACTIONS = [
   'product.created',
   'product.updated',
   'product.published',
   'product.archived',
   'product.unpublished',
   'product.deleted',
+  'product.specs_updated',
   'product_variant.created',
   'product_variant.updated',
   'product_variant.deleted',
@@ -36,6 +37,11 @@ const ACTIONS = [
   'payment.flag_reviewed',
   'payment.confirmed_manually',
   'report.exported',
+  'banner.created',
+  'banner.updated',
+  'banner.image_changed',
+  'banner.reordered',
+  'banner.deleted',
   'coupon.created',
   'coupon.updated',
   'coupon.deleted',
@@ -63,7 +69,7 @@ const ACTIONS = [
 
 // The areas for the "Area" filter (the same list as AuditLog::AREAS in the API).
 // "product" also covers the product's options and images.
-const AREAS: Record<string, string[]> = {
+export const AREAS: Record<string, string[]> = {
   product: ['product.', 'product_variant.', 'product_image.'],
   category: ['category.'],
   order: ['order.'],
@@ -78,6 +84,7 @@ const AREAS: Record<string, string[]> = {
   delivery_zone: ['delivery_zone.'],
   stock: ['stock.'],
   report: ['report.'],
+  banner: ['banner.'],
   system: ['system.'],
 };
 

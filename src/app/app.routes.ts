@@ -14,6 +14,7 @@ import { Orders } from './orders/orders';
 import { OrderDetail } from './order-detail/order-detail';
 import { Account } from './account/account';
 import { Wishlist } from './wishlist/wishlist';
+import { Compare } from './compare/compare';
 import { LoyaltyPage } from './loyalty/loyalty';
 import { NotificationsPage } from './notifications-page/notifications-page';
 import { NotFound } from './not-found/not-found';
@@ -45,6 +46,7 @@ export const routes: Routes = [
   { path: 'orders', component: Orders, canActivate: [authGuard], title: 'titles.orders' },
   { path: 'orders/:id', component: OrderDetail, canActivate: [authGuard], title: 'titles.order' },
   { path: 'wishlist', component: Wishlist, canActivate: [authGuard], title: 'titles.wishlist' },
+  { path: 'compare', component: Compare, title: 'titles.compare' }, // guests too
   {
     path: 'admin',
     loadChildren: () =>

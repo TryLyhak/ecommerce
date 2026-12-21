@@ -225,6 +225,16 @@ a.add-button:hover {
   opacity: 0.6;
 }
 
+/* The compare button sits under the heart */
+.compare-toggle {
+  top: 3.3rem;
+}
+
+.compare-toggle:hover,
+.compare-toggle.saved {
+  color: var(--accent);
+}
+
 /* Responsive */
 @media (max-width: 576px) {
   .product-card .card-body {

@@ -48,7 +48,8 @@
     "admin": "Admin",
     "login": "Login",
     "register": "Register",
-    "logout": "Logout"
+    "logout": "Logout",
+    "compare": "Compare ({{ count }})"
   },
   "footer": {
     "tagline": "Thoughtful finds for everyday living.",
@@ -258,7 +259,17 @@
     "nextPicture": "Next picture",
     "notFoundTitle": "Product not found",
     "notFoundText": "This product does not exist or is no longer available.",
-    "priceFrom": "From {{ price }}"
+    "priceFrom": "From {{ price }}",
+    "addToCompare": "Add to compare",
+    "removeFromCompare": "Remove from compare",
+    "inCompare": "In your compare list",
+    "viewer": {
+      "title": "Product pictures",
+      "open": "Open the picture full screen",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "resetZoom": "Reset zoom"
+    }
   },
   "catalog": {
     "eyebrow": "SCOTT. STORE / COLLECTION",
@@ -703,7 +714,8 @@
     "wishlist": "My wishlist",
     "notFound": "Page not found",
     "forgotPassword": "Forgot password",
-    "resetPassword": "Choose a new password"
+    "resetPassword": "Choose a new password",
+    "compare": "Compare products"
   },
   "notFound": {
     "code": "404",
@@ -714,5 +726,29 @@
   },
   "a11y": {
     "skipToContent": "Skip to main content"
+  },
+  "compare": {
+    "title": "Compare products",
+    "count": "{{ count }} of {{ max }} products",
+    "clearAll": "Remove all",
+    "loading": "Loading the comparison...",
+    "loadError": "We couldn't load the comparison. Check your connection and try again.",
+    "empty": "Nothing to compare yet. Add up to {{ max }} products with the compare button on a product.",
+    "addAnother": "Add another product to see them side by side.",
+    "swipe": "Swipe sideways to see the other products.",
+    "remove": "Remove {{ name }} from the comparison",
+    "inStock": "In stock",
+    "rows": {
+      "category": "Category",
+      "brand": "Brand",
+      "rating": "Rating"
+    },
+    "ratingText": "{{ rating }} ★ ({{ count }})",
+    "changeFailed": "We couldn't change your compare list. Please try again.",
+    "full": "You can compare up to {{ max }} products. Remove one first.",
+    "added": "Added to compare ({{ count }} of {{ max }}).",
+    "removed": "Removed from compare.",
+    "open": "Open the comparison",
+    "notAdded": "Your compare list was already full, so {{ count }} product(s) from this browser were not added."
   }
 }

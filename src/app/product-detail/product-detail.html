@@ -126,6 +126,21 @@
         ></i>
         {{ (isSaved() ? 'product.savedButton' : 'product.saveToWishlist') | transloco }}
       </button>
+      <!-- Compare: the same look as the wishlist button -->
+      <button
+        type="button"
+        class="wishlist-detail-button"
+        [class.saved]="inCompare()"
+        [disabled]="comparing()"
+        (click)="toggleCompare()"
+        [attr.aria-pressed]="inCompare()"
+      >
+        <i class="bi" [class.bi-layout-three-columns]="!inCompare()" [class.bi-check2-square]="inCompare()"></i>
+        {{ (inCompare() ? 'product.inCompare' : 'product.addToCompare') | transloco }}
+      </button>
+      @if (inCompare()) {
+        <a routerLink="/compare" class="secure-note">{{ 'compare.open' | transloco }} <i class="bi bi-arrow-right"></i></a>
+      }
       <p class="secure-note">
         <i class="bi bi-shield-check"></i> {{ 'product.secureNote' | transloco }}
       </p>

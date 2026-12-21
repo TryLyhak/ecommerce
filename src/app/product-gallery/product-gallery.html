@@ -4,12 +4,18 @@
   } @if (onSale()) {
   <span class="sale-badge">{{ 'product.onSale' | transloco }}</span>
   } @if (currentImage(); as image) {
-  <!-- Move the mouse to zoom, click to open the big viewer -->
+  <!-- Move the mouse to zoom; a click, a tap or Enter opens the full-screen viewer.
+       preventDefault: the same key press must not also "click" the viewer's Close button -->
   <div
     class="zoom-frame"
-    (mousemove)="onMouseMove($event)"
-    (mouseleave)="zooming.set(false)"
+    role="button"
+    tabindex="0"
+    [attr.aria-label]="'product.viewer.open' | transloco"
+    (pointermove)="onPointerMove($event)"
+    (pointerleave)="zooming.set(false)"
     (click)="openLightbox()"
+    (keydown.enter)="openLightbox(); $event.preventDefault()"
+    (keydown.space)="openLightbox(); $event.preventDefault()"
   >
     <img
       [src]="image.url"
@@ -42,42 +48,7 @@
 </div>
 }
 
-<!-- Full-screen viewer -->
+<!-- Full-screen viewer (pinch, double-tap, buttons and keyboard zoom) -->
 @if (lightboxOpen()) {
-<div class="lightbox" (click)="closeLightbox()">
-  <button
-    type="button"
-    class="lightbox-close"
-    (click)="closeLightbox()"
-    [attr.aria-label]="'common.close' | transloco"
-  >
-    <i class="bi bi-x-lg"></i>
-  </button>
-
-  @if (images().length > 1) {
-  <button
-    type="button"
-    class="lightbox-arrow left"
-    (click)="step(-1); $event.stopPropagation()"
-    [attr.aria-label]="'product.previousPicture' | transloco"
-  >
-    <i class="bi bi-chevron-left"></i>
-  </button>
-  <button
-    type="button"
-    class="lightbox-arrow right"
-    (click)="step(1); $event.stopPropagation()"
-    [attr.aria-label]="'product.nextPicture' | transloco"
-  >
-    <i class="bi bi-chevron-right"></i>
-  </button>
-  } @if (currentImage(); as image) {
-  <img
-    [src]="image.url"
-    [alt]="image.alt"
-    class="lightbox-image"
-    (click)="$event.stopPropagation()"
-  />
-  }
-</div>
+<app-image-viewer [images]="images()" [(index)]="selectedIndex" (closed)="closeLightbox()" />
 }

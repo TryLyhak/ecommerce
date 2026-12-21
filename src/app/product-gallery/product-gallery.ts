@@ -1,5 +1,6 @@
-import { Component, HostListener, computed, effect, input, signal, untracked } from '@angular/core';
+import { Component, computed, effect, input, signal, untracked } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { ImageViewer } from '../image-viewer/image-viewer';
 
 // One picture of the gallery
 export interface GalleryImage {
@@ -7,12 +8,12 @@ export interface GalleryImage {
   alt: string;
 }
 
-// The product pictures on the product page: the big picture (move the mouse to zoom,
-// click to open the full-screen viewer), the thumbnails, and the viewer itself
-// (Esc closes it, the arrow keys change the picture).
+// The product pictures on the product page: the big picture (move the mouse to zoom;
+// a click, a tap or Enter opens the full-screen viewer), the thumbnails, and the viewer
+// (pinch and double-tap zoom live in ImageViewer).
 @Component({
   selector: 'app-product-gallery',
-  imports: [TranslocoPipe],
+  imports: [TranslocoPipe, ImageViewer],
   templateUrl: './product-gallery.html',
   styleUrl: './product-gallery.css',
 })
@@ -49,8 +50,12 @@ export class ProductGallery {
     this.selectedIndex.set(index);
   }
 
-  // Move the zoom to the spot under the mouse (as a percentage of the picture)
-  onMouseMove(event: MouseEvent): void {
+  // Move the zoom to the spot under the mouse (as a percentage of the picture).
+  // Only for a real mouse: on a phone a tap opens the viewer instead of this small zoom.
+  onPointerMove(event: PointerEvent): void {
+    if (event.pointerType !== 'mouse') {
+      return;
+    }
     const box = (event.currentTarget as HTMLElement).getBoundingClientRect();
     const x = ((event.clientX - box.left) / box.width) * 100;
     const y = ((event.clientY - box.top) / box.height) * 100;
@@ -68,30 +73,5 @@ export class ProductGallery {
 
   closeLightbox(): void {
     this.lightboxOpen.set(false);
-  }
-
-  // Go to the next (+1) or previous (-1) picture, and wrap around at the ends
-  step(direction: number): void {
-    const total = this.images().length;
-    if (total < 2) {
-      return;
-    }
-    this.selectedIndex.update((index) => (index + direction + total) % total);
-  }
-
-  // Keyboard: Esc closes the viewer, the arrow keys change the picture
-  @HostListener('document:keydown', ['$event'])
-  onKeyDown(event: KeyboardEvent): void {
-    if (!this.lightboxOpen()) {
-      return;
-    }
-
-    if (event.key === 'Escape') {
-      this.closeLightbox();
-    } else if (event.key === 'ArrowRight') {
-      this.step(1);
-    } else if (event.key === 'ArrowLeft') {
-      this.step(-1);
-    }
   }
 }

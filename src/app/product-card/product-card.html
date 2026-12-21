@@ -20,6 +20,19 @@
       <i class="bi" [class.bi-heart]="!isSaved()" [class.bi-heart-fill]="isSaved()"></i>
     </button>
 
+    <!-- Compare button: add to / remove from the compare list -->
+    <button
+      type="button"
+      class="wishlist-heart compare-toggle"
+      [class.saved]="inCompare()"
+      [disabled]="comparing()"
+      (click)="toggleCompare()"
+      [attr.aria-label]="(inCompare() ? 'product.removeFromCompare' : 'product.addToCompare') | transloco"
+      [attr.aria-pressed]="inCompare()"
+    >
+      <i class="bi" [class.bi-layout-three-columns]="!inCompare()" [class.bi-check2-square]="inCompare()"></i>
+    </button>
+
     <a
       [routerLink]="['/product', product().slug]"
       class="product-image-link"

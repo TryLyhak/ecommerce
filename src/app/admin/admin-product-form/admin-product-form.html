@@ -229,4 +229,9 @@
       <a routerLink="/admin/products" class="cancel-link">{{ 'common.cancel' | transloco }}</a>
     </div>
   </form>
+
+  <!-- Specifications (after the form: they have their own Save button) -->
+  @if (productId(); as id) {
+    <app-admin-product-specs [productId]="id" />
+  }
 }

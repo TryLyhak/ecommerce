@@ -1,0 +1,59 @@
+<section class="card specs-card" aria-labelledby="specs-title">
+  <div class="specs-heading">
+    <h2 id="specs-title">{{ 'admin.specs.title' | transloco }}</h2>
+    <span class="count-text">{{ 'admin.specs.count' | transloco: { count: rows.length, max: max } }}</span>
+  </div>
+  <p class="hint">{{ 'admin.specs.hint' | transloco }}</p>
+
+  @if (loading()) {
+    <p class="hint">{{ 'admin.specs.loading' | transloco }}</p>
+  } @else {
+    @if (errorMessage()) {
+      <p class="form-error" role="alert">{{ errorMessage() }}</p>
+    }
+
+    <ol class="spec-list">
+      @for (row of rows.controls; track row; let i = $index, first = $first, last = $last) {
+        <li class="spec-row" [formGroup]="row">
+          <label>
+            <span>{{ 'admin.specs.name' | transloco }}</span>
+            <input type="text" formControlName="name" maxlength="100" placeholder="Screen" />
+            @if (errorFor(i, 'name'); as message) { <small class="field-error">{{ message }}</small> }
+          </label>
+          <label>
+            <span>{{ 'admin.specs.nameKm' | transloco }}</span>
+            <input type="text" formControlName="name_km" maxlength="100" />
+          </label>
+          <label>
+            <span>{{ 'admin.specs.value' | transloco }}</span>
+            <input type="text" formControlName="value" maxlength="255" placeholder="16 inch" />
+            @if (errorFor(i, 'value'); as message) { <small class="field-error">{{ message }}</small> }
+          </label>
+          <label>
+            <span>{{ 'admin.specs.valueKm' | transloco }}</span>
+            <input type="text" formControlName="value_km" maxlength="255" />
+          </label>
+          <div class="row-buttons">
+            <button type="button" (click)="move(i, -1)" [disabled]="first" [attr.aria-label]="'admin.specs.moveUp' | transloco: { number: i + 1 }"><i class="bi bi-arrow-up"></i></button>
+            <button type="button" (click)="move(i, 1)" [disabled]="last" [attr.aria-label]="'admin.specs.moveDown' | transloco: { number: i + 1 }"><i class="bi bi-arrow-down"></i></button>
+            <button type="button" class="danger" (click)="removeRow(i)" [attr.aria-label]="'admin.specs.removeRow' | transloco: { number: i + 1 }"><i class="bi bi-trash"></i></button>
+          </div>
+        </li>
+      } @empty {
+        <li class="hint">{{ 'admin.specs.empty' | transloco }}</li>
+      }
+    </ol>
+
+    <div class="specs-actions">
+      <button type="button" class="secondary-button" (click)="addRow()" [disabled]="rows.length >= max">
+        <i class="bi bi-plus-lg"></i> {{ 'admin.specs.add' | transloco }}
+      </button>
+      <button type="button" class="primary-button" (click)="save()" [disabled]="saving()">
+        {{ (saving() ? 'common.saving' : 'admin.specs.save') | transloco }}
+      </button>
+      @if (rows.dirty) {
+        <span class="hint unsaved">{{ 'admin.specs.unsaved' | transloco }}</span>
+      }
+    </div>
+  }
+</section>

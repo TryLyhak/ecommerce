@@ -60,6 +60,14 @@ export class CatalogService {
     });
   }
 
+  // GET /products/compare?ids=3,8 (at most 4): the products with their specs, in that order,
+  // plus the ids that are no longer for sale
+  compareProducts(ids: number[]): Observable<ProductLookupResponse> {
+    return this.http.get<ProductLookupResponse>(`${this.apiUrl}/products/compare`, {
+      params: new HttpParams().set('ids', ids.join(',')),
+    });
+  }
+
   // GET /products/{slug} (the product plus related products)
   getProduct(slug: string): Observable<ProductDetailResponse> {
     return this.http.get<ProductDetailResponse>(

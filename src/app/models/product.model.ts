@@ -74,6 +74,25 @@ export interface Product {
   main_image: string | null;
   images?: ProductImage[];
   category?: Category;
+  options?: ProductOptionGroup[]; // the choices of a product with variants, e.g. Size: S, M
+  specs?: ProductSpec[]; // only sent by the compare endpoint
+}
+
+// One option of a product with variants (e.g. Color) and its values (Red, Blue)
+export interface ProductOptionGroup {
+  id: number;
+  name: string;
+  name_km: string | null;
+  slug: string;
+  values: { id: number; value: string; value_km: string | null }[];
+}
+
+// One specification row, e.g. "Screen" = "16 inch" (with optional Khmer text)
+export interface ProductSpec {
+  name: string;
+  name_km: string | null;
+  value: string;
+  value_km: string | null;
 }
 
 // Laravel wraps lists in "data" and adds page information in "meta"

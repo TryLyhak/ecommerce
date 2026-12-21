@@ -67,6 +67,12 @@
           }
         </a>
         }
+        @if (compareCount() > 0) {
+        <a routerLink="/compare" class="wishlist-button" [attr.aria-label]="'nav.compare' | transloco: { count: compareCount() }">
+          <i class="bi bi-layout-three-columns"></i>
+          <span class="wishlist-count">{{ compareCount() }}</span>
+        </a>
+        }
         <a routerLink="/cart" class="cart-button">
           <i class="bi bi-bag me-2"></i>{{ 'nav.cart' | transloco }}
           <span class="cart-count">{{ cartCount() }}</span>

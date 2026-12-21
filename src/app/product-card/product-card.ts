@@ -4,6 +4,8 @@ import { Router, RouterLink } from '@angular/router';
 import { toKHRPipe } from '../custom-pipe/to-khr-pipe';
 import { CartStore } from '../services/cart-store.service';
 import { WishlistStore } from '../services/wishlist-store.service';
+import { CompareStore } from '../services/compare-store.service';
+import { toggleCompare } from '../utils/compare-toggle';
 import { AuthService } from '../services/auth.service';
 import { Product } from '../models/product.model';
 import { showToast } from '../utils/toast';
@@ -28,6 +30,7 @@ export class ProductCard {
 
   private cart = inject(CartStore);
   private wishlist = inject(WishlistStore);
+  private compare = inject(CompareStore);
   private auth = inject(AuthService);
   private router = inject(Router);
 
@@ -36,6 +39,10 @@ export class ProductCard {
 
   // Is this product in the customer's wishlist?
   isSaved = computed(() => this.wishlist.has(this.product().id));
+
+  // Is this product in the compare list? (guests too: their list is kept in the browser)
+  inCompare = computed(() => this.compare.ids().includes(this.product().id));
+  comparing = signal(false);
 
   // Products with options (size, colour...): shown as "From $15". The server already sends the
   // price of the cheapest active option in current_price (with its normal price and sale state),
@@ -56,6 +63,12 @@ export class ProductCard {
       next: () => showToast('success', translate('product.added')),
       error: (err) => showToast('error', this.cart.errorMessage(err)),
     });
+  }
+
+  // The compare button: add the product to the compare list, or take it out
+  toggleCompare(): void {
+    this.comparing.set(true);
+    toggleCompare(this.compare, this.product().id, () => this.comparing.set(false));
   }
 
   // The heart button: save the product, or remove it if it is already saved
