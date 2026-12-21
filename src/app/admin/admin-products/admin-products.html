@@ -41,11 +41,11 @@
         [value]="category.id"
         [selected]="categoryId() === '' + category.id"
       >
-        {{ category.name }}
+        {{ category | localized }}
       </option>
       @for (child of category.children ?? []; track child.id) {
       <option [value]="child.id" [selected]="categoryId() === '' + child.id">
-        &nbsp;&nbsp;— {{ child.name }}
+        &nbsp;&nbsp;— {{ child | localized }}
       </option>
       } }
     </select>
@@ -117,13 +117,13 @@
           }
         </td>
         <td>
-          <strong>{{ product.name }}</strong>
+          <strong>{{ product | localized }}</strong>
           <small
             >{{ product.sku || ('admin.common.noSku' | transloco) }}@if (product.brand) { · {{
             product.brand }} }</small
           >
         </td>
-        <td>{{ product.category?.name ?? '—' }}</td>
+        <td>{{ product.category ? (product.category | localized) : '—' }}</td>
         <td class="num">
           @if (onSale(product)) { {{ product.sale_price | currency }}
           <small class="old-price">{{ product.price | currency }}</small>

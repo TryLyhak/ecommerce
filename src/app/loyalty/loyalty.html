@@ -78,7 +78,9 @@
                   @if (row.order) {
                     <a [routerLink]="['/orders', row.order.id]">{{ row.order.order_number }}</a>
                   }
-                  @if (row.note) {
+                  @if (noteKey(row); as key) {
+                    <small>{{ key | transloco }}</small>
+                  } @else if (row.note) {
                     <small>{{ row.note }}</small>
                   }
                 </td>

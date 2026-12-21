@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -13,6 +13,10 @@ import { DeliveryZone } from '../../models/address.model';
 import { AdminDeliveryService } from '../../services/admin-delivery.service';
 import { apiErrorMessage } from '../../utils/api-error';
 import { showToast } from '../../utils/toast';
+import { ProvinceNamePipe } from '../../pipes/province-name.pipe';
+import { LocalizedPipe } from '../../pipes/localized.pipe';
+import { LanguageService } from '../../services/language.service';
+import { FORM_ERRORS } from '../../directives/field-error.directive';
 
 // The form of one zone
 type ZoneForm = FormGroup<{
@@ -23,12 +27,16 @@ type ZoneForm = FormGroup<{
 
 @Component({
   selector: 'app-admin-delivery',
-  imports: [ReactiveFormsModule, TranslocoPipe],
+  imports: [ReactiveFormsModule, FORM_ERRORS, TranslocoPipe, ProvinceNamePipe, LocalizedPipe],
   templateUrl: './admin-delivery.html',
   styleUrl: './admin-delivery.css',
 })
 export class AdminDelivery {
   private deliveryService = inject(AdminDeliveryService);
+  private language = inject(LanguageService);
+
+  // True when the admin is shown in Khmer (the zone card then puts the Khmer name first)
+  isKhmer = computed(() => this.language.lang() === 'km');
 
   // Signals: the template updates automatically when they change
   zones = signal<DeliveryZone[]>([]);

@@ -38,6 +38,7 @@ export interface DeliveryZone {
 export interface DeliveryDetails {
   zone_id: number;
   zone: string;
+  zone_km: string | null; // Khmer zone name, null = show the English one
   fee: number; // what the customer pays (0 when free)
   standard_fee: number; // the zone's normal fee
   free_delivery_min: number | null;

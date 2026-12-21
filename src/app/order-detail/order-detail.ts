@@ -26,10 +26,11 @@ import { moneyText, orderTimeline } from '../utils/order-timeline';
 import { KhqrCard } from './khqr-card/khqr-card';
 import { showToast } from '../utils/toast';
 import { TranslatedTitleStrategy } from '../i18n/translated-title.strategy';
+import { ProvinceNamePipe } from '../pipes/province-name.pipe';
 
 @Component({
   selector: 'app-order-detail',
-  imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, LocalizedPipe, KhqrCard],
+  imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, LocalizedPipe, KhqrCard, ProvinceNamePipe],
   templateUrl: './order-detail.html',
   styleUrl: './order-detail.css',
 })

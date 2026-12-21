@@ -207,7 +207,7 @@
       <p class="role-description">{{ ('admin.roleDescriptions.' + role.name) | transloco }}</p>
       <div class="chips">
         @for (permission of role.permissions; track permission) {
-          <span class="chip">{{ permission }}</span>
+          <span class="chip" [title]="permission">{{ ('admin.permissions.' + permission) | transloco }}</span>
         }
       </div>
     </details>

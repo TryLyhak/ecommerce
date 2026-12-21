@@ -9,7 +9,7 @@ export interface AdminReview {
   comment: string | null;
   status: ReviewStatus;
   reviewer: { id: number; name: string; email: string } | null; // null if the account was deleted
-  product: { id: number; name: string; slug: string } | null;
+  product: { id: number; name: string; name_km: string | null; slug: string } | null;
   created_at: string;
   updated_at: string;
 }

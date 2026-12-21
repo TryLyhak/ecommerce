@@ -18,7 +18,7 @@
       <div class="badges">
         <span class="pay-status pay-{{ p.status }}">{{ ('orders.payment.' + p.status) | transloco }}</span>
         @if (p.is_sandbox) {
-          <span class="sandbox-badge">Sandbox</span>
+          <span class="sandbox-badge">{{ 'admin.payments.sandbox' | transloco }}</span>
         }
       </div>
     </div>

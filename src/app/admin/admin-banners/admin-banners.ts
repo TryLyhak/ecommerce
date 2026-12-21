@@ -10,6 +10,7 @@ import { AdminBannerService } from '../../services/admin-banner.service';
 import { apiErrorMessage } from '../../utils/api-error';
 import { SHOP_UTC_OFFSET, toShopInput } from '../../utils/shop-time';
 import { showToast } from '../../utils/toast';
+import { FORM_ERRORS } from '../../directives/field-error.directive';
 
 // The picture rules (the server checks them again)
 export const BANNER_MIN_WIDTH = 1200;
@@ -22,7 +23,7 @@ export const SHOP_LINK = /^\/(?![/\\])[\x21-\x7E]*$/;
 // Admin page: the banners of the home page carousel (needs promotions.manage)
 @Component({
   selector: 'app-admin-banners',
-  imports: [ReactiveFormsModule, LocalDatePipe, TranslocoPipe],
+  imports: [ReactiveFormsModule, FORM_ERRORS, LocalDatePipe, TranslocoPipe],
   templateUrl: './admin-banners.html',
   styleUrl: './admin-banners.css',
 })

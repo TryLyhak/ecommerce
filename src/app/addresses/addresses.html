@@ -68,7 +68,7 @@
             <select formControlName="province">
               <option value="" disabled>{{ 'addresses.chooseProvince' | transloco }}</option>
               @for (province of provinces(); track province) {
-                <option [value]="province">{{ province }}</option>
+                <option [value]="province">{{ province | provinceName }}</option>
               }
             </select>
             @if (form.controls.province.touched && form.controls.province.invalid) {
@@ -147,7 +147,7 @@
           <p class="address-name">{{ address.recipient_name }} · {{ address.phone }}</p>
           <p class="address-text">
             {{ address.address_line }}<br />
-            @if (address.district) { {{ address.district }}, }{{ address.province }}
+            @if (address.district) { {{ address.district }}, }{{ address.province | provinceName }}
           </p>
 
           <div class="address-actions">

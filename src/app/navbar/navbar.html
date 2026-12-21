@@ -73,10 +73,20 @@
           <span class="wishlist-count">{{ compareCount() }}</span>
         </a>
         }
-        <a routerLink="/cart" class="cart-button">
+        <a
+          routerLink="/cart"
+          class="cart-button"
+          [attr.aria-label]="'nav.cartCount' | pluralKey: cartCount() | transloco: { count: cartCount() }"
+        >
           <i class="bi bi-bag me-2"></i>{{ 'nav.cart' | transloco }}
-          <span class="cart-count">{{ cartCount() }}</span>
+          <span class="cart-count" aria-hidden="true">{{ cartCount() }}</span>
         </a>
+        <!-- Always in the page, so the change is read out when the text changes -->
+        <span class="visually-hidden" aria-live="polite" aria-atomic="true">
+          @if (cartAnnouncement() !== null) {
+            {{ 'nav.cartCount' | pluralKey: cartAnnouncement() | transloco: { count: cartAnnouncement() } }}
+          }
+        </span>
       </form>
       <div class="auth-actions">
         <!-- Language (EN | ខ្មែរ) and light / dark mode -->

@@ -11,7 +11,7 @@ import { AdminStock } from './admin-stock';
 function movement(overrides: Partial<StockMovement>): StockMovement {
   return {
     id: 1,
-    product: { id: 4, name: 'Wireless Earbuds', sku: 'WE-01' },
+    product: { id: 4, name: 'Wireless Earbuds', name_km: null, sku: 'WE-01' },
     variant_id: null,
     variant_label: null,
     change: -2,

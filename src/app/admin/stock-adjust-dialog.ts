@@ -5,6 +5,7 @@ import { StockMovement } from '../models/stock.model';
 import { AdminStockService } from '../services/admin-stock.service';
 import { apiErrorMessage } from '../utils/api-error';
 import { showToast } from '../utils/toast';
+import { showDialogError } from '../utils/dialog-error';
 
 // What is being adjusted: a product without options, or one option of a product
 export interface StockAdjustTarget {
@@ -72,15 +73,15 @@ export async function openStockAdjustDialog(
       const change = Number(changeText);
 
       if (changeText === '' || !Number.isInteger(change) || change === 0) {
-        Swal.showValidationMessage(translate('admin.stock.changeRequired'));
+        showDialogError(translate('admin.stock.changeRequired'), 'stock-change');
         return false;
       }
       if (target.current + change < 0) {
-        Swal.showValidationMessage(translate('admin.stock.belowZero', { count: target.current }));
+        showDialogError(translate('admin.stock.belowZero', { count: target.current }), 'stock-change');
         return false;
       }
       if (reason.length < 3) {
-        Swal.showValidationMessage(translate('admin.stock.reasonRequired'));
+        showDialogError(translate('admin.stock.reasonRequired'), 'stock-reason');
         return false;
       }
 
@@ -94,7 +95,7 @@ export async function openStockAdjustDialog(
           }),
         );
       } catch (err) {
-        Swal.showValidationMessage(apiErrorMessage(err));
+        showDialogError(apiErrorMessage(err));
         return false;
       }
     },

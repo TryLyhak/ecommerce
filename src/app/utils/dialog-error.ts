@@ -1,0 +1,27 @@
+import Swal from 'sweetalert2';
+
+/**
+ * Shows an error inside an open SweetAlert dialog that has its own fields (html: '...').
+ * SweetAlert links its message only to its built-in input, so for our own fields we:
+ *  - mark the wrong field with aria-invalid and link the message with aria-describedby,
+ *  - put the keyboard focus on it, so a screen reader reads its label and the error.
+ * Without a fieldId (e.g. an error from the server) only the message is shown.
+ */
+export function showDialogError(message: string, fieldId?: string): void {
+  Swal.showValidationMessage(message);
+
+  const popup = Swal.getPopup();
+  // A field marked by an earlier try is not wrong any more
+  popup?.querySelectorAll('[aria-invalid="true"]').forEach((old) => {
+    old.removeAttribute('aria-invalid');
+    old.removeAttribute('aria-describedby');
+  });
+
+  const field = fieldId ? popup?.querySelector<HTMLElement>(`#${fieldId}`) : null;
+  const messageBox = Swal.getValidationMessage();
+  if (field && messageBox?.id) {
+    field.setAttribute('aria-invalid', 'true');
+    field.setAttribute('aria-describedby', messageBox.id);
+    field.focus();
+  }
+}

@@ -14,10 +14,12 @@ import { apiErrorMessage } from '../../utils/api-error';
 import { showToast } from '../../utils/toast';
 import { TranslatedTitleStrategy } from '../../i18n/translated-title.strategy';
 import { openCompleteRefundDialog, openRefundDialog } from '../refund-dialog';
+import { ProvinceNamePipe } from '../../pipes/province-name.pipe';
+import { LocalizedPipe } from '../../pipes/localized.pipe';
 
 @Component({
   selector: 'app-admin-order-detail',
-  imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe],
+  imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, ProvinceNamePipe, LocalizedPipe],
   templateUrl: './admin-order-detail.html',
   styleUrl: './admin-order-detail.css',
 })

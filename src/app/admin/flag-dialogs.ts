@@ -4,6 +4,7 @@ import Swal from 'sweetalert2';
 import { AdminPayment, FlagAction } from '../models/admin-payment.model';
 import { AdminPaymentService } from '../services/admin-payment.service';
 import { apiErrorMessage } from '../utils/api-error';
+import { showDialogError } from '../utils/dialog-error';
 
 // "$12.50" for dollars; another currency keeps its code, e.g. "KHR 60,000.00"
 export function moneyIn(amount: number, currency: string | null | undefined): string {
@@ -94,7 +95,7 @@ export async function openFlagDialog(
     preConfirm: async () => {
       const note = (document.getElementById('flag-note') as HTMLTextAreaElement).value.trim();
       if (note.length < 3) {
-        Swal.showValidationMessage(translate('admin.refund.reasonRequired'));
+        showDialogError(translate('admin.refund.reasonRequired'), 'flag-note');
         return false;
       }
 
@@ -108,7 +109,7 @@ export async function openFlagDialog(
         await firstValueFrom(request);
         return true;
       } catch (err) {
-        Swal.showValidationMessage(apiErrorMessage(err));
+        showDialogError(apiErrorMessage(err));
         return false;
       }
     },

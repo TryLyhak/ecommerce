@@ -25,8 +25,8 @@
 .note.error,.pane-error{color:var(--danger-text)}
 .more,.older{display:block;margin:.5rem auto;padding:.3rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:.78rem}
 .chat-pane{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0}
-.placeholder{margin:auto;color:var(--muted);text-align:center}
-.placeholder .bi{font-size:2.5rem}
+.chat-placeholder{margin:auto;color:var(--muted);text-align:center}
+.chat-placeholder .bi{font-size:2.5rem}
 .pane-head{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;border-bottom:1px solid var(--line)}
 .back{display:none;border:0;background:none;color:var(--ink);font-size:1.2rem}
 .who{display:flex;flex:1;flex-direction:column;min-width:0;color:var(--ink)}

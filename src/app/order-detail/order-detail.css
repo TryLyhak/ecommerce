@@ -297,7 +297,7 @@
 .pay-button {
   background: var(--accent);
   border-style: solid;
-  color: #fff;
+  color: var(--on-accent); /* white in light mode, dark in dark mode */
 }
 
 .pay-button.secondary {

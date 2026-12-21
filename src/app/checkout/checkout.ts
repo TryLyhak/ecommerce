@@ -14,10 +14,12 @@ import { PaymentService } from '../services/payment.service';
 import { showToast } from '../utils/toast';
 import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { LocalizedPipe } from '../pipes/localized.pipe';
+import { ProvinceNamePipe } from '../pipes/province-name.pipe';
+import { FieldErrorDirective } from '../directives/field-error.directive';
 
 @Component({
   selector: 'app-checkout',
-  imports: [CurrencyPipe, RouterLink, TranslocoPipe, LocalizedPipe],
+  imports: [CurrencyPipe, RouterLink, TranslocoPipe, LocalizedPipe, ProvinceNamePipe, FieldErrorDirective],
   templateUrl: './checkout.html',
   styleUrl: './checkout.css',
 })

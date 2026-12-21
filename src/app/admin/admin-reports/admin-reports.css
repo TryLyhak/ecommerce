@@ -50,7 +50,7 @@
 .report-tabs button.active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent); /* white in light mode, dark in dark mode (white on light coral is too faint) */
   font-weight: 600;
 }
 

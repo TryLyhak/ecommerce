@@ -18,8 +18,10 @@ export interface ProductAttribute {
 export interface VariantOption {
   attribute_id: number;
   attribute: string;
+  attribute_km: string | null; // Khmer names, null = show the English one
   value_id: number;
   value: string;
+  value_km: string | null;
 }
 
 // A variant as the admin API returns it (staff see the exact stock)

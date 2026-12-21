@@ -28,6 +28,9 @@ import { showToast } from '../../utils/toast';
 import { apiErrorMessage } from '../../utils/api-error';
 
 import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
+import { LocalizedPipe, localizedField } from '../../pipes/localized.pipe';
+import { LanguageService } from '../../services/language.service';
+import { FORM_ERRORS } from '../../directives/field-error.directive';
 // The stock must be a whole number
 function wholeNumber(control: AbstractControl): ValidationErrors | null {
   const value = control.value;
@@ -38,7 +41,7 @@ function wholeNumber(control: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-admin-product-variants',
-  imports: [PluralKeyPipe, ReactiveFormsModule, RouterLink, CurrencyPipe, TranslocoPipe],
+  imports: [PluralKeyPipe, ReactiveFormsModule, FORM_ERRORS, RouterLink, CurrencyPipe, TranslocoPipe, LocalizedPipe],
   templateUrl: './admin-product-variants.html',
   styleUrl: './admin-product-variants.css',
 })
@@ -49,6 +52,7 @@ export class AdminProductVariants {
   private variantService = inject(AdminVariantService);
   private stockService = inject(AdminStockService);
   private auth = inject(AuthService);
+  private language = inject(LanguageService);
 
   // Stock: "Adjust stock" needs inventory.adjust, the history needs inventory.view
   readonly canAdjustStock = this.auth.hasPermission('inventory.adjust');
@@ -247,7 +251,7 @@ export class AdminProductVariants {
     if (required && chosenIds.length !== list.length) {
       this.formError.set(
         translate('admin.variants.chooseEvery', {
-          options: list.map((attribute) => attribute.name).join(', '),
+          options: list.map((attribute) => localizedField(attribute, 'name', this.language.lang())).join(', '),
         }),
       );
       return;
@@ -373,7 +377,7 @@ export class AdminProductVariants {
     const movement = await openStockAdjustDialog(
       {
         productId: item.id,
-        productName: item.name,
+        productName: localizedField(item, 'name', this.language.lang()),
         variantId: variant.id,
         optionLabel: this.optionsText(variant),
         current: variant.stock_quantity,
@@ -387,9 +391,11 @@ export class AdminProductVariants {
     }
   }
 
+  // e.g. "Size: M · Colour: Red", in Khmer when the option has a Khmer name (English otherwise)
   optionsText(variant: AdminVariant): string {
+    const lang = this.language.lang();
     return variant.options
-      .map((option) => `${option.attribute}: ${option.value}`)
+      .map((option) => `${localizedField(option, 'attribute', lang)}: ${localizedField(option, 'value', lang)}`)
       .join(' · ');
   }
 }

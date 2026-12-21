@@ -12,10 +12,11 @@ import { AuthService } from '../../services/auth.service';
 import { apiErrorMessage } from '../../utils/api-error';
 import { showToast } from '../../utils/toast';
 import { AdminCustomerLoyalty } from '../admin-customer-loyalty/admin-customer-loyalty';
+import { ProvinceNamePipe } from '../../pipes/province-name.pipe';
 
 @Component({
   selector: 'app-admin-customer-detail',
-  imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, AdminCustomerLoyalty],
+  imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, AdminCustomerLoyalty, ProvinceNamePipe],
   templateUrl: './admin-customer-detail.html',
   styleUrl: './admin-customer-detail.css',
 })

@@ -70,6 +70,7 @@ export interface OrderShipping {
   district: string | null;
   address_line: string;
   zone: string | null;
+  zone_km?: string | null; // only on the admin order page: the zone's Khmer name
 }
 
 export interface OrderStatusEntry {

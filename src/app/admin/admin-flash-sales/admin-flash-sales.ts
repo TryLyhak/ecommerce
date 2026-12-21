@@ -25,10 +25,14 @@ import { showToast } from '../../utils/toast';
 import { apiErrorMessage } from '../../utils/api-error';
 
 import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
-// One product line of the form. name, price and has_variants are only for display.
+import { LocalizedPipe, localizedField } from '../../pipes/localized.pipe';
+import { LanguageService } from '../../services/language.service';
+import { FORM_ERRORS } from '../../directives/field-error.directive';
+// One product line of the form. name, name_km, price and has_variants are only for display.
 type ProductLine = FormGroup<{
   product_id: FormControl<number>;
   name: FormControl<string>;
+  name_km: FormControl<string>; // '' = no Khmer name (the English one is shown)
   price: FormControl<number>;
   has_variants: FormControl<boolean>;
   discount_type: FormControl<FlashDiscountType>;
@@ -37,7 +41,7 @@ type ProductLine = FormGroup<{
 
 @Component({
   selector: 'app-admin-flash-sales',
-  imports: [PluralKeyPipe, ReactiveFormsModule, CurrencyPipe, LocalDatePipe, TranslocoPipe],
+  imports: [PluralKeyPipe, ReactiveFormsModule, FORM_ERRORS, CurrencyPipe, LocalDatePipe, TranslocoPipe, LocalizedPipe],
   templateUrl: './admin-flash-sales.html',
   styleUrl: './admin-flash-sales.css',
 })
@@ -45,6 +49,7 @@ export class AdminFlashSales implements OnInit {
   private fb = inject(FormBuilder);
   private flashSaleService = inject(AdminFlashSaleService);
   private productService = inject(AdminProductService);
+  private language = inject(LanguageService);
 
   // Signals: the template updates automatically when they change
   sales = signal<AdminFlashSale[]>([]);
@@ -79,6 +84,8 @@ export class AdminFlashSales implements OnInit {
       Validators.required,
       Validators.maxLength(120),
     ]),
+    // The Khmer name is optional and only shown in the admin (the shop shows the English name)
+    name_km: this.fb.nonNullable.control('', [Validators.maxLength(120)]),
     description: this.fb.nonNullable.control('', [Validators.maxLength(255)]),
     starts_at: this.fb.nonNullable.control('', [Validators.required]), // datetime-local text
     ends_at: this.fb.nonNullable.control('', [Validators.required]),
@@ -154,6 +161,7 @@ export class AdminFlashSales implements OnInit {
 
     this.form.reset({
       name: sale?.name ?? '',
+      name_km: sale?.name_km ?? '',
       description: sale?.description ?? '',
       starts_at: this.toLocalInput(sale?.starts_at ?? null),
       ends_at: this.toLocalInput(sale?.ends_at ?? null),
@@ -178,6 +186,7 @@ export class AdminFlashSales implements OnInit {
               this.makeLine(
                 product.product_id,
                 product.name,
+                product.name_km,
                 product.price,
                 product.has_variants,
                 product.discount_type,
@@ -215,7 +224,7 @@ export class AdminFlashSales implements OnInit {
       (line) => line.discount_type === 'percent' && (line.discount_value ?? 0) > 100,
     );
     if (badPercent) {
-      this.formError.set(translate('admin.flash.percentMax', { name: badPercent.name }));
+      this.formError.set(translate('admin.flash.percentMax', { name: this.lineName(badPercent) }));
       return;
     }
 
@@ -229,6 +238,7 @@ export class AdminFlashSales implements OnInit {
 
     const input: FlashSaleInput = {
       name: raw.name.trim(),
+      name_km: raw.name_km.trim() || null,
       description: raw.description.trim() || null,
       starts_at: startsAt,
       ends_at: endsAt,
@@ -329,7 +339,7 @@ export class AdminFlashSales implements OnInit {
       return;
     }
     this.lines.push(
-      this.makeLine(product.id, product.name, Number(product.price), product.has_variants, 'percent', null),
+      this.makeLine(product.id, product.name, product.name_km, Number(product.price), product.has_variants, 'percent', null),
     );
   }
 
@@ -352,9 +362,15 @@ export class AdminFlashSales implements OnInit {
     return Math.max(0, Math.round((line.price - discount) * 100) / 100);
   }
 
+  // A line's product name in the admin's language (Khmer falls back to English)
+  lineName(line: { name: string; name_km: string }): string {
+    return localizedField(line, 'name', this.language.lang());
+  }
+
   private makeLine(
     productId: number,
     name: string,
+    nameKm: string | null,
     price: number,
     hasVariants: boolean,
     type: FlashDiscountType,
@@ -363,6 +379,7 @@ export class AdminFlashSales implements OnInit {
     return this.fb.nonNullable.group({
       product_id: productId,
       name,
+      name_km: nameKm ?? '',
       price,
       has_variants: hasVariants,
       discount_type: this.fb.nonNullable.control<FlashDiscountType>(type),
@@ -400,7 +417,7 @@ export class AdminFlashSales implements OnInit {
     }
 
     Swal.fire({
-      title: translate('admin.flash.deleteTitle', { name: sale.name }),
+      title: translate('admin.flash.deleteTitle', { name: localizedField(sale, 'name', this.language.lang()) }),
       text: translate('admin.flash.deleteText'),
       icon: 'warning',
       showCancelButton: true,

@@ -69,7 +69,8 @@
     <!-- RIGHT: one conversation -->
     <section class="chat-pane">
       @if (selectedId() === null) {
-        <div class="placeholder">
+        <!-- Not "placeholder": that is Bootstrap's grey loading-box class -->
+        <div class="chat-placeholder">
           <i class="bi bi-chat-left-text" aria-hidden="true"></i>
           <p>{{ 'admin.chat.pickOne' | transloco }}</p>
         </div>

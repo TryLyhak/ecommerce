@@ -6,6 +6,7 @@ import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { of } from 'rxjs';
 import { translocoTesting } from '../../testing/transloco-testing';
 import { AuthService } from '../services/auth.service';
+import { CartStore } from '../services/cart-store.service';
 import { Navbar } from './navbar';
 
 // A small stand-in for AuthService: only what the navbar reads
@@ -105,5 +106,68 @@ describe('Navbar', () => {
     fixture.changeDetectorRef.markForCheck();
     fixture.detectChanges();
     expect(clearButton().getAttribute('aria-label')).toBe('Clear search');
+  });
+});
+
+describe('Navbar cart count for screen readers', () => {
+  // A stand-in cart: only the signals the navbar reads
+  const lines = signal<{ quantity: number }[]>([]);
+  const loading = signal(false);
+  const cart = {
+    lines,
+    loading,
+    itemsCount: computed(() => lines().reduce((count, line) => count + line.quantity, 0)),
+    reset: () => lines.set([]),
+  };
+
+  const setup = () => {
+    lines.set([]);
+    loading.set(false);
+    TestBed.configureTestingModule({
+      imports: [Navbar, translocoTesting()],
+      providers: [
+        provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: AuthService, useValue: fakeAuth({ loggedIn: false }) },
+        { provide: CartStore, useValue: cart },
+      ],
+    });
+    const fixture = TestBed.createComponent(Navbar);
+    fixture.detectChanges();
+    const page: HTMLElement = fixture.nativeElement;
+    const liveText = () => page.querySelector('[aria-live="polite"]')!.textContent!.trim();
+    return { fixture, page, liveText };
+  };
+
+  it('names the cart link with its count ("Cart, 2 items")', () => {
+    const { fixture, page } = setup();
+    expect(page.querySelector('.cart-button')!.getAttribute('aria-label')).toBe('Cart, 0 items');
+
+    lines.set([{ quantity: 1 }]);
+    fixture.detectChanges();
+    expect(page.querySelector('.cart-button')!.getAttribute('aria-label')).toBe('Cart, 1 item');
+  });
+
+  it('says nothing when the cart first loads, then reads out each change', () => {
+    const { fixture, liveText } = setup();
+
+    // The first load from the server (loading -> lines -> done) is not news
+    loading.set(true);
+    fixture.detectChanges();
+    lines.set([{ quantity: 2 }]);
+    loading.set(false);
+    fixture.detectChanges();
+    expect(liveText()).toBe('');
+
+    // The customer adds one more
+    lines.set([{ quantity: 2 }, { quantity: 1 }]);
+    fixture.detectChanges();
+    expect(liveText()).toBe('Cart, 3 items');
+
+    // ... and removes some
+    lines.set([{ quantity: 1 }]);
+    fixture.detectChanges();
+    expect(liveText()).toBe('Cart, 1 item');
   });
 });

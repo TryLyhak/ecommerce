@@ -12,10 +12,11 @@ import { showToast } from '../../utils/toast';
 import { apiErrorMessage } from '../../utils/api-error';
 
 type StatusFilter = ReviewStatus | '';
+import { LocalizedPipe } from '../../pipes/localized.pipe';
 
 @Component({
   selector: 'app-admin-reviews',
-  imports: [LocalDatePipe, RouterLink, StarRating, TranslocoPipe],
+  imports: [LocalDatePipe, RouterLink, StarRating, TranslocoPipe, LocalizedPipe],
   templateUrl: './admin-reviews.html',
   styleUrl: './admin-reviews.css',
 })

@@ -60,7 +60,7 @@
               <small>{{ address.recipient_name }} · {{ address.phone }}</small>
               <small>
                 {{ address.address_line }}, @if (address.district) { {{
-                address.district }}, }{{ address.province }}
+                address.district }}, }{{ address.province | provinceName }}
               </small>
             </span>
           </label>
@@ -164,6 +164,7 @@
         <div class="coupon-row">
           <input
             id="coupon-code"
+            appFieldError="coupon-error"
             type="text"
             maxlength="40"
             [placeholder]="'checkout.couponPlaceholder' | transloco"
@@ -183,7 +184,7 @@
         @if (selectedAddressId() === null) {
         <small class="coupon-hint">{{ 'checkout.addressFirst' | transloco }}</small>
         } } @if (couponError()) {
-        <small class="coupon-error" role="alert">{{ couponError() }}</small>
+        <small id="coupon-error" class="coupon-error" role="alert">{{ couponError() }}</small>
         }
       </div>
 
@@ -207,6 +208,7 @@
         <div class="coupon-row">
           <input
             id="redeem-points"
+            appFieldError="points-error"
             type="number"
             min="0"
             step="1"
@@ -240,7 +242,7 @@
           {{ 'checkout.pointsRange' | transloco: { min: info.min_redeem, max: info.max_points } }}
         </small>
         } } @if (pointsError()) {
-        <small class="coupon-error" role="alert">{{ pointsError() }}</small>
+        <small id="points-error" class="coupon-error" role="alert">{{ pointsError() }}</small>
         }
       </div>
       }
@@ -266,7 +268,7 @@
       </div>
       }
       <div class="summary-line">
-        <span>{{ 'checkout.deliveryZone' | transloco: { zone: q.delivery.zone } }}</span>
+        <span>{{ 'checkout.deliveryZone' | transloco: { zone: (q.delivery | localized: 'zone') } }}</span>
         <strong>
           @if (q.delivery.is_free) { {{ 'checkout.free' | transloco }} } @else { {{ q.delivery.fee | currency }} }
         </strong>

@@ -55,10 +55,8 @@
 
       @for (line of store.lines(); track line.id) {
       <article class="cart-item" [class.has-issue]="line.issue">
-        <a
-          [routerLink]="['/product', line.product.slug]"
-          class="item-image-link"
-        >
+        <!-- The picture links to the product page, except when the product left the shop (its page is gone) -->
+        <ng-template #picture>
           @if (line.product.main_image) {
           <img
             [src]="line.product.main_image"
@@ -70,7 +68,14 @@
             <i class="bi bi-image"></i>
           </div>
           }
+        </ng-template>
+        @if (line.issue === 'unavailable') {
+        <div class="item-image-link"><ng-container [ngTemplateOutlet]="picture" /></div>
+        } @else {
+        <a [routerLink]="['/product', line.product.slug]" class="item-image-link">
+          <ng-container [ngTemplateOutlet]="picture" />
         </a>
+        }
 
         <div class="item-details">
           @if (line.product.brand) {
@@ -89,7 +94,13 @@
           @switch (line.issue) { @case ('out_of_stock') {
           <p class="item-issue">{{ 'cart.issueOutOfStock' | transloco }}</p>
           } @case ('unavailable') {
-          <p class="item-issue">{{ 'cart.issueUnavailable' | transloco }}</p>
+          <!-- Hidden from the shop (archived, or its category was switched off): only Remove is possible -->
+          <p class="item-issue">
+            {{ 'cart.issueUnavailable' | transloco }}
+            <button type="button" class="issue-button" (click)="removeItem(line)" [disabled]="busy()">
+              {{ 'cart.remove' | transloco }}
+            </button>
+          </p>
           } @case ('insufficient_stock') {
           <p class="item-issue">
             {{ 'cart.issueOnly' | transloco: { count: line.available_quantity } }}
@@ -116,6 +127,7 @@
           }
         </div>
 
+        @if (line.issue !== 'unavailable') {
         <div class="quantity-control">
           <button
             type="button"
@@ -136,6 +148,7 @@
             +
           </button>
         </div>
+        }
 
         <strong class="item-total">{{ line.line_total | currency }}</strong>
 

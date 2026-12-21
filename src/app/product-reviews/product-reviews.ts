@@ -26,6 +26,7 @@ import { showToast } from '../utils/toast';
 import { apiErrorMessage } from '../utils/api-error';
 
 import { PluralKeyPipe } from '../pipes/plural-key.pipe';
+import { FORM_ERRORS } from '../directives/field-error.directive';
 // What a customer sees next to their own review (translation keys)
 const STATUS_LABELS: Record<ReviewStatus, string> = {
   pending: 'reviews.status.pending',
@@ -35,7 +36,7 @@ const STATUS_LABELS: Record<ReviewStatus, string> = {
 
 @Component({
   selector: 'app-product-reviews',
-  imports: [PluralKeyPipe, LocalDatePipe, ReactiveFormsModule, RouterLink, StarRating, TranslocoPipe],
+  imports: [PluralKeyPipe, LocalDatePipe, ReactiveFormsModule, FORM_ERRORS, RouterLink, StarRating, TranslocoPipe],
   templateUrl: './product-reviews.html',
   styleUrl: './product-reviews.css',
 })

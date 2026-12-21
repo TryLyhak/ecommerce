@@ -37,7 +37,7 @@
           <select formControlName="parent_id">
             <option [ngValue]="null">{{ 'admin.categories.none' | transloco }}</option>
             @for (option of parentOptions(); track option.id) {
-              <option [ngValue]="option.id">{{ option.name }}</option>
+              <option [ngValue]="option.id">{{ option | localized }}</option>
             }
           </select>
           @if (editingHasChildren()) {
@@ -90,7 +90,7 @@
 <ng-template #rowTemplate let-category let-isChild="isChild">
   <tr [class.busy-row]="busyId() === category.id" [class.off-row]="!category.is_active">
     <td [class.child-cell]="isChild">
-      <strong>{{ category.name }}</strong>
+      <strong>{{ category | localized }}</strong>
       @if (category.name_km) { <small>{{ category.name_km }}</small> }
     </td>
     <td><code>{{ category.slug }}</code></td>

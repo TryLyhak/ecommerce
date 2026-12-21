@@ -60,7 +60,7 @@
           <small>
             {{ row.created_at | localDate: 'medium' }}
             @if (row.created_by) { · {{ 'admin.order.by' | transloco: { name: row.created_by } }} }
-            @if (row.note) { · {{ row.note }} }
+            @if (noteKey(row); as key) { · {{ key | transloco }} } @else if (row.note) { · {{ row.note }} }
           </small>
         </div>
         <div class="row-numbers">

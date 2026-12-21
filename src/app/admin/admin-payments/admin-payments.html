@@ -155,7 +155,7 @@
               @if (payment.gateway) {
                 <small>
                   {{ ('admin.payments.gateway.' + payment.gateway) | transloco }}
-                  @if (payment.is_sandbox) { · Sandbox }
+                  @if (payment.is_sandbox) { · {{ 'admin.payments.sandbox' | transloco }} }
                 </small>
               }
             </td>

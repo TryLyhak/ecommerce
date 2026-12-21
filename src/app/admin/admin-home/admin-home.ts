@@ -10,9 +10,11 @@ import { AuthService } from '../../services/auth.service';
 import { apiErrorMessage } from '../../utils/api-error';
 
 import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
+import { LocalizedPipe } from '../../pipes/localized.pipe';
+
 @Component({
   selector: 'app-admin-home',
-  imports: [PluralKeyPipe, CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe],
+  imports: [PluralKeyPipe, CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, LocalizedPipe],
   templateUrl: './admin-home.html',
   styleUrl: './admin-home.css',
 })

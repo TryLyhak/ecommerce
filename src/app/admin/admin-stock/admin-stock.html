@@ -92,7 +92,7 @@
             <td class="nowrap">{{ row.created_at | localDate: 'medium' }}</td>
             <td>
               @if (row.product) {
-                <a [routerLink]="['/admin/products', row.product.id, 'edit']" class="product-link">{{ row.product.name }}</a>
+                <a [routerLink]="['/admin/products', row.product.id, 'edit']" class="product-link">{{ row.product | localized }}</a>
                 @if (row.variant_label) {
                   <small>{{ row.variant_label }}</small>
                 } @else if (row.product.sku) {

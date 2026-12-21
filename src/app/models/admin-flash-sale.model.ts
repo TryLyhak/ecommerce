@@ -9,6 +9,7 @@ export type FlashSaleStatus = 'live' | 'scheduled' | 'ended' | 'inactive';
 export interface AdminFlashSaleProduct {
   product_id: number;
   name: string;
+  name_km: string | null;
   sku: string | null;
   status: string;
   has_variants: boolean;
@@ -22,6 +23,7 @@ export interface AdminFlashSaleProduct {
 export interface AdminFlashSale {
   id: number;
   name: string;
+  name_km: string | null; // admin only: the shop shows the English name
   description: string | null;
   starts_at: string; // ISO time in UTC
   ends_at: string;
@@ -36,6 +38,7 @@ export interface AdminFlashSale {
 // What the form sends when creating or editing
 export interface FlashSaleInput {
   name: string;
+  name_km: string | null;
   description: string | null;
   starts_at: string;
   ends_at: string;

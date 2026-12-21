@@ -11,7 +11,7 @@
 <!-- The create / edit form -->
 @if (formOpen()) {
   <form class="sale-form" [formGroup]="form" (ngSubmit)="save()">
-    <h2>{{ editing() ? ('admin.flash.edit' | transloco: { name: editing()!.name }) : ('admin.flash.new' | transloco) }}</h2>
+    <h2>{{ editing() ? ('admin.flash.edit' | transloco: { name: (editing() | localized) }) : ('admin.flash.new' | transloco) }}</h2>
 
     @if (formError()) {
       <p class="form-error">{{ formError() }}</p>
@@ -23,6 +23,15 @@
         <input type="text" formControlName="name" [placeholder]="'admin.flash.namePlaceholder' | transloco" maxlength="120" />
         @if (errorFor('name')) {
           <small class="field-error">{{ errorFor('name') }}</small>
+        }
+      </label>
+
+      <label class="field">
+        <span>{{ 'admin.flash.nameKm' | transloco }}</span>
+        <input type="text" formControlName="name_km" lang="km" maxlength="120" />
+        <small class="muted">{{ 'admin.flash.nameKmHint' | transloco }}</small>
+        @if (errorFor('name_km')) {
+          <small class="field-error">{{ errorFor('name_km') }}</small>
         }
       </label>
 
@@ -72,7 +81,7 @@
             @for (product of productResults(); track product.id) {
               <li>
                 <span>
-                  {{ product.name }}
+                  {{ product | localized }}
                   <small>{{ product.sku || ('admin.common.noSku' | transloco) }} · {{ product.price | currency }}</small>
                 </span>
                 <button
@@ -111,7 +120,7 @@
               @for (line of lines.controls; track line.controls.product_id.value; let i = $index) {
                 <tr [formGroupName]="i">
                   <td>
-                    {{ line.controls.name.value }}
+                    {{ lineName(line.getRawValue()) }}
                     @if (line.controls.has_variants.value) {
                       <small>{{ 'admin.flash.eachOption' | transloco }}</small>
                     }
@@ -123,10 +132,10 @@
                         <option value="percent">%</option>
                         <option value="fixed">$</option>
                       </select>
-                      <input type="number" formControlName="discount_value" min="0" step="0.01" [attr.aria-label]="'admin.flash.discountValue' | transloco" />
+                      <input type="number" formControlName="discount_value" min="0" step="0.01" [appFieldError]="'flash-line-error-' + i" [attr.aria-label]="'admin.flash.discountValue' | transloco" />
                     </div>
                     @if (lineError(i)) {
-                      <small class="field-error">{{ lineError(i) }}</small>
+                      <small class="field-error" [id]="'flash-line-error-' + i">{{ lineError(i) }}</small>
                     }
                   </td>
                   <td class="num">
@@ -209,7 +218,7 @@
         @for (sale of sales(); track sale.id) {
           <tr>
             <td>
-              <strong>{{ sale.name }}</strong>
+              <strong>{{ sale | localized }}</strong>
               @if (sale.description) {
                 <small>{{ sale.description }}</small>
               }

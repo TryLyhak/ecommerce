@@ -7,6 +7,7 @@ import { ProductSpec } from '../../models/product.model';
 import { AdminProductService } from '../../services/admin-product.service';
 import { apiErrorMessage } from '../../utils/api-error';
 import { showToast } from '../../utils/toast';
+import { FORM_ERRORS } from '../../directives/field-error.directive';
 
 export const MAX_SPECS = 30;
 
@@ -21,7 +22,7 @@ type SpecRow = FormGroup<{
 // They are shown side by side on the Compare page. Saved with their own button.
 @Component({
   selector: 'app-admin-product-specs',
-  imports: [ReactiveFormsModule, TranslocoPipe],
+  imports: [ReactiveFormsModule, FORM_ERRORS, TranslocoPipe],
   templateUrl: './admin-product-specs.html',
   styleUrl: './admin-product-specs.css',
 })

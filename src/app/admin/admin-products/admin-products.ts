@@ -17,9 +17,10 @@ import { showToast } from '../../utils/toast';
 import { RouterLink } from '@angular/router';
 
 import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
+import { LocalizedPipe } from '../../pipes/localized.pipe';
 @Component({
   selector: 'app-admin-products',
-  imports: [PluralKeyPipe, CurrencyPipe, RouterLink, TranslocoPipe],
+  imports: [PluralKeyPipe, CurrencyPipe, RouterLink, TranslocoPipe, LocalizedPipe],
   templateUrl: './admin-products.html',
   styleUrl: './admin-products.css',
 })

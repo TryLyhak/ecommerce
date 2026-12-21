@@ -21,6 +21,7 @@ import { apiErrorMessage } from '../../utils/api-error';
 import { showToast } from '../../utils/toast';
 
 import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
+import { FORM_ERRORS } from '../../directives/field-error.directive';
 // A strong password: at least 10 characters, with letters and numbers (the same rule as the server)
 function isStrongPassword(value: string): boolean {
   return value.length >= 10 && /\p{L}/u.test(value) && /\p{N}/u.test(value);
@@ -33,7 +34,7 @@ function strongPassword(control: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-admin-staff',
-  imports: [PluralKeyPipe, ReactiveFormsModule, LocalDatePipe, TranslocoPipe],
+  imports: [PluralKeyPipe, ReactiveFormsModule, FORM_ERRORS, LocalDatePipe, TranslocoPipe],
   templateUrl: './admin-staff.html',
   styleUrl: './admin-staff.css',
 })

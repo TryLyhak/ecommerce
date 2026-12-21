@@ -11,10 +11,12 @@ import { AddressService } from '../services/address.service';
 import { DeliveryService } from '../services/delivery.service';
 import { apiErrorMessage } from '../utils/api-error';
 import { showToast } from '../utils/toast';
+import { ProvinceNamePipe } from '../pipes/province-name.pipe';
+import { FORM_ERRORS } from '../directives/field-error.directive';
 
 @Component({
   selector: 'app-addresses',
-  imports: [ReactiveFormsModule, TranslocoPipe],
+  imports: [ReactiveFormsModule, FORM_ERRORS, TranslocoPipe, ProvinceNamePipe],
   templateUrl: './addresses.html',
   styleUrl: './addresses.css',
 })

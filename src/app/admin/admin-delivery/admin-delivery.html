@@ -15,9 +15,14 @@
       <section class="zone-card" [class.off]="!zone.is_active">
         <div class="zone-top">
           <div>
-            <h2>{{ zone.name }}</h2>
+            <!-- The name in the page's language first (Khmer falls back to English), the other one under it -->
+            <h2>{{ zone | localized }}</h2>
             @if (zone.name_km) {
-              <small class="muted">{{ zone.name_km }}</small>
+              @if (isKhmer()) {
+                <small class="muted" lang="en">{{ zone.name }}</small>
+              } @else {
+                <small class="muted" lang="km">{{ zone.name_km }}</small>
+              }
             }
           </div>
           <span class="state-badge" [class.state-off]="!zone.is_active">
@@ -27,7 +32,7 @@
 
         <div class="province-chips">
           @for (province of zone.provinces ?? []; track province) {
-            <span class="chip">{{ province }}</span>
+            <span class="chip">{{ province | provinceName }}</span>
           }
         </div>
 

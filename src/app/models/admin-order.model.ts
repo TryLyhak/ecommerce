@@ -4,6 +4,7 @@ import {
   OrderStatus,
   PaymentMethod,
   PaymentStatus,
+  TimelineNoteKey,
 } from './order.model';
 
 export interface AdminOrderCustomer {
@@ -16,7 +17,8 @@ export interface AdminOrderCustomer {
 export interface AdminOrderStatusEntry {
   from_status: OrderStatus | null;
   to_status: OrderStatus;
-  note: string | null;
+  note_key: TimelineNoteKey | null; // a note the system wrote: translated by the app
+  note: string | null; // a note a staff member wrote (shown as written)
   changed_by: string | null; // the staff member's name (null = the customer or the system)
   created_at: string;
 }

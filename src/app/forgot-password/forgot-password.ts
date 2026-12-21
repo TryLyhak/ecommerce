@@ -6,13 +6,14 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { finalize } from 'rxjs';
 import { AuthService } from '../services/auth.service';
 import { apiErrorMessage } from '../utils/api-error';
+import { FORM_ERRORS } from '../directives/field-error.directive';
 
 // "Forgot password?": the customer types their email and the API sends a reset link.
 // The API gives the same answer whether or not the email has an account, so this page
 // always shows that same message (it never says "this email does not exist").
 @Component({
   selector: 'app-forgot-password',
-  imports: [ReactiveFormsModule, RouterLink, TranslocoPipe],
+  imports: [ReactiveFormsModule, FORM_ERRORS, RouterLink, TranslocoPipe],
   templateUrl: './forgot-password.html',
   styleUrls: ['../login/login.css', './forgot-password.css'],
 })

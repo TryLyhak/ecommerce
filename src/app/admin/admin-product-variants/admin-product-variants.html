@@ -11,7 +11,7 @@
 
   <div class="page-heading">
     <h1>{{ 'admin.products.variants' | transloco }}</h1>
-    <span class="count-text">{{ item.name }}</span>
+    <span class="count-text">{{ item | localized }}</span>
     <a [routerLink]="['/admin/products', item.id, 'edit']" class="edit-link">{{ 'admin.variants.editDetails' | transloco }}</a>
   </div>
 
@@ -105,12 +105,12 @@
             <div class="grid">
               @for (attribute of pickers().list; track attribute.id) {
                 <label class="field">
-                  <span>{{ attribute.name }}</span>
+                  <span>{{ attribute | localized }}</span>
                   <select (change)="setOption(attribute.id, $event)">
                     <option value="" [selected]="!selected()[attribute.id]">{{ 'admin.variants.choose' | transloco }}</option>
                     @for (value of attribute.values; track value.id) {
                       <option [value]="value.id" [selected]="selected()[attribute.id] === value.id">
-                        {{ value.value }}
+                        {{ value | localized: 'value' }}
                       </option>
                     }
                   </select>

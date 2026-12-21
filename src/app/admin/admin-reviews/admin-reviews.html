@@ -56,7 +56,7 @@
           <div>
             @if (review.product) {
               <a [routerLink]="['/product', review.product.slug]" target="_blank" class="product-link">
-                {{ review.product.name }}
+                {{ review.product | localized }}
               </a>
             } @else {
               <span class="muted">{{ 'admin.reviews.deletedProduct' | transloco }}</span>

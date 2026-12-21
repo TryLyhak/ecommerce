@@ -8,10 +8,11 @@ import { CartStore } from '../services/cart-store.service';
 import { PostSignIn } from '../services/post-sign-in.service';
 import { showMergeNotice } from '../utils/merge-notice';
 import { showToast } from '../utils/toast';
+import { FORM_ERRORS } from '../directives/field-error.directive';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, RouterLink, TranslocoPipe],
+  imports: [ReactiveFormsModule, FORM_ERRORS, RouterLink, TranslocoPipe],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })

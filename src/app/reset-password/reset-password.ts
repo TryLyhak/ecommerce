@@ -8,12 +8,13 @@ import { AuthService } from '../services/auth.service';
 import { apiErrorMessage } from '../utils/api-error';
 import { newPasswordValidators, passwordsMatch } from '../utils/password-rules';
 import { showToast } from '../utils/toast';
+import { FORM_ERRORS } from '../directives/field-error.directive';
 
 // The page the emailed link opens: /reset-password?token=...&email=...
 // The customer chooses a new password; the API checks the token (60 minutes, works once).
 @Component({
   selector: 'app-reset-password',
-  imports: [ReactiveFormsModule, RouterLink, TranslocoPipe],
+  imports: [ReactiveFormsModule, FORM_ERRORS, RouterLink, TranslocoPipe],
   templateUrl: './reset-password.html',
   styleUrls: ['../login/login.css', '../forgot-password/forgot-password.css'],
 })

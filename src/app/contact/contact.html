@@ -47,7 +47,7 @@
         <div class="form-row">
           <div class="field">
             <label for="name">{{ 'contact.name' | transloco }}</label>
-            <input type="text" id="name" placeholder="Jane Smith" required />
+            <input type="text" id="name" [placeholder]="'contact.namePlaceholder' | transloco" required />
           </div>
           <div class="field">
             <label for="email">{{ 'account.email' | transloco }}</label>

@@ -91,4 +91,27 @@ describe('openStockAdjustDialog', () => {
     Swal.close();
     expect(await result).toBeNull();
   });
+
+  it('marks the wrong field, links the message to it and focuses it', async () => {
+    const result = openStockAdjustDialog(target, service);
+    const change = () => document.getElementById('stock-change')!;
+    const reason = () => document.getElementById('stock-reason')!;
+    const linkedText = (field: HTMLElement) =>
+      document.getElementById(field.getAttribute('aria-describedby') ?? '')?.textContent ?? '';
+
+    await fill('0', 'Delivery');
+    expect(change().getAttribute('aria-invalid')).toBe('true');
+    expect(linkedText(change())).toContain('whole number other than 0');
+    expect(document.activeElement).toBe(change());
+
+    // Fixing the number moves the mark to the reason
+    await fill('5', 'ab');
+    expect(change().hasAttribute('aria-invalid')).toBeFalse();
+    expect(reason().getAttribute('aria-invalid')).toBe('true');
+    expect(linkedText(reason())).toContain('at least 3 characters');
+    expect(document.activeElement).toBe(reason());
+
+    Swal.close();
+    await result;
+  });
 });

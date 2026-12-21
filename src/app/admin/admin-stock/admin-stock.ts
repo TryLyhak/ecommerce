@@ -9,9 +9,12 @@ import { AdminStockService } from '../../services/admin-stock.service';
 import { apiErrorMessage } from '../../utils/api-error';
 
 // The stock history: every change of stock, newest first (needs inventory.view)
+import { LocalizedPipe, localizedField } from '../../pipes/localized.pipe';
+import { LanguageService } from '../../services/language.service';
+
 @Component({
   selector: 'app-admin-stock',
-  imports: [LocalDatePipe, PluralKeyPipe, RouterLink, TranslocoPipe],
+  imports: [LocalDatePipe, PluralKeyPipe, RouterLink, TranslocoPipe, LocalizedPipe],
   templateUrl: './admin-stock.html',
   styleUrl: './admin-stock.css',
 })
@@ -19,6 +22,7 @@ export class AdminStock {
   private stockService = inject(AdminStockService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
+  private language = inject(LanguageService);
 
   readonly reasons = STOCK_REASONS;
 
@@ -41,10 +45,11 @@ export class AdminStock {
     () => !!(this.search() || this.reason() || this.order() || this.productId() || this.dateFrom() || this.dateTo()),
   );
 
-  // The product of the "Product: ..." filter (its name comes from the first row)
+  // The product of the "Product: ..." filter (its name comes from the first row, in Khmer when there is one)
   productName = computed(() => {
     const id = Number(this.productId());
-    return this.movements().find((row) => row.product?.id === id)?.product?.name ?? `#${id}`;
+    const product = this.movements().find((row) => row.product?.id === id)?.product;
+    return product ? localizedField(product, 'name', this.language.lang()) : `#${id}`;
   });
 
   // Used to ignore an old answer when the filters change quickly

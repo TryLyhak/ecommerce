@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, computed, inject, input, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, computed, inject, input, signal, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { AppNotification } from '../models/notification.model';
@@ -19,6 +19,7 @@ export class NotificationBell {
   private notifications = inject(NotificationService);
   private router = inject(Router);
   private host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private bellButton = viewChild.required<ElementRef<HTMLButtonElement>>('bellButton');
 
   // The full list page this bell's "View all" link opens
   listLink = input('/account/notifications');
@@ -69,9 +70,17 @@ export class NotificationBell {
     }
   }
 
-  // Close with the Escape key
+  // Close with the Escape key. If the keyboard focus was in the panel, it goes back to the bell
+  // (otherwise it would be lost, because the panel and its buttons disappear).
   @HostListener('document:keydown.escape')
   onEscape(): void {
+    if (!this.open()) {
+      return;
+    }
+    const focusWasInside = this.host.nativeElement.contains(document.activeElement);
     this.close();
+    if (focusWasInside) {
+      this.bellButton().nativeElement.focus();
+    }
   }
 }

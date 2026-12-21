@@ -6,7 +6,7 @@
   --color-page: #f7f5f0;
   --color-surface: #ffffff;
   --color-surface-subtle: #f6f4ef;
-  --color-accent: #c4512f; /* darker coral: readable as small text (AA) */
+  --color-accent: #b84a2a; /* darker coral: small text passes WCAG AA (4.5:1) on the page, panels and white */
   --color-accent-hover: #a8432a;
   --color-border: #e8e5de;
   --color-success: #27834a;
@@ -30,8 +30,9 @@
   --radius-feature: 1.25rem;
   --shadow-card: 0 10px 28px rgb(23 32 51 / 0.05);
   --focus-outline: 3px solid var(--accent);
-  /* For text fields: a soft glow around the box (the outline is removed there) */
-  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+  /* For text fields: a solid 2px ring around the box (the outline is removed there).
+     Solid, so it stands out from the page by at least 3:1 in light and dark mode. */
+  --focus-ring: 0 0 0 2px var(--accent);
 
   --ink: var(--color-text);
   --muted: var(--color-muted);
@@ -47,8 +48,9 @@
   --on-ink: #ffffff; /* text on a button whose background is var(--ink) */
   --on-accent: #ffffff; /* text on a button whose background is var(--accent) */
   --inverse-bg: #172033; /* panels that stay dark in both themes (footer, contact card) */
-  /* A pale tint of the accent, e.g. a highlighted row or the flash sale countdown */
-  --accent-soft: color-mix(in srgb, var(--accent) 11%, var(--surface));
+  /* A pale tint of the accent, e.g. a highlighted row or the flash sale countdown.
+     9% keeps coral text on it at 4.5:1 or more (WCAG AA). */
+  --accent-soft: color-mix(in srgb, var(--accent) 9%, var(--surface));
 
   /* Badges and messages: a soft background with a strong text colour (both pass WCAG AA) */
   --success-bg: #dcfce7;
@@ -99,6 +101,7 @@ html[lang='km'] body {
   --on-ink: #14161a;
   --on-accent: #14161a;
   --inverse-bg: #0d0f13;
+  --accent-soft: color-mix(in srgb, var(--accent) 11%, var(--surface)); /* dark mode keeps 11% (5.5:1) */
 
   --success-bg: #163a26;
   --success-text: #86efac;
@@ -472,7 +475,8 @@ a:active {
    product-detail.css is already over its size budget, so its dark rules live here.
    "[data-theme='dark'] app-product-detail" is one step more specific than the component's
    own rules, so these win only in dark mode; light mode keeps the component's colours. */
-[data-theme='dark'] app-product-detail .category-badge {
+/* Only the badge on the big picture: the small product cards below keep their own badge colours */
+[data-theme='dark'] app-product-detail .product-visual > .category-badge {
   background: color-mix(in srgb, var(--surface) 90%, transparent);
 }
 
@@ -546,6 +550,9 @@ a:active {
   --swal2-deny-button-border-radius: var(--radius-control);
   /* a clear ring on the focused button: Cancel gets focus first */
   --swal2-action-button-focus-box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--accent);
+  /* Text boxes inside pop-ups get the same 2px ring as the page forms */
+  --swal2-input-focus-border: 1px solid var(--accent);
+  --swal2-input-focus-box-shadow: var(--focus-ring);
 }
 
 .swal2-popup .swal2-styled.swal2-cancel,

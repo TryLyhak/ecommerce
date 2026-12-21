@@ -10,15 +10,20 @@ import { AdminCustomerService } from '../../services/admin-customer.service';
 import { AuthService } from '../../services/auth.service';
 import { apiErrorMessage } from '../../utils/api-error';
 import { showToast } from '../../utils/toast';
+import { loyaltyNoteKey } from '../../utils/loyalty-note';
+import { FORM_ERRORS } from '../../directives/field-error.directive';
 
 // The "Loyalty points" card on the admin customer page: balance, history and manual adjustment
 @Component({
   selector: 'app-admin-customer-loyalty',
-  imports: [LocalDatePipe, RouterLink, ReactiveFormsModule, TranslocoPipe],
+  imports: [LocalDatePipe, RouterLink, ReactiveFormsModule, FORM_ERRORS, TranslocoPipe],
   templateUrl: './admin-customer-loyalty.html',
   styleUrl: './admin-customer-loyalty.css',
 })
 export class AdminCustomerLoyalty implements OnInit {
+  // The note under a row: a translated text for the shop's own notes (see loyaltyNoteKey)
+  readonly noteKey = loyaltyNoteKey;
+
   private fb = inject(FormBuilder);
   private customerService = inject(AdminCustomerService);
   private auth = inject(AuthService);

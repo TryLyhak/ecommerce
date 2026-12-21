@@ -20,6 +20,8 @@ import { AdminCategoryService } from '../../services/admin-category.service';
 import { AuthService } from '../../services/auth.service';
 import { apiErrorMessage } from '../../utils/api-error';
 import { showToast } from '../../utils/toast';
+import { LocalizedPipe } from '../../pipes/localized.pipe';
+import { FORM_ERRORS } from '../../directives/field-error.directive';
 
 // The position must be a whole number
 function wholeNumber(control: AbstractControl): ValidationErrors | null {
@@ -31,7 +33,7 @@ function wholeNumber(control: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-admin-categories',
-  imports: [ReactiveFormsModule, NgTemplateOutlet, TranslocoPipe],
+  imports: [ReactiveFormsModule, FORM_ERRORS, NgTemplateOutlet, TranslocoPipe, LocalizedPipe],
   templateUrl: './admin-categories.html',
   styleUrl: './admin-categories.css',
 })

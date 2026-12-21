@@ -53,7 +53,9 @@
                   {{ entry.created_at | localDate: 'medium' }}
                   · @if (entry.changed_by) { {{ 'admin.order.by' | transloco: { name: entry.changed_by } }} } @else { {{ 'admin.order.customerOrSystem' | transloco }} }
                 </small>
-                @if (entry.note) {
+                @if (entry.note_key) {
+                  <small class="timeline-note">{{ ('orders.timelineNote.' + entry.note_key) | transloco }}</small>
+                } @else if (entry.note) {
                   <small class="timeline-note">{{ entry.note }}</small>
                 }
               </li>
@@ -68,7 +70,7 @@
               <div>
                 <strong>{{ ('orders.method.' + payment.method) | transloco }}</strong>
                 @if (payment.is_sandbox) {
-                  <em class="sandbox-tag">Sandbox</em>
+                  <em class="sandbox-tag">{{ 'admin.payments.sandbox' | transloco }}</em>
                 }
                 <small>
                   {{ ('orders.payment.' + payment.status) | transloco }}
@@ -248,8 +250,8 @@
           <p class="plain-text">
             {{ o.shipping.name }} · {{ o.shipping.phone }}<br />
             {{ o.shipping.address_line }}<br />
-            @if (o.shipping.district) { {{ o.shipping.district }}, }{{ o.shipping.province }}
-            @if (o.shipping.zone) { <br /><small class="muted">{{ 'admin.order.zone' | transloco: { zone: o.shipping.zone } }}</small> }
+            @if (o.shipping.district) { {{ o.shipping.district }}, }{{ o.shipping.province | provinceName }}
+            @if (o.shipping.zone) { <br /><small class="muted">{{ 'admin.order.zone' | transloco: { zone: (o.shipping | localized: 'zone') } }}</small> }
           </p>
           @if (o.customer_note) {
             <p class="plain-text note-text">{{ 'admin.order.customerNote' | transloco: { note: o.customer_note } }}</p>

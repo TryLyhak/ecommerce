@@ -27,6 +27,7 @@ import { apiErrorMessage } from '../../utils/api-error';
 import { showToast } from '../../utils/toast';
 import Swal from 'sweetalert2';
 import { ProductImage } from '../../models/product.model';
+import { FORM_ERRORS } from '../../directives/field-error.directive';
 
 // The stock numbers must be whole numbers
 function wholeNumber(control: AbstractControl): ValidationErrors | null {
@@ -47,7 +48,7 @@ function salePriceBelowPrice(group: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-admin-product-form',
-  imports: [AdminProductSpecs, ReactiveFormsModule, RouterLink, TranslocoPipe],
+  imports: [AdminProductSpecs, ReactiveFormsModule, FORM_ERRORS, RouterLink, TranslocoPipe],
   templateUrl: './admin-product-form.html',
   styleUrl: './admin-product-form.css',
 })

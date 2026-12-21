@@ -125,7 +125,7 @@
               <small>{{ address.recipient_name }} · {{ address.phone }}</small>
               <small>
                 {{ address.address_line }},
-                @if (address.district) { {{ address.district }}, }{{ address.province }}
+                @if (address.district) { {{ address.district }}, }{{ address.province | provinceName }}
               </small>
             </div>
           }

@@ -141,6 +141,7 @@ describe('checkout order navigation', () => {
                 delivery: {
                   zone_id: 1,
                   zone: 'Central',
+                  zone_km: null,
                   fee: 2,
                   standard_fee: 2,
                   free_delivery_min: null,
@@ -266,5 +267,25 @@ describe('checkout order navigation', () => {
     expect(cap).toContain('20% off, up to $5.00 off');
     expect(cap).toContain('You get the biggest discount this coupon gives.');
     quoteDiscount = null;
+  });
+
+  it('links a coupon error to the coupon field and clears it again', async () => {
+    const harness = await RouterTestingHarness.create();
+    const checkout = await harness.navigateByUrl('/checkout', Checkout);
+    harness.detectChanges();
+    const field = harness.routeNativeElement!.querySelector<HTMLInputElement>('#coupon-code')!;
+    expect(field.hasAttribute('aria-invalid')).toBeFalse();
+
+    checkout.couponError.set('This coupon has expired.');
+    harness.detectChanges();
+    expect(field.getAttribute('aria-invalid')).toBe('true');
+    expect(document.getElementById(field.getAttribute('aria-describedby')!)?.textContent?.trim()).toBe(
+      'This coupon has expired.',
+    );
+
+    checkout.couponError.set('');
+    harness.detectChanges();
+    expect(field.hasAttribute('aria-invalid')).toBeFalse();
+    expect(field.hasAttribute('aria-describedby')).toBeFalse();
   });
 });

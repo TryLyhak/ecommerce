@@ -10,6 +10,7 @@ import { showToast } from '../../utils/toast';
 import { apiErrorMessage } from '../../utils/api-error';
 
 import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
+import { showDialogError } from '../../utils/dialog-error';
 // What the two-field prompt returns
 interface TwoTexts {
   first: string;
@@ -235,7 +236,7 @@ export class AdminOptions {
         ).value.trim();
 
         if (!firstText) {
-          Swal.showValidationMessage(translate('admin.options.firstRequired'));
+          showDialogError(translate('admin.options.firstRequired'), 'opt-first');
           return false;
         }
         return { first: firstText, second: secondText };

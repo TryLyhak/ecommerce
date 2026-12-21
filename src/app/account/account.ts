@@ -10,10 +10,11 @@ import { apiErrorMessage } from '../utils/api-error';
 import { showToast } from '../utils/toast';
 import { newPasswordValidators, passwordsMatch } from '../utils/password-rules';
 import { TranslocoPipe, translate } from '@jsverse/transloco';
+import { FORM_ERRORS } from '../directives/field-error.directive';
 
 @Component({
   selector: 'app-account',
-  imports: [ReactiveFormsModule, RouterLink, TranslocoPipe],
+  imports: [ReactiveFormsModule, FORM_ERRORS, RouterLink, TranslocoPipe],
   templateUrl: './account.html',
   styleUrl: './account.css',
 })

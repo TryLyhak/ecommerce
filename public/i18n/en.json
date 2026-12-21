@@ -42,6 +42,10 @@
     "clearSearch": "Clear search",
     "wishlist": "My wishlist",
     "cart": "Cart",
+    "cartCount": {
+      "one": "Cart, {{ count }} item",
+      "other": "Cart, {{ count }} items"
+    },
     "account": "Account",
     "myAccount": "My account",
     "accountMenu": "Account menu",
@@ -157,6 +161,7 @@
     "decrease": "Decrease quantity",
     "increase": "Increase quantity",
     "removeItem": "Remove item",
+    "remove": "Remove",
     "summary": "Order summary",
     "ready": "Ready when you are.",
     "items": "Items",
@@ -382,6 +387,7 @@
     "placedOn": "Placed on {{ date }}",
     "payTitle": "Pay for your order",
     "sandboxBanner": "this is a test payment. No real money is charged, and this QR code is a sample, not a real bank code.",
+    "sandboxLabel": "SANDBOX",
     "amountToPay": "Amount to pay:",
     "qrAlt": "Sample payment QR code",
     "timeLeft": "Time left to pay:",
@@ -606,7 +612,14 @@
       "expired": "Expired",
       "adjusted": "Adjusted"
     },
-    "pages": "History pages"
+    "pages": "History pages",
+    "note": {
+      "earned": "Earned on this order",
+      "redeemed": "Used on this order",
+      "refunded": "Given back because the order was cancelled or returned",
+      "reversed": "Taken back because the order was returned",
+      "expired": "These points expired"
+    }
   },
   "wishlist": {
     "count": {
@@ -636,6 +649,7 @@
     "sendTitle": "Send a message",
     "formTitle": "Tell us what’s on your mind.",
     "name": "Your name",
+    "namePlaceholder": "e.g. Sok Dara",
     "message": "Message",
     "messagePlaceholder": "How can we help?",
     "send": "Send message",
@@ -750,5 +764,32 @@
     "removed": "Removed from compare.",
     "open": "Open the comparison",
     "notAdded": "Your compare list was already full, so {{ count }} product(s) from this browser were not added."
+  },
+  "provinces": {
+    "phnom_penh": "Phnom Penh",
+    "banteay_meanchey": "Banteay Meanchey",
+    "battambang": "Battambang",
+    "kampong_cham": "Kampong Cham",
+    "kampong_chhnang": "Kampong Chhnang",
+    "kampong_speu": "Kampong Speu",
+    "kampong_thom": "Kampong Thom",
+    "kampot": "Kampot",
+    "kandal": "Kandal",
+    "kep": "Kep",
+    "koh_kong": "Koh Kong",
+    "kratie": "Kratie",
+    "mondulkiri": "Mondulkiri",
+    "oddar_meanchey": "Oddar Meanchey",
+    "pailin": "Pailin",
+    "preah_sihanouk": "Preah Sihanouk",
+    "preah_vihear": "Preah Vihear",
+    "prey_veng": "Prey Veng",
+    "pursat": "Pursat",
+    "ratanakiri": "Ratanakiri",
+    "siem_reap": "Siem Reap",
+    "stung_treng": "Stung Treng",
+    "svay_rieng": "Svay Rieng",
+    "takeo": "Takeo",
+    "tboung_khmum": "Tboung Khmum"
   }
 }

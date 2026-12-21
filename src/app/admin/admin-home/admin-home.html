@@ -91,7 +91,7 @@
         @for (item of d.best_sellers; track item.product_id) {
           <div class="list-row">
             <div>
-              <strong>{{ item.name }}</strong>
+              <strong>{{ item | localized }}</strong>
               <small>{{ 'admin.dashboard.sold' | transloco: { count: item.units } }}</small>
             </div>
             <strong>{{ item.revenue | currency }}</strong>
@@ -109,9 +109,9 @@
         <div class="list-row">
           <div>
             @if (canEditProducts()) {
-              <a [routerLink]="['/admin/products', product.id, 'edit']" class="row-link">{{ product.name }}</a>
+              <a [routerLink]="['/admin/products', product.id, 'edit']" class="row-link">{{ product | localized }}</a>
             } @else {
-              <strong>{{ product.name }}</strong>
+              <strong>{{ product | localized }}</strong>
             }
             <small>{{ product.sku || ('admin.dashboard.noSku' | transloco) }}</small>
           </div>
@@ -142,7 +142,7 @@
   @if (auth.permissions().length > 0) {
     <div class="chips">
       @for (permission of auth.permissions(); track permission) {
-        <span class="chip">{{ permission }}</span>
+        <span class="chip" [title]="permission">{{ ('admin.permissions.' + permission) | transloco }}</span>
       }
     </div>
   } @else {

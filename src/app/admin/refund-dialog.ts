@@ -4,6 +4,7 @@ import Swal from 'sweetalert2';
 import { AdminOrder, AdminOrderPayment } from '../models/admin-order.model';
 import { AdminOrderService } from '../services/admin-order.service';
 import { apiErrorMessage } from '../utils/api-error';
+import { showDialogError } from '../utils/dialog-error';
 
 // Prices keep the $12.50 format in both languages
 function money(amount: number): string {
@@ -76,7 +77,7 @@ export async function openRefundDialog(
     preConfirm: async () => {
       const reason = (document.getElementById('refund-reason') as HTMLTextAreaElement).value.trim();
       if (reason.length < 3) {
-        Swal.showValidationMessage(translate('admin.refund.reasonRequired'));
+        showDialogError(translate('admin.refund.reasonRequired'), 'refund-reason');
         return false;
       }
       const restockBox = document.getElementById('refund-restock') as HTMLInputElement | null;
@@ -87,7 +88,7 @@ export async function openRefundDialog(
           orderService.refundPayment(payment.id, reason, restockBox ? restockBox.checked : undefined),
         );
       } catch (err) {
-        Swal.showValidationMessage(apiErrorMessage(err));
+        showDialogError(apiErrorMessage(err));
         return false;
       }
     },
@@ -133,7 +134,7 @@ export async function openCompleteRefundDialog(
       try {
         return await firstValueFrom(orderService.completeRefund(payment.id, reference, note));
       } catch (err) {
-        Swal.showValidationMessage(apiErrorMessage(err));
+        showDialogError(apiErrorMessage(err));
         return false;
       }
     },

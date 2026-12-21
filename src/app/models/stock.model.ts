@@ -16,7 +16,7 @@ export type StockReason = (typeof STOCK_REASONS)[number];
 // One change of stock
 export interface StockMovement {
   id: number;
-  product: { id: number; name: string; sku: string | null } | null;
+  product: { id: number; name: string; name_km: string | null; sku: string | null } | null;
   variant_id: number | null;
   variant_label: string | null; // the option's name at that moment, e.g. "M / Black"
   change: number; // + added, - taken

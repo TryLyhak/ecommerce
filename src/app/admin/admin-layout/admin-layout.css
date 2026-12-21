@@ -40,7 +40,8 @@
 }
 
 .admin-brand small {
-  color: var(--accent);
+  /* The side menu is dark navy in both themes, so it always uses the light coral (6.6:1) */
+  color: #f08a6c;
   font-size: 0.7rem;
   letter-spacing: 0.08em;
   margin-left: 0.3rem;

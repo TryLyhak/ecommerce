@@ -12,6 +12,7 @@ import { LoyaltyService } from '../services/loyalty.service';
 import { apiErrorMessage } from '../utils/api-error';
 
 import { PluralKeyPipe } from '../pipes/plural-key.pipe';
+import { loyaltyNoteKey } from '../utils/loyalty-note';
 // /account/loyalty: the customer's points balance, the rules and the history
 @Component({
   selector: 'app-loyalty',
@@ -20,6 +21,9 @@ import { PluralKeyPipe } from '../pipes/plural-key.pipe';
   styleUrl: './loyalty.css',
 })
 export class LoyaltyPage implements OnInit {
+  // The note under a row: a translated text for the shop's own notes (see loyaltyNoteKey)
+  readonly noteKey = loyaltyNoteKey;
+
   private loyaltyService = inject(LoyaltyService);
   private location = inject(Location);
   private router = inject(Router);

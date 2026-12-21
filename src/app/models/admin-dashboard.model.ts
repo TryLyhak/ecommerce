@@ -13,6 +13,7 @@ export interface DashboardOrder {
 export interface DashboardLowStock {
   id: number;
   name: string;
+  name_km: string | null; // Khmer product name (with Khmer option values), null = show the English one
   sku: string | null;
   stock_quantity: number;
   low_stock_threshold: number;
@@ -21,6 +22,7 @@ export interface DashboardLowStock {
 export interface DashboardBestSeller {
   product_id: number;
   name: string;
+  name_km: string | null;
   units: number;
   revenue: number;
 }

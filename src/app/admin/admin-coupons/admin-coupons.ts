@@ -21,9 +21,10 @@ import { showToast } from '../../utils/toast';
 import { apiErrorMessage } from '../../utils/api-error';
 
 import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
+import { FORM_ERRORS } from '../../directives/field-error.directive';
 @Component({
   selector: 'app-admin-coupons',
-  imports: [PluralKeyPipe, ReactiveFormsModule, CurrencyPipe, LocalDatePipe, TranslocoPipe],
+  imports: [PluralKeyPipe, ReactiveFormsModule, FORM_ERRORS, CurrencyPipe, LocalDatePipe, TranslocoPipe],
   templateUrl: './admin-coupons.html',
   styleUrl: './admin-coupons.css',
 })

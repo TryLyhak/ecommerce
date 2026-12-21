@@ -10,10 +10,11 @@ import { LanguageService } from '../services/language.service';
 import { showMergeNotice } from '../utils/merge-notice';
 import { showToast } from '../utils/toast';
 import { newPasswordValidators, passwordsMatch } from '../utils/password-rules';
+import { FORM_ERRORS } from '../directives/field-error.directive';
 
 @Component({
   selector: 'app-register',
-  imports: [ReactiveFormsModule, RouterLink, TranslocoPipe],
+  imports: [ReactiveFormsModule, FORM_ERRORS, RouterLink, TranslocoPipe],
   templateUrl: './register.html',
   styleUrl: './register.css',
 })

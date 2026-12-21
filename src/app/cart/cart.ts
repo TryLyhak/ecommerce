@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { CurrencyPipe } from '@angular/common';
+import { CurrencyPipe, NgTemplateOutlet } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { Observable, finalize } from 'rxjs';
 import Swal from 'sweetalert2';
@@ -16,7 +16,7 @@ import { PluralKeyPipe } from '../pipes/plural-key.pipe';
 @Component({
   selector: 'app-cart',
   standalone: true,
-  imports: [PluralKeyPipe, CurrencyPipe, RouterLink, TranslocoPipe, LocalizedPipe],
+  imports: [PluralKeyPipe, CurrencyPipe, NgTemplateOutlet, RouterLink, TranslocoPipe, LocalizedPipe],
   templateUrl: './cart.html',
   styleUrls: ['./cart.css'],
 })

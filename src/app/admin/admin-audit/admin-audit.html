@@ -101,7 +101,7 @@
               }
             </td>
             <td><span class="action-badge">{{ actionLabel(entry.action) }}</span></td>
-            <td>{{ entry.description }}</td>
+            <td lang="en">{{ entry.description }}</td>
             <td class="actions-col">
               <button type="button" class="link-button" (click)="toggle(entry.id)">
                 {{ (isOpen(entry.id) ? 'admin.audit.hide' : 'admin.audit.details') | transloco }}

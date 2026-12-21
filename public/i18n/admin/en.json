@@ -535,6 +535,8 @@
     "new": "New flash sale",
     "edit": "Edit {{ name }}",
     "namePlaceholder": "For example 12.12 Flash Sale",
+    "nameKm": "Name in Khmer (optional)",
+    "nameKmHint": "Shown in the admin only. The shop shows the English name.",
     "starts": "Starts",
     "ends": "Ends",
     "timeHint": "Times are in your computer's time zone. The sale starts and ends by itself at these times.",
@@ -744,7 +746,7 @@
     "new": "New category",
     "edit": "Edit category",
     "create": "Create category",
-    "intro": "Categories have two levels: a top-level category, and sub-categories inside it. Switching a category off removes it from the shop menu, but its products stay in the shop. To hide a product, change its status.",
+    "intro": "Categories have two levels: a top-level category, and sub-categories inside it. Switching a category off hides it and its products from the shop (a top-level category also hides its sub-categories). Nothing is deleted: switch it on again and everything comes back. Past orders and the admin pages always show the products.",
     "parent": "Parent category",
     "none": "None (top-level category)",
     "mustStayTop": "This category has sub-categories, so it must stay top-level.",
@@ -760,8 +762,8 @@
     "created": "Category created",
     "updated": "Category updated",
     "switchOffTitle": "Switch off {{ name }}?",
-    "switchOffText": "It will disappear from the shop menu. Its products stay in the shop. To hide a product, change its status instead.",
-    "switchOffTextChildren": "It will disappear from the shop menu, and so will its sub-categories. Its products stay in the shop. To hide a product, change its status instead.",
+    "switchOffText": "It will disappear from the shop, and so will its products. Carts, wishlists and past orders keep them; they come back when you switch the category on again.",
+    "switchOffTextChildren": "It will disappear from the shop, and so will its sub-categories and all their products. Carts, wishlists and past orders keep them; they come back when you switch the category on again.",
     "switchOffConfirm": "Yes, switch it off",
     "switchedOn": "Category switched on",
     "switchedOff": "Category switched off",
@@ -967,6 +969,7 @@
       "simulated": "Sandbox bank",
       "payway": "ABA PayWay"
     },
+    "sandbox": "Sandbox",
     "refundLabel": "Refund",
     "refundFilter": {
       "all": "All",
@@ -1224,5 +1227,68 @@
     "moveUp": "Move row {{ number }} up",
     "moveDown": "Move row {{ number }} down",
     "removeRow": "Remove row {{ number }}"
+  },
+  "permissions": {
+    "products": {
+      "view": "View products",
+      "create": "Create products",
+      "update": "Edit products",
+      "delete": "Delete products"
+    },
+    "categories": {
+      "view": "View categories",
+      "create": "Create categories",
+      "update": "Edit categories",
+      "delete": "Delete categories"
+    },
+    "inventory": {
+      "view": "View stock",
+      "update": "Update stock",
+      "adjust": "Adjust stock with a reason"
+    },
+    "orders": {
+      "view": "View orders",
+      "update_status": "Change order status",
+      "cancel": "Cancel orders"
+    },
+    "customers": {
+      "view": "View customers",
+      "update": "Edit customers"
+    },
+    "payments": {
+      "view": "View payments",
+      "verify": "Verify payments",
+      "refund": "Refund payments",
+      "confirm_manual": "Confirm a flagged payment by hand"
+    },
+    "promotions": {
+      "manage": "Manage coupons and campaigns"
+    },
+    "reports": {
+      "view": "View reports",
+      "export": "Export reports as CSV files"
+    },
+    "chat": {
+      "view": "View customer conversations",
+      "reply": "Reply to customers"
+    },
+    "staff": {
+      "manage": "Manage staff accounts"
+    },
+    "roles": {
+      "manage": "Manage roles and permissions"
+    },
+    "settings": {
+      "manage": "Manage shop settings"
+    },
+    "audit": {
+      "view": "View the audit trail"
+    },
+    "reviews": {
+      "moderate": "Approve, hide and delete product reviews"
+    },
+    "loyalty": {
+      "adjust": "Adjust customer loyalty points"
+    }
   }
 }

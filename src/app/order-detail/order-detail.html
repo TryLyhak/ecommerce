@@ -47,7 +47,7 @@
 
         @if (pay.is_sandbox) {
         <div class="sandbox-banner">
-          <strong>SANDBOX</strong>:
+          <strong>{{ 'orders.sandboxLabel' | transloco }}</strong>:
           {{ (isPayWay() ? 'orders.sandboxBannerPayway' : 'orders.sandboxBanner') | transloco }}
         </div>
         }
@@ -287,7 +287,7 @@
           {{ o.shipping.name }} · {{ o.shipping.phone }}<br />
           {{ o.shipping.address_line }}<br />
           @if (o.shipping.district) { {{ o.shipping.district }}, }{{
-          o.shipping.province }}
+          o.shipping.province | provinceName }}
         </p>
         @if (o.customer_note) {
         <p class="plain-text note-text">{{ 'orders.yourNote' | transloco: { note: o.customer_note } }}</p>
