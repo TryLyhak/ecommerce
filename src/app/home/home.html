@@ -89,6 +89,23 @@
     @for (section of laterSections(); track section.key) {
       <ng-container *ngTemplateOutlet="productRow; context: { $implicit: section }" />
     }
+
+    <!-- Recently viewed: this visitor's own list (out-of-stock cards show their label) -->
+    @if (recentlyViewed().length > 0) {
+      <section class="home-section" aria-labelledby="home-recentlyViewed">
+        <div class="section-title-row">
+          <h2 id="home-recentlyViewed" class="section-title">{{ 'home.sections.recentlyViewed' | transloco }}</h2>
+          <button type="button" class="view-all clear-button" (click)="clearRecentlyViewed()" [disabled]="clearing()">
+            {{ 'home.clearRecent' | transloco }} <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+        <div class="product-grid">
+          @for (item of recentlyViewed(); track item.id) {
+            <app-product-card [product]="item"></app-product-card>
+          }
+        </div>
+      </section>
+    }
   }
 </main>
 

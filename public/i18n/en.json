@@ -198,13 +198,17 @@
       "featured": "Featured products",
       "categories": "Shop by category",
       "newArrivals": "New arrivals",
-      "bestSellers": "Best sellers"
+      "bestSellers": "Best sellers",
+      "recentlyViewed": "Recently viewed"
     },
     "seeMore": "See all",
     "productCount": {
       "one": "{{ count }} product",
       "other": "{{ count }} products"
-    }
+    },
+    "clearRecent": "Clear",
+    "recentlyCleared": "Your recently viewed list was cleared.",
+    "recentlyClearFailed": "We couldn't clear the list. Please try again."
   },
   "slider": {
     "showFirst": "Show first promotion",

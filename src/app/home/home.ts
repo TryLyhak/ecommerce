@@ -1,10 +1,12 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { TranslocoPipe } from '@jsverse/transloco';
 import { Slider } from '../slider/slider';
 import { ProductCard } from '../product-card/product-card';
 import { CatalogService } from '../services/catalog.service';
+import { RecentlyViewedStore } from '../services/recently-viewed-store.service';
+import { showToast } from '../utils/toast';
+import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { Banner, FlashSale, HomeSections, Product } from '../models/product.model';
 import { Countdown } from '../countdown/countdown';
 import { LocalizedPipe } from '../pipes/localized.pipe';
@@ -25,6 +27,7 @@ interface ProductSection {
 })
 export class Home {
   private catalog = inject(CatalogService);
+  private recentlyViewedStore = inject(RecentlyViewedStore);
   readonly skeletonCards = Array.from({ length: 4 });
 
   // Signals: the template re-renders automatically when they change
@@ -44,6 +47,10 @@ export class Home {
   readonly laterSections = computed(() => this.productSections().slice(1));
   readonly categories = computed(() => this.sections()?.categories ?? []);
 
+  // The last products this visitor looked at (their own list only; hidden when empty)
+  readonly recentlyViewed = computed(() => this.recentlyViewedStore.products() ?? []);
+  clearing = signal(false);
+
   // True when the shop has no product to show at all
   readonly empty = computed(() => this.productSections().every((section) => section.products.length === 0));
 
@@ -59,6 +66,22 @@ export class Home {
   ngOnInit(): void {
     this.loadProducts();
     this.loadFlashSales();
+    this.recentlyViewedStore.load().subscribe();
+  }
+
+  // The Clear button of "Recently viewed"
+  clearRecentlyViewed(): void {
+    this.clearing.set(true);
+    this.recentlyViewedStore.clear().subscribe({
+      next: () => {
+        this.clearing.set(false);
+        showToast('success', translate('home.recentlyCleared'));
+      },
+      error: () => {
+        this.clearing.set(false);
+        showToast('error', translate('home.recentlyClearFailed'));
+      },
+    });
   }
 
   loadFlashSales(): void {

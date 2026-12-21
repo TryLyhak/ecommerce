@@ -198,13 +198,17 @@
       "featured": "ផលិតផលពិសេស",
       "categories": "ទិញតាមប្រភេទ",
       "newArrivals": "ទំនិញមកដល់ថ្មី",
-      "bestSellers": "លក់ដាច់បំផុត"
+      "bestSellers": "លក់ដាច់បំផុត",
+      "recentlyViewed": "បានមើលថ្មីៗ"
     },
     "seeMore": "មើលទាំងអស់",
     "productCount": {
       "one": "ផលិតផល {{ count }}",
       "other": "ផលិតផល {{ count }}"
-    }
+    },
+    "clearRecent": "សម្អាត",
+    "recentlyCleared": "បញ្ជីដែលអ្នកបានមើលថ្មីៗត្រូវបានសម្អាតហើយ។",
+    "recentlyClearFailed": "មិនអាចសម្អាតបញ្ជីបានទេ។ សូមព្យាយាមម្តងទៀត។"
   },
   "slider": {
     "showFirst": "បង្ហាញការផ្សព្វផ្សាយទីមួយ",

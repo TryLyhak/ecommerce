@@ -9,6 +9,7 @@ import { CurrencyPipe } from '@angular/common';
 import { toKHRPipe } from '../custom-pipe/to-khr-pipe';
 import { CartStore } from '../services/cart-store.service';
 import { WishlistStore } from '../services/wishlist-store.service';
+import { RecentlyViewedStore } from '../services/recently-viewed-store.service';
 import { AuthService } from '../services/auth.service';
 import { showToast } from '../utils/toast';
 import { loginUrlTree } from '../utils/safe-return-url';
@@ -58,6 +59,7 @@ export class ProductDetail {
   private cart = inject(CartStore);
   private wishlist = inject(WishlistStore);
   private auth = inject(AuthService);
+  private recentlyViewed = inject(RecentlyViewedStore);
 
   // Signals: the template updates automatically when they change
   product = signal<Product | null>(null);
@@ -199,6 +201,7 @@ export class ProductDetail {
         this.product.set(response.data);
         this.related.set(response.related);
         this.loading.set(false);
+        this.recentlyViewed.record(response.data); // for "Recently viewed" on the home page
 
         // (the gallery goes back to the first picture by itself)
         this.selectedOptions.set({}); // a new product starts with no choices

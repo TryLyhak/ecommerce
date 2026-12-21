@@ -23,6 +23,8 @@ describe('Home sections', () => {
   let answer: () => Observable<HomeSections>;
   let calls: number;
 
+  let recent: Product[] = [];
+
   const render = () => {
     calls = 0;
     TestBed.configureTestingModule({
@@ -36,6 +38,7 @@ describe('Home sections', () => {
           useValue: {
             getHome: () => (calls++, answer()),
             getActiveFlashSales: () => of([]),
+            lookupProducts: () => of({ data: recent, missing: [] }),
           },
         },
       ],
@@ -86,6 +89,46 @@ describe('Home sections', () => {
     answer = () => of({ banners: [], featured: [product(1, 'Lamp')], new_arrivals: [], best_sellers: [], categories: [] });
     (page.querySelector('.state-button') as HTMLButtonElement).click();
     expect(calls).toBe(2);
+  });
+});
+
+describe('Home: recently viewed', () => {
+  const key = 'scott_recently_viewed';
+  afterEach(() => localStorage.removeItem(key));
+
+  it('shows the visitor\'s recently viewed products last, and Clear hides them', () => {
+    const time = new Date().toISOString();
+    localStorage.setItem(key, JSON.stringify([{ id: 3, viewed_at: time }, { id: 1, viewed_at: time }]));
+    TestBed.configureTestingModule({
+      imports: [Home, translocoTesting()],
+      providers: [
+        provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        {
+          provide: CatalogService,
+          useValue: {
+            getHome: () => of({ banners: [], featured: [product(1, 'Lamp')], new_arrivals: [], best_sellers: [], categories: [] }),
+            getActiveFlashSales: () => of([]),
+            lookupProducts: (ids: number[]) => of({ data: ids.map((id) => product(id, `Viewed ${id}`)), missing: [] }),
+          },
+        },
+      ],
+    });
+    TestBed.overrideComponent(Home, { remove: { imports: [ProductCard] }, add: { imports: [FakeCard] } });
+    const fixture = TestBed.createComponent(Home);
+    fixture.detectChanges();
+    const page = fixture.nativeElement as HTMLElement;
+
+    const titles = [...page.querySelectorAll('.section-title')].map((h) => h.textContent!.trim());
+    expect(titles[titles.length - 1]).toBe('Recently viewed');
+    const section = page.querySelector('section[aria-labelledby="home-recentlyViewed"]')!;
+    expect([...section.querySelectorAll('.card')].map((c) => c.textContent)).toEqual(['Viewed 3', 'Viewed 1']);
+
+    (section.querySelector('.clear-button') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(page.querySelector('section[aria-labelledby="home-recentlyViewed"]')).toBeNull();
+    expect(localStorage.getItem(key)).toBeNull();
   });
 });
 
