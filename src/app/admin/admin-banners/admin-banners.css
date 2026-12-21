@@ -1,0 +1,215 @@
+.page-heading {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.page-heading h1 {
+  color: var(--ink);
+  font-size: 1.6rem;
+  margin: 0;
+}
+
+.count-text,
+.muted {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.push-right {
+  margin-left: auto;
+}
+
+.intro {
+  margin: 0.4rem 0 1rem;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* The form */
+.banner-form {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin-bottom: 1.5rem;
+  padding: 1.2rem 1.3rem;
+}
+
+.banner-form h2 {
+  color: var(--ink);
+  font-size: 1.05rem;
+  margin: 0 0 0.8rem;
+}
+
+.form-error {
+  background: var(--danger-bg);
+  border-radius: 8px;
+  color: var(--danger-text);
+  font-size: 0.85rem;
+  padding: 0.6rem 0.8rem;
+}
+
+.grid {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  margin-bottom: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.field.wide {
+  margin-bottom: 1rem;
+}
+
+.field > span {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.field input {
+  background: var(--input-bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 0.88rem;
+  max-width: 100%;
+  padding: 0.55rem 0.7rem;
+}
+
+.field-error {
+  color: var(--danger-text);
+  font-size: 0.76rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.7rem;
+}
+
+/* The picture: the preview keeps the wide banner shape */
+.picture-row {
+  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.picture-preview,
+.banner-thumb {
+  aspect-ratio: 12 / 5;
+  background: var(--surface-2);
+  border-radius: 8px;
+  object-fit: cover;
+  width: 240px;
+}
+
+/* The list */
+.banner-list {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.banner-row {
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  padding: 0.75rem;
+}
+
+.banner-thumb {
+  width: 180px;
+}
+
+.banner-info {
+  display: flex;
+  flex: 1 1 220px;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.banner-info strong {
+  color: var(--ink);
+}
+
+.link-text {
+  overflow-wrap: anywhere;
+}
+
+.banner-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+}
+
+.icon-button {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  height: 34px;
+  width: 34px;
+}
+
+.status-badge {
+  align-self: start;
+  background: var(--neutral-bg);
+  border-radius: 999px;
+  color: var(--neutral-text);
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  text-transform: uppercase;
+}
+
+.status-live {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.status-scheduled {
+  background: var(--info-bg);
+  color: var(--info-text);
+}
+
+.status-ended {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.status-off {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.link-button {
+  background: none;
+  border: 0;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0;
+}

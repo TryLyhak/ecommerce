@@ -1,43 +1,93 @@
-<div id="shopHero" class="carousel slide shop-hero">
-  <div class="carousel-indicators">
-    <button
-      type="button"
-      data-bs-target="#shopHero"
-      data-bs-slide-to="0"
-      class="active"
-      aria-current="true"
-      [attr.aria-label]="'slider.showFirst' | transloco"
-    ></button>
-    <button
-      type="button"
-      data-bs-target="#shopHero"
-      data-bs-slide-to="1"
-      [attr.aria-label]="'slider.showSecond' | transloco"
-    ></button>
+@if (banners() === null) {
+  <!-- Loading: keeps the space so the page does not jump -->
+  <div class="shop-hero hero-placeholder" aria-hidden="true"></div>
+} @else if (banners()!.length > 0) {
+  <!-- The banners from the admin area, in their order -->
+  <div id="shopHero" class="carousel slide shop-hero">
+    @if (banners()!.length > 1) {
+      <div class="carousel-indicators">
+        @for (banner of banners(); track banner.id; let i = $index, first = $first) {
+          <button
+            type="button"
+            data-bs-target="#shopHero"
+            [attr.data-bs-slide-to]="i"
+            [class.active]="first"
+            [attr.aria-current]="first ? 'true' : null"
+            [attr.aria-label]="'slider.showSlide' | transloco: { number: i + 1 }"
+          ></button>
+        }
+      </div>
+    }
+    <div class="carousel-inner">
+      @for (banner of banners(); track banner.id; let first = $first) {
+        <div class="carousel-item" [class.active]="first">
+          <img [src]="banner.image_url" class="d-block w-100" [alt]="banner | localized: 'title'" [attr.loading]="first ? null : 'lazy'" />
+          <div class="carousel-caption">
+            <h5>{{ banner | localized: 'title' }}</h5>
+            @if (banner | localized: 'subtitle'; as subtitle) {
+              <p>{{ subtitle }}</p>
+            }
+            @if (linkFor(banner); as link) {
+              <a [routerLink]="link" class="hero-cta">
+                {{ (banner | localized: 'button_text') || ('slider.bannerCta' | transloco) }} <i class="bi bi-arrow-up-right"></i>
+              </a>
+            }
+          </div>
+        </div>
+      }
+    </div>
+    @if (banners()!.length > 1) {
+      <ng-container *ngTemplateOutlet="arrows" />
+    }
   </div>
-  <div class="carousel-inner">
-    <div class="carousel-item active">
-      <img src="/pic1.avif" class="d-block w-100" [alt]="'slider.slide1Alt' | transloco" />
-      <div class="carousel-caption">
-        <p class="hero-kicker">{{ 'slider.slide1Kicker' | transloco }}</p>
-        <p>{{ 'slider.slide1Text' | transloco }}</p>
-        <a routerLink="/product-page" class="hero-cta">
-          {{ 'slider.slide1Cta' | transloco }} <i class="bi bi-arrow-up-right"></i>
-        </a>
+} @else {
+  <!-- No banner showing: the 2 standard slides -->
+  <div id="shopHero" class="carousel slide shop-hero">
+    <div class="carousel-indicators">
+      <button
+        type="button"
+        data-bs-target="#shopHero"
+        data-bs-slide-to="0"
+        class="active"
+        aria-current="true"
+        [attr.aria-label]="'slider.showFirst' | transloco"
+      ></button>
+      <button
+        type="button"
+        data-bs-target="#shopHero"
+        data-bs-slide-to="1"
+        [attr.aria-label]="'slider.showSecond' | transloco"
+      ></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="/pic1.avif" class="d-block w-100" [alt]="'slider.slide1Alt' | transloco" />
+        <div class="carousel-caption">
+          <p class="hero-kicker">{{ 'slider.slide1Kicker' | transloco }}</p>
+          <p>{{ 'slider.slide1Text' | transloco }}</p>
+          <a routerLink="/product-page" class="hero-cta">
+            {{ 'slider.slide1Cta' | transloco }} <i class="bi bi-arrow-up-right"></i>
+          </a>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="/pic2.jpg" class="d-block w-100" [alt]="'slider.slide2Alt' | transloco" />
+        <div class="carousel-caption">
+          <p class="hero-kicker">{{ 'slider.slide2Kicker' | transloco }}</p>
+          <h5>{{ 'slider.slide2TitleStart' | transloco }} <em>{{ 'slider.slide2TitleEm' | transloco }}</em></h5>
+          <p>{{ 'slider.slide2Text' | transloco }}</p>
+          <a routerLink="/product-page" class="hero-cta">
+            {{ 'slider.slide2Cta' | transloco }} <i class="bi bi-arrow-up-right"></i>
+          </a>
+        </div>
       </div>
     </div>
-    <div class="carousel-item">
-      <img src="/pic2.jpg" class="d-block w-100" [alt]="'slider.slide2Alt' | transloco" />
-      <div class="carousel-caption">
-        <p class="hero-kicker">{{ 'slider.slide2Kicker' | transloco }}</p>
-        <h5>{{ 'slider.slide2TitleStart' | transloco }} <em>{{ 'slider.slide2TitleEm' | transloco }}</em></h5>
-        <p>{{ 'slider.slide2Text' | transloco }}</p>
-        <a routerLink="/product-page" class="hero-cta">
-          {{ 'slider.slide2Cta' | transloco }} <i class="bi bi-arrow-up-right"></i>
-        </a>
-      </div>
-    </div>
+    <ng-container *ngTemplateOutlet="arrows" />
   </div>
+}
+
+<!-- The previous / next arrows (shared by both carousels) -->
+<ng-template #arrows>
   <button
     class="carousel-control-prev"
     type="button"
@@ -58,4 +108,4 @@
     <span class="carousel-control-next-icon" aria-hidden="true"></span>
     <span class="visually-hidden">{{ 'common.next' | transloco }}</span>
   </button>
-</div>
+</ng-template>

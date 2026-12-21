@@ -1,0 +1,128 @@
+<div class="page-heading">
+  <h1>{{ 'admin.menu.banners' | transloco }}</h1>
+  <span class="count-text">{{ 'admin.banners.activeCount' | transloco: { count: activeCount(), max: maxActive() } }}</span>
+  @if (!formOpen()) {
+    <button type="button" class="primary-button push-right" (click)="openForm()">
+      <i class="bi bi-plus-lg"></i> {{ 'admin.banners.new' | transloco }}
+    </button>
+  }
+</div>
+<p class="muted intro">{{ 'admin.banners.intro' | transloco: { max: maxActive() } }}</p>
+
+<!-- The create / edit form -->
+@if (formOpen()) {
+  <form class="banner-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <h2>{{ editing() ? ('admin.banners.edit' | transloco: { name: editing()!.title }) : ('admin.banners.new' | transloco) }}</h2>
+
+    @if (formError()) {
+      <p class="form-error" role="alert">{{ formError() }}</p>
+    }
+
+    <!-- The picture: a new banner needs one; when editing it is optional -->
+    <div class="picture-row">
+      @if (shownPicture(); as picture) {
+        <img [src]="picture" alt="" class="picture-preview" />
+      }
+      <label class="field">
+        <span>{{ (editing() ? 'admin.banners.changePicture' : 'admin.banners.picture') | transloco }}</span>
+        <input type="file" accept="image/jpeg,image/png,image/webp" (change)="onImagePicked($event)" />
+        <small class="muted">{{ 'admin.banners.pictureHint' | transloco: { width: minWidth } }}</small>
+        @if (imageError()) {
+          <small class="field-error">{{ imageError() }}</small>
+        }
+      </label>
+    </div>
+
+    <div class="grid">
+      @for (field of ['title', 'subtitle', 'button_text']; track field) {
+        @for (lang of ['', '_km']; track lang) {
+          <label class="field">
+            <span>{{ ('admin.banners.fields.' + field) | transloco }} ({{ (lang ? 'admin.banners.khmer' : 'admin.banners.english') | transloco }})</span>
+            <input type="text" [formControlName]="field + lang" [attr.maxlength]="field === 'title' ? 120 : field === 'subtitle' ? 255 : 40" />
+            @if (errorFor($any(field + lang)); as message) {
+              <small class="field-error">{{ message }}</small>
+            }
+          </label>
+        }
+      }
+    </div>
+
+    <label class="field wide">
+      <span>{{ 'admin.banners.fields.link_url' | transloco }}</span>
+      <input type="text" formControlName="link_url" placeholder="/product-page?category=electronics" maxlength="255" />
+      <small class="muted">{{ 'admin.banners.linkHint' | transloco }}</small>
+      @if (errorFor('link_url'); as message) {
+        <small class="field-error">{{ message }}</small>
+      }
+    </label>
+
+    <div class="grid">
+      <label class="field">
+        <span>{{ 'admin.banners.starts' | transloco }}</span>
+        <input type="datetime-local" formControlName="starts_at" />
+      </label>
+      <label class="field">
+        <span>{{ 'admin.banners.ends' | transloco }}</span>
+        <input type="datetime-local" formControlName="ends_at" />
+      </label>
+    </div>
+    <p class="muted hint"><i class="bi bi-clock"></i> {{ 'admin.banners.timeHint' | transloco }}</p>
+
+    <label class="check-field">
+      <input type="checkbox" formControlName="is_active" />
+      <span>{{ 'admin.banners.activeLabel' | transloco }}</span>
+    </label>
+
+    <div class="form-actions">
+      <button type="submit" class="primary-button" [disabled]="saving()">
+        {{ (saving() ? 'common.saving' : 'admin.banners.save') | transloco }}
+      </button>
+      <button type="button" class="secondary-button" (click)="cancelForm()" [disabled]="saving()">{{ 'common.cancel' | transloco }}</button>
+    </div>
+  </form>
+}
+
+<!-- The list, in carousel order -->
+@if (loading() && banners().length === 0) {
+  <p class="state-text">{{ 'admin.banners.loading' | transloco }}</p>
+} @else if (errorMessage()) {
+  <p class="state-text error">{{ errorMessage() }}</p>
+} @else if (banners().length === 0) {
+  <p class="state-text">{{ 'admin.banners.empty' | transloco }}</p>
+} @else {
+  <ol class="banner-list" [class.busy-row]="busy()">
+    @for (banner of banners(); track banner.id; let i = $index, first = $first, last = $last) {
+      <li class="banner-row">
+        <img [src]="banner.image_url" alt="" class="banner-thumb" loading="lazy" />
+        <div class="banner-info">
+          <strong>{{ banner.title }}</strong>
+          @if (banner.title_km) {
+            <small>{{ banner.title_km }}</small>
+          }
+          <small class="muted">
+            {{ banner.starts_at ? (banner.starts_at | localDate: 'medium' : shopOffset) : ('admin.banners.now' | transloco) }}
+            →
+            {{ banner.ends_at ? (banner.ends_at | localDate: 'medium' : shopOffset) : ('admin.banners.noEnd' | transloco) }}
+          </small>
+          @if (banner.link_url) {
+            <small class="muted link-text">{{ banner.link_url }}</small>
+          }
+          <span class="status-badge status-{{ banner.state }}">{{ ('admin.banners.state.' + banner.state) | transloco }}</span>
+        </div>
+        <div class="banner-actions">
+          <button type="button" class="icon-button" (click)="move(i, -1)" [disabled]="busy() || first" [attr.aria-label]="'admin.banners.moveUp' | transloco: { name: banner.title }">
+            <i class="bi bi-arrow-up"></i>
+          </button>
+          <button type="button" class="icon-button" (click)="move(i, 1)" [disabled]="busy() || last" [attr.aria-label]="'admin.banners.moveDown' | transloco: { name: banner.title }">
+            <i class="bi bi-arrow-down"></i>
+          </button>
+          <button type="button" class="link-button" (click)="openForm(banner)" [disabled]="busy()">{{ 'common.edit' | transloco }}</button>
+          <button type="button" class="link-button" (click)="toggleActive(banner)" [disabled]="busy()">
+            {{ (banner.is_active ? 'admin.banners.switchOff' : 'admin.banners.switchOn') | transloco }}
+          </button>
+          <button type="button" class="link-button danger" (click)="deleteBanner(banner)" [disabled]="busy()">{{ 'common.delete' | transloco }}</button>
+        </div>
+      </li>
+    }
+  </ol>
+}

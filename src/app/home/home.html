@@ -1,5 +1,5 @@
 <main class="home-page container py-4 py-lg-5">
-  <app-slider></app-slider>
+  <app-slider [banners]="banners()"></app-slider>
 
   <!-- Flash sales: only shown while a sale is live -->
   @for (sale of flashSales(); track sale.id) {
@@ -56,20 +56,57 @@
         {{ 'common.tryAgain' | transloco }}
       </button>
     </section>
+  } @else if (empty()) {
+    <section class="home-state">
+      <i class="bi bi-bag" aria-hidden="true"></i>
+      <h2>{{ 'home.emptyTitle' | transloco }}</h2>
+      <p>{{ 'home.emptyText' | transloco }}</p>
+      <a routerLink="/product-page" class="state-button">{{ 'home.browse' | transloco }}</a>
+    </section>
   } @else {
-    @if (products().length) {
+    <!-- Featured -->
+    @for (section of firstSections(); track section.key) {
+      <ng-container *ngTemplateOutlet="productRow; context: { $implicit: section }" />
+    }
+
+    <!-- Categories: each opens the product list filtered on it -->
+    @if (categories().length > 0) {
+      <section class="home-section" aria-labelledby="home-categories">
+        <h2 id="home-categories" class="section-title">{{ 'home.sections.categories' | transloco }}</h2>
+        <ul class="category-list">
+          @for (category of categories(); track category.id) {
+            <li>
+              <a [routerLink]="['/product-page']" [queryParams]="{ category: category.slug }" class="category-link">
+                <span>{{ category | localized: 'name' }}</span>&ngsp;<small>{{ 'home.productCount' | pluralKey: category.product_count | transloco: { count: category.product_count } }}</small>
+              </a>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
+    <!-- New arrivals, Best sellers -->
+    @for (section of laterSections(); track section.key) {
+      <ng-container *ngTemplateOutlet="productRow; context: { $implicit: section }" />
+    }
+  }
+</main>
+
+<!-- One product section: a title, an optional "View all" link and up to 8 cards -->
+<ng-template #productRow let-section>
+  @if (section.products.length > 0) {
+    <section class="home-section" [attr.aria-labelledby]="'home-' + section.key">
+      <div class="section-title-row">
+        <h2 [id]="'home-' + section.key" class="section-title">{{ ('home.sections.' + section.key) | transloco }}</h2>
+        @if (section.link) {
+          <a [routerLink]="section.link" class="view-all">{{ 'home.seeMore' | transloco }} <i class="bi bi-arrow-up-right"></i></a>
+        }
+      </div>
       <div class="product-grid">
-        @for (item of products(); track item.id) {
+        @for (item of section.products; track item.id) {
           <app-product-card [product]="item"></app-product-card>
         }
       </div>
-    } @else {
-      <section class="home-state">
-        <i class="bi bi-bag" aria-hidden="true"></i>
-        <h2>{{ 'home.emptyTitle' | transloco }}</h2>
-        <p>{{ 'home.emptyText' | transloco }}</p>
-        <a routerLink="/product-page" class="state-button">{{ 'home.browse' | transloco }}</a>
-      </section>
-    }
+    </section>
   }
-  </main>
+</ng-template>

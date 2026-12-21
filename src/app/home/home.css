@@ -187,3 +187,59 @@ h1 em {
     grid-template-columns: 1fr;
   }
 }
+
+/* The home sections (Featured, Categories, New arrivals, Best sellers) */
+.home-section {
+  margin-top: 2.75rem;
+}
+
+.section-title-row {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
+}
+
+.section-title {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  margin: 0 0 1.1rem;
+}
+
+.section-title-row .section-title {
+  margin: 0;
+}
+
+/* Category links: they wrap onto more lines on a small screen */
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.category-link {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  padding: 0.55rem 1rem;
+  text-decoration: none;
+}
+
+.category-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.category-link small {
+  color: var(--muted);
+}

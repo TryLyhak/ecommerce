@@ -174,6 +174,14 @@ export class AdminLayout {
       ready: true,
     },
     {
+      labelKey: 'admin.menu.banners',
+      path: '/admin/banners',
+      icon: 'bi-images',
+      permission: 'promotions.manage',
+      exact: false,
+      ready: true,
+    },
+    {
       labelKey: 'admin.menu.products',
       path: '/admin/products',
       icon: 'bi-box-seam',

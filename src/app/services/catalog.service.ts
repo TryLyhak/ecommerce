@@ -7,10 +7,12 @@ import {
   ActiveFlashSalesResponse,
   Category,
   FlashSale,
+  HomeSections,
   PaginatedResponse,
   Product,
   ProductDetailResponse,
   ProductFilters,
+  ProductLookupResponse,
 } from '../models/product.model';
 import { ClockService } from './clock.service';
 
@@ -41,6 +43,21 @@ export class CatalogService {
       `${this.apiUrl}/products`,
       { params },
     );
+  }
+
+  // GET /home: featured, new arrivals, best sellers and categories, in one request
+  getHome(): Observable<HomeSections> {
+    return this.http
+      .get<{ data: HomeSections }>(`${this.apiUrl}/home`)
+      .pipe(map((response) => response.data));
+  }
+
+  // GET /products/lookup?ids=3,8,5 (at most 20): the products in that order, plus the ids
+  // that are no longer for sale
+  lookupProducts(ids: number[]): Observable<ProductLookupResponse> {
+    return this.http.get<ProductLookupResponse>(`${this.apiUrl}/products/lookup`, {
+      params: new HttpParams().set('ids', ids.join(',')),
+    });
   }
 
   // GET /products/{slug} (the product plus related products)

@@ -119,3 +119,42 @@ export interface ActiveFlashSalesResponse {
   data: FlashSale[];
   meta: { server_time: string }; // to correct a wrong clock on the customer's device
 }
+
+// A category tile on the home page, with how many products it holds (sub-categories included)
+export interface HomeCategory {
+  id: number;
+  name: string;
+  name_km: string | null;
+  slug: string;
+  product_count: number;
+}
+
+// A banner of the home page carousel (GET /home). Links are always shop pages ("/...").
+export interface Banner {
+  id: number;
+  title: string;
+  title_km: string | null;
+  subtitle: string | null;
+  subtitle_km: string | null;
+  button_text: string | null;
+  button_text_km: string | null;
+  link_url: string | null;
+  image_url: string;
+}
+
+// GET /home: every home section in one answer. The server picks the products
+// (active and in stock only) and works out their prices.
+export interface HomeSections {
+  banners: Banner[]; // none = the 2 fixed slides are shown
+  featured: Product[];
+  new_arrivals: Product[];
+  best_sellers: Product[];
+  categories: HomeCategory[];
+}
+
+// GET /products/lookup?ids=: the products found (in the order asked) and the ids that are
+// hidden or unknown (a list kept in the browser can forget them)
+export interface ProductLookupResponse {
+  data: Product[];
+  missing: number[];
+}

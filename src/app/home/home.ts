@@ -1,15 +1,25 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Slider } from '../slider/slider';
 import { ProductCard } from '../product-card/product-card';
 import { CatalogService } from '../services/catalog.service';
-import { FlashSale, Product } from '../models/product.model';
+import { Banner, FlashSale, HomeSections, Product } from '../models/product.model';
 import { Countdown } from '../countdown/countdown';
+import { LocalizedPipe } from '../pipes/localized.pipe';
+import { PluralKeyPipe } from '../pipes/plural-key.pipe';
 
-import { TranslocoPipe } from '@jsverse/transloco';
+// One product row of the home page (its title and the products the server chose)
+interface ProductSection {
+  key: 'featured' | 'newArrivals' | 'bestSellers';
+  products: Product[];
+  link: string | null; // "View all" goes here (null = no link)
+}
+
 @Component({
   selector: 'app-home',
-  imports: [Slider, ProductCard, RouterModule, Countdown, TranslocoPipe],
+  imports: [Slider, ProductCard, RouterModule, NgTemplateOutlet, Countdown, TranslocoPipe, LocalizedPipe, PluralKeyPipe],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
@@ -18,12 +28,33 @@ export class Home {
   readonly skeletonCards = Array.from({ length: 4 });
 
   // Signals: the template re-renders automatically when they change
-  products = signal<Product[]>([]);
+  sections = signal<HomeSections | null>(null);
   loading = signal(true);
   errorMessage = signal('');
 
+  // The carousel banners: null while the first answer is on its way, [] = the 2 standard slides.
+  // A later reload (e.g. after a flash sale ends) keeps the banners on screen meanwhile.
+  banners = signal<Banner[] | null>(null);
+
   // The flash sales running right now (the section is hidden when there are none)
   flashSales = signal<FlashSale[]>([]);
+
+  // Featured, then (after the categories) New arrivals and Best sellers. An empty one is hidden.
+  readonly firstSections = computed(() => this.productSections().slice(0, 1));
+  readonly laterSections = computed(() => this.productSections().slice(1));
+  readonly categories = computed(() => this.sections()?.categories ?? []);
+
+  // True when the shop has no product to show at all
+  readonly empty = computed(() => this.productSections().every((section) => section.products.length === 0));
+
+  private productSections = computed<ProductSection[]>(() => {
+    const home = this.sections();
+    return [
+      { key: 'featured', products: home?.featured ?? [], link: null },
+      { key: 'newArrivals', products: home?.new_arrivals ?? [], link: '/product-page' },
+      { key: 'bestSellers', products: home?.best_sellers ?? [], link: null },
+    ];
+  });
 
   ngOnInit(): void {
     this.loadProducts();
@@ -44,19 +75,20 @@ export class Home {
     this.loadProducts();
   }
 
+  // The home sections come in one request (GET /home)
   loadProducts(): void {
     this.loading.set(true);
     this.errorMessage.set('');
 
-    // The home page shows the 8 newest products
-    this.catalog.getProducts({ per_page: 8, sort: 'newest' }).subscribe({
-      next: (response) => {
-        this.products.set(response.data);
+    this.catalog.getHome().subscribe({
+      next: (home) => {
+        this.sections.set(home);
+        this.banners.set(home.banners ?? []);
         this.loading.set(false);
       },
-      error: (err) => {
-        console.error('Error loading products:', err);
+      error: () => {
         this.errorMessage.set('home.loadErrorText'); // a translation key
+        this.banners.update((banners) => banners ?? []); // fall back to the standard slides
         this.loading.set(false);
       },
     });

@@ -20,7 +20,8 @@
     "open": "Open menu",
     "close": "Close menu",
     "stock": "Stock history",
-    "reports": "Reports"
+    "reports": "Reports",
+    "banners": "Banners"
   },
   "roles": {
     "super_admin": "Super Administrator",
@@ -847,7 +848,8 @@
     "payments": "Payments",
     "payment": "Payment details",
     "paymentNumber": "Payment {{ number }}",
-    "reports": "Reports"
+    "reports": "Reports",
+    "banners": "Home banners"
   },
   "stock": {
     "adjust": "Adjust stock",
@@ -1142,6 +1144,57 @@
       "customers": "Customers",
       "total_spent": "Total spent",
       "stock_units": "Units in stock"
+    }
+  },
+  "banners": {
+    "new": "New banner",
+    "edit": "Edit {{ name }}",
+    "activeCount": "{{ count }} of {{ max }} active",
+    "intro": "The pictures of the home page carousel, in this order. At most {{ max }} can be switched on at the same time. With none showing, the home page shows its 2 standard slides.",
+    "picture": "Picture",
+    "changePicture": "New picture (optional)",
+    "pictureHint": "JPG, PNG or WebP, at least {{ width }} pixels wide, at most 4 MB. A wide picture works best (about 12 by 5).",
+    "pictureRequired": "Choose a picture.",
+    "pictureType": "Choose a JPG, PNG or WebP picture.",
+    "pictureSize": "The picture is larger than 4 MB.",
+    "pictureWidth": "The picture must be at least {{ width }} pixels wide.",
+    "english": "English",
+    "khmer": "Khmer",
+    "fields": {
+      "title": "Title",
+      "subtitle": "Text",
+      "button_text": "Button text",
+      "link_url": "Link (a page of this shop)"
+    },
+    "linkHint": "Starts with /, for example /product-page or /product/asus-g16. Links to other websites are not allowed.",
+    "linkRule": "Use a page of this shop: start with one / and use no spaces.",
+    "buttonNeedsLink": "A banner with a button needs a link.",
+    "endAfterStart": "The end must be after the start.",
+    "starts": "Starts (optional)",
+    "ends": "Ends (optional)",
+    "timeHint": "Times are in Phnom Penh time. Leave them empty to show the banner at once and with no end.",
+    "activeLabel": "Switched on (shown between its dates)",
+    "save": "Save banner",
+    "created": "Banner created.",
+    "updated": "Banner saved.",
+    "deleted": "Banner deleted.",
+    "switchedOn": "Banner switched on.",
+    "switchedOff": "Banner switched off.",
+    "switchOn": "Switch on",
+    "switchOff": "Switch off",
+    "moveUp": "Move {{ name }} up",
+    "moveDown": "Move {{ name }} down",
+    "now": "Now",
+    "noEnd": "No end",
+    "loading": "Loading banners...",
+    "empty": "No banners yet. The home page shows its 2 standard slides.",
+    "deleteTitle": "Delete \"{{ name }}\"?",
+    "deleteText": "The banner and its picture are deleted. This cannot be undone.",
+    "state": {
+      "off": "Off",
+      "scheduled": "Scheduled",
+      "live": "Showing",
+      "ended": "Ended"
     }
   }
 }

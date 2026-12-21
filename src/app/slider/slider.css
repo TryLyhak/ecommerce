@@ -1,4 +1,9 @@
 .shop-hero {
+  /* The picture is always darkened, so the text stays white in both themes
+     (Bootstrap's dark theme would turn the captions, dots and arrows black) */
+  --bs-carousel-caption-color: #fff;
+  --bs-carousel-indicator-active-bg: #fff;
+  --bs-carousel-control-icon-filter: none;
   border-radius: var(--radius-panel);
   overflow: hidden;
   animation: soft-rise 0.75s 0.08s ease-out both;
@@ -97,5 +102,16 @@
   .shop-hero p:not(.hero-kicker) {
     font-size: 0.9rem;
     max-width: 300px;
+  }
+}
+/* While the home page loads: the same size, no picture yet */
+.hero-placeholder {
+  background: var(--surface-2);
+  height: clamp(360px, 42vw, 520px);
+}
+
+@media (max-width: 767px) {
+  .hero-placeholder {
+    height: 380px;
   }
 }
