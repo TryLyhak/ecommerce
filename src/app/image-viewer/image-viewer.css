@@ -15,7 +15,7 @@
 }
 
 .viewer-image {
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   cursor: zoom-in;
   max-height: 90vh;
   max-width: 90vw;
@@ -31,7 +31,7 @@
 
 /* Buttons, double tap and the wheel animate; fingers move the picture directly */
 .viewer-image.animate {
-  transition: transform 0.2s ease-out;
+  transition: transform var(--dur) ease-out;
 }
 
 .viewer-button {
@@ -41,7 +41,7 @@
   border-radius: 50%;
   color: white;
   display: flex;
-  font-size: 1.2rem;
+  font-size: var(--fs-xl);
   height: 2.8rem;
   justify-content: center;
   width: 2.8rem;
@@ -90,7 +90,7 @@
 .zoom-bar {
   align-items: center;
   background: rgb(0 0 0 / 0.55);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   bottom: 1.2rem;
   border: 1px solid rgb(255 255 255 / 0.35);
   color: white;
@@ -108,7 +108,7 @@
 
 .zoom-level,
 .counter {
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-variant-numeric: tabular-nums;
   min-width: 3.2rem;
   text-align: center;

@@ -1,5 +1,5 @@
 .wishlist-page {
-  max-width: 900px;
+  max-width: var(--page-narrow);
 }
 
 .wishlist-heading {
@@ -10,13 +10,13 @@
 }
 
 .wishlist-heading h1 {
-  font-size: 1.7rem;
+  font-size: var(--fs-3xl);
   margin: 0;
 }
 
 .count-text {
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: var(--fs-sm);
 }
 
 .state-text {
@@ -37,7 +37,7 @@
 
 .empty-box i {
   display: block;
-  font-size: 2.4rem;
+  font-size: var(--fs-4xl);
   margin-bottom: 0.6rem;
 }
 
@@ -56,7 +56,7 @@
   align-items: center;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--r-md);
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
@@ -65,8 +65,8 @@
 
 .row-image {
   align-items: center;
-  background: var(--surface-2);
-  border-radius: 10px;
+  background: var(--media-bg);
+  border-radius: var(--r-sm);
   display: flex;
   flex-shrink: 0;
   height: 84px;
@@ -82,8 +82,8 @@
 }
 
 .no-image {
-  color: var(--muted);
-  font-size: 0.7rem;
+  color: var(--on-media);
+  font-size: var(--fs-xs);
 }
 
 .row-info {
@@ -107,14 +107,14 @@
 
 .old-price {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   text-decoration: line-through;
 }
 
 .stock-badge {
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   display: inline-block;
-  font-size: 0.68rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   margin-top: 0.4rem;
   padding: 0.2rem 0.6rem;
@@ -139,10 +139,10 @@
 .move-button {
   background: var(--ink);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--on-ink);
   cursor: pointer;
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   padding: 0.6rem 1rem;
 }
@@ -150,10 +150,10 @@
 .remove-button {
   background: transparent;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--ink);
   cursor: pointer;
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   padding: 0.6rem 1rem;
 }

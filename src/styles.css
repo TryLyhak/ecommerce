@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+/* Fonts are self-hosted: DM Sans, Playfair Display (Latin letters only) and Noto Sans Khmer
+   come from the @fontsource packages, listed in angular.json "styles" (no Google Fonts, no CDN). */
 
 :root {
   --color-text: #172033;
@@ -23,12 +24,71 @@
   --space-5: 1.5rem;
   --space-6: 2rem;
   --space-7: 3rem;
+  --space-8: 4rem; /* gaps between big page sections */
+  --space-9: 6rem;
 
-  --radius-control: 0.5rem;
-  --radius-card: 0.75rem;
-  --radius-panel: 1rem;
-  --radius-feature: 1.25rem;
-  --shadow-card: 0 10px 28px rgb(23 32 51 / 0.05);
+  /* ---- Type scale: the only 9 text sizes. 12px (--fs-xs) is the smallest text anywhere. ---- */
+  --fs-xs: 0.75rem; /* 12px: small labels, badges */
+  --fs-sm: 0.875rem; /* 14px: secondary text, table cells, buttons */
+  --fs-md: 1rem; /* 16px: body text */
+  --fs-lg: 1.125rem; /* 18px */
+  --fs-xl: 1.25rem; /* 20px: card titles */
+  --fs-2xl: 1.5rem; /* 24px: section titles */
+  --fs-3xl: 1.875rem; /* 30px */
+  --fs-4xl: 2.25rem; /* 36px: page titles */
+  --fs-5xl: 3rem; /* 48px */
+
+  /* ---- Letter spacing. In Khmer all four are 0 (see the Khmer block below),
+     because extra space between letters breaks Khmer words apart. ---- */
+  --track-tight: -0.02em; /* big headings */
+  --track-snug: 0.02em;
+  --track-caps: 0.06em; /* small CAPITAL-LETTER labels */
+  --track-wide: 0.15em; /* the small coloured line above a page title */
+
+  /* ---- Corners ---- */
+  --r-sm: 0.5rem; /* 8px: buttons, inputs, small boxes */
+  --r-md: 0.75rem; /* 12px: cards */
+  --r-lg: 1rem; /* 16px: big panels */
+  --r-pill: 999px; /* fully round ends: pills, badges */
+
+  /* ---- Shadows: three levels ---- */
+  --shadow-sm: 0 1px 3px rgb(23 32 51 / 0.12); /* small round buttons on pictures */
+  --shadow-md: 0 8px 24px rgb(23 32 51 / 0.05); /* cards and panels at rest */
+  --shadow-lg: 0 14px 32px rgb(23 32 51 / 0.12); /* hover lift, menus, pop-up panels */
+  --shadow-accent: 0 8px 18px rgb(231 111 81 / 0.25); /* the soft coral glow under a coral button */
+
+  /* ---- Motion: three durations. All of them become (almost) 0 for people who asked their
+     device for less motion: see the "prefers-reduced-motion" rule further down. ---- */
+  --dur-fast: 120ms; /* small changes: colour, border */
+  --dur: 200ms; /* most hover and open/close changes */
+  --dur-slow: 320ms; /* bigger movements: page entrance, sliding panels */
+  --ease-out: cubic-bezier(0.2, 0.65, 0.3, 1); /* quick start, gentle stop: things arriving */
+
+  /* ---- Page widths ---- */
+  --page-wide: 1240px; /* product lists, home, compare, cart, contact */
+  --page-mid: 1080px; /* product page, account */
+  --page-narrow: 900px; /* wishlist, points, notifications */
+
+  /* ---- The "photo well": the soft panel behind product photos.
+     It stays light in dark mode too, so photos with a white background look intentional. ---- */
+  --media-bg: var(--color-surface-subtle);
+  --on-media: var(--color-muted); /* text and icons drawn on the photo well (4.5:1 or more) */
+
+  /* ---- Colours that are the same in light and dark mode ---- */
+  --heart: #e11d48; /* wishlist heart */
+  --star: #f59e0b; /* rating stars */
+  --on-photo: #fff; /* text on top of a darkened photo (the home hero) */
+  --on-inverse: #fff; /* text on a panel that is dark in both themes */
+  --inverse-muted: #c1c8d3; /* quieter text on those dark panels */
+  --inverse-accent: #ffc6b8; /* pink highlights on dark panels and the hero */
+  --inverse-brand: #f08a6c; /* coral on the dark admin sidebar */
+  --inverse-surface: #2a354a; /* a box inside a dark panel */
+  --inverse-line: #344057; /* a line inside a dark panel */
+
+  --line-strong: #d1d5db; /* a border that must show a little more than --line */
+  --skeleton: #f1efea; /* the grey "loading" shapes... */
+  --skeleton-shine: #e8e5de; /* ...and the light that moves across them */
+
   --focus-outline: 3px solid var(--accent);
   /* For text fields: a solid 2px ring around the box (the outline is removed there).
      Solid, so it stands out from the page by at least 3:1 in light and dark mode. */
@@ -75,6 +135,12 @@
 html[lang='km'] {
   --font-body: 'DM Sans', 'Noto Sans Khmer', sans-serif;
   --font-display: 'Playfair Display', 'Noto Sans Khmer', serif;
+
+  /* No extra space between letters: it would spread Khmer words apart */
+  --track-tight: 0;
+  --track-snug: 0;
+  --track-caps: 0;
+  --track-wide: 0;
 }
 
 /* Khmer letters stack above and below the line, so they need more room */
@@ -95,7 +161,17 @@ html[lang='km'] body {
   --color-success: #5cc98a;
   --color-warning: #e0a84a;
   --color-danger: #e07a7a;
-  --shadow-card: 0 10px 28px rgb(0 0 0 / 0.35);
+
+  /* Dark mode separates panels mostly with borders, so the shadows stay soft */
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 10px 28px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 18px 40px rgb(0 0 0 / 0.45);
+
+  --media-bg: #e9e6df; /* the photo well stays light (see the light-mode comment) */
+  --on-media: #545e6f; /* 5.2:1 on the light photo well */
+  --line-strong: var(--color-border);
+  --skeleton: var(--color-surface-subtle);
+  --skeleton-shine: var(--color-border);
 
   --input-bg: #161a20;
   --on-ink: #14161a;
@@ -115,6 +191,108 @@ html[lang='km'] body {
   --neutral-bg: #2a2f38;
   --neutral-text: #cbd2dc;
 
+  color-scheme: dark;
+}
+
+/* ==== The admin area keeps its earlier look (the admin polish comes later) ====
+   <html class="admin-area"> is set by index.html on load and by App when the address
+   starts with /admin. These blocks put back the values the admin was built with. */
+html.admin-area {
+  --color-text: #172033;
+  --color-muted: #5f6a7c;
+  --color-page: #f7f5f0;
+  --color-surface-subtle: #f6f4ef;
+  --color-accent: #b84a2a;
+  --color-accent-hover: #a8432a;
+  --color-border: #e8e5de;
+  --color-success: #27834a;
+  --color-warning: #b77919;
+  --color-danger: #a44c4c;
+  --font-body: 'DM Sans', sans-serif;
+  --font-display: 'Playfair Display', serif;
+  --fs-xl: 1.25rem;
+  --fs-2xl: 1.5rem;
+  --fs-3xl: 1.875rem;
+  --fs-4xl: 2.25rem;
+  --fs-5xl: 3rem;
+  --r-sm: 0.5rem;
+  --r-md: 0.75rem;
+  --r-lg: 1rem;
+  --shadow-sm: 0 1px 3px rgb(23 32 51 / 0.12);
+  --shadow-md: 0 8px 24px rgb(23 32 51 / 0.05);
+  --shadow-lg: 0 14px 32px rgb(23 32 51 / 0.12);
+  --shadow-accent: 0 8px 18px rgb(231 111 81 / 0.25);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-slow: 320ms;
+  --ease-out: cubic-bezier(0.2, 0.65, 0.3, 1);
+  --media-bg: var(--color-surface-subtle);
+  --on-media: var(--color-muted);
+  --heart: #e11d48;
+  --star: #f59e0b;
+  --inverse-muted: #c1c8d3;
+  --inverse-accent: #ffc6b8;
+  --inverse-surface: #2a354a;
+  --inverse-line: #344057;
+  --line-strong: #d1d5db;
+  --skeleton: #f1efea;
+  --skeleton-shine: #e8e5de;
+  --inverse-bg: #172033;
+  --accent-soft: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  --success-bg: #dcfce7;
+  --success-text: #166534;
+  --warning-bg: #fef3c7;
+  --warning-text: #92400e;
+  --danger-bg: #fdecea;
+  --danger-text: #b42318;
+  --info-bg: #dbeafe;
+  --info-text: #1e40af;
+  --neutral-bg: #eef1f5;
+  --neutral-text: #3d4a5c;
+  color-scheme: light;
+}
+
+html.admin-area[lang='km'] {
+  --font-body: 'DM Sans', 'Noto Sans Khmer', sans-serif;
+  --font-display: 'Playfair Display', 'Noto Sans Khmer', serif;
+}
+
+html.admin-area[data-theme='dark'] {
+  --color-text: #ecebe7;
+  --color-muted: #a3abb9;
+  --color-page: #14161a;
+  --color-surface: #1d2027;
+  --color-surface-subtle: #252932;
+  --color-accent: #f08a6c;
+  --color-accent-hover: #f4a287;
+  --color-border: #343944;
+  --color-success: #5cc98a;
+  --color-warning: #e0a84a;
+  --color-danger: #e07a7a;
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 10px 28px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 18px 40px rgb(0 0 0 / 0.45);
+  --media-bg: #e9e6df;
+  --on-media: #545e6f;
+  --line-strong: var(--color-border);
+  --skeleton: var(--color-surface-subtle);
+  --skeleton-shine: var(--color-border);
+  --input-bg: #161a20;
+  --on-ink: #14161a;
+  --on-accent: #14161a;
+  --inverse-bg: #0d0f13;
+  --accent-soft: color-mix(in srgb, var(--accent) 11%, var(--surface));
+  --success-bg: #163a26;
+  --success-text: #86efac;
+  --warning-bg: #3d2e12;
+  --warning-text: #fcd34d;
+  --danger-bg: #3f1d1d;
+  --danger-text: #fca5a5;
+  --on-danger: #14161a;
+  --info-bg: #1b2a4a;
+  --info-text: #93c5fd;
+  --neutral-bg: #2a2f38;
+  --neutral-text: #cbd2dc;
   color-scheme: dark;
 }
 
@@ -157,7 +335,7 @@ textarea {
   color: var(--muted);
   cursor: pointer;
   display: inline-flex;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   gap: 0.5rem;
   margin-bottom: 1.25rem;
@@ -194,7 +372,7 @@ a {
   border-radius: 16px 16px 16px 4px; /* the navbar's mark, a bit bigger */
   color: var(--on-accent);
   display: inline-flex;
-  font-size: 1.6rem;
+  font-size: var(--fs-2xl);
   font-weight: 700;
   height: 56px;
   justify-content: center;
@@ -202,7 +380,7 @@ a {
 }
 
 .app-splash-name {
-  font-size: 1.1rem;
+  font-size: var(--fs-lg);
   font-weight: 700;
 }
 
@@ -225,19 +403,12 @@ a {
   }
 }
 
-/* People who asked their device for less motion get a still circle */
-@media (prefers-reduced-motion: reduce) {
-  .app-splash-spinner {
-    animation: none;
-  }
-}
-
 /* "Skip to main content": off screen until the Tab key reaches it */
 .skip-link {
   background: var(--ink);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--on-ink);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   left: 1rem;
   padding: 0.65rem 1rem;
@@ -289,11 +460,11 @@ a:active {
 }
 
 ::view-transition-old(root) {
-  animation: route-fade-out 160ms ease-out both;
+  animation: route-fade-out var(--dur-fast) ease-out both;
 }
 
 ::view-transition-new(root) {
-  animation: route-fade-in 420ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+  animation: route-fade-in var(--dur-slow) cubic-bezier(0.2, 0.65, 0.3, 1) both;
 }
 
 @keyframes route-fade-out {
@@ -323,18 +494,13 @@ a:active {
   overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--r-md);
 }
 
 .skeleton-media,
 .skeleton-line {
   display: block;
-  background: linear-gradient(
-    90deg,
-    #f1efea 25%,
-    #e8e5de 50%,
-    #f1efea 75%
-  );
+  background: linear-gradient(90deg, var(--skeleton) 25%, var(--skeleton-shine) 50%, var(--skeleton) 75%);
   background-size: 200% 100%;
   animation: skeleton-shimmer 1.4s ease-in-out infinite;
 }
@@ -348,7 +514,7 @@ a:active {
 }
 
 .skeleton-line {
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   height: 12px;
   width: 100%;
 }
@@ -383,7 +549,7 @@ a:active {
 
 .cart-loading-items,
 .cart-loading-summary {
-  border-radius: 16px;
+  border-radius: var(--r-lg);
 }
 
 .cart-loading-row {
@@ -399,7 +565,7 @@ a:active {
 }
 
 .cart-loading-row .skeleton-media {
-  border-radius: 10px;
+  border-radius: var(--r-sm);
   height: 82px;
   width: 82px;
 }
@@ -451,6 +617,9 @@ a:active {
   }
 }
 
+/* ---- The ONE rule for people who asked their device for less motion ----
+   Every animation and transition (ours and Bootstrap's) finishes at once, without waiting
+   and without repeating; spinners stand still. Components need no motion rules of their own. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -464,74 +633,20 @@ a:active {
   *,
   *::before,
   *::after {
+    animation-delay: 0s !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
+    transition-delay: 0s !important;
     transition-duration: 0.01ms !important;
   }
 }
 
 /* ---- Dark mode for the product page (app-product-detail) ----
-   product-detail.css is already over its size budget, so its dark rules live here.
-   "[data-theme='dark'] app-product-detail" is one step more specific than the component's
-   own rules, so these win only in dark mode; light mode keeps the component's colours. */
-/* Only the badge on the big picture: the small product cards below keep their own badge colours */
+   Most of the product page follows the theme through the colour tokens. Only this badge needs
+   a dark rule: the small product cards below keep their own badge colours. */
 [data-theme='dark'] app-product-detail .product-visual > .category-badge {
   background: color-mix(in srgb, var(--surface) 90%, transparent);
-}
-
-[data-theme='dark'] app-product-detail .sale-badge {
-  color: var(--on-accent);
-}
-
-[data-theme='dark'] app-product-detail .purchase-note.in-stock .stock-icon {
-  background: var(--success-bg);
-}
-
-[data-theme='dark'] app-product-detail .purchase-note.low-stock .stock-icon {
-  background: var(--warning-bg);
-}
-
-[data-theme='dark'] app-product-detail .purchase-note.out-stock .stock-icon {
-  background: var(--danger-bg);
-}
-
-[data-theme='dark'] app-product-detail .add-button,
-[data-theme='dark'] app-product-detail .add-button:disabled,
-[data-theme='dark'] app-product-detail .option-chip.active {
-  color: var(--on-ink);
-}
-
-[data-theme='dark'] app-product-detail .empty-button {
-  background: var(--ink);
-  color: var(--on-ink);
-}
-
-[data-theme='dark'] app-product-detail .empty-button:hover {
-  background: color-mix(in srgb, var(--ink) 82%, var(--surface));
-}
-
-/* The grey "loading" shimmer */
-[data-theme='dark'] app-product-detail .loading-image,
-[data-theme='dark'] app-product-detail .loading-lines span {
-  background-image: linear-gradient(90deg, var(--surface-2) 25%, var(--line) 50%, var(--surface-2) 75%);
-}
-
-[data-theme='dark'] app-product-detail .thumb {
-  background: var(--surface);
-}
-
-[data-theme='dark'] app-product-detail .thumb.active {
-  border-color: var(--ink);
-}
-
-[data-theme='dark'] app-product-detail .wishlist-detail-button {
-  border-color: var(--line);
-  color: var(--ink);
-}
-
-[data-theme='dark'] app-product-detail .no-reviews {
-  color: var(--muted);
 }
 
 /* ---- sweetalert2 buttons in the shop colours (light and dark) ----
@@ -540,14 +655,14 @@ a:active {
 .swal2-popup {
   --swal2-confirm-button-background-color: var(--accent);
   --swal2-confirm-button-color: var(--on-accent);
-  --swal2-confirm-button-border-radius: var(--radius-control);
+  --swal2-confirm-button-border-radius: var(--r-sm);
   --swal2-cancel-button-background-color: var(--surface);
   --swal2-cancel-button-color: var(--ink);
-  --swal2-cancel-button-border-radius: var(--radius-control);
+  --swal2-cancel-button-border-radius: var(--r-sm);
   /* The third, "other choice" button (e.g. "Return only"): neutral, not red */
   --swal2-deny-button-background-color: var(--neutral-bg);
   --swal2-deny-button-color: var(--ink);
-  --swal2-deny-button-border-radius: var(--radius-control);
+  --swal2-deny-button-border-radius: var(--r-sm);
   /* a clear ring on the focused button: Cancel gets focus first */
   --swal2-action-button-focus-box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--accent);
   /* Text boxes inside pop-ups get the same 2px ring as the page forms */
@@ -604,14 +719,14 @@ a:active {
 .stock-dialog-now,
 .stock-dialog-after {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   margin: 0;
   min-height: 1.3em;
 }
 
 .stock-dialog-label {
   display: block;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   margin: 1rem 0 0;
   text-align: left;
@@ -625,7 +740,7 @@ a:active {
 
 .refund-dialog-muted {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   margin: 0 0 0.6rem;
   text-align: left;
 }
@@ -650,4 +765,206 @@ a:active {
   box-sizing: border-box;
   margin: 0.4rem 0 0;
   width: 100%;
+}
+
+/* ---- The sign-in pages: login, register, forgot password, reset password ----
+   One shared copy here instead of a copy inside each of the 4 components (Angular puts a
+   separate copy of a component's CSS file in the bundle for every component that uses it).
+   Every rule starts with .auth-page, the <main> of those 4 pages, so nothing leaks elsewhere. */
+.auth-page {
+  display: flex;
+  justify-content: center;
+}
+
+.auth-page .auth-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
+  max-width: 420px;
+  padding: 2rem;
+  width: 100%;
+}
+
+.auth-page .auth-card h1 {
+  color: var(--ink);
+  font-size: var(--fs-3xl);
+  margin-bottom: 1.5rem;
+}
+
+.auth-page .auth-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.9rem;
+}
+
+/* The small capital-letter name above each field */
+.auth-page .auth-card label span {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+
+.auth-page .auth-card input {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  padding: 0.7rem 0.8rem;
+}
+
+.auth-page .auth-card input:focus {
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+  outline: none;
+}
+
+.auth-page .field-error {
+  color: var(--danger-text);
+  font-size: var(--fs-xs);
+  margin: -0.5rem 0 0.9rem;
+}
+
+.auth-page .form-error {
+  background: var(--danger-bg);
+  border-radius: var(--r-sm);
+  color: var(--danger-text);
+  font-size: var(--fs-sm);
+  margin-bottom: 1rem;
+  padding: 0.7rem 0.85rem;
+}
+
+.auth-page .submit-button {
+  background: var(--ink);
+  border: 0;
+  border-radius: var(--r-sm);
+  color: var(--on-ink);
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  padding: 0.8rem 1rem;
+  width: 100%;
+}
+
+.auth-page .submit-button:hover:not(:disabled) {
+  background: var(--accent);
+}
+
+.auth-page .submit-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* "Forgot password?" under the password field, on the right */
+.auth-page .forgot-link {
+  font-size: var(--fs-xs);
+  margin: -0.4rem 0 1rem;
+  text-align: end;
+}
+
+.auth-page .forgot-link a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* The line under the card: "No account yet? Register" / "Back to sign in" */
+.auth-page .auth-switch {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  margin: 1.25rem 0 0;
+  text-align: center;
+}
+
+.auth-page .auth-switch a {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Forgot / reset password extras */
+.auth-page .auth-intro,
+.auth-page .auth-hint {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  margin: -0.75rem 0 1.25rem;
+}
+
+.auth-page .auth-hint {
+  margin: 0 0 1rem;
+}
+
+/* "Check your inbox": a soft green box */
+.auth-page .sent-box {
+  align-items: flex-start;
+  background: var(--success-bg);
+  border-radius: var(--r-sm);
+  color: var(--success-text);
+  display: flex;
+  font-size: var(--fs-sm);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding: 0.9rem 1rem;
+}
+
+.auth-page .sent-box i {
+  font-size: var(--fs-xl);
+  line-height: 1;
+}
+
+.auth-page .sent-box p {
+  margin: 0;
+}
+
+.auth-page .link-button {
+  background: none;
+  border: 0;
+  color: var(--accent);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  padding: 0;
+}
+
+.auth-page .link-button:hover {
+  text-decoration: underline;
+}
+
+/* Reset page: the email the link is for, and "ask for a new link" as a full-width button */
+.auth-page .reset-email {
+  color: var(--ink);
+  overflow-wrap: anywhere; /* long addresses wrap on small phones */
+}
+
+.auth-page .new-link-button {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* ==== Shared pieces ("ui-" classes) ==== */
+
+/* A round 44px button that holds only an icon (it always needs an aria-label) */
+.ui-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--fs-lg);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.ui-icon-btn:hover {
+  background: var(--surface-2);
+}
+
+/* While a drawer (app-drawer) is open, the page behind it does not scroll */
+html:has(dialog.ui-drawer[open]) {
+  overflow: hidden;
 }

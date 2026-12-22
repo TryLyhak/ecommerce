@@ -33,7 +33,7 @@
 
 .admin-brand {
   color: white;
-  font-size: 1.3rem;
+  font-size: var(--fs-xl);
   font-weight: 700;
   padding: 0 0.6rem;
   text-decoration: none;
@@ -41,9 +41,9 @@
 
 .admin-brand small {
   /* The side menu is dark navy in both themes, so it always uses the light coral (6.6:1) */
-  color: #f08a6c;
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
+  color: var(--inverse-brand);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--track-caps);
   margin-left: 0.3rem;
   text-transform: uppercase;
 }
@@ -67,11 +67,11 @@
   align-items: center;
   background: none;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: rgb(255 255 255 / 0.8);
   cursor: pointer;
   display: flex;
-  font-size: 0.88rem;
+  font-size: var(--fs-sm);
   gap: 0.6rem;
   padding: 0.65rem 0.8rem;
   text-align: left;
@@ -88,9 +88,9 @@
 /* Unread chat messages on the "Support chat" item */
 .menu-badge {
   background: var(--accent);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   color: var(--on-accent);
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   margin-left: auto;
   min-width: 1.4rem;
@@ -105,8 +105,8 @@
 
 .menu-link em {
   background: rgb(255 255 255 / 0.15);
-  border-radius: 999px;
-  font-size: 0.6rem;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
   font-style: normal;
   margin-left: auto;
   padding: 0.1rem 0.45rem;
@@ -139,13 +139,13 @@
 
 .topbar-name {
   color: var(--ink);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
 }
 
 .topbar-role {
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
 }
 
 .admin-main {
@@ -166,9 +166,8 @@
     top: 0;
     transform: translateX(-100%);
     /* hidden also takes the closed menu out of the Tab order and screen readers */
-    transition:
-      transform 0.25s ease,
-      visibility 0s linear 0.25s;
+    transition: transform var(--dur) ease,
+      visibility 0s linear var(--dur);
     visibility: hidden;
     width: min(280px, 85vw);
     z-index: 1050;
@@ -176,7 +175,7 @@
 
   .admin-sidebar.open {
     transform: translateX(0);
-    transition: transform 0.25s ease;
+    transition: transform var(--dur) ease;
     visibility: visible;
   }
 
@@ -192,11 +191,11 @@
     align-items: center;
     background: none;
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: var(--r-sm);
     color: var(--ink);
     cursor: pointer;
     display: inline-flex;
-    font-size: 1.35rem;
+    font-size: var(--fs-xl);
     height: 2.5rem;
     justify-content: center;
     width: 2.5rem;
@@ -211,7 +210,7 @@
   .drawer-close {
     border-color: rgb(255 255 255 / 0.2);
     color: white;
-    font-size: 1rem;
+    font-size: var(--fs-md);
   }
 
   .admin-topbar {
@@ -227,12 +226,5 @@
 
   .admin-main {
     padding: 1.25rem 1rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .admin-sidebar,
-  .admin-sidebar.open {
-    transition: none;
   }
 }

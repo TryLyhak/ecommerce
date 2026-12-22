@@ -29,6 +29,10 @@
         document.documentElement.setAttribute('data-theme', theme);
         document.documentElement.setAttribute('data-bs-theme', theme);
 
+        // The admin area keeps its own colours and fonts (styles.css "html.admin-area"; App takes over later)
+        if (location.pathname.indexOf('/admin') === 0) {
+          document.documentElement.classList.add('admin-area');
+        }
         // The language as well (LanguageService takes over later): lang="km" switches on the Khmer font
         try {
           if (localStorage.getItem('scott-lang') === 'km') {
@@ -40,16 +44,8 @@
     <!-- The shop's "S" mark: SVG for modern browsers, .ico for older ones -->
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      crossorigin="anonymous"
-    />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
-      rel="stylesheet"
-      crossorigin="anonymous"
-    />
+    <!-- Bootstrap, Bootstrap Icons and the fonts are self-hosted: see "styles" in angular.json
+         and the Bootstrap imports in main.ts. Nothing loads from a CDN. -->
   </head>
   <body>
     <!-- Shown until Angular starts: Angular replaces everything inside <app-root>.
@@ -62,10 +58,5 @@
         <span class="visually-hidden">Loading...</span>
       </div>
     </app-root>
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
-      crossorigin="anonymous"
-    ></script>
   </body>
 </html>

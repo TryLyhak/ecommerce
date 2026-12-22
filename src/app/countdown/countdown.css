@@ -1,7 +1,7 @@
 .countdown {
   align-items: center;
   background: var(--accent-soft);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   color: var(--accent-dark);
   display: inline-flex;
   flex-wrap: wrap;
@@ -12,13 +12,13 @@
 
 /* On a product card */
 .countdown--small {
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   padding: 0.25rem 0.6rem;
 }
 
 /* On the product page and the homepage */
 .countdown--large {
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   padding: 0.45rem 0.9rem;
 }
 

@@ -6,13 +6,13 @@
   background: color-mix(in srgb, var(--surface) 94%, transparent);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(12px);
-  animation: nav-drop 0.55s ease-out both;
-  transition: box-shadow 0.25s ease, background 0.25s ease;
+  animation: nav-drop var(--dur-slow) ease-out both;
+  transition: box-shadow var(--dur) ease, background var(--dur) ease;
 }
 
 .shop-nav:hover {
   background: color-mix(in srgb, var(--surface) 98%, transparent);
-  box-shadow: 0 8px 24px rgb(23 32 51 / 0.06);
+  box-shadow: var(--shadow-md);
 }
 
 @keyframes nav-drop {
@@ -28,20 +28,20 @@
 
 .nav-link {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: var(--track-snug);
 }
 
 .navbar-brand {
   align-items: center;
   display: flex;
   font-family: var(--font-display);
-  font-size: 1.65rem;
+  font-size: var(--fs-2xl);
   font-weight: 700;
   gap: 0.55rem;
   text-decoration: none;
-  transition: color 0.2s ease, transform 0.2s ease;
+  transition: color var(--dur) ease, transform var(--dur) ease;
 }
 
 .navbar-brand:hover {
@@ -56,7 +56,7 @@
   color: var(--on-accent);
   display: inline-flex;
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: var(--fs-md);
   height: 34px;
   justify-content: center;
   width: 34px;
@@ -67,9 +67,9 @@
 }
 
 .menu-link {
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   padding: 0.55rem 1rem !important;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background var(--dur) ease, color var(--dur) ease;
 }
 
 .menu-link:hover {
@@ -87,14 +87,14 @@
   align-items: center;
   background: var(--surface-2);
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   color: var(--muted);
   display: flex;
   flex: 1 1 auto;
   max-width: 290px;
   min-width: 140px; /* can shrink, so the account menu always fits */
   padding: 0.55rem 0.9rem;
-  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background var(--dur) ease, border-color var(--dur) ease, box-shadow var(--dur) ease;
 }
 
 .search-box:focus-within {
@@ -107,7 +107,7 @@
   background: transparent;
   border: 0;
   color: var(--ink);
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
   margin-left: 0.55rem;
   min-width: 0;
   outline: 0;
@@ -139,19 +139,19 @@
 .cart-button {
   align-items: center;
   background: var(--ink);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   color: var(--on-ink);
   display: inline-flex;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
   padding: 0.65rem 0.9rem 0.65rem 1rem;
   text-decoration: none;
-  transition: background 0.2s ease, box-shadow 0.2s ease;
+  transition: background var(--dur) ease, box-shadow var(--dur) ease;
 }
 
 .cart-button:hover {
   background: var(--accent);
-  box-shadow: 0 6px 14px rgb(231 111 81 / 0.25);
+  box-shadow: var(--shadow-accent);
   color: var(--on-accent);
 }
 
@@ -160,7 +160,7 @@
   background: var(--accent);
   border-radius: 50%;
   display: inline-flex;
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   height: 22px;
   justify-content: center;
   margin-left: 0.45rem;
@@ -213,10 +213,10 @@
 .auth-button {
   background: transparent;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--ink);
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   padding: 0.5rem 0.85rem;
   text-decoration: none;
@@ -244,7 +244,7 @@
 }
 
 .account-icon {
-  font-size: 1rem;
+  font-size: var(--fs-md);
 }
 
 .auth-button:hover {
@@ -275,21 +275,21 @@
   align-items: center;
   color: inherit;
   display: inline-flex;
-  font-size: 1.15rem;
+  font-size: var(--fs-lg);
   gap: 0.25rem;
   margin-right: 0.8rem;
   text-decoration: none;
 }
 
 .wishlist-button:hover {
-  color: #e11d48;
+  color: var(--heart);
 }
 
 .wishlist-count {
-  background: #e11d48;
-  border-radius: 999px;
-  color: white;
-  font-size: 0.68rem;
+  background: var(--heart);
+  border-radius: var(--r-pill);
+  color: var(--on-danger); /* white on red in light mode, dark on light red in dark mode */
+  font-size: var(--fs-xs);
   font-weight: 700;
   min-width: 1.15rem;
   padding: 0.1rem 0.35rem;
@@ -300,16 +300,16 @@
 .account-menu .dropdown-menu {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 10px;
-  box-shadow: 0 12px 28px rgb(23 32 51 / 0.12);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-lg);
   min-width: 12rem;
   padding: 0.35rem;
 }
 
 .account-menu .dropdown-item {
-  border-radius: 7px;
+  border-radius: var(--r-sm);
   color: var(--ink);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
   padding: 0.5rem 0.75rem;
 }
@@ -324,4 +324,11 @@
 .account-menu .dropdown-divider {
   border-color: var(--line);
   margin: 0.3rem 0;
+}
+
+/* Keyboard focus on the menu links: our normal ring instead of Bootstrap's faint blue glow */
+.nav-link:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+  box-shadow: none;
 }

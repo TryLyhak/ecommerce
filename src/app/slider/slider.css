@@ -1,12 +1,12 @@
 .shop-hero {
   /* The picture is always darkened, so the text stays white in both themes
      (Bootstrap's dark theme would turn the captions, dots and arrows black) */
-  --bs-carousel-caption-color: #fff;
-  --bs-carousel-indicator-active-bg: #fff;
+  --bs-carousel-caption-color: var(--on-photo);
+  --bs-carousel-indicator-active-bg: var(--on-photo);
   --bs-carousel-control-icon-filter: none;
-  border-radius: var(--radius-panel);
+  border-radius: var(--r-lg);
   overflow: hidden;
-  animation: soft-rise 0.75s 0.08s ease-out both;
+  animation: soft-rise var(--dur-slow) 0.08s ease-out both;
 }
 
 .shop-hero .carousel-item {
@@ -64,37 +64,37 @@
 }
 
 .shop-hero h5 em {
-  color: #ffc6b8;
+  color: var(--inverse-accent);
   font-style: normal;
 }
 
 .shop-hero p:not(.hero-kicker) {
-  font-size: 1rem;
+  font-size: var(--fs-md);
   max-width: 360px;
   margin-bottom: 1.25rem;
 }
 
 .hero-kicker {
-  color: #ffc6b8;
-  font-size: 0.72rem;
+  color: var(--inverse-accent);
+  font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.15em;
+  letter-spacing: var(--track-wide);
   text-transform: uppercase;
 }
 
 .hero-cta {
   align-items: center;
   background: var(--surface);
-  border-radius: var(--radius-control);
+  border-radius: var(--r-sm);
   color: var(--ink);
   display: inline-flex;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   gap: 0.5rem;
   padding: 0.8rem 1rem;
   text-decoration: none;
   text-shadow: none;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition: background var(--dur) ease, color var(--dur) ease, transform var(--dur) ease;
 }
 
 .hero-cta:hover {
@@ -129,7 +129,7 @@
   }
 
   .shop-hero p:not(.hero-kicker) {
-    font-size: 0.9rem;
+    font-size: var(--fs-sm);
     max-width: 300px;
   }
 }
@@ -143,4 +143,15 @@
   .hero-placeholder {
     height: 380px;
   }
+}
+
+/* Keyboard focus on the arrows. Bootstrap removes the outline from these buttons
+   (".carousel-control-prev:focus { outline: 0 }"), and the button is a tall invisible strip,
+   so the ring goes around the arrow icon instead: white with a dark edge, readable on any photo. */
+.carousel-control-prev:focus-visible .carousel-control-prev-icon,
+.carousel-control-next:focus-visible .carousel-control-next-icon {
+  border-radius: var(--r-pill);
+  outline: 3px solid var(--on-photo);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 9px rgb(0 0 0 / 0.55);
 }

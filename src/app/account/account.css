@@ -1,5 +1,5 @@
 .account-page {
-  max-width: 1000px;
+  max-width: var(--page-mid);
   min-height: 60vh;
 }
 
@@ -9,9 +9,9 @@
 
 .eyebrow {
   color: var(--accent);
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: var(--track-wide);
   margin: 0 0 0.45rem;
   text-transform: uppercase;
 }
@@ -36,8 +36,8 @@
   align-items: flex-start;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius-panel);
-  box-shadow: var(--shadow-card);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
   display: flex;
   gap: 1.25rem;
   padding: clamp(1.25rem, 3vw, 2rem);
@@ -50,7 +50,7 @@
   color: var(--accent);
   display: flex;
   flex: 0 0 3.5rem;
-  font-size: 1.35rem;
+  font-size: var(--fs-xl);
   font-weight: 700;
   height: 3.5rem;
   justify-content: center;
@@ -71,7 +71,7 @@
 
 .profile-heading h2 {
   color: var(--ink);
-  font-size: 1.2rem;
+  font-size: var(--fs-xl);
   font-weight: 700;
   margin: 0;
 }
@@ -80,11 +80,11 @@
   align-items: center;
   background: var(--color-surface-subtle);
   border: 1px solid var(--line);
-  border-radius: var(--radius-control);
+  border-radius: var(--r-sm);
   color: var(--accent);
   cursor: pointer;
   display: inline-flex;
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   gap: 0.45rem;
   padding: 0.6rem 0.8rem;
@@ -111,7 +111,7 @@
 
 .form-field label {
   color: var(--ink);
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
 }
 
@@ -123,10 +123,10 @@
 .form-field input {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius-control);
+  border-radius: var(--r-sm);
   color: var(--ink);
   font: inherit;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   min-height: 2.75rem;
   padding: 0.65rem 0.75rem;
   width: 100%;
@@ -134,13 +134,13 @@
 
 .field-hint {
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
 }
 
 .field-error,
 .form-error {
   color: var(--danger-text);
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
   margin: 0;
 }
 
@@ -158,9 +158,9 @@
 
 .form-actions button {
   border: 1px solid transparent;
-  border-radius: var(--radius-control);
+  border-radius: var(--r-sm);
   cursor: pointer;
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   min-height: 2.5rem;
   padding: 0.55rem 0.9rem;
@@ -197,7 +197,7 @@
 
 .profile-details dt {
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   margin-bottom: 0.25rem;
   text-transform: uppercase;
@@ -205,7 +205,7 @@
 
 .profile-details dd {
   color: var(--ink);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   margin: 0;
   overflow-wrap: anywhere;
 }
@@ -235,7 +235,7 @@
 
 .section-heading h2 {
   font-family: var(--font-body);
-  font-size: 1.2rem;
+  font-size: var(--fs-xl);
   font-weight: 700;
 }
 
@@ -249,19 +249,19 @@
   align-items: center;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius-panel);
+  border-radius: var(--r-lg);
   color: var(--ink);
   display: flex;
   gap: 1rem;
   min-height: 116px;
   padding: 1.25rem;
   text-decoration: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  transition: border-color var(--dur) ease, box-shadow var(--dur) ease, transform var(--dur) ease;
 }
 
 .account-link-card:hover {
   border-color: var(--accent);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-md);
   color: var(--ink);
   transform: translateY(-2px);
 }
@@ -269,11 +269,11 @@
 .account-link-icon {
   align-items: center;
   background: var(--color-surface-subtle);
-  border-radius: var(--radius-control);
+  border-radius: var(--r-sm);
   color: var(--accent);
   display: flex;
   flex: 0 0 2.75rem;
-  font-size: 1.1rem;
+  font-size: var(--fs-lg);
   height: 2.75rem;
   justify-content: center;
 }
@@ -285,12 +285,12 @@
 }
 
 .account-link-copy strong {
-  font-size: 0.92rem;
+  font-size: var(--fs-sm);
 }
 
 .account-link-copy small {
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
   line-height: 1.5;
 }
 
@@ -302,7 +302,7 @@
   align-items: center;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius-panel);
+  border-radius: var(--r-lg);
   color: var(--muted);
   display: flex;
   flex-direction: column;
@@ -314,27 +314,27 @@
 
 .account-state > i {
   color: var(--accent);
-  font-size: 1.75rem;
+  font-size: var(--fs-3xl);
   margin-bottom: 0.75rem;
 }
 
 .account-state h2 {
   color: var(--ink);
-  font-size: 1.1rem;
+  font-size: var(--fs-lg);
   font-weight: 700;
 }
 
 .account-state p {
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
 }
 
 .retry-button {
   background: var(--ink);
   border: 0;
-  border-radius: var(--radius-control);
+  border-radius: var(--r-sm);
   color: var(--on-ink);
   cursor: pointer;
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   padding: 0.65rem 1rem;
 }

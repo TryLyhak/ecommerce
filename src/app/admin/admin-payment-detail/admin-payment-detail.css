@@ -1,7 +1,7 @@
 .back-link {
   color: var(--accent);
   display: inline-block;
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   margin-bottom: 1rem;
   text-decoration: none;
@@ -28,19 +28,19 @@
 
 .payment-heading h1 {
   color: var(--ink);
-  font-size: 1.6rem;
+  font-size: var(--fs-2xl);
   margin: 0;
 }
 
 .currency {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
 }
 
 .sub-text {
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   margin: 0.25rem 0 0;
 }
 
@@ -55,9 +55,9 @@
 .pay-status,
 .sandbox-badge {
   background: var(--neutral-bg);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   color: var(--neutral-text);
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   padding: 0.28rem 0.7rem;
   white-space: nowrap;
@@ -82,7 +82,7 @@
 /* A flagged payment: red while it waits for a decision, grey once decided */
 .flag-box {
   background: var(--neutral-bg);
-  border-radius: 14px;
+  border-radius: var(--r-md);
   color: var(--ink);
   margin-bottom: 1.25rem;
   padding: 1rem 1.25rem;
@@ -96,7 +96,7 @@
 .flag-box h2 {
   align-items: center;
   display: flex;
-  font-size: 1rem;
+  font-size: var(--fs-md);
   gap: 0.5rem;
   margin: 0 0 0.5rem;
 }
@@ -113,7 +113,7 @@
 .flag-meta,
 .flag-help {
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   margin: 0 0 0.35rem;
 }
 
@@ -125,7 +125,7 @@
 /* The server's technical note, in English */
 .flag-message {
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   margin: 0 0 0.5rem;
   opacity: 0.85;
   overflow-wrap: anywhere;
@@ -140,9 +140,9 @@
 
 .flag-actions button {
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   cursor: pointer;
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   padding: 0.5rem 0.9rem;
 }
@@ -187,21 +187,21 @@
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: 0 8px 22px rgb(23 32 51 / 0.04);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
   padding: 1.25rem;
 }
 
 .card h2 {
   color: var(--ink);
-  font-size: 1rem;
+  font-size: var(--fs-md);
   margin-bottom: 0.9rem;
 }
 
 /* Label on the left, value on the right */
 .facts {
   display: grid;
-  font-size: 0.88rem;
+  font-size: var(--fs-sm);
   gap: 0.55rem 1rem;
   grid-template-columns: max-content minmax(0, 1fr);
   margin: 0;
@@ -220,13 +220,13 @@
 
 .code {
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
 }
 
 .hint,
 .muted {
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
 }
 
 .hint {
@@ -257,14 +257,14 @@
 
 .diary-head strong {
   color: var(--ink);
-  font-size: 0.88rem;
+  font-size: var(--fs-sm);
 }
 
 .result {
   background: var(--neutral-bg);
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   color: var(--neutral-text);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   padding: 0.1rem 0.45rem;
 }
@@ -272,7 +272,7 @@
 details summary {
   color: var(--accent);
   cursor: pointer;
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   margin-top: 0.35rem;
 }
@@ -280,7 +280,7 @@ details summary {
 .event-details {
   display: grid;
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   gap: 0.2rem 0.8rem;
   grid-template-columns: max-content minmax(0, 1fr);
   margin: 0.45rem 0 0;
@@ -309,7 +309,7 @@ details summary {
 
 .customer {
   color: var(--ink);
-  font-size: 0.88rem;
+  font-size: var(--fs-sm);
   margin: 0.8rem 0 0;
 }
 
@@ -322,7 +322,7 @@ details summary {
 /* The same refund box as the order page */
 .refund-box {
   background: var(--neutral-bg);
-  border-radius: 10px;
+  border-radius: var(--r-sm);
   color: var(--ink);
   display: flex;
   flex-direction: column;
@@ -336,7 +336,7 @@ details summary {
 
 .refund-box small {
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
 }
 
 .refund-box .refund-warning {

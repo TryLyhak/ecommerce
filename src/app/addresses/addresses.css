@@ -14,13 +14,13 @@
 
 .addresses-subtitle {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   margin: 0;
 }
 
 .limit-note {
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   margin: -0.75rem 0 1.25rem;
 }
 
@@ -30,8 +30,8 @@
 .empty-addresses {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: 0 8px 22px rgb(23 32 51 / 0.04);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
 }
 
 .address-form-card {
@@ -41,7 +41,7 @@
 
 .address-form-card h2 {
   color: var(--ink);
-  font-size: 1.15rem;
+  font-size: var(--fs-lg);
   margin-bottom: 1.1rem;
 }
 
@@ -64,9 +64,9 @@
 
 .form-grid label span {
   color: var(--muted);
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--track-caps);
   text-transform: uppercase;
 }
 
@@ -75,9 +75,9 @@
 .form-grid textarea {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--ink);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   padding: 0.65rem 0.75rem;
 }
 
@@ -104,19 +104,19 @@
 
 .check-row span {
   color: var(--ink);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
 }
 
 .field-error {
   color: var(--danger-text);
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
 }
 
 .form-error {
   background: var(--danger-bg);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--danger-text);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   margin: 1rem 0 0;
   padding: 0.7rem 0.85rem;
 }
@@ -131,10 +131,10 @@
 .primary-button {
   background: var(--ink);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--on-ink);
   cursor: pointer;
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   padding: 0.7rem 1.1rem;
 }
@@ -146,10 +146,10 @@
 .ghost-button {
   background: transparent;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--ink);
   cursor: pointer;
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   padding: 0.7rem 1.1rem;
 }
@@ -184,25 +184,25 @@
 
 .default-badge {
   background: var(--accent-soft);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   color: var(--accent);
-  font-size: 0.65rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--track-caps);
   padding: 0.25rem 0.6rem;
   text-transform: uppercase;
 }
 
 .address-name {
   color: var(--ink);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   margin: 0 0 0.3rem;
 }
 
 .address-text {
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   margin: 0 0 1rem;
 }
 
@@ -217,7 +217,7 @@
   border: 0;
   color: var(--accent);
   cursor: pointer;
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   padding: 0;
 }
@@ -233,7 +233,7 @@
 
 .empty-icon {
   color: var(--muted);
-  font-size: 2rem;
+  font-size: var(--fs-3xl);
   margin-bottom: 0.5rem;
 }
 

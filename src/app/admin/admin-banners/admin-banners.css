@@ -7,14 +7,14 @@
 
 .page-heading h1 {
   color: var(--ink);
-  font-size: 1.6rem;
+  font-size: var(--fs-2xl);
   margin: 0;
 }
 
 .count-text,
 .muted {
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
 }
 
 .push-right {
@@ -34,22 +34,22 @@ button:disabled {
 .banner-form {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--r-md);
   margin-bottom: 1.5rem;
   padding: 1.2rem 1.3rem;
 }
 
 .banner-form h2 {
   color: var(--ink);
-  font-size: 1.05rem;
+  font-size: var(--fs-md);
   margin: 0 0 0.8rem;
 }
 
 .form-error {
   background: var(--danger-bg);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--danger-text);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   padding: 0.6rem 0.8rem;
 }
 
@@ -73,25 +73,25 @@ button:disabled {
 
 .field > span {
   color: var(--muted);
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: var(--track-caps);
   text-transform: uppercase;
 }
 
 .field input {
   background: var(--input-bg);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--ink);
-  font-size: 0.88rem;
+  font-size: var(--fs-sm);
   max-width: 100%;
   padding: 0.55rem 0.7rem;
 }
 
 .field-error {
   color: var(--danger-text);
-  font-size: 0.76rem;
+  font-size: var(--fs-xs);
 }
 
 .form-actions {
@@ -112,7 +112,7 @@ button:disabled {
 .banner-thumb {
   aspect-ratio: 12 / 5;
   background: var(--surface-2);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   object-fit: cover;
   width: 240px;
 }
@@ -130,7 +130,7 @@ button:disabled {
   align-items: center;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--r-md);
   display: flex;
   flex-wrap: wrap;
   gap: 0.9rem;
@@ -167,7 +167,7 @@ button:disabled {
 .icon-button {
   background: transparent;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--ink);
   height: 34px;
   width: 34px;
@@ -176,9 +176,9 @@ button:disabled {
 .status-badge {
   align-self: start;
   background: var(--neutral-bg);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   color: var(--neutral-text);
-  font-size: 0.66rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   padding: 0.2rem 0.6rem;
   text-transform: uppercase;
@@ -209,7 +209,7 @@ button:disabled {
   border: 0;
   color: var(--accent);
   cursor: pointer;
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   padding: 0;
 }

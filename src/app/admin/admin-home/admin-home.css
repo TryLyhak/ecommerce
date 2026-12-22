@@ -7,17 +7,17 @@
 
 .page-heading h1 {
   color: var(--ink);
-  font-size: 1.6rem;
+  font-size: var(--fs-2xl);
   margin: 0;
 }
 
 .refresh-button {
   background: transparent;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--ink);
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   padding: 0.5rem 0.9rem;
 }
@@ -29,7 +29,7 @@
 
 .intro {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   margin-bottom: 1.5rem;
 }
 
@@ -50,8 +50,8 @@
 .stat-card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: 0 8px 22px rgb(23 32 51 / 0.04);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
@@ -60,20 +60,20 @@
 
 .stat-label {
   color: var(--muted);
-  font-size: 0.68rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--track-caps);
   text-transform: uppercase;
 }
 
 .stat-value {
   color: var(--ink);
-  font-size: 1.6rem;
+  font-size: var(--fs-2xl);
 }
 
 .stat-card small {
   color: var(--muted);
-  font-size: 0.74rem;
+  font-size: var(--fs-xs);
 }
 
 .alert-card {
@@ -88,15 +88,15 @@
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: 0 8px 22px rgb(23 32 51 / 0.04);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
   margin-bottom: 1.25rem;
   padding: 1.3rem;
 }
 
 .card h2 {
   color: var(--ink);
-  font-size: 1rem;
+  font-size: var(--fs-md);
   margin-bottom: 1rem;
 }
 
@@ -132,14 +132,14 @@
 
 .bar-value {
   color: var(--ink);
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
 }
 
 .bar-track {
   align-items: flex-end;
   background: var(--surface-2);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   display: flex;
   height: 140px;
   overflow: hidden;
@@ -154,18 +154,18 @@
 
 .bar-label {
   color: var(--ink);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
 }
 
 .bar-col small {
   color: var(--muted);
-  font-size: 0.68rem;
+  font-size: var(--fs-xs);
 }
 
 .chart-note {
   color: var(--muted);
-  font-size: 0.74rem;
+  font-size: var(--fs-xs);
   margin: 1rem 0 0;
 }
 
@@ -189,7 +189,7 @@
 
 .list-row small {
   color: var(--muted);
-  font-size: 0.76rem;
+  font-size: var(--fs-xs);
 }
 
 .row-link {
@@ -200,7 +200,7 @@
 
 .stock-text {
   color: var(--warning-text);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   text-align: right;
 }
@@ -217,13 +217,13 @@
 
 .muted-text {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   margin: 0;
 }
 
 .updated-text {
   color: var(--muted);
-  font-size: 0.74rem;
+  font-size: var(--fs-xs);
   text-align: right;
 }
 
@@ -236,9 +236,9 @@
 
 .chip {
   background: var(--neutral-bg);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   color: var(--neutral-text);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   padding: 0.25rem 0.7rem;
 }
 
@@ -252,6 +252,6 @@
   }
 
   .bar-value {
-    font-size: 0.6rem;
+    font-size: var(--fs-xs);
   }
 }

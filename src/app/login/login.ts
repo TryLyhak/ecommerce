@@ -10,11 +10,11 @@ import { showMergeNotice } from '../utils/merge-notice';
 import { showToast } from '../utils/toast';
 import { FORM_ERRORS } from '../directives/field-error.directive';
 
+// The look of this page is shared by the 4 sign-in pages: see "The sign-in pages" in src/styles.css
 @Component({
   selector: 'app-login',
   imports: [ReactiveFormsModule, FORM_ERRORS, RouterLink, TranslocoPipe],
   templateUrl: './login.html',
-  styleUrl: './login.css',
 })
 export class Login {
   private fb = inject(FormBuilder);

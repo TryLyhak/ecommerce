@@ -1,12 +1,12 @@
 .page-heading h1 {
   color: var(--ink);
-  font-size: 1.6rem;
+  font-size: var(--fs-2xl);
   margin: 0 0 0.4rem;
 }
 
 .intro {
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: var(--fs-sm);
   margin-bottom: 1.5rem;
   max-width: 640px;
 }
@@ -25,8 +25,8 @@
 .zone-card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: 0 8px 22px rgb(23 32 51 / 0.04);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
   padding: 1.3rem;
 }
 
@@ -43,7 +43,7 @@
 
 .zone-top h2 {
   color: var(--ink);
-  font-size: 1.1rem;
+  font-size: var(--fs-lg);
   margin: 0;
 }
 
@@ -53,11 +53,11 @@
 
 .state-badge {
   background: var(--success-bg);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   color: var(--success-text);
-  font-size: 0.66rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: var(--track-caps);
   padding: 0.25rem 0.65rem;
   text-transform: uppercase;
 }
@@ -71,9 +71,9 @@
 
 .chip {
   background: var(--neutral-bg);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   color: var(--neutral-text);
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   padding: 0.2rem 0.6rem;
 }
 
@@ -87,9 +87,9 @@
 .form-grid input[type='number'] {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--ink);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   padding: 0.6rem 0.75rem;
 }
 
@@ -108,12 +108,12 @@
 
 .hint {
   color: var(--muted);
-  font-size: 0.76rem;
+  font-size: var(--fs-xs);
 }
 
 .field-error {
   color: var(--danger-text);
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
 }
 
 .form-actions {
@@ -125,10 +125,10 @@
 .save-button {
   background: var(--ink);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--on-ink);
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   padding: 0.65rem 1.2rem;
 }
@@ -141,10 +141,10 @@
 .ghost-button {
   background: transparent;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--ink);
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   padding: 0.62rem 1rem;
 }

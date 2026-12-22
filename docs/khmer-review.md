@@ -18,3 +18,4 @@ ones we are least sure about. Check each one in the app (switch to ខ្មែ�
 | `cart.remove` | Cart, the "no longer available" line | Short button: ដកចេញ |
 | `admin.categories.intro`, `switchOffText`, `switchOffTextChildren` | Admin > Categories (page text and the switch-off question) | Rewritten: a switched-off category now hides its products too |
 | `nav.cartCount` | Shop header: the cart button's name, and the screen-reader message when the cart count changes | កន្ត្រក ទំនិញ {{ count }} (e.g. "Cart, 2 items") |
+| `ui.size`, `ui.colour` | Product page (from Batch 6): the titles above the size boxes and colour circles | Short labels: ទំហំ, ពណ៌ |

@@ -1,0 +1,68 @@
+/* The panel: full height, up to 420px wide (the whole width on a small phone) */
+.ui-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(420px, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-inline-start: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+  /* It slides in. "prefers-reduced-motion" (styles.css) turns the slide off. */
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.ui-drawer--start {
+  inset: 0 auto 0 0;
+  border-inline-start: 0;
+  border-inline-end: 1px solid var(--line);
+}
+
+/* Where the slide starts: just outside the screen */
+@starting-style {
+  .ui-drawer[open] {
+    transform: translateX(100%);
+  }
+
+  .ui-drawer--start[open] {
+    transform: translateX(-100%);
+  }
+}
+
+/* The page behind is darkened so the panel stands out */
+.ui-drawer::backdrop {
+  background: rgb(14 20 33 / 0.5);
+}
+
+.drawer-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.drawer-title {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+
+/* Only the content scrolls; the title and close button stay in place */
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-5);
+}

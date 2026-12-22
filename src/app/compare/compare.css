@@ -1,5 +1,5 @@
 .compare-page {
-  max-width: 1240px;
+  max-width: var(--page-wide);
 }
 
 .compare-heading {
@@ -18,7 +18,7 @@
 .count-text,
 .hint {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
 }
 
 .clear-all,
@@ -48,7 +48,7 @@
 .empty-box i {
   color: var(--accent);
   display: block;
-  font-size: 2.5rem;
+  font-size: var(--fs-4xl);
 }
 
 .shop-link {
@@ -64,7 +64,7 @@
 /* The table: one column per product; a label line above each row stays at the left */
 .compare-scroll {
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--r-md);
   container-type: inline-size; /* lets the columns be sized from this box (cqw) */
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -79,7 +79,7 @@
 .cell {
   border-left: 1px solid var(--line);
   color: var(--ink);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   overflow-wrap: anywhere;
   padding: 0.55rem 0.9rem 0.8rem;
   scroll-snap-align: start;
@@ -88,10 +88,10 @@
 .row-label {
   background: var(--surface-2);
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   grid-column: 1 / -1;
-  letter-spacing: 0.05em;
+  letter-spacing: var(--track-caps);
   padding: 0.4rem 0;
   text-transform: uppercase;
 }
@@ -124,8 +124,8 @@
 .head-image {
   align-items: center;
   aspect-ratio: 1;
-  background: var(--surface-2);
-  border-radius: 10px;
+  background: var(--media-bg);
+  border-radius: var(--r-sm);
   display: flex;
   justify-content: center;
   overflow: hidden;
@@ -138,8 +138,8 @@
 }
 
 .no-image {
-  color: var(--muted);
-  font-size: 0.8rem;
+  color: var(--on-media);
+  font-size: var(--fs-xs);
 }
 
 .head-name {
@@ -174,8 +174,8 @@
 
 .stock-badge {
   align-self: start;
-  border-radius: 999px;
-  font-size: 0.7rem;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
   font-weight: 700;
   padding: 0.15rem 0.55rem;
 }

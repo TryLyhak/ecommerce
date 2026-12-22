@@ -1,52 +1,108 @@
-import { Routes } from '@angular/router';
-import { cart } from './cart/cart';
+import { InMemoryScrollingOptions, Routes } from '@angular/router';
 import { Home } from './home/home';
-import { Contact } from './contact/contact';
-import { ProductPage } from './product-page/product-page';
-import { ProductDetail } from './product-detail/product-detail';
-import { Login } from './login/login';
-import { Register } from './register/register';
-import { Addresses } from './addresses/addresses';
+import { NotFound } from './not-found/not-found';
 import { authGuard } from './guards/auth.guard';
 import { guestGuard } from './guards/guest.guard';
-import { Checkout } from './checkout/checkout';
-import { Orders } from './orders/orders';
-import { OrderDetail } from './order-detail/order-detail';
-import { Account } from './account/account';
-import { Wishlist } from './wishlist/wishlist';
-import { Compare } from './compare/compare';
-import { LoyaltyPage } from './loyalty/loyalty';
-import { NotificationsPage } from './notifications-page/notifications-page';
-import { NotFound } from './not-found/not-found';
-import { ForgotPassword } from './forgot-password/forgot-password';
-import { ResetPassword } from './reset-password/reset-password';
 
-// "title" is a translation key: TranslatedTitleStrategy turns it into the tab title
+// New pages open at the top; Back / Forward return to where you were;
+// a link with a #fragment scrolls to that part of the page (used in main.ts and the route tests)
+export const SHOP_SCROLLING: InMemoryScrollingOptions = {
+  scrollPositionRestoration: 'enabled',
+  anchorScrolling: 'enabled',
+};
+
+// "title" is a translation key: TranslatedTitleStrategy turns it into the tab title.
+// Home and the 404 page come with the first download. Every other page is "lazy": its code
+// downloads the first time someone opens it (loadComponent), which keeps the first download small.
+// The addresses, titles and guards are exactly the same as before.
 export const routes: Routes = [
-  { path: 'cart', component: cart, title: 'titles.cart' },
+  { path: 'cart', loadComponent: () => import('./cart/cart').then((m) => m.cart), title: 'titles.cart' },
   { path: '', component: Home, title: 'titles.home' },
-  { path: 'contact', component: Contact, title: 'titles.contact' },
-  { path: 'product-page', component: ProductPage, title: 'titles.products' },
-  { path: 'product/:slug', component: ProductDetail, title: 'titles.product' },
-  { path: 'login', component: Login, canActivate: [guestGuard], title: 'titles.login' },
-  { path: 'register', component: Register, canActivate: [guestGuard], title: 'titles.register' },
+  { path: 'contact', loadComponent: () => import('./contact/contact').then((m) => m.Contact), title: 'titles.contact' },
+  {
+    path: 'product-page',
+    loadComponent: () => import('./product-page/product-page').then((m) => m.ProductPage),
+    title: 'titles.products',
+  },
+  {
+    path: 'product/:slug',
+    loadComponent: () => import('./product-detail/product-detail').then((m) => m.ProductDetail),
+    title: 'titles.product',
+  },
+  {
+    path: 'login',
+    loadComponent: () => import('./login/login').then((m) => m.Login),
+    canActivate: [guestGuard],
+    title: 'titles.login',
+  },
+  {
+    path: 'register',
+    loadComponent: () => import('./register/register').then((m) => m.Register),
+    canActivate: [guestGuard],
+    title: 'titles.register',
+  },
   // Forgot password: ask for a link, then the page the emailed link opens (?token=...&email=...)
-  { path: 'forgot-password', component: ForgotPassword, canActivate: [guestGuard], title: 'titles.forgotPassword' },
-  { path: 'reset-password', component: ResetPassword, title: 'titles.resetPassword' },
-  { path: 'account', component: Account, canActivate: [authGuard], title: 'titles.account' },
-  { path: 'account/addresses', component: Addresses, canActivate: [authGuard], title: 'titles.addresses' },
-  { path: 'account/loyalty', component: LoyaltyPage, canActivate: [authGuard], title: 'titles.loyalty' },
+  {
+    path: 'forgot-password',
+    loadComponent: () => import('./forgot-password/forgot-password').then((m) => m.ForgotPassword),
+    canActivate: [guestGuard],
+    title: 'titles.forgotPassword',
+  },
+  {
+    path: 'reset-password',
+    loadComponent: () => import('./reset-password/reset-password').then((m) => m.ResetPassword),
+    title: 'titles.resetPassword',
+  },
+  {
+    path: 'account',
+    loadComponent: () => import('./account/account').then((m) => m.Account),
+    canActivate: [authGuard],
+    title: 'titles.account',
+  },
+  {
+    path: 'account/addresses',
+    loadComponent: () => import('./addresses/addresses').then((m) => m.Addresses),
+    canActivate: [authGuard],
+    title: 'titles.addresses',
+  },
+  {
+    path: 'account/loyalty',
+    loadComponent: () => import('./loyalty/loyalty').then((m) => m.LoyaltyPage),
+    canActivate: [authGuard],
+    title: 'titles.loyalty',
+  },
   {
     path: 'account/notifications',
-    component: NotificationsPage,
+    loadComponent: () => import('./notifications-page/notifications-page').then((m) => m.NotificationsPage),
     canActivate: [authGuard],
     title: 'titles.notifications',
   },
-  { path: 'checkout', component: Checkout, canActivate: [authGuard], title: 'titles.checkout' },
-  { path: 'orders', component: Orders, canActivate: [authGuard], title: 'titles.orders' },
-  { path: 'orders/:id', component: OrderDetail, canActivate: [authGuard], title: 'titles.order' },
-  { path: 'wishlist', component: Wishlist, canActivate: [authGuard], title: 'titles.wishlist' },
-  { path: 'compare', component: Compare, title: 'titles.compare' }, // guests too
+  {
+    path: 'checkout',
+    loadComponent: () => import('./checkout/checkout').then((m) => m.Checkout),
+    canActivate: [authGuard],
+    title: 'titles.checkout',
+  },
+  {
+    path: 'orders',
+    loadComponent: () => import('./orders/orders').then((m) => m.Orders),
+    canActivate: [authGuard],
+    title: 'titles.orders',
+  },
+  {
+    path: 'orders/:id',
+    loadComponent: () => import('./order-detail/order-detail').then((m) => m.OrderDetail),
+    canActivate: [authGuard],
+    title: 'titles.order',
+  },
+  {
+    path: 'wishlist',
+    loadComponent: () => import('./wishlist/wishlist').then((m) => m.Wishlist),
+    canActivate: [authGuard],
+    title: 'titles.wishlist',
+  },
+  // guests too
+  { path: 'compare', loadComponent: () => import('./compare/compare').then((m) => m.Compare), title: 'titles.compare' },
   {
     path: 'admin',
     loadChildren: () =>

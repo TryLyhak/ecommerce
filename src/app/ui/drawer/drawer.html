@@ -1,0 +1,22 @@
+<dialog
+  #dialog
+  class="ui-drawer"
+  [class.ui-drawer--start]="side() === 'start'"
+  [attr.aria-labelledby]="titleId"
+  (close)="onClosed()"
+  (click)="onDialogClick($event)"
+>
+  <!-- The inner box fills the panel, so only a click on the dark backdrop reaches the <dialog> -->
+  <div class="drawer-inner">
+    <header class="drawer-head">
+      <h2 class="drawer-title" [id]="titleId">{{ heading() }}</h2>
+      <button type="button" class="ui-icon-btn" [attr.aria-label]="'common.close' | transloco" (click)="open.set(false)">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <div class="drawer-body">
+      <ng-content />
+    </div>
+  </div>
+</dialog>

@@ -1,5 +1,5 @@
-import { Component, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { Component, DOCUMENT, inject } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -9,6 +9,7 @@ import { Navbar } from './navbar/navbar';
 import { AuthService } from './services/auth.service';
 import { CartStore } from './services/cart-store.service';
 import { ThemeService } from './services/theme.service';
+import { markAdminArea } from './utils/admin-area';
 
 @Component({
   selector: 'app-root',
@@ -31,6 +32,18 @@ export class App {
     ),
     { initialValue: this.router.url.startsWith('/admin') },
   );
+
+  constructor() {
+    // The admin keeps its own colours and fonts: <html class="admin-area"> (see styles.css).
+    // index.html sets it on the first load; this keeps it right when you move between shop and admin.
+    const root = inject(DOCUMENT).documentElement;
+    this.router.events
+      .pipe(
+        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+        takeUntilDestroyed(),
+      )
+      .subscribe((event) => markAdminArea(root, event.urlAfterRedirects));
+  }
 
   ngOnInit(): void {
     // After a page reload we still have the token, but not the user's details.

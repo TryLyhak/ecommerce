@@ -1,6 +1,6 @@
 .contact-page {
-  max-width: 1180px;
-  animation: soft-fade 0.6s ease-out both;
+  max-width: var(--page-wide);
+  animation: soft-fade var(--dur-slow) ease-out both;
 }
 
 .contact-hero {
@@ -11,9 +11,9 @@
 
 .eyebrow {
   color: var(--accent);
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.15em;
+  letter-spacing: var(--track-wide);
   margin: 0 0 0.55rem;
   text-transform: uppercase;
 }
@@ -36,7 +36,7 @@ h1 em {
 
 .hero-copy {
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
   line-height: 1.7;
   margin: 1rem auto 0;
   max-width: 510px;
@@ -53,8 +53,8 @@ h1 em {
 .map-container {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 18px;
-  box-shadow: 0 10px 28px rgb(23 32 51 / 0.05);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
 }
 
 .info-card {
@@ -66,7 +66,7 @@ h1 em {
 }
 
 .info-card .eyebrow {
-  color: #ffc6b8;
+  color: var(--inverse-accent);
 }
 
 .info-card h2,
@@ -77,8 +77,8 @@ h1 em {
 }
 
 .info-card-top > p:last-child {
-  color: #aab2c0;
-  font-size: 0.82rem;
+  color: var(--inverse-muted);
+  font-size: var(--fs-sm);
   line-height: 1.6;
   margin: 0.8rem 0 1.8rem;
 }
@@ -94,19 +94,19 @@ h1 em {
   display: flex;
   gap: 0.8rem;
   text-decoration: none;
-  transition: color 0.2s ease, transform 0.2s ease;
+  transition: color var(--dur) ease, transform var(--dur) ease;
 }
 
 .contact-item:hover {
-  color: #ffc6b8;
+  color: var(--inverse-accent);
   transform: translateX(4px);
 }
 
 .contact-icon {
   align-items: center;
-  background: #2a354a;
-  border-radius: 10px;
-  color: #ffc6b8;
+  background: var(--inverse-surface);
+  border-radius: var(--r-sm);
+  color: var(--inverse-accent);
   display: flex;
   height: 38px;
   justify-content: center;
@@ -119,18 +119,18 @@ h1 em {
 }
 
 .contact-item small {
-  color: #aab2c0;
-  font-size: 0.68rem;
+  color: var(--inverse-muted);
+  font-size: var(--fs-xs);
 }
 
 .contact-item strong {
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 500;
 }
 
 .social-links {
   align-items: center;
-  border-top: 1px solid #344057;
+  border-top: 1px solid var(--inverse-line);
   display: flex;
   gap: 0.8rem;
   margin-top: auto;
@@ -138,19 +138,19 @@ h1 em {
 }
 
 .social-links span {
-  color: #aab2c0;
-  font-size: 0.7rem;
+  color: var(--inverse-muted);
+  font-size: var(--fs-xs);
   margin-right: auto;
 }
 
 .social-links a {
-  color: #aab2c0;
-  font-size: 1rem;
-  transition: color 0.2s ease, transform 0.2s ease;
+  color: var(--inverse-muted);
+  font-size: var(--fs-md);
+  transition: color var(--dur) ease, transform var(--dur) ease;
 }
 
 .social-links a:hover {
-  color: #ffc6b8;
+  color: var(--inverse-accent);
   transform: translateY(-2px);
 }
 
@@ -176,7 +176,7 @@ h1 em {
 
 .field label {
   color: var(--ink);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
 }
 
@@ -184,13 +184,13 @@ h1 em {
 .field textarea {
   background: var(--surface-2);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--ink);
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   outline: 0;
   padding: 0.8rem 0.9rem;
   resize: vertical;
-  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background var(--dur) ease, border-color var(--dur) ease, box-shadow var(--dur) ease;
 }
 
 .field input:focus,
@@ -208,18 +208,18 @@ h1 em {
 .send-button {
   background: var(--ink);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--on-ink);
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   padding: 0.85rem 1.1rem;
-  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  transition: background var(--dur) ease, box-shadow var(--dur) ease, transform var(--dur) ease;
 }
 
 .send-button:hover {
   background: var(--accent);
-  box-shadow: 0 8px 18px rgb(231 111 81 / 0.25);
+  box-shadow: var(--shadow-accent);
   transform: translateY(-2px);
 }
 
@@ -238,7 +238,7 @@ h1 em {
 }
 
 .map-container iframe {
-  border-radius: 12px;
+  border-radius: var(--r-md);
   display: block;
   filter: saturate(0.75);
 }

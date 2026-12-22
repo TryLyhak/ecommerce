@@ -12,11 +12,11 @@ import { FORM_ERRORS } from '../directives/field-error.directive';
 
 // The page the emailed link opens: /reset-password?token=...&email=...
 // The customer chooses a new password; the API checks the token (60 minutes, works once).
+// The look of this page is shared by the 4 sign-in pages: see "The sign-in pages" in src/styles.css
 @Component({
   selector: 'app-reset-password',
   imports: [ReactiveFormsModule, FORM_ERRORS, RouterLink, TranslocoPipe],
   templateUrl: './reset-password.html',
-  styleUrls: ['../login/login.css', '../forgot-password/forgot-password.css'],
 })
 export class ResetPassword {
   private fb = inject(FormBuilder);

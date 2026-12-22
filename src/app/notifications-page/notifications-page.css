@@ -1,5 +1,5 @@
 .notifications-page {
-  max-width: 860px;
+  max-width: var(--page-narrow);
 }
 
 .page-heading {
@@ -13,9 +13,9 @@
 
 .eyebrow {
   color: var(--accent);
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--track-wide);
   margin: 0 0 0.4rem;
   text-transform: uppercase;
 }
@@ -28,9 +28,9 @@
 .mark-all {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius-control);
+  border-radius: var(--r-sm);
   color: var(--ink);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
   padding: 0.45rem 0.9rem;
 }
@@ -51,10 +51,10 @@
   align-items: center;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   color: var(--ink);
   display: inline-flex;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
   gap: 0.4rem;
   padding: 0.35rem 0.9rem;
@@ -68,9 +68,9 @@
 
 .filter .count {
   background: var(--accent);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   color: var(--on-accent);
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   padding: 0.05rem 0.45rem;
 }
 
@@ -78,7 +78,7 @@
 .list-card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--r-lg);
   overflow: hidden;
 }
 
@@ -117,11 +117,11 @@
 .item-icon {
   align-items: center;
   background: var(--neutral-bg);
-  border-radius: 12px;
+  border-radius: var(--r-md);
   color: var(--neutral-text);
   display: flex;
   flex-shrink: 0;
-  font-size: 1.1rem;
+  font-size: var(--fs-lg);
   height: 2.5rem;
   justify-content: center;
   width: 2.5rem;
@@ -141,21 +141,21 @@
 }
 
 .item-text {
-  font-size: 0.92rem;
+  font-size: var(--fs-sm);
   line-height: 1.45;
 }
 
 .item-time {
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
 }
 
 .new-badge {
   background: var(--accent);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   color: var(--on-accent);
   flex-shrink: 0;
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   padding: 0.15rem 0.55rem;
 }
@@ -183,9 +183,9 @@
 .pagination-bar button {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--ink);
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   padding: 0.4rem 0.9rem;
 }
@@ -196,7 +196,7 @@
 
 .pagination-bar span {
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
 }
 
 /* Phones: a bit less padding, the heading button goes full width */

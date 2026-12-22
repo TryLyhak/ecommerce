@@ -12,8 +12,8 @@
 .empty-orders {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: 0 8px 22px rgb(23 32 51 / 0.04);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
 }
 
 .order-card {
@@ -21,11 +21,11 @@
   display: block;
   padding: 1.15rem 1.3rem;
   text-decoration: none;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  transition: box-shadow var(--dur) ease, transform var(--dur) ease;
 }
 
 .order-card:hover {
-  box-shadow: 0 14px 30px rgb(23 32 51 / 0.1);
+  box-shadow: var(--shadow-lg);
   transform: translateY(-2px);
 }
 
@@ -44,23 +44,23 @@
 
 .order-meta {
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   margin: 0.35rem 0 0.7rem;
 }
 
 .payment-text {
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
 }
 
 /* The status badge (also used on the order page) */
 .status-badge {
   background: var(--neutral-bg);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   color: var(--neutral-text);
-  font-size: 0.68rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: var(--track-caps);
   padding: 0.25rem 0.65rem;
   text-transform: uppercase;
 }
@@ -81,16 +81,16 @@
 
 .empty-icon {
   color: var(--muted);
-  font-size: 2rem;
+  font-size: var(--fs-3xl);
   margin-bottom: 0.5rem;
 }
 
 .primary-link {
   background: var(--ink);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--on-ink);
   display: inline-block;
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   padding: 0.65rem 1rem;
   text-decoration: none;
@@ -108,10 +108,10 @@
 .pagination-bar button {
   background: var(--ink);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--on-ink);
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   padding: 0.65rem 1rem;
 }

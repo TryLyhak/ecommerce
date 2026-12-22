@@ -1,7 +1,7 @@
 .back-link {
   color: var(--accent);
   display: inline-block;
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   margin-bottom: 1rem;
   text-decoration: none;
@@ -24,13 +24,13 @@
 
 .customer-heading h1 {
   color: var(--ink);
-  font-size: 1.5rem;
+  font-size: var(--fs-2xl);
   margin: 0;
 }
 
 .meta {
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   margin: 0.25rem 0 0;
 }
 
@@ -42,9 +42,9 @@
 
 .action-button,
 .danger-button {
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   cursor: pointer;
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   padding: 0.6rem 1rem;
 }
@@ -77,9 +77,9 @@
 
 .notice-box {
   background: var(--warning-bg);
-  border-radius: 10px;
+  border-radius: var(--r-sm);
   color: var(--warning-text);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   margin-bottom: 1.25rem;
   padding: 0.85rem 1rem;
 }
@@ -99,20 +99,20 @@
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: 0 8px 22px rgb(23 32 51 / 0.04);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
   padding: 1.25rem;
 }
 
 .card h2 {
   color: var(--ink);
-  font-size: 1rem;
+  font-size: var(--fs-md);
   margin-bottom: 0.9rem;
 }
 
 .muted-text {
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   margin: 0.6rem 0 0;
 }
 
@@ -125,13 +125,13 @@
 
 .facts dt {
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
 }
 
 .facts dd {
   color: var(--ink);
-  font-size: 0.88rem;
+  font-size: var(--fs-sm);
   margin: 0;
   overflow-wrap: anywhere;
 }
@@ -155,7 +155,7 @@
 
 .order-row small {
   color: var(--muted);
-  font-size: 0.76rem;
+  font-size: var(--fs-xs);
 }
 
 .order-side {
@@ -181,17 +181,17 @@
 
 .address-row small {
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
 }
 
 .default-badge {
   background: var(--accent-soft);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   color: var(--accent);
-  font-size: 0.6rem;
+  font-size: var(--fs-xs);
   font-style: normal;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--track-caps);
   margin-left: 0.4rem;
   padding: 0.15rem 0.5rem;
   text-transform: uppercase;
@@ -199,11 +199,11 @@
 
 .state-badge {
   background: var(--success-bg);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   color: var(--success-text);
-  font-size: 0.68rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: var(--track-caps);
   padding: 0.28rem 0.7rem;
   text-transform: uppercase;
 }
@@ -211,11 +211,11 @@
 /* The order status badge */
 .status-badge {
   background: var(--neutral-bg);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   color: var(--neutral-text);
-  font-size: 0.64rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: var(--track-caps);
   padding: 0.2rem 0.55rem;
   text-transform: uppercase;
   white-space: nowrap;

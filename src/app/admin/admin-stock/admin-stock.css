@@ -8,18 +8,18 @@
 
 .page-heading h1 {
   color: var(--ink);
-  font-size: 1.6rem;
+  font-size: var(--fs-2xl);
   margin: 0;
 }
 
 .count-text {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
 }
 
 .intro {
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: var(--fs-sm);
   margin-bottom: 1.25rem;
   max-width: 680px;
 }
@@ -36,9 +36,9 @@
 .filters-bar select {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--ink);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   padding: 0.55rem 0.7rem;
 }
 
@@ -54,10 +54,10 @@
 .product-chip {
   align-items: center;
   background: var(--neutral-bg);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   color: var(--ink);
   display: inline-flex;
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
   gap: 0.5rem;
   margin: 0 0 1rem;
@@ -67,7 +67,7 @@
 .product-chip button {
   background: transparent;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   color: var(--muted);
   cursor: pointer;
   line-height: 1;
@@ -87,23 +87,23 @@
 .table-wrap {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: 0 8px 22px rgb(23 32 51 / 0.04);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
   overflow-x: auto;
   position: relative; /* keeps the screen-reader-only text inside this scrolling box */
 }
 
 .stock-table {
   border-collapse: collapse;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   width: 100%;
 }
 
 .stock-table th {
   border-bottom: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-xs);
+  letter-spacing: var(--track-caps);
   padding: 0.8rem 1rem;
   text-align: left;
   text-transform: uppercase;
@@ -124,7 +124,7 @@
 .stock-table small {
   color: var(--muted);
   display: block;
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
 }
 
 .stock-table .note {
@@ -155,7 +155,7 @@
 
 .order-link {
   display: block;
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
 }
 
 /* +5 in green, -2 in red (the sign is also written, so colour is never the only clue) */
@@ -199,10 +199,10 @@
 .pagination-bar button {
   background: var(--ink);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--on-ink);
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   padding: 0.6rem 1rem;
 }

@@ -1,7 +1,7 @@
 .back-link {
   color: var(--accent);
   display: inline-block;
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   margin-bottom: 1rem;
   text-decoration: none;
@@ -23,22 +23,22 @@
 
 .form-heading h1 {
   color: var(--ink);
-  font-size: 1.6rem;
+  font-size: var(--fs-2xl);
   margin: 0;
 }
 
 .shop-link {
   color: var(--accent);
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   text-decoration: none;
 }
 
 .error-box {
   background: var(--danger-bg);
-  border-radius: 10px;
+  border-radius: var(--r-sm);
   color: var(--danger-text);
-  font-size: 0.88rem;
+  font-size: var(--fs-sm);
   margin-bottom: 1.25rem;
   padding: 0.85rem 1rem;
 }
@@ -46,15 +46,15 @@
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: 0 8px 22px rgb(23 32 51 / 0.04);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
   margin-bottom: 1.25rem;
   padding: 1.3rem;
 }
 
 .card h2 {
   color: var(--ink);
-  font-size: 1rem;
+  font-size: var(--fs-md);
   margin-bottom: 1rem;
 }
 
@@ -74,9 +74,9 @@
 .form-grid textarea {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--ink);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   padding: 0.6rem 0.75rem;
 }
 
@@ -97,12 +97,12 @@
 
 .field-error {
   color: var(--danger-text);
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
 }
 
 .hint {
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
 }
 
 /* A read-only field looks like text you cannot type into */
@@ -130,7 +130,7 @@
   border: 0;
   color: var(--accent);
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   padding: 0.2rem 0;
   text-decoration: none;
@@ -153,10 +153,10 @@
 .save-button {
   background: var(--ink);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--on-ink);
   cursor: pointer;
-  font-size: 0.88rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   padding: 0.75rem 1.4rem;
 }
@@ -168,7 +168,7 @@
 
 .cancel-link {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   text-decoration: none;
 }
@@ -183,7 +183,7 @@
 .image-tile {
   background: var(--surface-2);
   border: 2px solid transparent;
-  border-radius: 12px;
+  border-radius: var(--r-md);
   margin: 0;
   overflow: hidden;
   position: relative;
@@ -202,12 +202,12 @@
 
 .main-badge {
   background: var(--accent);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   color: var(--on-accent);
-  font-size: 0.62rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   left: 8px;
-  letter-spacing: 0.05em;
+  letter-spacing: var(--track-caps);
   padding: 0.2rem 0.55rem;
   position: absolute;
   text-transform: uppercase;
@@ -227,7 +227,7 @@
   border: 0;
   color: var(--accent);
   cursor: pointer;
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   padding: 0;
 }
@@ -260,27 +260,27 @@
 
 .alt-input span {
   color: var(--muted);
-  font-size: 0.68rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--track-caps);
   text-transform: uppercase;
 }
 
 .alt-input input {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--ink);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   padding: 0.6rem 0.75rem;
 }
 
 .upload-button {
   background: var(--ink);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--on-ink);
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   padding: 0.7rem 1.2rem;
 }

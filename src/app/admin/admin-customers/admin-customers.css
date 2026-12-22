@@ -7,13 +7,13 @@
 
 .page-heading h1 {
   color: var(--ink);
-  font-size: 1.6rem;
+  font-size: var(--fs-2xl);
   margin: 0;
 }
 
 .count-text {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
 }
 
 .filters-bar {
@@ -28,9 +28,9 @@
 .filters-bar select {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--ink);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   padding: 0.55rem 0.7rem;
 }
 
@@ -47,22 +47,22 @@
 .table-wrap {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: 0 8px 22px rgb(23 32 51 / 0.04);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
   overflow-x: auto;
 }
 
 .customers-table {
   border-collapse: collapse;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   width: 100%;
 }
 
 .customers-table th {
   border-bottom: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-xs);
+  letter-spacing: var(--track-caps);
   padding: 0.8rem 1rem;
   text-align: left;
   text-transform: uppercase;
@@ -82,7 +82,7 @@
 .customers-table small {
   color: var(--muted);
   display: block;
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
 }
 
 .off-row {
@@ -102,11 +102,11 @@
 
 .state-badge {
   background: var(--success-bg);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   color: var(--success-text);
-  font-size: 0.66rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: var(--track-caps);
   padding: 0.22rem 0.6rem;
   text-transform: uppercase;
   white-space: nowrap;
@@ -114,7 +114,7 @@
 
 .footnote {
   color: var(--muted);
-  font-size: 0.76rem;
+  font-size: var(--fs-xs);
   margin: 0.75rem 0 0;
 }
 
@@ -130,10 +130,10 @@
 .pagination-bar button {
   background: var(--ink);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--on-ink);
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   padding: 0.6rem 1rem;
 }

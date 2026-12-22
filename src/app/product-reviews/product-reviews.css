@@ -10,13 +10,13 @@
 }
 
 .reviews-section:focus-visible {
-  border-radius: var(--radius-card);
+  border-radius: var(--r-md);
   outline: var(--focus-outline);
   outline-offset: 6px;
 }
 
 .reviews-section h2 {
-  font-size: 1.4rem;
+  font-size: var(--fs-2xl);
   margin-bottom: 1.2rem;
 }
 
@@ -25,7 +25,7 @@
   align-items: center;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--r-md);
   display: flex;
   flex-wrap: wrap;
   gap: 2rem;
@@ -39,13 +39,13 @@
 
 .average-number {
   display: block;
-  font-size: 2.6rem;
+  font-size: var(--fs-4xl);
   line-height: 1;
 }
 
 .average-count {
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
 }
 
 .bars {
@@ -56,7 +56,7 @@
 .bar-row {
   align-items: center;
   display: flex;
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   gap: 0.6rem;
   margin-bottom: 0.3rem;
 }
@@ -67,20 +67,20 @@
 }
 
 .bar-label i {
-  color: #f59e0b;
-  font-size: 0.7rem;
+  color: var(--star);
+  font-size: var(--fs-xs);
 }
 
 .bar-track {
   background: var(--surface-2);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   flex: 1;
   height: 8px;
   overflow: hidden;
 }
 
 .bar-fill {
-  background: #f59e0b;
+  background: var(--star);
   height: 100%;
 }
 
@@ -98,10 +98,10 @@
 .write-button {
   background: var(--ink);
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--r-sm);
   color: var(--on-ink);
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   padding: 0.7rem 1.3rem;
 }
@@ -114,10 +114,10 @@
 .small-button {
   background: transparent;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--ink);
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   padding: 0.45rem 0.9rem;
 }
@@ -129,14 +129,14 @@
 
 .hint {
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   margin: 0.6rem 0 0;
 }
 
 .my-review {
   background: var(--surface-2);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--r-md);
   padding: 1rem 1.2rem;
 }
 
@@ -154,8 +154,8 @@
 }
 
 .status-badge {
-  border-radius: 999px;
-  font-size: 0.68rem;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
   font-weight: 700;
   padding: 0.2rem 0.65rem;
   text-transform: uppercase;
@@ -180,7 +180,7 @@
 .review-form {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--r-md);
   margin-top: 1rem;
   padding: 1.2rem;
 }
@@ -193,7 +193,7 @@
 .field-label {
   color: var(--ink);
   display: block;
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   margin-bottom: 0.35rem;
 }
@@ -201,15 +201,15 @@
 .field input,
 .field textarea {
   border: 1px solid var(--line);
-  border-radius: 8px;
-  font-size: 0.9rem;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
   padding: 0.6rem 0.75rem;
   width: 100%;
 }
 
 .field-error {
   color: var(--danger-text);
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
   margin: 0.3rem 0 0;
 }
 
@@ -221,9 +221,9 @@
 .star-picker button {
   background: none;
   border: 0;
-  color: #f59e0b;
+  color: var(--star);
   cursor: pointer;
-  font-size: 1.6rem;
+  font-size: var(--fs-2xl);
   padding: 0 0.1rem;
 }
 
@@ -258,7 +258,7 @@
 
 .review-date {
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
 }
 
 .review-title {
@@ -283,10 +283,10 @@
 .pagination-bar button {
   background: var(--ink);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--on-ink);
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   padding: 0.6rem 1rem;
 }

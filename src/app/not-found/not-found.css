@@ -2,8 +2,8 @@
 .not-found-card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius-panel);
-  box-shadow: var(--shadow-card);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
   margin: 2rem auto;
   max-width: 560px;
   padding: 3.5rem 2rem;
@@ -14,19 +14,19 @@
   color: var(--accent);
   font-size: 4rem;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--track-caps);
   line-height: 1;
   margin-bottom: 1rem;
 }
 
 .not-found-card h1 {
-  font-size: 1.6rem;
+  font-size: var(--fs-2xl);
   margin-bottom: 0.75rem;
 }
 
 .not-found-text {
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: var(--fs-sm);
   margin: 0 auto 1.75rem;
   max-width: 400px;
 }
@@ -41,14 +41,14 @@
 .primary-action,
 .secondary-action {
   align-items: center;
-  border-radius: 9px;
+  border-radius: var(--r-sm);
   display: inline-flex;
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   gap: 0.5rem;
   padding: 0.8rem 1.1rem;
   text-decoration: none;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background var(--dur) ease, color var(--dur) ease;
 }
 
 .primary-action {

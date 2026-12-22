@@ -5,14 +5,14 @@
 
 .stars {
   align-items: center;
-  color: #f59e0b;
+  color: var(--star);
   display: inline-flex;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   gap: 0.1rem;
 }
 
 .count {
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
   margin-left: 0.35rem;
 }

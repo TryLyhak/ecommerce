@@ -791,5 +791,9 @@
     "svay_rieng": "Svay Rieng",
     "takeo": "Takeo",
     "tboung_khmum": "Tboung Khmum"
+  },
+  "ui": {
+    "size": "Size",
+    "colour": "Colour"
   }
 }

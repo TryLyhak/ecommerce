@@ -13,7 +13,7 @@
   align-items: center;
   justify-content: center;
 
-  background: var(--color-surface-subtle);
+  background: var(--media-bg);
   overflow: hidden;
 }
 
@@ -28,7 +28,7 @@
 
   display: block;
 
-  transition: transform 0.4s ease;
+  transition: transform var(--dur-slow) ease;
 }
 
 .product-visual:hover .product-image {
@@ -48,17 +48,17 @@
   justify-content: center;
   gap: 12px;
 
-  color: var(--muted);
-  background: var(--color-surface-subtle);
+  color: var(--on-media);
+  background: var(--media-bg);
 }
 
 .no-image i {
-  font-size: 2.5rem;
+  font-size: var(--fs-4xl);
   opacity: 0.5;
 }
 
 .no-image span {
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
 }
 
 /* =========================================
@@ -76,9 +76,9 @@
   color: var(--ink);
 
   border: 1px solid var(--line);
-  border-radius: 30px;
+  border-radius: var(--r-pill);
 
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-weight: 500;
   backdrop-filter: blur(8px);
 }
@@ -92,14 +92,14 @@
   padding: 7px 12px;
 
   background: var(--accent);
-  color: white;
+  color: var(--on-accent);
 
-  border-radius: 30px;
+  border-radius: var(--r-pill);
 
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: var(--track-caps);
 }
 
 /* Gallery: the big picture and its thumbnails stay together in one grid cell */
@@ -126,7 +126,7 @@
 }
 
 .zoom-frame .product-image {
-  transition: transform 0.15s ease-out;
+  transition: transform var(--dur-fast) ease-out;
 }
 
 .zoom-frame .product-image.zoomed {
@@ -142,9 +142,9 @@
 }
 
 .thumb {
-  background: white;
+  background: var(--media-bg);
   border: 2px solid transparent;
-  border-radius: 10px;
+  border-radius: var(--r-sm);
   cursor: pointer;
   height: 64px;
   overflow: hidden;
@@ -159,7 +159,7 @@
 }
 
 .thumb.active {
-  border-color: #111827;
+  border-color: var(--ink);
 }
 
 @media (max-width: 767px) {

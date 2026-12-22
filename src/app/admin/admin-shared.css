@@ -28,9 +28,9 @@
 /* used by 6 pages */
 .admin-main .filters-bar label span {
   color: var(--muted);
-  font-size: 0.68rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--track-caps);
   text-transform: uppercase;
 }
 
@@ -38,10 +38,10 @@
 .admin-main .search-button {
   background: var(--ink);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--on-ink);
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   padding: 0.62rem 1rem;
 }
@@ -50,10 +50,10 @@
 .admin-main .clear-button {
   background: transparent;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--ink);
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   padding: 0.6rem 0.9rem;
 }
@@ -74,9 +74,9 @@
 /* used by 4 pages */
 .admin-main .form-grid label > span {
   color: var(--muted);
-  font-size: 0.68rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--track-caps);
   text-transform: uppercase;
 }
 
@@ -100,7 +100,7 @@
 /* used by 3 pages */
 .admin-main .check-row span {
   color: var(--ink) !important;
-  font-size: 0.88rem !important;
+  font-size: var(--fs-sm) !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
 }
@@ -114,10 +114,10 @@
 .admin-main .primary-button {
   background: var(--ink);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--on-ink);
   cursor: pointer;
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   padding: 0.6rem 1.1rem;
 }
@@ -126,10 +126,10 @@
 .admin-main .secondary-button {
   background: transparent;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--ink);
   cursor: pointer;
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   padding: 0.6rem 1.1rem;
 }
@@ -139,7 +139,7 @@
   align-items: center;
   color: var(--ink);
   display: flex;
-  font-size: 0.88rem;
+  font-size: var(--fs-sm);
   gap: 0.5rem;
   margin-bottom: 1rem;
 }
@@ -171,11 +171,11 @@
 .admin-main .flag-line {
   align-items: baseline;
   background: var(--neutral-bg);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--ink);
   display: flex;
   flex-wrap: wrap;
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   gap: 0.35rem 0.5rem;
   margin-top: 0.5rem;
   padding: 0.5rem 0.75rem;

@@ -12,11 +12,11 @@ import { showToast } from '../utils/toast';
 import { newPasswordValidators, passwordsMatch } from '../utils/password-rules';
 import { FORM_ERRORS } from '../directives/field-error.directive';
 
+// The look of this page is shared by the 4 sign-in pages: see "The sign-in pages" in src/styles.css
 @Component({
   selector: 'app-register',
   imports: [ReactiveFormsModule, FORM_ERRORS, RouterLink, TranslocoPipe],
   templateUrl: './register.html',
-  styleUrl: './register.css',
 })
 export class Register {
   private fb = inject(FormBuilder);

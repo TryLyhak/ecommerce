@@ -1,0 +1,81 @@
+// Bootstrap 5.3.7, self-hosted from node_modules (no CDN), with ONLY the parts this app uses.
+// The full bootstrap.min.css is about 230 kB; this file builds just what the templates need.
+//
+// If you start using another Bootstrap class (for example .table or .btn), add its part here.
+// The list of Bootstrap classes we use came from searching every .html and .ts file in src/app.
+
+// Sass's own map and type functions (used by only-values below)
+@use 'sass:map';
+@use 'sass:meta';
+
+// ---- 1. Settings: Bootstrap's variables and helper functions (these print no CSS) ----
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/variables-dark';
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/scss/utilities';
+
+// Keeps only some values of one Bootstrap utility.
+// Example: only-values('width', (100)) makes .w-100 but not .w-25, .w-50, .w-75 or .w-auto.
+@function only-values($name, $keep) {
+  $utility: map.get($utilities, $name);
+  $values: map.get($utility, values);
+  $kept: $keep; // some utilities (display) list their values...
+
+  @if meta.type-of($values) == 'map' {
+    // ...others map a class name to a value, e.g. (2: 0.5rem)
+    $kept: ();
+    @each $key in $keep {
+      $kept: map.merge($kept, ($key: map.get($values, $key)));
+    }
+  }
+
+  @return map.merge($utility, (values: $kept));
+}
+
+// Only the utility classes our templates use (19 classes, found by searching src/app).
+// Responsive versions such as d-xl-none, mb-xl-0 and py-lg-5 come along automatically.
+$utilities: (
+  'display': only-values('display', (block, flex, none)), // d-block d-flex d-none d-xl-block d-xl-none
+  'align-items': only-values('align-items', (center)), // align-items-center
+  'margin-x': only-values('margin-x', (auto)), // mx-auto
+  'margin-bottom': only-values('margin-bottom', (0, 2, 3)), // mb-2 mb-3 mb-xl-0
+  'margin-end': only-values('margin-end', (2)), // me-2
+  'margin-start': only-values('margin-start', (auto)), // ms-auto
+  'padding-y': only-values('padding-y', (4, 5)), // py-4 py-5 py-lg-5
+  'text-align': only-values('text-align', (center)), // text-center
+  'color': only-values('color', (danger)), // text-danger
+  'width': only-values('width', (100)), // w-100
+  'height': only-values('height', (100)), // h-100
+);
+
+// ---- 2. Base: CSS variables (light and dark), the page reset, text helpers such as .small ----
+@import 'bootstrap/scss/root';
+@import 'bootstrap/scss/reboot';
+@import 'bootstrap/scss/type';
+@import 'bootstrap/scss/containers';
+
+// The grid: only .row (the admin chat list uses it), none of the col-* classes.
+// These two mixins are exactly what Bootstrap's own grid file uses for .row.
+.row {
+  @include make-row();
+
+  > * {
+    @include make-col-ready();
+  }
+}
+
+// ---- 3. Components ----
+@import 'bootstrap/scss/transitions'; // .collapse / .collapsing / .fade: the menu and carousel animations
+@import 'bootstrap/scss/dropdown'; // the account menu in the navbar
+@import 'bootstrap/scss/nav';
+@import 'bootstrap/scss/navbar'; // the shop navbar and its phone menu button
+@import 'bootstrap/scss/card'; // product cards
+@import 'bootstrap/scss/carousel'; // the home page hero
+
+// ---- 4. Helpers ----
+@import 'bootstrap/scss/helpers/visually-hidden'; // text only screen readers hear
+
+// ---- 5. The utility classes chosen in step 1 (always last, like in Bootstrap itself) ----
+@import 'bootstrap/scss/utilities/api';

@@ -1,0 +1,75 @@
+.picker {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.picker-legend {
+  margin-bottom: var(--space-3);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.size-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.size-option {
+  position: relative;
+  cursor: pointer;
+}
+
+/* A 44 x 44px box (big enough for a finger) with a border you can see (3.6:1) */
+.size-box {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--input-bg);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.size-option:hover .size-box {
+  border-color: var(--ink);
+}
+
+/* Chosen: filled with ink, like a pressed button */
+.size-option input:checked + .size-box {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+/* The keyboard ring goes around the box (the real radio button is hidden) */
+.size-option input:focus-visible + .size-box {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}
+
+/* Sold out: a diagonal line through the box. The hidden text also says "Out of stock". */
+.size-option.is-sold-out {
+  cursor: not-allowed;
+}
+
+.size-option.is-sold-out .size-box {
+  border-style: dashed;
+  background: linear-gradient(
+    to top right,
+    transparent calc(50% - 0.5px),
+    var(--muted) calc(50% - 0.5px),
+    var(--muted) calc(50% + 0.5px),
+    transparent calc(50% + 0.5px)
+  );
+  color: var(--muted);
+}

@@ -8,13 +8,13 @@
 
 .page-heading h1 {
   color: var(--ink);
-  font-size: 1.6rem;
+  font-size: var(--fs-2xl);
   margin: 0;
 }
 
 .count-text {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
 }
 
 .push-right {
@@ -30,22 +30,22 @@ button:disabled {
 .sale-form {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--r-md);
   margin-bottom: 1.5rem;
   padding: 1.2rem 1.3rem;
 }
 
 .sale-form h2 {
   color: var(--ink);
-  font-size: 1.05rem;
+  font-size: var(--fs-md);
   margin: 0 0 0.8rem;
 }
 
 .form-error {
   background: var(--danger-bg);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--danger-text);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   margin-bottom: 0.9rem;
   padding: 0.6rem 0.8rem;
 }
@@ -69,9 +69,9 @@ button:disabled {
 
 .field span {
   color: var(--muted);
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: var(--track-caps);
   text-transform: uppercase;
 }
 
@@ -79,9 +79,9 @@ button:disabled {
 .field select {
   background: var(--input-bg);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   color: var(--ink);
-  font-size: 0.88rem;
+  font-size: var(--fs-sm);
   padding: 0.55rem 0.7rem;
 }
 
@@ -91,12 +91,12 @@ button:disabled {
 
 .field-error {
   color: var(--danger-text);
-  font-size: 0.76rem;
+  font-size: var(--fs-xs);
 }
 
 .muted {
   color: var(--muted);
-  font-size: 0.76rem;
+  font-size: var(--fs-xs);
 }
 
 .form-actions {
@@ -116,8 +116,8 @@ button:disabled {
 .filters select {
   background: var(--input-bg);
   border: 1px solid var(--line);
-  border-radius: 8px;
-  font-size: 0.88rem;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
   padding: 0.55rem 0.8rem;
 }
 
@@ -137,22 +137,22 @@ button:disabled {
 .table-wrap {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: 0 8px 22px rgb(23 32 51 / 0.04);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
   overflow-x: auto;
 }
 
 .sales-table {
   border-collapse: collapse;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   width: 100%;
 }
 
 .sales-table th {
   border-bottom: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-xs);
+  letter-spacing: var(--track-caps);
   padding: 0.8rem 1rem;
   text-align: left;
   text-transform: uppercase;
@@ -168,7 +168,7 @@ button:disabled {
 .sales-table small {
   color: var(--muted);
   display: block;
-  font-size: 0.74rem;
+  font-size: var(--fs-xs);
 }
 
 .num {
@@ -177,11 +177,11 @@ button:disabled {
 
 .status-badge {
   background: var(--neutral-bg);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   color: var(--neutral-text);
-  font-size: 0.66rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: var(--track-caps);
   padding: 0.22rem 0.65rem;
   text-transform: uppercase;
   white-space: nowrap;
@@ -207,7 +207,7 @@ button:disabled {
   border: 0;
   color: var(--accent);
   cursor: pointer;
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   margin-left: 0.8rem;
   padding: 0;
@@ -224,16 +224,16 @@ button:disabled {
 .pagination-bar button {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   cursor: pointer;
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   padding: 0.45rem 0.9rem;
 }
 
 .pagination-bar span {
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
 }
 /* ---- Flash sale extras ---- */
 
@@ -244,14 +244,14 @@ button:disabled {
 /* The products box inside the form */
 .products-box {
   border: 1px dashed var(--line);
-  border-radius: 12px;
+  border-radius: var(--r-md);
   margin-bottom: 1rem;
   padding: 1rem;
 }
 
 .products-box h3 {
   color: var(--ink);
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
   margin: 0 0 0.7rem;
 }
 
@@ -262,8 +262,8 @@ button:disabled {
 .picker input {
   background: var(--input-bg);
   border: 1px solid var(--line);
-  border-radius: 8px;
-  font-size: 0.88rem;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
   max-width: 420px;
   padding: 0.55rem 0.8rem;
   width: 100%;
@@ -271,7 +271,7 @@ button:disabled {
 
 .results {
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   list-style: none;
   margin: 0.4rem 0 0;
   max-width: 420px;
@@ -282,7 +282,7 @@ button:disabled {
   align-items: center;
   border-bottom: 1px solid var(--line);
   display: flex;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   justify-content: space-between;
   padding: 0.5rem 0.8rem;
 }
@@ -295,20 +295,20 @@ button:disabled {
 .lines-table small {
   color: var(--muted);
   display: block;
-  font-size: 0.74rem;
+  font-size: var(--fs-xs);
 }
 
 .lines-table {
   border-collapse: collapse;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   width: 100%;
 }
 
 .lines-table th {
   border-bottom: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-xs);
+  letter-spacing: var(--track-caps);
   padding: 0.6rem 0.8rem;
   text-align: left;
   text-transform: uppercase;
@@ -330,8 +330,8 @@ button:disabled {
 .discount-inputs input {
   background: var(--input-bg);
   border: 1px solid var(--line);
-  border-radius: 8px;
-  font-size: 0.85rem;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
   padding: 0.4rem 0.5rem;
 }
 
