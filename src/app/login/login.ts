@@ -9,12 +9,14 @@ import { PostSignIn } from '../services/post-sign-in.service';
 import { showMergeNotice } from '../utils/merge-notice';
 import { showToast } from '../utils/toast';
 import { FORM_ERRORS } from '../directives/field-error.directive';
+import { ErrorSummary, FieldProblem } from '../ui/error-summary/error-summary';
 
-// The look of this page is shared by the 4 sign-in pages: see "The sign-in pages" in src/styles.css
+// The look of this page is shared by the 4 sign-in pages: src/app/ui/auth-page.css
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, FORM_ERRORS, RouterLink, TranslocoPipe],
+  imports: [ReactiveFormsModule, FORM_ERRORS, RouterLink, TranslocoPipe, ErrorSummary],
   templateUrl: './login.html',
+  styleUrl: '../ui/auth-page.css',
 })
 export class Login {
   private fb = inject(FormBuilder);
@@ -34,6 +36,8 @@ export class Login {
   errorKey = signal('');
   // An error text sent by the API, shown as it is
   serverMessage = signal('');
+  // The same problems as under the fields, listed above the form (each one links to its field)
+  problems = signal<FieldProblem[]>([]);
 
   // Where to go after signing in (checked by PostSignIn before it is used).
   // Also passed on to the "Create account" / "Sign in" link, so it is not lost.
@@ -43,9 +47,11 @@ export class Login {
   submit(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched(); // show every field error at once
+      this.problems.set(this.findProblems());
       return;
     }
 
+    this.problems.set([]);
     this.submitting.set(true);
     this.errorKey.set('');
     this.serverMessage.set('');
@@ -71,6 +77,19 @@ export class Login {
         this.showError(err);
       },
     });
+  }
+
+  // The wrong fields, in page order, with the message shown under each one
+  private findProblems(): FieldProblem[] {
+    const { email, password } = this.form.controls;
+    const problems: FieldProblem[] = [];
+    if (email.invalid) {
+      problems.push({ fieldId: 'login-email', message: translate('auth.errors.email') });
+    }
+    if (password.invalid) {
+      problems.push({ fieldId: 'login-password', message: translate('auth.errors.password') });
+    }
+    return problems;
   }
 
   private finishSignIn(): void {

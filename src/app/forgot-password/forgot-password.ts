@@ -11,11 +11,12 @@ import { FORM_ERRORS } from '../directives/field-error.directive';
 // "Forgot password?": the customer types their email and the API sends a reset link.
 // The API gives the same answer whether or not the email has an account, so this page
 // always shows that same message (it never says "this email does not exist").
-// The look of this page is shared by the 4 sign-in pages: see "The sign-in pages" in src/styles.css
+// The look of this page is shared by the 4 sign-in pages: src/app/ui/auth-page.css
 @Component({
   selector: 'app-forgot-password',
   imports: [ReactiveFormsModule, FORM_ERRORS, RouterLink, TranslocoPipe],
   templateUrl: './forgot-password.html',
+  styleUrl: '../ui/auth-page.css',
 })
 export class ForgotPassword {
   private fb = inject(FormBuilder);

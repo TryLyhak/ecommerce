@@ -1,0 +1,111 @@
+/* The 4 sign-in pages share this file: login, register, forgot password, reset password.
+   Each page loads it with its own lazy code, so it is not in the first download of the shop.
+   Fields and buttons are the shared .ui-field / .ui-btn (src/ui.css).
+   Computers: a 440px card in the middle. Phones: no card frame, the form fills the width. */
+.auth-page {
+  display: flex;
+  justify-content: center;
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.auth-page .auth-card {
+  width: 100%;
+  max-width: 440px;
+}
+
+.auth-page h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-3xl);
+  font-weight: 700;
+}
+
+.auth-page .auth-intro,
+.auth-page .auth-hint {
+  margin: var(--space-2) 0 0;
+  color: var(--muted);
+}
+
+.auth-page .auth-form {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+}
+
+/* The list of problems (its own box keeps a gap below it) */
+.auth-page app-error-summary:not(:empty) {
+  display: block;
+  margin-top: var(--space-5);
+}
+
+/* "Forgot password?" under the password field, on the right */
+.auth-page .forgot-link {
+  margin: calc(-1 * var(--space-3)) 0 0;
+  font-size: var(--fs-sm);
+  text-align: end;
+}
+
+.auth-page .forgot-link a,
+.auth-page .auth-switch a {
+  color: var(--ink);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+/* The line under the form: "No account yet? Create one" / "Back to sign in" */
+.auth-page .auth-switch {
+  margin: var(--space-6) 0 0;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+
+/* "Check your inbox": a soft green box */
+.auth-page .sent-box {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin: var(--space-6) 0 var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--r-sm);
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.auth-page .sent-box i {
+  font-size: var(--fs-xl);
+  line-height: 1;
+}
+
+.auth-page .sent-box p {
+  margin: 0;
+}
+
+.auth-page .sent-box + .auth-hint {
+  margin-bottom: var(--space-5);
+}
+
+/* Reset page: the email the link is for (long addresses wrap on small phones) */
+.auth-page .reset-email {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.auth-page > .auth-card > .form-error {
+  margin-top: var(--space-5);
+}
+
+.auth-page > .auth-card > .new-link-button {
+  margin-top: var(--space-5);
+}
+
+@media (min-width: 576px) {
+  .auth-page .auth-card {
+    padding: var(--space-6);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface);
+  }
+}

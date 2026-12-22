@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, ElementRef, Injector, afterNextRender, inject, signal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
@@ -23,6 +23,8 @@ import { EmptyState } from '../ui/empty-state/empty-state';
 })
 export class Wishlist {
   private cart = inject(CartStore);
+  private host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private injector = inject(Injector);
   wishlist = inject(WishlistStore);
 
   loading = signal(true);
@@ -52,11 +54,13 @@ export class Wishlist {
       return;
     }
 
+    const place = this.placeOf(product);
     this.busyId.set(product.id);
     this.wishlist.remove(product.id).subscribe({
       next: () => {
         this.busyId.set(null);
         showToast('success', translate('product.removedFromWishlist'));
+        this.focusAfterRemoval(place);
       },
       error: (err) => {
         this.busyId.set(null);
@@ -71,6 +75,7 @@ export class Wishlist {
       return;
     }
 
+    const place = this.placeOf(product);
     this.busyId.set(product.id);
     this.cart.add(product).subscribe({
       next: () => {
@@ -78,6 +83,7 @@ export class Wishlist {
           next: () => {
             this.busyId.set(null);
             showToast('success', translate('wishlist.moved'));
+            this.focusAfterRemoval(place);
           },
           error: () => {
             // It is in the cart, but still on the wishlist: tell the customer
@@ -91,5 +97,31 @@ export class Wishlist {
         showToast('error', this.cart.errorMessage(err));
       },
     });
+  }
+
+  // Where the product is in the list (0 = first)
+  private placeOf(product: Product): number {
+    return this.wishlist.products().findIndex((item) => item.id === product.id);
+  }
+
+  // Keyboard users: the button they pressed has gone, so the focus would fall back to the top of
+  // the page. After the list has redrawn, move it to the "Remove" button of the product that took
+  // the same place (or of the new last one), or to the page heading when the list is now empty.
+  private focusAfterRemoval(place: number): void {
+    afterNextRender(
+      () => {
+        const removeButtons = this.host.nativeElement.querySelectorAll<HTMLButtonElement>('.remove-button');
+        if (removeButtons.length > 0) {
+          removeButtons[Math.min(Math.max(place, 0), removeButtons.length - 1)].focus();
+          return;
+        }
+        const heading = this.host.nativeElement.querySelector<HTMLElement>('h1');
+        if (heading) {
+          heading.setAttribute('tabindex', '-1'); // a heading can take the focus only with tabindex
+          heading.focus();
+        }
+      },
+      { injector: this.injector },
+    );
   }
 }

@@ -30,26 +30,36 @@
   transition: transform var(--dur) ease-out;
 }
 
-/* Dark round buttons, so they show over a white zoomed picture too */
+/* White round buttons with a black icon (like the round buttons on the product cards).
+   The thin dark edge keeps them visible over a white zoomed picture too.
+   Fixed colours: the viewer looks the same in light and dark mode. */
 .viewer-button {
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1px solid rgb(255 255 255 / 0.35);
+  border: 1px solid rgb(17 17 17 / 0.25);
   border-radius: 50%;
-  background: rgb(0 0 0 / 0.6);
-  color: #fff;
+  background: #fff;
+  color: #111;
   font-size: var(--fs-xl);
+  cursor: pointer;
 }
 
+.viewer-button:hover:not(:disabled) {
+  background: #ececec;
+}
+
+/* A white ring with a gap: it shows on the dark backdrop and over a picture */
 .viewer-button:focus-visible {
   outline: 2px solid #fff;
-  outline-offset: 2px;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px #111;
 }
 
 .viewer-button:disabled {
-  opacity: 0.35;
+  color: #767676;
+  cursor: not-allowed;
 }
 
 /* Over the picture, even when it is zoomed */
@@ -78,16 +88,18 @@
   right: var(--space-2);
 }
 
+/* The zoom buttons, the zoom level and "2 / 5" on one white pill */
 .zoom-bar {
   bottom: var(--space-4);
   left: 50%;
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-1);
   padding: var(--space-1);
   border-radius: var(--r-pill);
-  background: rgb(0 0 0 / 0.6);
-  color: #fff;
+  background: #fff;
+  color: #111;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.3);
   transform: translateX(-50%);
 }
 

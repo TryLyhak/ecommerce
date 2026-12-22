@@ -1,72 +1,37 @@
-/* Same card look as the empty cart */
-.not-found-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-md);
-  margin: 2rem auto;
-  max-width: 560px;
-  padding: 3.5rem 2rem;
+/* A calm page: the big "404" in the terracotta headline colour, one sentence, two buttons */
+.not-found {
+  display: grid;
+  justify-items: center;
+  max-width: 640px;
+  padding-block: var(--space-8) var(--space-9);
   text-align: center;
 }
 
 .not-found-code {
-  color: var(--accent);
-  font-size: 4rem;
-  font-weight: 800;
-  letter-spacing: var(--track-caps);
+  margin: 0 0 var(--space-4);
+  color: var(--terra-display);
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 18vw, 8rem);
+  font-weight: 700;
   line-height: 1;
-  margin-bottom: 1rem;
 }
 
-.not-found-card h1 {
-  font-size: var(--fs-2xl);
-  margin-bottom: 0.75rem;
+h1 {
+  margin: 0;
+  font-size: var(--fs-3xl);
+  font-weight: 700;
 }
 
 .not-found-text {
+  max-width: var(--measure);
+  margin: var(--space-3) 0 0;
   color: var(--muted);
-  font-size: var(--fs-sm);
-  margin: 0 auto 1.75rem;
-  max-width: 400px;
 }
 
 .not-found-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
   justify-content: center;
-}
-
-.primary-action,
-.secondary-action {
-  align-items: center;
-  border-radius: var(--r-sm);
-  display: inline-flex;
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  gap: 0.5rem;
-  padding: 0.8rem 1.1rem;
-  text-decoration: none;
-  transition: background var(--dur) ease, color var(--dur) ease;
-}
-
-.primary-action {
-  background: var(--ink);
-  color: var(--on-ink);
-}
-
-.primary-action:hover {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-.secondary-action {
-  border: 1px solid var(--line);
-  color: var(--ink);
-}
-
-.secondary-action:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  gap: var(--space-3);
+  margin-top: var(--space-6);
 }

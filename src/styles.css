@@ -457,37 +457,22 @@ a {
   outline-offset: 3px;
 }
 
-/* ---- Loading splash (in index.html): visible only until Angular starts ---- */
+/* ---- Loading splash (in index.html): visible only until Angular starts.
+   The same text wordmark as the header, and a small spinner under it. ---- */
 .app-splash {
-  align-items: center;
-  color: var(--ink);
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
-  justify-content: center;
-  min-height: 100vh;
-}
-
-.app-splash-mark {
   align-items: center;
-  background: var(--accent);
-  border-radius: 16px 16px 16px 4px; /* the navbar's mark, a bit bigger */
-  color: var(--on-accent);
-  display: inline-flex;
-  font-size: var(--fs-2xl);
-  font-weight: 700;
-  height: 56px;
   justify-content: center;
-  width: 56px;
+  gap: var(--space-4);
+  min-height: 100vh;
+  color: var(--ink);
 }
 
 .app-splash-name {
-  font-size: var(--fs-lg);
+  font-family: var(--font-display);
+  font-size: var(--fs-3xl);
   font-weight: 700;
-}
-
-.app-splash-dot {
-  color: var(--accent);
 }
 
 .app-splash-spinner {
@@ -541,20 +526,14 @@ a:active {
   transform: scale(0.97);
 }
 
-@keyframes soft-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
+/* ---- Loading shapes ("skeletons"): soft grey blocks in the shape of what is coming,
+   with one gentle light moving across (it stands still for people who asked for less motion).
+   The card has the same frame and photo shape as the product card, so nothing jumps. ---- */
 .skeleton-card {
   overflow: hidden;
-  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
+  background: var(--surface);
 }
 
 .skeleton-media,
@@ -562,43 +541,37 @@ a:active {
   display: block;
   background: linear-gradient(90deg, var(--skeleton) 25%, var(--skeleton-shine) 50%, var(--skeleton) 75%);
   background-size: 200% 100%;
-  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
 }
 
-.skeleton-media {
-  height: 220px;
+.skeleton-card .skeleton-media {
+  aspect-ratio: 4 / 3;
 }
 
 .skeleton-content {
-  padding: 18px;
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
 }
 
 .skeleton-line {
-  border-radius: var(--r-sm);
-  height: 12px;
   width: 100%;
-}
-
-.skeleton-line + .skeleton-line {
-  margin-top: 12px;
+  height: 12px;
+  border-radius: var(--r-sm);
 }
 
 .skeleton-line--title {
-  height: 16px;
   width: 72%;
+  height: 16px;
 }
 
 .skeleton-line--price {
   width: 38%;
 }
 
-.skeleton-line--copy {
-  width: 90%;
-}
-
 .skeleton-line--button {
-  height: 38px;
-  margin-top: 20px;
+  height: 44px;
+  margin-top: var(--space-2);
 }
 
 @keyframes skeleton-shimmer {
@@ -607,12 +580,6 @@ a:active {
   }
   to {
     background-position: -100% 0;
-  }
-}
-
-@media (max-width: 576px) {
-  .skeleton-media {
-    height: 180px;
   }
 }
 
@@ -752,182 +719,6 @@ a:active {
   box-sizing: border-box;
   margin: 0.4rem 0 0;
   width: 100%;
-}
-
-/* ---- The sign-in pages: login, register, forgot password, reset password ----
-   One shared copy here instead of a copy inside each of the 4 components (Angular puts a
-   separate copy of a component's CSS file in the bundle for every component that uses it).
-   Every rule starts with .auth-page, the <main> of those 4 pages, so nothing leaks elsewhere. */
-.auth-page {
-  display: flex;
-  justify-content: center;
-}
-
-.auth-page .auth-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  box-shadow: var(--shadow-md);
-  max-width: 420px;
-  padding: 2rem;
-  width: 100%;
-}
-
-.auth-page .auth-card h1 {
-  color: var(--ink);
-  font-size: var(--fs-3xl);
-  margin-bottom: 1.5rem;
-}
-
-.auth-page .auth-card label {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  margin-bottom: 0.9rem;
-}
-
-/* The small capital-letter name above each field */
-.auth-page .auth-card label span {
-  color: var(--muted);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: var(--track-caps);
-  text-transform: uppercase;
-}
-
-.auth-page .auth-card input {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-sm);
-  color: var(--ink);
-  font-size: var(--fs-sm);
-  padding: 0.7rem 0.8rem;
-}
-
-.auth-page .auth-card input:focus {
-  border-color: var(--accent);
-  box-shadow: var(--focus-ring);
-  outline: none;
-}
-
-.auth-page .field-error {
-  color: var(--danger-text);
-  font-size: var(--fs-xs);
-  margin: -0.5rem 0 0.9rem;
-}
-
-.auth-page .form-error {
-  background: var(--danger-bg);
-  border-radius: var(--r-sm);
-  color: var(--danger-text);
-  font-size: var(--fs-sm);
-  margin-bottom: 1rem;
-  padding: 0.7rem 0.85rem;
-}
-
-.auth-page .submit-button {
-  background: var(--ink);
-  border: 0;
-  border-radius: var(--r-sm);
-  color: var(--on-ink);
-  cursor: pointer;
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  padding: 0.8rem 1rem;
-  width: 100%;
-}
-
-.auth-page .submit-button:hover:not(:disabled) {
-  background: var(--accent);
-}
-
-.auth-page .submit-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-
-/* "Forgot password?" under the password field, on the right */
-.auth-page .forgot-link {
-  font-size: var(--fs-xs);
-  margin: -0.4rem 0 1rem;
-  text-align: end;
-}
-
-.auth-page .forgot-link a {
-  color: var(--accent);
-  font-weight: 600;
-}
-
-/* The line under the card: "No account yet? Register" / "Back to sign in" */
-.auth-page .auth-switch {
-  color: var(--muted);
-  font-size: var(--fs-sm);
-  margin: 1.25rem 0 0;
-  text-align: center;
-}
-
-.auth-page .auth-switch a {
-  color: var(--accent);
-  font-weight: 700;
-}
-
-/* Forgot / reset password extras */
-.auth-page .auth-intro,
-.auth-page .auth-hint {
-  color: var(--muted);
-  font-size: var(--fs-sm);
-  margin: -0.75rem 0 1.25rem;
-}
-
-.auth-page .auth-hint {
-  margin: 0 0 1rem;
-}
-
-/* "Check your inbox": a soft green box */
-.auth-page .sent-box {
-  align-items: flex-start;
-  background: var(--success-bg);
-  border-radius: var(--r-sm);
-  color: var(--success-text);
-  display: flex;
-  font-size: var(--fs-sm);
-  gap: 0.75rem;
-  margin-bottom: 1rem;
-  padding: 0.9rem 1rem;
-}
-
-.auth-page .sent-box i {
-  font-size: var(--fs-xl);
-  line-height: 1;
-}
-
-.auth-page .sent-box p {
-  margin: 0;
-}
-
-.auth-page .link-button {
-  background: none;
-  border: 0;
-  color: var(--accent);
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  padding: 0;
-}
-
-.auth-page .link-button:hover {
-  text-decoration: underline;
-}
-
-/* Reset page: the email the link is for, and "ask for a new link" as a full-width button */
-.auth-page .reset-email {
-  color: var(--ink);
-  overflow-wrap: anywhere; /* long addresses wrap on small phones */
-}
-
-.auth-page .new-link-button {
-  display: block;
-  text-align: center;
-  text-decoration: none;
 }
 
 /* While a drawer (app-drawer) is open, the page behind it does not scroll */

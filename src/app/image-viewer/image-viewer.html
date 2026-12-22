@@ -12,15 +12,15 @@
   (wheel)="onWheel($event)"
 >
   <button #closeButton type="button" class="viewer-button close" (click)="close()" [attr.aria-label]="'common.close' | transloco">
-    <i class="bi bi-x-lg"></i>
+    <i class="bi bi-x-lg" aria-hidden="true"></i>
   </button>
 
   @if (images().length > 1) {
     <button type="button" class="viewer-button arrow left" (click)="step(-1)" [attr.aria-label]="'product.previousPicture' | transloco">
-      <i class="bi bi-chevron-left"></i>
+      <i class="bi bi-chevron-left" aria-hidden="true"></i>
     </button>
     <button type="button" class="viewer-button arrow right" (click)="step(1)" [attr.aria-label]="'product.nextPicture' | transloco">
-      <i class="bi bi-chevron-right"></i>
+      <i class="bi bi-chevron-right" aria-hidden="true"></i>
     </button>
   }
 
@@ -40,14 +40,14 @@
   <!-- Zoom buttons, for the mouse and the keyboard -->
   <div class="zoom-bar">
     <button type="button" class="viewer-button" (click)="zoomOut()" [disabled]="zoom().scale <= minScale" [attr.aria-label]="'product.viewer.zoomOut' | transloco">
-      <i class="bi bi-dash-lg"></i>
+      <i class="bi bi-dash-lg" aria-hidden="true"></i>
     </button>
     <span class="zoom-level" aria-live="polite">{{ zoomPercent() }}%</span>
     <button type="button" class="viewer-button" (click)="zoomIn()" [disabled]="zoom().scale >= maxScale" [attr.aria-label]="'product.viewer.zoomIn' | transloco">
-      <i class="bi bi-plus-lg"></i>
+      <i class="bi bi-plus-lg" aria-hidden="true"></i>
     </button>
     <button type="button" class="viewer-button" (click)="resetZoom()" [disabled]="zoom().scale <= minScale" [attr.aria-label]="'product.viewer.resetZoom' | transloco">
-      <i class="bi bi-arrows-angle-contract"></i>
+      <i class="bi bi-arrows-angle-contract" aria-hidden="true"></i>
     </button>
     @if (images().length > 1) {
       <span class="counter">{{ index() + 1 }} / {{ images().length }}</span>

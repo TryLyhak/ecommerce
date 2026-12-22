@@ -51,7 +51,7 @@
             >
               {{ 'wishlist.moveToCart' | transloco }}<span class="visually-hidden">: {{ product | localized }}</span>
             </button>
-            <button type="button" class="ui-btn ui-btn--quiet ui-btn--sm" [disabled]="busyId() !== null" (click)="remove(product)">
+            <button type="button" class="ui-btn ui-btn--quiet ui-btn--sm remove-button" [disabled]="busyId() !== null" (click)="remove(product)">
               {{ 'common.remove' | transloco }}<span class="visually-hidden">: {{ product | localized }}</span>
             </button>
           </div>

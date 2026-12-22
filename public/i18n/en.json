@@ -119,7 +119,6 @@
       }
     },
     "forgot": {
-      "eyebrow": "Password help",
       "title": "Forgot your password?",
       "intro": "Enter the email address of your account. We will send you a link to choose a new password.",
       "submit": "Send the link",
@@ -129,7 +128,6 @@
       "backToLogin": "Back to sign in"
     },
     "reset": {
-      "eyebrow": "Password help",
       "title": "Choose a new password",
       "intro": "Choose a new password for",
       "newPassword": "New password",
@@ -690,11 +688,9 @@
     "movedNotRemoved": "Added to your cart, but it could not be removed from the wishlist."
   },
   "contact": {
-    "eyebrow": "We would love to hear from you",
     "titleStart": "Let’s start a",
     "titleEm": "conversation.",
     "intro": "Have a question about an order, a product, or just want to say hello? Our team is here to help.",
-    "getInTouch": "Get in touch",
     "hereForYou": "We’re here for you.",
     "replyTime": "Drop us a line and we’ll get back to you within one business day.",
     "visit": "Visit us",
@@ -702,14 +698,12 @@
     "call": "Call us",
     "emailUs": "Email us",
     "follow": "Follow along",
-    "sendTitle": "Send a message",
     "formTitle": "Tell us what’s on your mind.",
     "name": "Your name",
     "namePlaceholder": "e.g. Sok Dara",
     "message": "Message",
     "messagePlaceholder": "How can we help?",
     "send": "Send message",
-    "findUs": "Find us",
     "sayHello": "Come say hello.",
     "mapTitle": "Map showing our Phnom Penh location"
   },

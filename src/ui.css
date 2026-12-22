@@ -673,28 +673,81 @@ html[lang='km'] .ui-pcard-name {
   padding-bottom: var(--space-4);
 }
 
-/* ---- sweetalert2 pop-ups and toasts in the shop (the admin keeps its own look) ---- */
-html:not(.admin-area) .swal2-popup {
+/* ---- sweetalert2 pop-ups and toasts in the shop (the admin keeps its own look) ----
+   Only the look changes: which button gets the focus first (Cancel on risky actions),
+   the close button and "errors stay until closed" are set where each pop-up is opened. */
+html:not(.admin-area) .swal2-popup:not(.swal2-toast) {
+  --swal2-padding: var(--space-6) var(--space-5) var(--space-5);
+  border: 1px solid var(--line);
   border-radius: var(--r-md);
   font-family: var(--font-body);
 }
 
-html:not(.admin-area) .swal2-title {
+html:not(.admin-area) .swal2-popup:not(.swal2-toast) .swal2-title {
+  padding-top: var(--space-3);
+  color: var(--ink);
   font-family: var(--font-display);
-  font-size: var(--fs-2xl);
+  font-size: var(--fs-xl);
   font-weight: 700;
+}
+
+html:not(.admin-area) .swal2-popup:not(.swal2-toast) .swal2-html-container {
+  color: var(--muted);
+  font-size: var(--fs-md);
+}
+
+/* Buttons: 44px tall, like the page buttons */
+html:not(.admin-area) .swal2-actions {
+  gap: var(--space-3);
+}
+
+html:not(.admin-area) .swal2-popup .swal2-styled {
+  min-height: 44px;
+  margin: 0;
+  padding: 0 var(--space-5);
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+
+/* The icon in the theme's status colours (the title says the same thing in words) */
+.swal2-icon {
+  --icon: var(--info-text);
+}
+
+.swal2-icon.swal2-warning {
+  --icon: var(--warning-text);
+}
+
+.swal2-icon.swal2-error {
+  --icon: var(--danger-text);
+}
+
+.swal2-icon.swal2-success {
+  --icon: var(--success-text);
+}
+
+html:not(.admin-area) .swal2-popup:not(.swal2-toast) :is(.swal2-icon, .swal2-success-ring) {
+  border-color: var(--icon);
+  color: var(--icon);
+}
+
+html:not(.admin-area) .swal2-popup:not(.swal2-toast) .swal2-icon :is([class^='swal2-x-mark-line'], [class^='swal2-success-line']) {
+  background-color: var(--icon);
 }
 
 html:not(.admin-area) .swal2-container.swal2-backdrop-show {
   background: var(--backdrop);
 }
 
-/* Toasts: a dark panel with white text in both themes (it stays readable on any page) */
+/* Toasts: a dark panel with white text in both themes (it stays readable on any page).
+   They stay at the top: the bottom of a phone already holds the chat button and the buy bars. */
 html:not(.admin-area) .swal2-popup.swal2-toast {
   border: 1px solid var(--inverse-line);
+  border-radius: var(--r-md);
   background: var(--inverse-bg);
   box-shadow: var(--shadow-lg);
   color: var(--on-inverse);
+  font-family: var(--font-body);
 }
 
 html:not(.admin-area) .swal2-toast .swal2-title {
@@ -704,12 +757,21 @@ html:not(.admin-area) .swal2-toast .swal2-title {
   font-weight: 600;
 }
 
+/* The x: a 32px target with a white ring when the keyboard reaches it */
 html:not(.admin-area) .swal2-toast .swal2-close {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-pill);
   color: var(--inverse-muted);
+  font-size: var(--fs-2xl);
 }
 
 html:not(.admin-area) .swal2-toast .swal2-close:hover {
   color: var(--on-inverse);
+}
+
+html:not(.admin-area) .swal2-toast .swal2-close:focus-visible {
+  box-shadow: 0 0 0 2px var(--on-inverse);
 }
 
 html:not(.admin-area) .swal2-toast .swal2-timer-progress-bar {

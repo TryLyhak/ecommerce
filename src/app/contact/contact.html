@@ -1,84 +1,81 @@
-<main class="contact-page container py-4 py-lg-5">
-  <header class="contact-hero">
-    <p class="eyebrow">{{ 'contact.eyebrow' | transloco }}</p>
-    <h1>{{ 'contact.titleStart' | transloco }} <em>{{ 'contact.titleEm' | transloco }}</em></h1>
-    <p class="hero-copy">
-      {{ 'contact.intro' | transloco }}
-    </p>
-  </header>
+<main class="contact-page ui-container">
+  <app-page-header
+    [title]="('contact.titleStart' | transloco) + ' ' + ('contact.titleEm' | transloco)"
+    [subtitle]="'contact.intro' | transloco"
+  >
+    <app-breadcrumbs crumbs [items]="[{ label: 'common.home' | transloco, link: '/' }, { label: 'titles.contact' | transloco }]" />
+  </app-page-header>
 
   <div class="contact-layout">
-    <section class="info-card">
-      <div class="info-card-top">
-        <p class="eyebrow">{{ 'contact.getInTouch' | transloco }}</p>
-        <h2>{{ 'contact.hereForYou' | transloco }}</h2>
-        <p>{{ 'contact.replyTime' | transloco }}</p>
-      </div>
-
-      <div class="contact-list">
-        <a href="https://maps.google.com/?q=Phnom+Penh" class="contact-item">
-          <span class="contact-icon"><i class="bi bi-geo-alt"></i></span>
-          <span><small>{{ 'contact.visit' | transloco }}</small><strong>{{ 'contact.address' | transloco }}</strong></span>
-        </a>
-        <a href="tel:+85512345678" class="contact-item">
-          <span class="contact-icon"><i class="bi bi-telephone"></i></span>
-          <span><small>{{ 'contact.call' | transloco }}</small><strong>+855 612 420 10</strong></span>
-        </a>
-        <a href="mailto:trylyhak061@gmail.com" class="contact-item">
-          <span class="contact-icon"><i class="bi bi-envelope"></i></span>
-          <span><small>{{ 'contact.emailUs' | transloco }}</small><strong>trylyhak061@gmail.com</strong></span>
-        </a>
-      </div>
-
-      <div class="social-links">
-        <span>{{ 'contact.follow' | transloco }}</span>
-        <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-        <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
-        <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-      </div>
-    </section>
-
-    <section class="form-card">
-      <div class="form-heading">
-        <p class="eyebrow">{{ 'contact.sendTitle' | transloco }}</p>
-        <h2>{{ 'contact.formTitle' | transloco }}</h2>
-      </div>
-      <form (submit)="$event.preventDefault()">
+    <!-- Left on computers: the message form -->
+    <section class="ui-card form-card" aria-labelledby="contact-form-title">
+      <h2 id="contact-form-title">{{ 'contact.formTitle' | transloco }}</h2>
+      <form class="contact-form" (submit)="$event.preventDefault()">
         <div class="form-row">
-          <div class="field">
+          <div class="ui-field">
             <label for="name">{{ 'contact.name' | transloco }}</label>
-            <input type="text" id="name" [placeholder]="'contact.namePlaceholder' | transloco" required />
+            <input type="text" id="name" autocomplete="name" [placeholder]="'contact.namePlaceholder' | transloco" required />
           </div>
-          <div class="field">
+          <div class="ui-field">
             <label for="email">{{ 'account.email' | transloco }}</label>
-            <input type="email" id="email" placeholder="jane@example.com" required />
+            <input type="email" id="email" autocomplete="email" placeholder="jane@example.com" required />
           </div>
         </div>
-        <div class="field">
+        <div class="ui-field">
           <label for="message">{{ 'contact.message' | transloco }}</label>
-          <textarea id="message" rows="5" [placeholder]="'contact.messagePlaceholder' | transloco" required></textarea>
+          <textarea id="message" rows="6" [placeholder]="'contact.messagePlaceholder' | transloco" required></textarea>
         </div>
-        <button type="submit" class="send-button">
-          {{ 'contact.send' | transloco }} <i class="bi bi-arrow-up-right"></i>
-        </button>
+        <div>
+          <button type="submit" class="ui-btn">{{ 'contact.send' | transloco }}</button>
+        </div>
       </form>
     </section>
-  </div>
 
-  <section class="map-container">
-    <div class="map-heading">
-      <p class="eyebrow">{{ 'contact.findUs' | transloco }}</p>
-      <h2>{{ 'contact.sayHello' | transloco }}</h2>
+    <!-- Right on computers: how to reach us, then the map -->
+    <div class="contact-side">
+      <section class="ui-card info-card" aria-labelledby="contact-info-title">
+        <h2 id="contact-info-title">{{ 'contact.hereForYou' | transloco }}</h2>
+        <p class="info-text">{{ 'contact.replyTime' | transloco }}</p>
+
+        <ul class="contact-list">
+          <li>
+            <a href="https://maps.google.com/?q=Phnom+Penh" class="contact-item">
+              <span class="contact-icon" aria-hidden="true"><i class="bi bi-geo-alt"></i></span>
+              <span><small>{{ 'contact.visit' | transloco }}</small><strong>{{ 'contact.address' | transloco }}</strong></span>
+            </a>
+          </li>
+          <li>
+            <a href="tel:+85512345678" class="contact-item">
+              <span class="contact-icon" aria-hidden="true"><i class="bi bi-telephone"></i></span>
+              <span><small>{{ 'contact.call' | transloco }}</small><strong>+855 612 420 10</strong></span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:trylyhak061@gmail.com" class="contact-item">
+              <span class="contact-icon" aria-hidden="true"><i class="bi bi-envelope"></i></span>
+              <span><small>{{ 'contact.emailUs' | transloco }}</small><strong>trylyhak061@gmail.com</strong></span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="social-links">
+          <span>{{ 'contact.follow' | transloco }}</span>
+          <a href="#" class="ui-icon-btn" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+          <a href="#" class="ui-icon-btn" aria-label="Twitter"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+          <a href="#" class="ui-icon-btn" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+        </div>
+      </section>
+
+      <section class="ui-card map-card" aria-labelledby="contact-map-title">
+        <h2 id="contact-map-title">{{ 'contact.sayHello' | transloco }}</h2>
+        <!-- loading="lazy": the map loads only when it scrolls near the screen; the title names it for screen readers -->
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.476123022045!2d104.92310327481727!3d11.570327288640342!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3109514d5d3e2c13%3A0xd35b548b8a9f5d7a!2sPhnom%20Penh!5e0!3m2!1sen!2skh!4v1675862345678!5m2!1sen!2skh"
+          [title]="'contact.mapTitle' | transloco"
+          allowfullscreen=""
+          loading="lazy"
+        ></iframe>
+      </section>
     </div>
-    <iframe
-      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.476123022045!2d104.92310327481727!3d11.570327288640342!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3109514d5d3e2c13%3A0xd35b548b8a9f5d7a!2sPhnom%20Penh!5e0!3m2!1sen!2skh!4v1675862345678!5m2!1sen!2skh"
-      width="100%"
-      height="350"
-      style="border: 0"
-      [title]="'contact.mapTitle' | transloco"
-      allowfullscreen=""
-      loading="lazy"
-    >
-    </iframe>
-  </section>
+  </div>
 </main>

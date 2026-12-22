@@ -3,12 +3,11 @@
     @if (open()) {
       <section class="chat-panel" role="dialog" [attr.aria-label]="'chat.title' | transloco">
         <header class="chat-head">
-          <span class="head-icon" aria-hidden="true"><i class="bi bi-chat-dots"></i></span>
           <div class="head-text">
             <strong>{{ 'chat.title' | transloco }}</strong>
             <small>{{ 'chat.subtitle' | transloco }}</small>
           </div>
-          <button type="button" class="icon-btn" (click)="toggle()" [attr.aria-label]="'chat.close' | transloco">
+          <button type="button" class="ui-icon-btn" (click)="toggle()" [attr.aria-label]="'chat.close' | transloco">
             <i class="bi bi-x-lg" aria-hidden="true"></i>
           </button>
         </header>
@@ -18,8 +17,8 @@
           <div class="chat-guest">
             <i class="bi bi-chat-heart" aria-hidden="true"></i>
             <p>{{ 'chat.loginPrompt' | transloco }}</p>
-            <a routerLink="/login" class="btn-main" (click)="toggle()">{{ 'chat.login' | transloco }}</a>
-            <a routerLink="/register" class="link" (click)="toggle()">{{ 'chat.register' | transloco }}</a>
+            <a routerLink="/login" class="ui-btn" (click)="toggle()">{{ 'chat.login' | transloco }}</a>
+            <a routerLink="/register" class="ui-btn ui-btn--quiet" (click)="toggle()">{{ 'chat.register' | transloco }}</a>
           </div>
         } @else {
           @if (reconnecting()) {
@@ -89,7 +88,7 @@
               [placeholder]="'chat.placeholder' | transloco"
               [attr.aria-label]="'chat.placeholder' | transloco"
             ></textarea>
-            <button type="submit" class="send" [disabled]="sending() || !draft().trim()" [attr.aria-label]="'chat.send' | transloco">
+            <button type="submit" class="ui-square-btn send" [disabled]="sending() || !draft().trim()" [attr.aria-label]="'chat.send' | transloco">
               <i class="bi bi-send-fill" aria-hidden="true"></i>
             </button>
           </form>
