@@ -359,6 +359,17 @@ body {
   scroll-padding-top: 90px;
 }
 
+/* The shop header only sticks on computers (main row + category row, about 140px) */
+html:not(.admin-area) {
+  scroll-padding-top: var(--space-4);
+}
+
+@media (min-width: 992px) {
+  html:not(.admin-area) {
+    scroll-padding-top: 152px;
+  }
+}
+
 body {
   margin: 0;
   background: var(--cream);

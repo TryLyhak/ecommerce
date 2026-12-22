@@ -1,112 +1,97 @@
+/* The footer: a near-black band in both themes, with white text */
 .footer {
   /* This panel is dark in both themes: keyboard focus rings are white inside it (3:1 or more) */
   --focus-outline: 2px solid var(--on-inverse);
   --focus-ring: 0 0 0 2px var(--on-inverse);
+  margin-top: var(--space-8);
+  padding: var(--space-7) 0 var(--space-5);
   background: var(--inverse-bg);
-  color: white;
-  margin-top: 4rem;
-  padding: 3.5rem 0 1.25rem;
+  color: var(--on-inverse);
 }
 
 .footer-main {
   display: grid;
-  gap: 2rem;
-  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
-  padding-bottom: 2.5rem;
+  gap: var(--space-6);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.footer-brand {
+  grid-column: 1 / -1;
 }
 
 .footer-logo {
-  color: white;
-  font-family: var(--font-display);
+  color: var(--on-inverse);
   font-size: var(--fs-2xl);
   font-weight: 700;
   text-decoration: none;
 }
 
-.footer-logo span {
-  /* the footer stays dark in both themes, so it needs the light accent (12:1) */
-  color: var(--inverse-accent);
-}
-
-.footer-brand p,
-.footer-contact p {
+.footer p {
+  margin: var(--space-2) 0 0;
   color: var(--inverse-muted);
   font-size: var(--fs-sm);
-  line-height: 1.7;
-  margin: 0.75rem 0 0;
-  max-width: 290px;
 }
 
-.footer-links,
-.footer-contact {
-  align-content: start;
-  display: grid;
-  gap: 0.7rem;
+.footer .footer-label {
+  margin-top: var(--space-5);
+  color: var(--on-inverse);
+  font-weight: 600;
 }
 
-.footer-links h2,
-.footer-contact h2 {
-  color: white;
-  font-family: var(--font-body);
-  font-size: var(--fs-xs);
+.footer h2 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--fs-md);
   font-weight: 700;
-  letter-spacing: var(--track-caps);
-  margin: 0 0 0.35rem;
-  text-transform: uppercase;
 }
 
-.footer-links a,
-.footer-contact-link {
+.footer ul {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer nav a {
+  display: inline-block;
+  padding: var(--space-1) 0;
   color: var(--inverse-muted);
   font-size: var(--fs-sm);
   text-decoration: none;
-  transition: color var(--dur) ease;
 }
 
-.footer-links a:hover,
-.footer-contact-link:hover {
-  color: white;
+.footer nav a:hover {
+  color: var(--on-inverse);
+  text-decoration: underline;
 }
 
-.footer-contact p {
-  margin: 0;
+/* "Cash on delivery" and "KHQR" as small outlined chips */
+.footer .footer-pay {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
 }
 
-.footer-contact-link {
-  align-items: center;
-  color: var(--inverse-accent);
-  display: inline-flex;
-  gap: 0.4rem;
-  font-weight: 700;
-  margin-top: 0.2rem;
+.footer-pay li {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--inverse-line);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
 }
 
-.footer-bottom {
-  border-top: 1px solid rgb(255 255 255 / 0.16);
-  color: var(--inverse-muted);
-  font-size: var(--fs-xs);
-  padding-top: 1.25rem;
-  text-align: center;
+.footer .footer-bottom {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--inverse-line);
 }
 
-.footer-bottom p {
-  margin: 0;
-}
-
-@media (max-width: 767px) {
+@media (min-width: 768px) {
   .footer-main {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem 1.5rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .footer {
-    padding-top: 2.5rem;
+    grid-template-columns: 2fr 1fr 1fr;
   }
 
-  .footer-main {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
+  .footer-brand {
+    grid-column: auto;
   }
 }

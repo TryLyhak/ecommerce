@@ -1,36 +1,40 @@
 <footer class="footer">
-  <div class="container">
+  <div class="ui-container">
     <div class="footer-main">
       <div class="footer-brand">
-        <a routerLink="/" class="footer-logo">Scott Shop<span>.</span></a>
+        <a routerLink="/" class="footer-logo">Scott Shop</a>
         <p>{{ 'footer.tagline' | transloco }}</p>
+        <!-- The two ways to pay that really exist (text, no logos) -->
+        <p class="footer-label">{{ 'footer.weAccept' | transloco }}</p>
+        <ul class="footer-pay">
+          <li>{{ 'footer.cod' | transloco }}</li>
+          <li>KHQR</li>
+        </ul>
       </div>
 
-      <nav class="footer-links" [attr.aria-label]="'footer.shopLinks' | transloco">
-        <h2>{{ 'footer.explore' | transloco }}</h2>
-        <a routerLink="/">{{ 'footer.home' | transloco }}</a>
-        <a routerLink="/product-page">{{ 'footer.allProducts' | transloco }}</a>
-        <a routerLink="/cart">{{ 'footer.cart' | transloco }}</a>
+      <!-- Only links to pages that exist -->
+      <nav aria-labelledby="footer-shop">
+        <h2 id="footer-shop">{{ 'footer.shopLinks' | transloco }}</h2>
+        <ul>
+          <li><a routerLink="/product-page">{{ 'footer.allProducts' | transloco }}</a></li>
+          <li><a routerLink="/product-page">{{ 'nav.newArrivals' | transloco }}</a></li>
+          <li><a routerLink="/" fragment="deals">{{ 'nav.topDeals' | transloco }}</a></li>
+          <li><a routerLink="/" fragment="home-bestSellers">{{ 'nav.bestSellers' | transloco }}</a></li>
+        </ul>
       </nav>
 
-      <nav class="footer-links" [attr.aria-label]="'footer.supportLinks' | transloco">
-        <h2>{{ 'footer.needHelp' | transloco }}</h2>
-        <a routerLink="/contact">{{ 'footer.contactUs' | transloco }}</a>
-        <a routerLink="/orders">{{ 'footer.orders' | transloco }}</a>
-        <a routerLink="/account/addresses">{{ 'footer.addresses' | transloco }}</a>
+      <nav aria-labelledby="footer-service">
+        <h2 id="footer-service">{{ 'footer.supportLinks' | transloco }}</h2>
+        <ul>
+          <li><a routerLink="/contact">{{ 'footer.contactUs' | transloco }}</a></li>
+          <li><a routerLink="/orders">{{ 'nav.trackOrder' | transloco }}</a></li>
+          <li><a routerLink="/account">{{ 'nav.myAccount' | transloco }}</a></li>
+          <li><a routerLink="/account/addresses">{{ 'footer.addresses' | transloco }}</a></li>
+          <li><a routerLink="/cart">{{ 'footer.cart' | transloco }}</a></li>
+        </ul>
       </nav>
-
-      <div class="footer-contact">
-        <h2>{{ 'footer.hereToHelp' | transloco }}</h2>
-        <p>{{ 'footer.helpText' | transloco }}</p>
-        <a routerLink="/contact" class="footer-contact-link">
-          {{ 'footer.visitContact' | transloco }} <i class="bi bi-arrow-up-right"></i>
-        </a>
-      </div>
     </div>
 
-    <div class="footer-bottom">
-      <p>{{ 'footer.rights' | transloco: { year: currentYear } }}</p>
-    </div>
+    <p class="footer-bottom">{{ 'footer.rights' | transloco: { year: currentYear } }}</p>
   </div>
 </footer>

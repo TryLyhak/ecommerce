@@ -1,107 +1,79 @@
-<!-- The full menu needs 1200 px; narrower screens use the folding menu (navbar-expand-xl) -->
-<nav class="navbar navbar-expand-xl shop-nav">
-  <div class="container">
-    <a class="navbar-brand" routerLink="/">
-      <span class="brand-mark">S</span>
-      <span>Scott Shop<span class="brand-dot">.</span></span>
-    </a>
-    <!-- Phones: the bell stays next to the menu button, outside the folded menu -->
-    @if (showBell()) {
-      <app-notification-bell class="d-xl-none ms-auto me-2" />
-    }
+<header class="site-header">
+  <!-- Top bar (computers). On phones these links are in the menu drawer. -->
+  <div class="topbar">
+    <div class="ui-container topbar-inner">
+      <p class="topbar-note">
+        <i class="bi bi-truck" aria-hidden="true"></i>
+        <span>{{ 'nav.payments' | transloco }}</span>
+        <!-- X is read from the delivery zones, never typed into the text -->
+        @if (freeDeliveryMin(); as min) {
+          <span class="topbar-sep" aria-hidden="true"></span>
+          <span>{{ 'nav.freeDelivery' | transloco: { amount: (min | currency) } }}</span>
+        }
+      </p>
+      <nav class="topbar-links" [attr.aria-label]="'nav.helpLinks' | transloco">
+        <a routerLink="/orders">{{ 'nav.trackOrder' | transloco }}</a>
+        <a routerLink="/contact">{{ 'nav.help' | transloco }}</a>
+      </nav>
+      <app-language-switcher />
+      <app-theme-toggle />
+    </div>
+  </div>
+
+  <!-- Main row: menu (phones), name, search, account, wishlist, cart -->
+  <div class="ui-container header-main">
     <button
-      class="navbar-toggler"
       type="button"
-      data-bs-toggle="collapse"
-      data-bs-target="#navbarContent"
-      aria-controls="navbarContent"
-      [attr.aria-label]="'nav.toggleMenu' | transloco"
+      class="ui-icon-btn menu-button"
+      aria-haspopup="dialog"
+      [attr.aria-label]="'nav.openMenu' | transloco"
+      (click)="menuOpen.set(true)"
     >
-      <span class="navbar-toggler-icon"></span>
+      <i class="bi bi-list" aria-hidden="true"></i>
     </button>
-    <div class="collapse navbar-collapse" id="navbarContent">
-      <ul class="navbar-nav mx-auto mb-2 mb-xl-0">
-        <li class="nav-item">
-          <a class="nav-link menu-link" routerLink="/">{{ 'nav.home' | transloco }}</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link menu-link" routerLink="/product-page">{{ 'nav.products' | transloco }}</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link menu-link" routerLink="/contact">{{ 'nav.contact' | transloco }}</a>
-        </li>
-      </ul>
-      <form
-        class="nav-actions d-flex align-items-center"
-        (submit)="$event.preventDefault()"
-      >
-        <label class="search-box">
-          <i class="bi bi-search" aria-hidden="true"></i>
-          <input
-            #searchInput
-            type="search"
-            [ngModel]="searchTerm"
-            (ngModelChange)="search($event)"
-            name="search"
-            [placeholder]="'nav.searchPlaceholder' | transloco"
-            [attr.aria-label]="'nav.searchLabel' | transloco"
-          />
-          <!-- Only when there is something to clear (spaces alone are not a search).
-               Focus goes back to the box, because this button disappears. -->
-          @if (searchTerm.trim()) {
+
+    <a class="wordmark" routerLink="/">Scott Shop</a>
+
+    <form class="header-search" role="search" (submit)="$event.preventDefault(); search(searchInput.value)">
+      <div class="search-box">
+        <input
+          #searchInput
+          type="search"
+          name="search"
+          [value]="searchTerm"
+          (input)="search(searchInput.value)"
+          [placeholder]="'nav.searchPlaceholder' | transloco"
+          [attr.aria-label]="'nav.searchLabel' | transloco"
+        />
+        <!-- Only when there is something to clear (spaces alone are not a search).
+             Focus goes back to the box, because this button disappears. -->
+        @if (searchTerm.trim()) {
           <button
             type="button"
             class="clear-search"
-            (click)="search(''); searchInput.focus()"
+            (click)="search(''); searchInput.value = ''; searchInput.focus()"
             [attr.aria-label]="'nav.clearSearch' | transloco"
           >
             <i class="bi bi-x" aria-hidden="true"></i>
           </button>
-          }
-        </label>
-                @if (auth.isLoggedIn()) {
-        <a routerLink="/wishlist" class="wishlist-button" [attr.aria-label]="'nav.wishlist' | transloco">
-          <i class="bi bi-heart"></i>
-          @if (wishlistCount() > 0) {
-            <span class="wishlist-count">{{ wishlistCount() }}</span>
-          }
-        </a>
         }
-        @if (compareCount() > 0) {
-        <a routerLink="/compare" class="wishlist-button" [attr.aria-label]="'nav.compare' | transloco: { count: compareCount() }">
-          <i class="bi bi-layout-three-columns"></i>
-          <span class="wishlist-count">{{ compareCount() }}</span>
-        </a>
-        }
-        <a
-          routerLink="/cart"
-          class="cart-button"
-          [attr.aria-label]="'nav.cartCount' | pluralKey: cartCount() | transloco: { count: cartCount() }"
-        >
-          <i class="bi bi-bag me-2"></i>{{ 'nav.cart' | transloco }}
-          <span class="cart-count" aria-hidden="true">{{ cartCount() }}</span>
-        </a>
-        <!-- Always in the page, so the change is read out when the text changes -->
-        <span class="visually-hidden" aria-live="polite" aria-atomic="true">
-          @if (cartAnnouncement() !== null) {
-            {{ 'nav.cartCount' | pluralKey: cartAnnouncement() | transloco: { count: cartAnnouncement() } }}
-          }
-        </span>
-      </form>
-      <div class="auth-actions">
-        <!-- Language (EN | ខ្មែរ) and light / dark mode -->
-        <app-language-switcher />
-        <app-theme-toggle />
-        <!-- Large screens: the bell with the other account buttons -->
-        @if (showBell()) {
-          <app-notification-bell class="d-none d-xl-block" />
-        }
-        @if (auth.isLoggedIn()) {
-        <!-- One account button with a small menu, so a long name never pushes Logout off-screen -->
-        <div class="dropdown account-menu">
+      </div>
+      <button type="submit" class="ui-square-btn" [attr.aria-label]="'nav.search' | transloco">
+        <i class="bi bi-search" aria-hidden="true"></i>
+      </button>
+    </form>
+
+    <div class="header-actions">
+      @if (showBell()) {
+        <app-notification-bell />
+      }
+
+      @if (auth.isLoggedIn()) {
+        <!-- The account menu (Bootstrap dropdown). The name is inside, so a long name never breaks the row. -->
+        <div class="dropdown account-menu wide-only">
           <button
             type="button"
-            class="auth-button account-button dropdown-toggle"
+            class="header-icon account-button"
             data-bs-toggle="dropdown"
             aria-expanded="false"
             [attr.aria-label]="('nav.accountMenu' | transloco) + ': ' + (auth.user()?.name ?? '')"
@@ -109,11 +81,12 @@
             @if (auth.user()?.avatar; as avatar) {
               <img class="account-avatar" [src]="avatar" alt="" />
             } @else {
-              <i class="bi bi-person-circle account-icon" aria-hidden="true"></i>
+              <i class="bi bi-person" aria-hidden="true"></i>
             }
-            <span class="account-name">{{ auth.user()?.name ?? ('nav.account' | transloco) }}</span>
+            <span class="header-icon-label">{{ 'nav.account' | transloco }}</span>
           </button>
           <ul class="dropdown-menu dropdown-menu-end">
+            <li><p class="dropdown-header">{{ auth.user()?.name }}</p></li>
             <li>
               <a class="dropdown-item" routerLink="/account" routerLinkActive="active">
                 <i class="bi bi-person me-2" aria-hidden="true"></i>{{ 'nav.myAccount' | transloco }}
@@ -134,13 +107,187 @@
             </li>
           </ul>
         </div>
-        } @else {
-        <a routerLink="/login" class="auth-button">{{ 'nav.login' | transloco }}</a>
-        <a routerLink="/register" class="auth-button auth-button-primary"
-          >{{ 'nav.register' | transloco }}</a
+
+        <a routerLink="/wishlist" class="header-icon" [attr.aria-label]="'nav.wishlist' | transloco">
+          <i class="bi bi-heart" aria-hidden="true"></i>
+          @if (wishlistCount() > 0) {
+            <span class="count-badge" aria-hidden="true">{{ wishlistCount() }}</span>
+          }
+          <span class="header-icon-label" aria-hidden="true">{{ 'nav.wishlistShort' | transloco }}</span>
+        </a>
+      } @else {
+        <a routerLink="/login" class="header-icon login-link wide-only">
+          <i class="bi bi-person" aria-hidden="true"></i>
+          <span class="header-icon-label">{{ 'nav.login' | transloco }}</span>
+        </a>
+      }
+
+      @if (compareCount() > 0) {
+        <a
+          routerLink="/compare"
+          class="header-icon wide-only"
+          [attr.aria-label]="'nav.compare' | transloco: { count: compareCount() }"
         >
+          <i class="bi bi-layout-three-columns" aria-hidden="true"></i>
+          <span class="count-badge" aria-hidden="true">{{ compareCount() }}</span>
+          <span class="header-icon-label" aria-hidden="true">{{ 'nav.compareShort' | transloco }}</span>
+        </a>
+      }
+
+      <!-- Opens the mini cart; "View cart" inside goes to /cart -->
+      <button
+        type="button"
+        class="header-icon cart-button"
+        aria-haspopup="dialog"
+        [attr.aria-label]="'nav.cartCount' | pluralKey: cartCount() | transloco: { count: cartCount() }"
+        (click)="cartOpen.set(true)"
+      >
+        <i class="bi bi-bag" aria-hidden="true"></i>
+        <span class="count-badge" aria-hidden="true">{{ cartCount() }}</span>
+        <span class="header-icon-label" aria-hidden="true">{{ 'nav.cart' | transloco }}</span>
+      </button>
+      <!-- Always in the page, so the change is read out when the text changes -->
+      <span class="visually-hidden" aria-live="polite" aria-atomic="true">
+        @if (cartAnnouncement() !== null) {
+          {{ 'nav.cartCount' | pluralKey: cartAnnouncement() | transloco: { count: cartAnnouncement() } }}
         }
-      </div>
+      </span>
     </div>
   </div>
-</nav>
+
+  <!-- Category row (computers) -->
+  <nav class="category-row" [attr.aria-label]="'nav.shopMenu' | transloco">
+    <div class="ui-container category-inner">
+      <div class="mega" #megaBox (keydown.escape)="closeMega(true)" (focusout)="onMegaFocusOut($event)">
+        <button
+          #megaToggle
+          type="button"
+          class="mega-toggle"
+          aria-controls="mega-panel"
+          [attr.aria-expanded]="megaOpen()"
+          (click)="toggleMega()"
+        >
+          <i class="bi bi-list" aria-hidden="true"></i>
+          {{ 'nav.categories' | transloco }}
+          <i class="bi bi-chevron-down mega-chevron" aria-hidden="true"></i>
+        </button>
+        <div id="mega-panel" class="mega-panel" [hidden]="!megaOpen()">
+          <a routerLink="/product-page" class="mega-all">
+            {{ 'footer.allProducts' | transloco }} <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+          <ul class="mega-grid">
+            @for (category of categories(); track category.id) {
+              <li>
+                <a class="mega-parent" routerLink="/product-page" [queryParams]="{ category: category.slug }">
+                  {{ category | localized }}
+                </a>
+                @if (category.children?.length) {
+                  <ul>
+                    @for (child of category.children; track child.id) {
+                      <li>
+                        <a routerLink="/product-page" [queryParams]="{ category: child.slug }">{{ child | localized }}</a>
+                      </li>
+                    }
+                  </ul>
+                }
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+
+      <ul class="category-links">
+        <ng-container *ngTemplateOutlet="shopLinks" />
+        @for (category of topCategories(); track category.id) {
+          <li>
+            <a routerLink="/product-page" [queryParams]="{ category: category.slug }">{{ category | localized }}</a>
+          </li>
+        }
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<!-- New arrivals, Top deals, Best sellers: in the category row and in the phone menu.
+     Deals and Best sellers go to the home page sections for now (decision D2). -->
+<ng-template #shopLinks>
+  <li><a routerLink="/product-page">{{ 'nav.newArrivals' | transloco }}</a></li>
+  <li>
+    <a routerLink="/" fragment="deals">
+      {{ 'nav.topDeals' | transloco }}
+      @if (saleRunning()) {
+        <span class="ui-badge ui-badge--sale">{{ 'nav.hot' | transloco }}</span>
+      }
+    </a>
+  </li>
+  <li><a routerLink="/" fragment="home-bestSellers">{{ 'nav.bestSellers' | transloco }}</a></li>
+</ng-template>
+
+<!-- Phone menu: a drawer from the left -->
+<app-drawer [(open)]="menuOpen" side="start" [heading]="'nav.menu' | transloco">
+  <div class="phone-menu" (click)="closeMenuOnLink($event)">
+    <section class="phone-menu-group">
+      @if (auth.isLoggedIn()) {
+        <p class="phone-menu-name">{{ auth.user()?.name }}</p>
+        <a routerLink="/account"><i class="bi bi-person" aria-hidden="true"></i>{{ 'nav.myAccount' | transloco }}</a>
+        @if (auth.isStaff()) {
+          <a routerLink="/admin"><i class="bi bi-speedometer2" aria-hidden="true"></i>{{ 'nav.admin' | transloco }}</a>
+        }
+      } @else {
+        <a routerLink="/login"><i class="bi bi-person" aria-hidden="true"></i>{{ 'nav.login' | transloco }}</a>
+        <a routerLink="/register"><i class="bi bi-person-plus" aria-hidden="true"></i>{{ 'nav.register' | transloco }}</a>
+      }
+      @if (compareCount() > 0) {
+        <a routerLink="/compare">
+          <i class="bi bi-layout-three-columns" aria-hidden="true"></i>{{ 'nav.compare' | transloco: { count: compareCount() } }}
+        </a>
+      }
+    </section>
+
+    <section class="phone-menu-group">
+      <h3>{{ 'nav.categories' | transloco }}</h3>
+      <a routerLink="/product-page">{{ 'footer.allProducts' | transloco }}</a>
+      @for (category of categories(); track category.id) {
+        @if (category.children?.length) {
+          <details class="ui-accordion">
+            <summary>{{ category | localized }}</summary>
+            <div class="ui-accordion-body">
+              <a routerLink="/product-page" [queryParams]="{ category: category.slug }">
+                {{ 'nav.allIn' | transloco: { name: (category | localized) } }}
+              </a>
+              @for (child of category.children; track child.id) {
+                <a routerLink="/product-page" [queryParams]="{ category: child.slug }">{{ child | localized }}</a>
+              }
+            </div>
+          </details>
+        } @else {
+          <a routerLink="/product-page" [queryParams]="{ category: category.slug }">{{ category | localized }}</a>
+        }
+      }
+    </section>
+
+    <section class="phone-menu-group">
+      <ul class="phone-menu-list">
+        <ng-container *ngTemplateOutlet="shopLinks" />
+        <li><a routerLink="/orders">{{ 'nav.trackOrder' | transloco }}</a></li>
+        <li><a routerLink="/contact">{{ 'nav.help' | transloco }}</a></li>
+      </ul>
+    </section>
+
+    <section class="phone-menu-group phone-menu-settings">
+      <h3>{{ 'nav.settings' | transloco }}</h3>
+      <div>
+        <app-language-switcher />
+        <app-theme-toggle />
+      </div>
+    </section>
+
+    @if (auth.isLoggedIn()) {
+      <button type="button" class="ui-btn ui-btn--secondary ui-btn--block" (click)="logout()">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>{{ 'nav.logout' | transloco }}
+      </button>
+    }
+  </div>
+</app-drawer>
+
+<app-mini-cart [(open)]="cartOpen" />

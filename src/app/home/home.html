@@ -1,7 +1,8 @@
 <main class="home-page container py-4 py-lg-5">
   <app-slider [banners]="banners()"></app-slider>
 
-  <!-- Flash sales: only shown while a sale is live -->
+  <!-- Flash sales: only shown while a sale is live. "Top deals" in the header jumps here (#deals). -->
+  <div id="deals" class="deals-anchor">
   @for (sale of flashSales(); track sale.id) {
     @if (sale.products.length > 0) {
       <section class="flash-section" [attr.aria-label]="sale.name">
@@ -24,6 +25,7 @@
       </section>
     }
   }
+  </div>
 
   <div class="section-heading">
     <div>

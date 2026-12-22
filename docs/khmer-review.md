@@ -23,3 +23,10 @@ ones we are least sure about. Check each one in the app (switch to ខ្មែ�
 | `ui.pagination`, `ui.pageN` | Screen readers: the page-number row ("Pages") and each number ("Page 3") | ទំព័រ, ទំព័រ {{ page }} |
 | `ui.steps`, `ui.stepDone` | Checkout steps (later part): the list name, and "Done" read after a finished step | ជំហាន, រួចរាល់ |
 | `ui.errorSummary` | The red box at the top of a long form after a failed save | សូមពិនិត្យប្រអប់ទាំងនេះ ("please check these boxes"): polite enough? |
+| `nav.payments`, `nav.freeDelivery` | Shop header, top bar (computers): the payment line, and "Free delivery over $50" (the amount comes from the delivery settings) | បង់ប្រាក់ពេលទទួលទំនិញ និងតាម KHQR; ដឹកជញ្ជូនឥតគិតថ្លៃ ពេលទិញលើស {{ amount }} |
+| `nav.trackOrder`, `nav.help`, `nav.helpLinks` | Top bar links and the phone menu; the footer | តាមដានការបញ្ជាទិញ, ជំនួយ, តំណជំនួយ (screen readers only) |
+| `nav.search`, `nav.wishlistShort`, `nav.compareShort` | Header: the black search button (screen readers), the small labels under the icons | ស្វែងរក, ចំណូលចិត្ត, ប្រៀបធៀប |
+| `nav.categories`, `nav.newArrivals`, `nav.topDeals`, `nav.hot`, `nav.bestSellers` | Category row, phone menu, footer. "Hot" is the small pill shown only while a flash sale runs | ប្រភេទទំនិញ, ទំនិញមកដល់ថ្មី, ការបញ្ចុះតម្លៃពិសេស, ក្ដៅៗ (is this the right word for a "hot deal" pill?), លក់ដាច់ជាងគេ |
+| `nav.shopMenu`, `nav.menu`, `nav.openMenu`, `nav.allIn`, `nav.settings` | Phone menu drawer: its title, the ☰ button (screen readers), "All in Fashion", "Language and theme" | ម៉ឺនុយហាង, ម៉ឺនុយ, បើកម៉ឺនុយ, ទាំងអស់ក្នុង {{ name }}, ភាសា និងពណ៌ផ្ទៃ |
+| `footer.weAccept`, `footer.cod` | Footer: "We accept" with the two payment chips | យើងទទួលការបង់ប្រាក់, បង់ប្រាក់ពេលទទួលទំនិញ |
+| `cart.viewCart`, `cart.quantityShort` | Mini cart (the drawer that opens from the cart icon) | មើលកន្ត្រក, ចំនួន {{ count }} |

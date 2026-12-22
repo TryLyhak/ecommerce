@@ -1,0 +1,72 @@
+<app-drawer [(open)]="open" [heading]="'cart.title' | transloco">
+  <div class="mini-cart" (click)="closeOnLink($event)">
+    @if (store.lines().length > 0) {
+      <ul class="mini-lines">
+        @for (line of store.lines(); track line.id) {
+          <li class="mini-line" [class.has-issue]="line.issue">
+            <span class="mini-photo">
+              @if (line.product.main_image) {
+                <img [src]="line.product.main_image" alt="" loading="lazy" />
+              } @else {
+                <i class="bi bi-image" aria-hidden="true"></i>
+              }
+            </span>
+            <div class="mini-text">
+              <!-- A product that left the shop has no page any more: no link then -->
+              @if (line.issue === 'unavailable') {
+                <span class="mini-name">{{ line.product | localized }}</span>
+              } @else {
+                <a class="mini-name" [routerLink]="['/product', line.product.slug]">{{ line.product | localized }}</a>
+              }
+              @if (line.variant; as variant) {
+                <span class="mini-options">
+                  @for (option of variant.options; track option.value_id) {
+                    {{ option | localized: 'value' }}@if (!$last) { / }
+                  }
+                </span>
+              }
+              <span class="mini-qty">{{ 'cart.quantityShort' | transloco: { count: line.quantity } }}</span>
+              @if (line.issue) {
+                <span class="mini-issue">
+                  <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+                  {{ (line.issue === 'unavailable' ? 'cart.issueUnavailable' : 'cart.issueOutOfStock') | transloco }}
+                </span>
+              }
+            </div>
+            <strong class="mini-price">{{ line.line_total | currency }}</strong>
+          </li>
+        }
+      </ul>
+
+      <div class="mini-foot">
+        <p class="mini-subtotal">
+          <span>{{ 'cart.subtotal' | transloco }}</span>
+          <strong>{{ store.subtotal() | currency }}</strong>
+        </p>
+        <p class="mini-subtotal mini-note">
+          <span>{{ 'cart.delivery' | transloco }}</span>
+          <span>{{ 'cart.deliveryLater' | transloco }}</span>
+        </p>
+        @if (store.hasIssues()) {
+          <p class="mini-note mini-issue">{{ 'cart.issuesNote' | transloco }}</p>
+        }
+        <!-- With a problem in the cart, the cart page explains what to fix before checkout -->
+        @if (!store.hasIssues()) {
+          <a routerLink="/checkout" class="ui-btn ui-btn--block">{{ 'cart.checkout' | transloco }}</a>
+        }
+        <a routerLink="/cart" class="ui-btn ui-btn--block" [class.ui-btn--secondary]="!store.hasIssues()">
+          {{ 'cart.viewCart' | transloco }}
+        </a>
+      </div>
+    } @else {
+      <app-empty-state
+        icon="bi-bag"
+        [level]="3"
+        [title]="'cart.emptyTitle' | transloco"
+        [text]="'cart.emptyText' | transloco"
+      >
+        <a routerLink="/product-page" class="ui-btn">{{ 'footer.allProducts' | transloco }}</a>
+      </app-empty-state>
+    }
+  </div>
+</app-drawer>

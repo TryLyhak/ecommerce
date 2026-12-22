@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { computed, signal } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
-import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { of } from 'rxjs';
 import { translocoTesting } from '../../testing/transloco-testing';
 import { AuthService } from '../services/auth.service';
@@ -40,25 +40,29 @@ describe('Navbar', () => {
   const menuTexts = (page: HTMLElement) =>
     [...page.querySelectorAll('.account-menu .dropdown-item')].map((item) => item.textContent!.trim());
 
-  it('folds the menu below 1200 px (navbar-expand-xl), so the header never overflows', () => {
-    const page = render(fakeAuth({ loggedIn: false }));
-
-    expect(page.querySelector('nav')!.classList).toContain('navbar-expand-xl');
-  });
-
-  it('shows Login and Register to a visitor, and no account menu', () => {
+  it('shows a visitor "Login" in the header and Register in the phone menu, and no account menu', () => {
     const page = render(fakeAuth({ loggedIn: false }));
 
     expect(page.querySelector('.account-menu')).toBeNull();
-    expect(page.querySelector('.auth-actions')!.textContent).toContain('Login');
-    expect(page.querySelector('.auth-actions')!.textContent).toContain('Register');
+    expect(page.querySelector('.login-link')!.textContent).toContain('Login');
+    expect(page.querySelector('.phone-menu')!.textContent).toContain('Register');
+  });
+
+  it('has the top bar links: Track your order and Help', () => {
+    const page = render(fakeAuth({ loggedIn: false }));
+
+    const links = [...page.querySelectorAll('.topbar-links a')].map((link) => link.textContent!.trim());
+    expect(links).toEqual(['Track your order', 'Help']);
+    expect(page.querySelector('.topbar-note')!.textContent).toContain('Cash on delivery and KHQR payments');
   });
 
   it('puts the name in one account button, with My account and Logout inside its menu', () => {
     const page = render(fakeAuth({ loggedIn: true, name: 'QA Tester One (edited)' }));
 
+    // The button says "Account"; the name is at the top of its menu (a long name cannot break the row)
     const button = page.querySelector('.account-button')!;
-    expect(button.textContent).toContain('QA Tester One (edited)');
+    expect(button.textContent).toContain('Account');
+    expect(page.querySelector('.account-menu .dropdown-header')!.textContent).toContain('QA Tester One (edited)');
     expect(button.getAttribute('data-bs-toggle')).toBe('dropdown');
     expect(button.getAttribute('aria-label')).toBe('Account menu: QA Tester One (edited)');
     expect(menuTexts(page)).toEqual(['My account', 'Logout']);
@@ -111,11 +115,21 @@ describe('Navbar', () => {
 
 describe('Navbar cart count for screen readers', () => {
   // A stand-in cart: only the signals the navbar reads
-  const lines = signal<{ quantity: number }[]>([]);
+  type Line = { id: number; quantity: number; line_total: number; issue: null; product: object };
+  const lines = signal<Line[]>([]);
+  const line = (id: number, quantity: number): Line => ({
+    id,
+    quantity,
+    line_total: quantity * 5,
+    issue: null,
+    product: { name: 'Mug', slug: 'mug', main_image: null },
+  });
   const loading = signal(false);
   const cart = {
     lines,
     loading,
+    subtotal: signal(0),
+    hasIssues: signal(false),
     itemsCount: computed(() => lines().reduce((count, line) => count + line.quantity, 0)),
     reset: () => lines.set([]),
   };
@@ -140,11 +154,23 @@ describe('Navbar cart count for screen readers', () => {
     return { fixture, page, liveText };
   };
 
+  it('opens the mini cart from the cart button', () => {
+    const { fixture, page } = setup();
+    lines.set([line(1, 2)]);
+    fixture.detectChanges();
+
+    (page.querySelector('.cart-button') as HTMLButtonElement).click();
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.cartOpen()).toBeTrue();
+    expect(page.querySelector('.mini-line')!.textContent).toContain('Mug');
+  });
+
   it('names the cart link with its count ("Cart, 2 items")', () => {
     const { fixture, page } = setup();
     expect(page.querySelector('.cart-button')!.getAttribute('aria-label')).toBe('Cart, 0 items');
 
-    lines.set([{ quantity: 1 }]);
+    lines.set([line(1, 1)]);
     fixture.detectChanges();
     expect(page.querySelector('.cart-button')!.getAttribute('aria-label')).toBe('Cart, 1 item');
   });
@@ -155,19 +181,101 @@ describe('Navbar cart count for screen readers', () => {
     // The first load from the server (loading -> lines -> done) is not news
     loading.set(true);
     fixture.detectChanges();
-    lines.set([{ quantity: 2 }]);
+    lines.set([line(1, 2)]);
     loading.set(false);
     fixture.detectChanges();
     expect(liveText()).toBe('');
 
     // The customer adds one more
-    lines.set([{ quantity: 2 }, { quantity: 1 }]);
+    lines.set([line(1, 2), line(2, 1)]);
     fixture.detectChanges();
     expect(liveText()).toBe('Cart, 3 items');
 
     // ... and removes some
-    lines.set([{ quantity: 1 }]);
+    lines.set([line(1, 1)]);
     fixture.detectChanges();
     expect(liveText()).toBe('Cart, 1 item');
+  });
+});
+
+describe('Navbar menu data (categories, "Hot", free delivery)', () => {
+  const setup = () => {
+    TestBed.configureTestingModule({
+      imports: [Navbar, translocoTesting()],
+      providers: [
+        provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: AuthService, useValue: fakeAuth({ loggedIn: false }) },
+      ],
+    });
+    const fixture = TestBed.createComponent(Navbar);
+    fixture.detectChanges();
+    const http = TestBed.inject(HttpTestingController);
+    const page: HTMLElement = fixture.nativeElement;
+    return { fixture, http, page };
+  };
+
+  const zone = (free: number | null) => ({ id: 1, name: 'Z', name_km: null, fee: 2, free_delivery_min: free, is_active: true });
+  const inAnHour = () => new Date(Date.now() + 3_600_000).toISOString();
+
+  it('builds the Categories menu from the real tree; Escape closes it and focus goes back', () => {
+    const { fixture, http, page } = setup();
+    http.expectOne((req) => req.url.endsWith('/categories')).flush({
+      data: [
+        { id: 1, parent_id: null, name: 'Fashion', name_km: null, slug: 'fashion', description: null, image: null,
+          children: [{ id: 2, parent_id: 1, name: 'Shoes', name_km: null, slug: 'shoes', description: null, image: null }] },
+      ],
+    });
+    fixture.detectChanges();
+
+    // The category row is only shown from 992px; the test window may be narrower
+    (page.querySelector('.category-row') as HTMLElement).style.display = 'block';
+    const toggle = page.querySelector('.mega-toggle') as HTMLButtonElement;
+    const panel = page.querySelector('#mega-panel') as HTMLElement;
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(panel.hidden).toBeTrue();
+
+    toggle.click();
+    fixture.detectChanges();
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(panel.hidden).toBeFalse();
+    expect([...panel.querySelectorAll('.mega-grid a')].map((a) => a.textContent!.trim())).toEqual(['Fashion', 'Shoes']);
+
+    const shoes = panel.querySelector('.mega-grid ul a') as HTMLElement;
+    shoes.focus();
+    shoes.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+    expect(panel.hidden).toBeTrue();
+    expect(document.activeElement).toBe(toggle);
+
+    // The first five categories are also in the category row
+    expect(page.querySelector('.category-links')!.textContent).toContain('Fashion');
+  });
+
+  it('shows "Hot" next to Top deals only while a flash sale runs', () => {
+    const { fixture, http, page } = setup();
+    const hot = () => page.querySelector('.category-links .ui-badge');
+    expect(hot()).toBeNull();
+
+    http.expectOne((req) => req.url.endsWith('/flash-sales/active')).flush({
+      data: [{ id: 1, name: 'Sale', description: null, starts_at: '', ends_at: inAnHour(), products: [] }],
+      meta: { server_time: new Date().toISOString() },
+    });
+    fixture.detectChanges();
+    expect(hot()!.textContent!.trim()).toBe('Hot');
+  });
+
+  it('shows "Free delivery over $X" only when every zone has the same amount', () => {
+    let { fixture, http, page } = setup();
+    http.expectOne((req) => req.url.endsWith('/delivery/zones')).flush({ data: [zone(50), zone(50)] });
+    fixture.detectChanges();
+    expect(page.querySelector('.topbar-note')!.textContent).toContain('Free delivery over $50.00');
+
+    TestBed.resetTestingModule();
+    ({ fixture, http, page } = setup());
+    http.expectOne((req) => req.url.endsWith('/delivery/zones')).flush({ data: [zone(50), zone(null)] });
+    fixture.detectChanges();
+    expect(page.querySelector('.topbar-note')!.textContent).not.toContain('Free delivery');
   });
 });

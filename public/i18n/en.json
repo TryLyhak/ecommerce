@@ -33,10 +33,6 @@
     "toLight": "Switch to light mode"
   },
   "nav": {
-    "toggleMenu": "Toggle navigation",
-    "home": "Home",
-    "products": "Products",
-    "contact": "Contact",
     "searchPlaceholder": "Search products...",
     "searchLabel": "Search products",
     "clearSearch": "Clear search",
@@ -53,24 +49,37 @@
     "login": "Login",
     "register": "Register",
     "logout": "Logout",
-    "compare": "Compare ({{ count }})"
+    "compare": "Compare ({{ count }})",
+    "payments": "Cash on delivery and KHQR payments",
+    "freeDelivery": "Free delivery over {{ amount }}",
+    "trackOrder": "Track your order",
+    "help": "Help",
+    "helpLinks": "Help links",
+    "search": "Search",
+    "wishlistShort": "Wishlist",
+    "compareShort": "Compare",
+    "categories": "Categories",
+    "newArrivals": "New arrivals",
+    "topDeals": "Top deals",
+    "hot": "Hot",
+    "bestSellers": "Best sellers",
+    "shopMenu": "Shop menu",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "allIn": "All in {{ name }}",
+    "settings": "Language and theme"
   },
   "footer": {
     "tagline": "Thoughtful finds for everyday living.",
     "shopLinks": "Shop",
-    "explore": "Explore",
-    "home": "Home",
     "allProducts": "All products",
     "cart": "Shopping cart",
-    "supportLinks": "Customer support",
-    "needHelp": "Need help?",
+    "supportLinks": "Customer service",
     "contactUs": "Contact us",
-    "orders": "Your orders",
     "addresses": "Saved addresses",
-    "hereToHelp": "Here to help",
-    "helpText": "Questions about a product or order? Get in touch with our team.",
-    "visitContact": "Visit contact page",
-    "rights": "© {{ year }} Scott Shop. All rights reserved."
+    "rights": "© {{ year }} Scott Shop. All rights reserved.",
+    "weAccept": "We accept",
+    "cod": "Cash on delivery"
   },
   "auth": {
     "email": "Email",
@@ -181,7 +190,9 @@
     "clearText": "All items will be removed.",
     "cleared": "Cart emptied",
     "fixTitle": "Fix your cart first",
-    "fixText": "Remove or reduce the items marked with a warning before checking out."
+    "fixText": "Remove or reduce the items marked with a warning before checking out.",
+    "viewCart": "View cart",
+    "quantityShort": "Qty {{ count }}"
   },
   "flash": {
     "title": "Flash sale",
