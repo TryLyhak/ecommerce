@@ -28,6 +28,7 @@ import { showToast } from '../../utils/toast';
 import Swal from 'sweetalert2';
 import { ProductImage } from '../../models/product.model';
 import { FORM_ERRORS } from '../../directives/field-error.directive';
+import { FormProblems } from '../../ui/form-problems/form-problems';
 
 // The stock numbers must be whole numbers
 function wholeNumber(control: AbstractControl): ValidationErrors | null {
@@ -48,9 +49,10 @@ function salePriceBelowPrice(group: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-admin-product-form',
-  imports: [AdminProductSpecs, ReactiveFormsModule, FORM_ERRORS, RouterLink, TranslocoPipe],
+  imports: [FormProblems, AdminProductSpecs, ReactiveFormsModule, FORM_ERRORS, RouterLink, TranslocoPipe],
   templateUrl: './admin-product-form.html',
   styleUrl: './admin-product-form.css',
+  host: { class: 'admin-new admin-list' },
 })
 export class AdminProductForm {
   private fb = inject(FormBuilder);

@@ -1,115 +1,77 @@
-.specs-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  margin-top: 1.2rem;
-  padding: 1.2rem 1.3rem;
-}
-
+/* The specifications box under the product form. The section, fields and buttons come from
+   admin-form.css; here: the heading row and one row per specification. */
 .specs-heading {
-  align-items: baseline;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1rem;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin-bottom: var(--space-2);
 }
 
 .specs-heading h2 {
-  color: var(--ink);
-  font-size: var(--fs-md);
   margin: 0;
 }
 
-.count-text,
-.hint {
+.count-text {
   color: var(--muted);
-  font-size: var(--fs-xs);
-}
-
-.form-error {
-  background: var(--danger-bg);
-  border-radius: var(--r-sm);
-  color: var(--danger-text);
   font-size: var(--fs-sm);
-  padding: 0.6rem 0.8rem;
 }
 
 .spec-list {
   display: grid;
-  gap: 0.7rem;
-  list-style: none;
-  margin: 0.8rem 0;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-4);
   padding: 0;
+  list-style: none;
 }
 
 /* One row: 4 fields and the buttons; they wrap on a small screen */
 .spec-row {
-  align-items: end;
-  border-bottom: 1px solid var(--line);
   display: grid;
-  gap: 0.6rem;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  padding-bottom: 0.7rem;
-}
-
-.spec-row label {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  min-width: 0;
-}
-
-.spec-row label span {
-  color: var(--muted);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: var(--track-caps);
-  text-transform: uppercase;
-}
-
-.spec-row input {
-  background: var(--input-bg);
-  border: 1px solid var(--line);
-  border-radius: var(--r-sm);
-  color: var(--ink);
-  font-size: var(--fs-sm);
-  padding: 0.5rem 0.65rem;
-}
-
-.field-error {
-  color: var(--danger-text);
-  font-size: var(--fs-xs);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  align-items: end;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--line);
 }
 
 .row-buttons {
   display: flex;
-  gap: 0.35rem;
+  gap: var(--space-2);
 }
 
+/* Move up / down / remove: 44px square buttons with a visible border */
 .row-buttons button {
-  background: transparent;
-  border: 1px solid var(--line);
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-strong);
   border-radius: var(--r-sm);
+  background: var(--surface);
   color: var(--ink);
-  height: 36px;
-  width: 36px;
+  cursor: pointer;
+}
+
+.row-buttons button:hover:not(:disabled) {
+  background: var(--surface-2);
 }
 
 .row-buttons .danger {
   color: var(--danger-text);
 }
 
-button:disabled {
+.row-buttons button:disabled {
   cursor: not-allowed;
-  opacity: 0.5;
+  opacity: 0.4;
 }
 
 .specs-actions {
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.7rem;
+  margin-top: 0;
 }
 
 .unsaved {
   color: var(--warning-text);
+  font-size: var(--fs-sm);
+  font-weight: 600;
 }

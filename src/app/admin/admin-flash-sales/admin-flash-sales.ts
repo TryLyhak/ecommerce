@@ -30,6 +30,7 @@ import { LanguageService } from '../../services/language.service';
 import { FORM_ERRORS } from '../../directives/field-error.directive';
 import { Pagination } from '../../ui/pagination/pagination';
 import { recordStatusTone } from '../../utils/status-tone';
+import { FormProblems } from '../../ui/form-problems/form-problems';
 // One product line of the form. name, name_km, price and has_variants are only for display.
 type ProductLine = FormGroup<{
   product_id: FormControl<number>;
@@ -45,7 +46,7 @@ type ProductLine = FormGroup<{
   selector: 'app-admin-flash-sales',
   // The new admin look and the shared list styles (admin-shared.css)
   host: { class: 'admin-new admin-list' },
-  imports: [PluralKeyPipe, ReactiveFormsModule, FORM_ERRORS, CurrencyPipe, LocalDatePipe, TranslocoPipe, LocalizedPipe, Pagination],
+  imports: [FormProblems, PluralKeyPipe, ReactiveFormsModule, FORM_ERRORS, CurrencyPipe, LocalDatePipe, TranslocoPipe, LocalizedPipe, Pagination],
   templateUrl: './admin-flash-sales.html',
   styleUrl: './admin-flash-sales.css',
 })

@@ -13,6 +13,7 @@ import { showToast } from '../../utils/toast';
 import { FORM_ERRORS } from '../../directives/field-error.directive';
 
 import { recordStatusTone } from '../../utils/status-tone';
+import { FormProblems } from '../../ui/form-problems/form-problems';
 // The picture rules (the server checks them again)
 export const BANNER_MIN_WIDTH = 1200;
 export const BANNER_MAX_BYTES = 4 * 1024 * 1024;
@@ -26,7 +27,7 @@ export const SHOP_LINK = /^\/(?![/\\])[\x21-\x7E]*$/;
   selector: 'app-admin-banners',
   // The new admin look and the shared list styles (admin-shared.css)
   host: { class: 'admin-new admin-list' },
-  imports: [ReactiveFormsModule, FORM_ERRORS, LocalDatePipe, TranslocoPipe],
+  imports: [FormProblems, ReactiveFormsModule, FORM_ERRORS, LocalDatePipe, TranslocoPipe],
   templateUrl: './admin-banners.html',
   styleUrl: './admin-banners.css',
 })

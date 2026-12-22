@@ -24,13 +24,13 @@ import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
 import { FORM_ERRORS } from '../../directives/field-error.directive';
 import { Pagination } from '../../ui/pagination/pagination';
 import { recordStatusTone } from '../../utils/status-tone';
+import { FormProblems } from '../../ui/form-problems/form-problems';
 @Component({
   selector: 'app-admin-coupons',
   // The new admin look and the shared list styles (admin-shared.css)
   host: { class: 'admin-new admin-list' },
-  imports: [PluralKeyPipe, ReactiveFormsModule, FORM_ERRORS, CurrencyPipe, LocalDatePipe, TranslocoPipe, Pagination],
+  imports: [FormProblems, PluralKeyPipe, ReactiveFormsModule, FORM_ERRORS, CurrencyPipe, LocalDatePipe, TranslocoPipe, Pagination],
   templateUrl: './admin-coupons.html',
-  styleUrl: './admin-coupons.css',
 })
 export class AdminCoupons {
   // The colour of a status chip

@@ -10,44 +10,45 @@
 
 <!-- The create / edit form -->
 @if (formOpen()) {
-  <form class="sale-form" [formGroup]="form" (ngSubmit)="save()">
+  <form class="admin-form form-card sale-form" [formGroup]="form" (ngSubmit)="save()">
     <h2>{{ editing() ? ('admin.flash.edit' | transloco: { name: (editing() | localized) }) : ('admin.flash.new' | transloco) }}</h2>
+    <app-form-problems />
 
     @if (formError()) {
-      <p class="form-error">{{ formError() }}</p>
+      <p class="form-alert" role="alert">{{ formError() }}</p>
     }
 
     <div class="grid">
-      <label class="field">
-        <span>{{ 'admin.common.name' | transloco }}</span>
+      <label class="field ui-field">
+        <span>{{ 'admin.common.name' | transloco }} <span class="field-req">{{ 'admin.common.requiredMark' | transloco }}</span></span>
         <input type="text" formControlName="name" [placeholder]="'admin.flash.namePlaceholder' | transloco" maxlength="120" />
         @if (errorFor('name')) {
-          <small class="field-error">{{ errorFor('name') }}</small>
+          <small class="field-error ui-field-error">{{ errorFor('name') }}</small>
         }
       </label>
 
-      <label class="field">
+      <label class="field ui-field">
         <span>{{ 'admin.flash.nameKm' | transloco }}</span>
         <input type="text" formControlName="name_km" lang="km" maxlength="120" />
-        <small class="muted">{{ 'admin.flash.nameKmHint' | transloco }}</small>
+        <small class="muted ui-field-hint">{{ 'admin.flash.nameKmHint' | transloco }}</small>
         @if (errorFor('name_km')) {
-          <small class="field-error">{{ errorFor('name_km') }}</small>
+          <small class="field-error ui-field-error">{{ errorFor('name_km') }}</small>
         }
       </label>
 
-      <label class="field">
-        <span>{{ 'admin.flash.starts' | transloco }}</span>
+      <label class="field ui-field">
+        <span>{{ 'admin.flash.starts' | transloco }} <span class="field-req">{{ 'admin.common.requiredMark' | transloco }}</span></span>
         <input type="datetime-local" formControlName="starts_at" />
         @if (errorFor('starts_at')) {
-          <small class="field-error">{{ errorFor('starts_at') }}</small>
+          <small class="field-error ui-field-error">{{ errorFor('starts_at') }}</small>
         }
       </label>
 
-      <label class="field">
-        <span>{{ 'admin.flash.ends' | transloco }}</span>
+      <label class="field ui-field">
+        <span>{{ 'admin.flash.ends' | transloco }} <span class="field-req">{{ 'admin.common.requiredMark' | transloco }}</span></span>
         <input type="datetime-local" formControlName="ends_at" />
         @if (errorFor('ends_at')) {
-          <small class="field-error">{{ errorFor('ends_at') }}</small>
+          <small class="field-error ui-field-error">{{ errorFor('ends_at') }}</small>
         }
       </label>
     </div>
@@ -56,7 +57,7 @@
       {{ 'admin.flash.timeHint' | transloco }}
     </p>
 
-    <label class="field wide">
+    <label class="field wide ui-field">
       <span>{{ 'admin.flash.description' | transloco }}</span>
       <input type="text" formControlName="description" maxlength="255" />
     </label>
@@ -66,15 +67,17 @@
       <h3>{{ 'admin.menu.products' | transloco }}</h3>
 
       <div class="picker">
-        <input
-          type="search"
-          [placeholder]="'admin.flash.productSearch' | transloco"
-          [value]="productSearch()"
-          (input)="onProductSearch($event)"
-          [attr.aria-label]="'admin.flash.productSearchLabel' | transloco"
-        />
+        <label class="ui-field">
+          <span>{{ 'admin.flash.productSearchLabel' | transloco }}</span>
+          <input
+            type="search"
+            [placeholder]="'admin.flash.productSearch' | transloco"
+            [value]="productSearch()"
+            (input)="onProductSearch($event)"
+          />
+        </label>
         @if (productSearching()) {
-          <small class="muted">{{ 'admin.flash.searching' | transloco }}</small>
+          <small class="muted ui-field-hint">{{ 'admin.flash.searching' | transloco }}</small>
         }
         @if (productResults().length > 0) {
           <ul class="results">
@@ -96,7 +99,7 @@
             }
           </ul>
         } @else if (productSearch().length >= 2 && !productSearching()) {
-          <small class="muted">{{ 'admin.flash.noProducts' | transloco }}</small>
+          <small class="muted ui-field-hint">{{ 'admin.flash.noProducts' | transloco }}</small>
         }
       </div>
 
@@ -105,8 +108,8 @@
       } @else if (lines.length === 0) {
         <p class="muted">{{ 'admin.flash.noLines' | transloco }}</p>
       } @else {
-        <div class="table-wrap">
-          <table class="lines-table" formArrayName="products">
+        <div class="table-box">
+          <table class="ui-table lines-table" formArrayName="products">
             <thead>
               <tr>
                 <th>{{ 'admin.audit.product' | transloco }}</th>
@@ -135,7 +138,7 @@
                       <input type="number" formControlName="discount_value" min="0" step="0.01" [appFieldError]="'flash-line-error-' + i" [attr.aria-label]="'admin.flash.discountValue' | transloco" />
                     </div>
                     @if (lineError(i)) {
-                      <small class="field-error" [id]="'flash-line-error-' + i">{{ lineError(i) }}</small>
+                      <small class="field-error ui-field-error" [id]="'flash-line-error-' + i">{{ lineError(i) }}</small>
                     }
                   </td>
                   <td class="num">
@@ -167,10 +170,10 @@
     </label>
 
     <div class="form-actions">
-      <button type="submit" class="primary-button" [disabled]="saving() || formLoading()">
+      <button type="submit" class="ui-btn" [disabled]="saving() || formLoading()">
         {{ (saving() ? 'common.saving' : 'admin.flash.save') | transloco }}
       </button>
-      <button type="button" class="secondary-button" (click)="cancelForm()" [disabled]="saving()">{{ 'common.cancel' | transloco }}</button>
+      <button type="button" class="ui-btn ui-btn--secondary" (click)="cancelForm()" [disabled]="saving()">{{ 'common.cancel' | transloco }}</button>
     </div>
   </form>
 }

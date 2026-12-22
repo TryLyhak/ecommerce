@@ -67,7 +67,7 @@ describe('AdminProductSpecs', () => {
     component.rows.at(1).patchValue({ name: 'SCREEN', value: 'b' });
     component.save();
     fixture.detectChanges();
-    expect(page.querySelector('.form-error')?.textContent).toContain('Each specification name can be used once.');
+    expect(page.querySelector('.form-alert')?.textContent).toContain('Each specification name can be used once.');
     http.expectNone(url);
 
     for (let i = 0; i < 40; i++) {
@@ -84,6 +84,6 @@ describe('AdminProductSpecs', () => {
       { status: 422, statusText: 'Unprocessable' },
     );
     fixture.detectChanges();
-    expect((fixture.nativeElement as HTMLElement).querySelector('.form-error')?.textContent).toContain('at most 30 specifications');
+    expect((fixture.nativeElement as HTMLElement).querySelector('.form-alert')?.textContent).toContain('at most 30 specifications');
   });
 });

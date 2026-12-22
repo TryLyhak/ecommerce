@@ -42,7 +42,7 @@ export async function openRefundDialog(
       (plan.restock === 'choice'
         ? '<label class="refund-dialog-check"><input id="refund-restock" type="checkbox"> <span id="refund-restock-label"></span></label>'
         : '') +
-      '<label class="stock-dialog-label" for="refund-reason" id="refund-reason-label"></label>' +
+      '<label class="stock-dialog-label" for="refund-reason"><span id="refund-reason-label"></span></label>' +
       '<textarea id="refund-reason" class="swal2-textarea" maxlength="500"></textarea>',
     icon: 'warning',
     showCancelButton: true,

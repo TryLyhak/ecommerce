@@ -131,7 +131,8 @@
       "one": "បង្ហាញលទ្ធផល {{ count }}",
       "other": "បង្ហាញលទ្ធផល {{ count }}"
     },
-    "showResultsPlain": "បង្ហាញលទ្ធផល"
+    "showResultsPlain": "បង្ហាញលទ្ធផល",
+    "requiredMark": "(ត្រូវតែបំពេញ)"
   },
   "orders": {
     "searchPlaceholder": "លេខការបញ្ជាទិញ ឈ្មោះ អ៊ីមែល ឬលេខទូរស័ព្ទ",

@@ -1,3 +1,4 @@
+import { translate } from '@jsverse/transloco';
 import Swal from 'sweetalert2';
 
 /**
@@ -24,4 +25,14 @@ export function showDialogError(message: string, fieldId?: string): void {
     field.setAttribute('aria-describedby', messageBox.id);
     field.focus();
   }
+}
+
+/**
+ * Writes "(required)" into every [data-required-mark] span of the open dialog
+ * (the dialog's HTML is built as a string, so the words are put in afterwards as plain text).
+ */
+export function fillRequiredMarks(): void {
+  Swal.getPopup()
+    ?.querySelectorAll<HTMLElement>('[data-required-mark]')
+    .forEach((mark) => (mark.textContent = translate('admin.common.requiredMark')));
 }

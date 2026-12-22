@@ -7,45 +7,50 @@
 </div>
 
 @if (showForm()) {
-  <section class="card">
+  <section class="form-card">
     <h2>{{ (editing() === null ? 'admin.staff.new' : 'admin.staff.edit') | transloco }}</h2>
 
     @if (formError()) {
-      <div class="error-box" role="alert">{{ formError() }}</div>
+      <div class="form-alert" role="alert">{{ formError() }}</div>
     }
 
-    <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <form class="admin-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <app-form-problems />
       <div class="form-grid">
-        <label>
-          <span>{{ 'admin.common.name' | transloco }}</span>
+        <label class="ui-field">
+          <span>{{ 'admin.common.name' | transloco }} <span class="field-req">{{ 'admin.common.requiredMark' | transloco }}</span></span>
           <input type="text" formControlName="name" autocomplete="off" />
-          @if (errorFor('name')) { <small class="field-error">{{ errorFor('name') }}</small> }
+          @if (errorFor('name')) { <small class="field-error ui-field-error">{{ errorFor('name') }}</small> }
         </label>
 
-        <label>
-          <span>{{ 'admin.common.email' | transloco }}</span>
+        <label class="ui-field">
+          <span>{{ 'admin.common.email' | transloco }} <span class="field-req">{{ 'admin.common.requiredMark' | transloco }}</span></span>
           <input type="email" formControlName="email" autocomplete="off" />
-          @if (errorFor('email')) { <small class="field-error">{{ errorFor('email') }}</small> }
+          @if (errorFor('email')) { <small class="field-error ui-field-error">{{ errorFor('email') }}</small> }
         </label>
 
-        <label>
+        <label class="ui-field">
           <span>{{ 'admin.common.phone' | transloco }} {{ 'common.optional' | transloco }}</span>
           <input type="text" formControlName="phone" autocomplete="off" />
-          @if (errorFor('phone')) { <small class="field-error">{{ errorFor('phone') }}</small> }
+          @if (errorFor('phone')) { <small class="field-error ui-field-error">{{ errorFor('phone') }}</small> }
         </label>
 
         @if (editing() === null) {
-          <label>
-            <span>{{ 'admin.staff.password' | transloco }}</span>
+          <label class="ui-field">
+            <span>{{ 'admin.staff.password' | transloco }} <span class="field-req">{{ 'admin.common.requiredMark' | transloco }}</span></span>
             <input type="password" formControlName="password" autocomplete="new-password" />
-            <small class="hint">{{ 'admin.staff.passwordHint' | transloco }}</small>
-            @if (errorFor('password')) { <small class="field-error">{{ errorFor('password') }}</small> }
+            <small class="hint ui-field-hint">{{ 'admin.staff.passwordHint' | transloco }}</small>
+            @if (errorFor('password')) { <small class="field-error ui-field-error">{{ errorFor('password') }}</small> }
           </label>
         }
       </div>
 
-      <fieldset class="roles-box">
-        <legend>{{ 'admin.staff.roles' | transloco }}</legend>
+      <fieldset
+        class="roles-box"
+        [attr.aria-invalid]="rolesProblem() ? 'true' : null"
+        [attr.aria-describedby]="rolesProblem() ? 'staff-roles-error' : null"
+      >
+        <legend>{{ 'admin.staff.roles' | transloco }}@if (!rolesLocked()) {<span class="field-req"> {{ 'admin.common.requiredMark' | transloco }}</span>}</legend>
 
         @if (rolesLocked()) {
           <p class="hint">{{ 'admin.staff.ownRoles' | transloco }}</p>
@@ -66,14 +71,14 @@
           </label>
         }
 
-        @if (rolesProblem()) { <small class="field-error">{{ rolesProblem() }}</small> }
+        @if (rolesProblem()) { <small class="field-error ui-field-error" id="staff-roles-error">{{ rolesProblem() }}</small> }
       </fieldset>
 
       <div class="form-actions">
-        <button type="submit" class="save-button" [disabled]="saving()">
+        <button type="submit" class="ui-btn" [disabled]="saving()">
           {{ (saving() ? 'common.saving' : editing() === null ? 'admin.staff.create' : 'common.saveChanges') | transloco }}
         </button>
-        <button type="button" class="ghost-button" (click)="closeForm()" [disabled]="saving()">{{ 'common.cancel' | transloco }}</button>
+        <button type="button" class="ui-btn ui-btn--secondary" (click)="closeForm()" [disabled]="saving()">{{ 'common.cancel' | transloco }}</button>
       </div>
     </form>
   </section>

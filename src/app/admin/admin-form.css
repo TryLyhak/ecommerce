@@ -1,0 +1,296 @@
+/* ==== Admin forms and dialogs (Part 11 of the redesign) ====
+   Loaded with admin-shared.css and admin-list.css (see AdminSharedStyles), only in the admin.
+   A form gets class="admin-form" (and "form-card" when it is a card on a list page).
+   Its fields use the shop's shared field classes from ui.css:
+     <label class="ui-field"><span>Name <span class="field-req">(required)</span></span>
+       <input formControlName="name" /> <small class="ui-field-hint">…</small>
+       <small class="field-error ui-field-error">…</small></label>
+   <app-form-problems /> (ui/form-problems) shows the error summary after a failed save. */
+
+/* ---- The card a form sits in (list pages) and the sections of a long form ---- */
+.admin-new .form-card,
+.admin-new .form-section {
+  margin-bottom: var(--space-6);
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.admin-new .form-card > h2,
+.admin-new .form-card > form > h2,
+.admin-new .form-section h2 {
+  margin: 0 0 var(--space-4);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+
+.admin-new .form-section .section-hint {
+  margin: 0 0 var(--space-4);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+@media (max-width: 767.98px) {
+  .admin-new .form-card,
+  .admin-new .form-section {
+    padding: var(--space-4);
+  }
+}
+
+/* "← All products" above a form page */
+.admin-new .back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.admin-new .back-link:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+/* ---- The field grid: two or more columns on a computer, one on a phone ---- */
+.admin-form .grid,
+.admin-form .form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-4);
+}
+
+.admin-form .form-grid .full-row {
+  grid-column: 1 / -1;
+}
+
+/* No extra space under the last grid of a section */
+.admin-form :is(.grid, .form-grid):last-child {
+  margin-bottom: 0;
+}
+
+/* A tick box in a field grid lines up with the boxes beside it, not with their labels */
+.admin-form .form-grid > .check-row {
+  margin-top: 30px;
+}
+
+.admin-form .ui-field.wide {
+  margin-bottom: var(--space-4);
+}
+
+/* A field keeps its label, box and hint together at the top, even when a neighbour in the
+   same row is taller (e.g. it has a hint) */
+.admin-form .ui-field {
+  align-content: start;
+}
+
+/* The words above a box (the first <span> in the label): no capitals, no letter spacing */
+.admin-form .ui-field > span:first-child,
+.admin-form fieldset > legend {
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* "(required)": a word, not only a star or a colour */
+.admin-new .field-req,
+.swal2-popup .field-req {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* A box you cannot type into (e.g. the stock of a saved product): grey, the text stays readable */
+.admin-form .ui-field :is(input, select, textarea):is(:disabled, [readonly]) {
+  background: var(--surface-2);
+  color: var(--ink);
+  cursor: default;
+}
+
+.admin-form .ui-field textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.admin-form .ui-field input[type='file'] {
+  padding: var(--space-2);
+}
+
+/* An error under a field: an icon and words, never colour alone */
+.admin-form .ui-field-error {
+  align-items: baseline;
+  font-weight: 500;
+}
+
+.admin-form .ui-field-error::before {
+  content: '\f333'; /* bi-exclamation-circle */
+  flex: none;
+  font-family: bootstrap-icons;
+  font-weight: 400;
+}
+
+/* The error above the form (e.g. a server error) */
+.admin-new .form-alert {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--r-sm);
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+.admin-new .form-alert::before {
+  content: '\f333';
+  flex: none;
+  font-family: bootstrap-icons;
+  font-weight: 400;
+}
+
+.admin-form app-form-problems:has(.error-summary) {
+  display: block;
+  margin-bottom: var(--space-4);
+}
+
+/* ---- Tick boxes and groups ---- */
+.admin-form :is(.check-field, .check-row, .role-option) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  margin: 0 0 var(--space-4);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.admin-form :is(.check-field, .check-row, .role-option) > input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink);
+}
+
+.admin-form :is(.check-field, .check-row, .role-option) > span {
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.admin-form fieldset {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3) var(--space-4) var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+
+.admin-form fieldset > legend {
+  float: none;
+  width: auto;
+  margin: 0;
+  padding: 0 var(--space-2);
+}
+
+/* The roles box is marked when no role is chosen */
+.admin-form fieldset[aria-invalid='true'] {
+  border-color: var(--danger-text);
+}
+
+/* ---- The buttons at the end of a form ---- */
+.admin-form .form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+/* A long form: the Save bar stays at the bottom of the screen while scrolling */
+.admin-form .form-actions--sticky {
+  position: sticky;
+  bottom: var(--space-3);
+  z-index: 2;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+/* When Tab moves to a field near the bottom, the browser scrolls it above the Save bar,
+   not under it */
+html:has(.admin-form .form-actions--sticky) {
+  scroll-padding-bottom: 104px;
+}
+
+/* ==== Pop-ups (sweetalert2) in the admin ====
+   They sit outside the admin page box, so admin-shared.css gives their container the new
+   admin colours too. These rules give their fields the same look as the page fields. */
+html.admin-area .swal2-popup {
+  border-radius: var(--r-lg);
+}
+
+/* Cancel and the "other choice" button: a border you can see (3:1) */
+html.admin-area .swal2-popup .swal2-styled:is(.swal2-cancel, .swal2-deny) {
+  border-color: var(--line-strong);
+}
+
+html.admin-area .swal2-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+}
+
+html.admin-area .swal2-html-container {
+  font-size: var(--fs-md);
+}
+
+html.admin-area .swal2-popup :is(.swal2-input, .swal2-textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  margin: var(--space-2) 0 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--input-bg);
+  color: var(--ink);
+  font-size: var(--fs-md);
+}
+
+html.admin-area .swal2-popup .swal2-textarea {
+  min-height: 112px;
+}
+
+html.admin-area .swal2-popup :is(.swal2-input, .swal2-textarea):focus-visible {
+  border-color: var(--ink);
+  box-shadow: var(--focus-ring);
+}
+
+html.admin-area .swal2-popup [aria-invalid='true'] {
+  border-color: var(--danger-text);
+}
+
+/* The labels above the pop-up fields (stock, refund, flags, option names) */
+html.admin-area .swal2-popup :is(.stock-dialog-label, .dialog-label, .swal2-input-label) {
+  display: block;
+  margin: var(--space-4) 0 0;
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-align: start;
+}
+
+html[lang='km'].admin-area .swal2-popup {
+  line-height: 1.7;
+}

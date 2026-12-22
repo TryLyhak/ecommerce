@@ -11,28 +11,29 @@
 </p>
 
 @if (showForm()) {
-  <section class="card">
+  <section class="form-card">
     <h2>{{ (editingId() === null ? 'admin.categories.new' : 'admin.categories.edit') | transloco }}</h2>
 
     @if (formError()) {
-      <div class="error-box" role="alert">{{ formError() }}</div>
+      <div class="form-alert" role="alert">{{ formError() }}</div>
     }
 
-    <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <form class="admin-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <app-form-problems />
       <div class="form-grid">
-        <label>
-          <span>{{ 'admin.common.name' | transloco }}</span>
+        <label class="ui-field">
+          <span>{{ 'admin.common.name' | transloco }} <span class="field-req">{{ 'admin.common.requiredMark' | transloco }}</span></span>
           <input type="text" formControlName="name" />
-          @if (errorFor('name')) { <small class="field-error">{{ errorFor('name') }}</small> }
+          @if (errorFor('name')) { <small class="field-error ui-field-error">{{ errorFor('name') }}</small> }
         </label>
 
-        <label>
+        <label class="ui-field">
           <span>{{ 'admin.productForm.nameKm' | transloco }}</span>
           <input type="text" formControlName="name_km" />
-          @if (errorFor('name_km')) { <small class="field-error">{{ errorFor('name_km') }}</small> }
+          @if (errorFor('name_km')) { <small class="field-error ui-field-error">{{ errorFor('name_km') }}</small> }
         </label>
 
-        <label>
+        <label class="ui-field">
           <span>{{ 'admin.categories.parent' | transloco }}</span>
           <select formControlName="parent_id">
             <option [ngValue]="null">{{ 'admin.categories.none' | transloco }}</option>
@@ -41,27 +42,27 @@
             }
           </select>
           @if (editingHasChildren()) {
-            <small class="hint">{{ 'admin.categories.mustStayTop' | transloco }}</small>
+            <small class="hint ui-field-hint">{{ 'admin.categories.mustStayTop' | transloco }}</small>
           }
-          @if (errorFor('parent_id')) { <small class="field-error">{{ errorFor('parent_id') }}</small> }
+          @if (errorFor('parent_id')) { <small class="field-error ui-field-error">{{ errorFor('parent_id') }}</small> }
         </label>
 
-        <label>
+        <label class="ui-field">
           <span>{{ 'admin.productForm.slug' | transloco }}</span>
           <input type="text" formControlName="slug" [placeholder]="'admin.productForm.slugPlaceholder' | transloco" />
           @if (editingId() !== null) {
-            <small class="hint">{{ 'admin.categories.slugHint' | transloco }}</small>
+            <small class="hint ui-field-hint">{{ 'admin.categories.slugHint' | transloco }}</small>
           }
-          @if (errorFor('slug')) { <small class="field-error">{{ errorFor('slug') }}</small> }
+          @if (errorFor('slug')) { <small class="field-error ui-field-error">{{ errorFor('slug') }}</small> }
         </label>
 
-        <label>
+        <label class="ui-field">
           <span>{{ 'admin.categories.position' | transloco }}</span>
           <input type="number" min="0" step="1" formControlName="sort_order" />
-          <small class="hint">
+          <small class="hint ui-field-hint">
             @if (editingId() === null) { {{ 'admin.categories.positionNew' | transloco }} } @else { {{ 'admin.categories.positionEdit' | transloco }} }
           </small>
-          @if (errorFor('sort_order')) { <small class="field-error">{{ errorFor('sort_order') }}</small> }
+          @if (errorFor('sort_order')) { <small class="field-error ui-field-error">{{ errorFor('sort_order') }}</small> }
         </label>
 
         <label class="check-row">
@@ -69,18 +70,18 @@
           <span>{{ 'admin.categories.showInMenu' | transloco }}</span>
         </label>
 
-        <label class="full-row">
+        <label class="full-row ui-field">
           <span>{{ 'admin.flash.description' | transloco }}</span>
           <textarea rows="3" formControlName="description"></textarea>
-          @if (errorFor('description')) { <small class="field-error">{{ errorFor('description') }}</small> }
+          @if (errorFor('description')) { <small class="field-error ui-field-error">{{ errorFor('description') }}</small> }
         </label>
       </div>
 
       <div class="form-actions">
-        <button type="submit" class="save-button" [disabled]="saving()">
+        <button type="submit" class="ui-btn" [disabled]="saving()">
           {{ (saving() ? 'common.saving' : editingId() === null ? 'admin.categories.create' : 'common.saveChanges') | transloco }}
         </button>
-        <button type="button" class="ghost-button" (click)="closeForm()" [disabled]="saving()">{{ 'common.cancel' | transloco }}</button>
+        <button type="button" class="ui-btn ui-btn--secondary" (click)="closeForm()" [disabled]="saving()">{{ 'common.cancel' | transloco }}</button>
       </div>
     </form>
   </section>

@@ -10,26 +10,27 @@
 
 <!-- The create / edit form -->
 @if (formOpen()) {
-  <form class="coupon-form" [formGroup]="form" (ngSubmit)="save()">
+  <form class="admin-form form-card coupon-form" [formGroup]="form" (ngSubmit)="save()">
     <h2>{{ editing() ? ('admin.coupons.edit' | transloco: { code: editing()!.code }) : ('admin.coupons.new' | transloco) }}</h2>
+    <app-form-problems />
 
     @if (formError()) {
-      <p class="form-error">{{ formError() }}</p>
+      <p class="form-alert" role="alert">{{ formError() }}</p>
     }
 
     <div class="grid">
-      <label class="field">
-        <span>{{ 'admin.coupons.code' | transloco }}</span>
+      <label class="field ui-field">
+        <span>{{ 'admin.coupons.code' | transloco }} <span class="field-req">{{ 'admin.common.requiredMark' | transloco }}</span></span>
         <input type="text" formControlName="code" [placeholder]="'admin.coupons.codePlaceholder' | transloco" maxlength="40" />
         @if (editing()) {
-          <small class="muted">{{ 'admin.coupons.codeLocked' | transloco }}</small>
+          <small class="muted ui-field-hint">{{ 'admin.coupons.codeLocked' | transloco }}</small>
         }
         @if (errorFor('code')) {
-          <small class="field-error">{{ errorFor('code') }}</small>
+          <small class="field-error ui-field-error">{{ errorFor('code') }}</small>
         }
       </label>
 
-      <label class="field">
+      <label class="field ui-field">
         <span>{{ 'admin.coupons.type' | transloco }}</span>
         <select formControlName="type">
           <option value="percent">{{ 'admin.coupons.percent' | transloco }}</option>
@@ -37,60 +38,60 @@
         </select>
       </label>
 
-      <label class="field">
-        <span>{{ 'admin.coupons.value' | transloco: { unit: form.controls.type.value === 'percent' ? '%' : '$' } }}</span>
+      <label class="field ui-field">
+        <span>{{ 'admin.coupons.value' | transloco: { unit: form.controls.type.value === 'percent' ? '%' : '$' } }} <span class="field-req">{{ 'admin.common.requiredMark' | transloco }}</span></span>
         <input type="number" formControlName="value" min="0" step="0.01" />
         @if (errorFor('value')) {
-          <small class="field-error">{{ errorFor('value') }}</small>
+          <small class="field-error ui-field-error">{{ errorFor('value') }}</small>
         }
       </label>
 
-      <label class="field">
+      <label class="field ui-field">
         <span>{{ 'admin.coupons.minPurchase' | transloco }}</span>
         <input type="number" formControlName="min_subtotal" min="0" step="0.01" />
         @if (errorFor('min_subtotal')) {
-          <small class="field-error">{{ errorFor('min_subtotal') }}</small>
+          <small class="field-error ui-field-error">{{ errorFor('min_subtotal') }}</small>
         }
       </label>
 
       @if (form.controls.type.value === 'percent') {
-        <label class="field">
+        <label class="field ui-field">
           <span>{{ 'admin.coupons.maxDiscount' | transloco }}</span>
           <input type="number" formControlName="max_discount" min="0" step="0.01" />
           @if (errorFor('max_discount')) {
-            <small class="field-error">{{ errorFor('max_discount') }}</small>
+            <small class="field-error ui-field-error">{{ errorFor('max_discount') }}</small>
           }
         </label>
       }
 
-      <label class="field">
+      <label class="field ui-field">
         <span>{{ 'admin.coupons.starts' | transloco }}</span>
         <input type="datetime-local" formControlName="starts_at" />
       </label>
 
-      <label class="field">
+      <label class="field ui-field">
         <span>{{ 'admin.coupons.ends' | transloco }}</span>
         <input type="datetime-local" formControlName="expires_at" />
       </label>
 
-      <label class="field">
+      <label class="field ui-field">
         <span>{{ 'admin.coupons.totalUses' | transloco }}</span>
         <input type="number" formControlName="usage_limit" min="1" step="1" />
         @if (errorFor('usage_limit')) {
-          <small class="field-error">{{ errorFor('usage_limit') }}</small>
+          <small class="field-error ui-field-error">{{ errorFor('usage_limit') }}</small>
         }
       </label>
 
-      <label class="field">
+      <label class="field ui-field">
         <span>{{ 'admin.coupons.perCustomerLabel' | transloco }}</span>
         <input type="number" formControlName="per_customer_limit" min="1" step="1" />
         @if (errorFor('per_customer_limit')) {
-          <small class="field-error">{{ errorFor('per_customer_limit') }}</small>
+          <small class="field-error ui-field-error">{{ errorFor('per_customer_limit') }}</small>
         }
       </label>
     </div>
 
-    <label class="field wide">
+    <label class="field wide ui-field">
       <span>{{ 'admin.coupons.description' | transloco }}</span>
       <input type="text" formControlName="description" maxlength="255" />
     </label>
@@ -101,10 +102,10 @@
     </label>
 
     <div class="form-actions">
-      <button type="submit" class="primary-button" [disabled]="saving()">
+      <button type="submit" class="ui-btn" [disabled]="saving()">
         {{ (saving() ? 'common.saving' : 'admin.coupons.save') | transloco }}
       </button>
-      <button type="button" class="secondary-button" (click)="cancelForm()" [disabled]="saving()">{{ 'common.cancel' | transloco }}</button>
+      <button type="button" class="ui-btn ui-btn--secondary" (click)="cancelForm()" [disabled]="saving()">{{ 'common.cancel' | transloco }}</button>
     </div>
   </form>
 }

@@ -24,6 +24,7 @@ import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
 import { FORM_ERRORS } from '../../directives/field-error.directive';
 import { AdminFilters } from '../admin-filters/admin-filters';
 import { Pagination } from '../../ui/pagination/pagination';
+import { FormProblems } from '../../ui/form-problems/form-problems';
 // A strong password: at least 10 characters, with letters and numbers (the same rule as the server)
 function isStrongPassword(value: string): boolean {
   return value.length >= 10 && /\p{L}/u.test(value) && /\p{N}/u.test(value);
@@ -38,7 +39,7 @@ function strongPassword(control: AbstractControl): ValidationErrors | null {
   selector: 'app-admin-staff',
   // The new admin look and the shared list styles (admin-shared.css)
   host: { class: 'admin-new admin-list' },
-  imports: [PluralKeyPipe, ReactiveFormsModule, FORM_ERRORS, LocalDatePipe, TranslocoPipe, AdminFilters, Pagination],
+  imports: [FormProblems, PluralKeyPipe, ReactiveFormsModule, FORM_ERRORS, LocalDatePipe, TranslocoPipe, AdminFilters, Pagination],
   templateUrl: './admin-staff.html',
   styleUrl: './admin-staff.css',
 })
@@ -330,7 +331,7 @@ export class AdminStaff {
       title: translate('admin.staff.resetTitle', { name: member.name }),
       text: translate('admin.staff.resetText'),
       input: 'password',
-      inputLabel: translate('admin.staff.newPasswordLabel'),
+      inputLabel: `${translate('admin.staff.newPasswordLabel')} ${translate('admin.common.requiredMark')}`,
       inputAttributes: { autocapitalize: 'off', autocomplete: 'new-password' },
       showCancelButton: true,
       confirmButtonText: translate('admin.staff.resetPassword'),

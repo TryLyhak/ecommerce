@@ -11,11 +11,12 @@
 
 <!-- The create / edit form -->
 @if (formOpen()) {
-  <form class="banner-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <form class="admin-form form-card banner-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
     <h2>{{ editing() ? ('admin.banners.edit' | transloco: { name: editing()!.title }) : ('admin.banners.new' | transloco) }}</h2>
+    <app-form-problems />
 
     @if (formError()) {
-      <p class="form-error" role="alert">{{ formError() }}</p>
+      <p class="form-alert" role="alert">{{ formError() }}</p>
     }
 
     <!-- The picture: a new banner needs one; when editing it is optional -->
@@ -23,12 +24,12 @@
       @if (shownPicture(); as picture) {
         <img [src]="picture" alt="" class="picture-preview" />
       }
-      <label class="field">
-        <span>{{ (editing() ? 'admin.banners.changePicture' : 'admin.banners.picture') | transloco }}</span>
+      <label class="field ui-field">
+        <span>{{ (editing() ? 'admin.banners.changePicture' : 'admin.banners.picture') | transloco }}@if (!editing()) {<span class="field-req"> {{ 'admin.common.requiredMark' | transloco }}</span>}</span>
         <input type="file" accept="image/jpeg,image/png,image/webp" (change)="onImagePicked($event)" />
-        <small class="muted">{{ 'admin.banners.pictureHint' | transloco: { width: minWidth } }}</small>
+        <small class="muted ui-field-hint">{{ 'admin.banners.pictureHint' | transloco: { width: minWidth } }}</small>
         @if (imageError()) {
-          <small class="field-error">{{ imageError() }}</small>
+          <small class="field-error ui-field-error">{{ imageError() }}</small>
         }
       </label>
     </div>
@@ -36,32 +37,32 @@
     <div class="grid">
       @for (field of ['title', 'subtitle', 'button_text']; track field) {
         @for (lang of ['', '_km']; track lang) {
-          <label class="field">
-            <span>{{ ('admin.banners.fields.' + field) | transloco }} ({{ (lang ? 'admin.banners.khmer' : 'admin.banners.english') | transloco }})</span>
+          <label class="field ui-field">
+            <span>{{ ('admin.banners.fields.' + field) | transloco }} ({{ (lang ? 'admin.banners.khmer' : 'admin.banners.english') | transloco }})@if (field === 'title' && !lang) {<span class="field-req"> {{ 'admin.common.requiredMark' | transloco }}</span>}</span>
             <input type="text" [formControlName]="field + lang" [attr.maxlength]="field === 'title' ? 120 : field === 'subtitle' ? 255 : 40" />
             @if (errorFor($any(field + lang)); as message) {
-              <small class="field-error">{{ message }}</small>
+              <small class="field-error ui-field-error">{{ message }}</small>
             }
           </label>
         }
       }
     </div>
 
-    <label class="field wide">
+    <label class="field wide ui-field">
       <span>{{ 'admin.banners.fields.link_url' | transloco }}</span>
       <input type="text" formControlName="link_url" placeholder="/product-page?category=electronics" maxlength="255" />
-      <small class="muted">{{ 'admin.banners.linkHint' | transloco }}</small>
+      <small class="muted ui-field-hint">{{ 'admin.banners.linkHint' | transloco }}</small>
       @if (errorFor('link_url'); as message) {
-        <small class="field-error">{{ message }}</small>
+        <small class="field-error ui-field-error">{{ message }}</small>
       }
     </label>
 
     <div class="grid">
-      <label class="field">
+      <label class="field ui-field">
         <span>{{ 'admin.banners.starts' | transloco }}</span>
         <input type="datetime-local" formControlName="starts_at" />
       </label>
-      <label class="field">
+      <label class="field ui-field">
         <span>{{ 'admin.banners.ends' | transloco }}</span>
         <input type="datetime-local" formControlName="ends_at" />
       </label>
@@ -74,10 +75,10 @@
     </label>
 
     <div class="form-actions">
-      <button type="submit" class="primary-button" [disabled]="saving()">
+      <button type="submit" class="ui-btn" [disabled]="saving()">
         {{ (saving() ? 'common.saving' : 'admin.banners.save') | transloco }}
       </button>
-      <button type="button" class="secondary-button" (click)="cancelForm()" [disabled]="saving()">{{ 'common.cancel' | transloco }}</button>
+      <button type="button" class="ui-btn ui-btn--secondary" (click)="cancelForm()" [disabled]="saving()">{{ 'common.cancel' | transloco }}</button>
     </div>
   </form>
 }

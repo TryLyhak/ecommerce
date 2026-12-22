@@ -7,19 +7,19 @@
   <p class="state-text error">{{ loadError() }}</p>
 } @else {
   @if (product(); as item) {
-  <a routerLink="/admin/products" class="back-link"><i class="bi bi-arrow-left"></i> {{ 'admin.variants.back' | transloco }}</a>
+  <a routerLink="/admin/products" class="back-link"><i class="bi bi-arrow-left" aria-hidden="true"></i> {{ 'admin.variants.back' | transloco }}</a>
 
   <div class="page-heading">
     <h1>{{ 'admin.products.variants' | transloco }}</h1>
     <span class="count-text">{{ item | localized }}</span>
-    <a [routerLink]="['/admin/products', item.id, 'edit']" class="edit-link">{{ 'admin.variants.editDetails' | transloco }}</a>
+    <a [routerLink]="['/admin/products', item.id, 'edit']" class="ui-btn ui-btn--secondary ui-btn--sm heading-action">{{ 'admin.variants.editDetails' | transloco }}</a>
   </div>
 
   <!-- The switch -->
   <section class="panel">
     @if (!item.has_variants) {
       <p>{{ 'admin.variants.simpleText' | transloco }}</p>
-      <button type="button" class="primary-button" (click)="setHasVariants(true)" [disabled]="busy()">
+      <button type="button" class="ui-btn" (click)="setHasVariants(true)" [disabled]="busy()">
         {{ 'admin.variants.turnOn' | transloco }}
       </button>
     } @else {
@@ -27,7 +27,7 @@
         <strong>{{ 'admin.variants.onTitle' | transloco }}</strong> {{ 'admin.variants.onText' | transloco: { price: (item.price | currency) } }}
       </p>
       @if (variants().length === 0) {
-        <button type="button" class="secondary-button" (click)="setHasVariants(false)" [disabled]="busy()">
+        <button type="button" class="ui-btn ui-btn--secondary" (click)="setHasVariants(false)" [disabled]="busy()">
           {{ 'admin.variants.turnOff' | transloco }}
         </button>
       }
@@ -38,56 +38,57 @@
     <div class="table-head">
       <h2>{{ 'admin.variants.count' | pluralKey: variants().length | transloco: { count: variants().length } }}</h2>
       @if (!formOpen()) {
-        <button type="button" class="primary-button" (click)="openForm()">
-          <i class="bi bi-plus-lg"></i> {{ 'admin.variants.add' | transloco }}
+        <button type="button" class="ui-btn ui-btn--sm" (click)="openForm()">
+          <i class="bi bi-plus-lg" aria-hidden="true"></i> {{ 'admin.variants.add' | transloco }}
         </button>
       }
     </div>
 
     <!-- The add / edit form -->
     @if (formOpen()) {
-      <form class="variant-form" [formGroup]="form" (ngSubmit)="save()">
+      <form class="admin-form form-card variant-form" [formGroup]="form" (ngSubmit)="save()">
         <h3>{{ (editingId() === null ? 'admin.variants.new' : 'admin.variants.edit') | transloco }}</h3>
+        <app-form-problems />
 
         @if (formError()) {
-          <p class="form-error">{{ formError() }}</p>
+          <p class="form-alert" role="alert">{{ formError() }}</p>
         }
 
         <div class="grid">
-          <label class="field">
-            <span>SKU</span>
+          <label class="field ui-field">
+            <span>SKU <span class="field-req">{{ 'admin.common.requiredMark' | transloco }}</span></span>
             <input type="text" formControlName="sku" [placeholder]="'admin.variants.skuPlaceholder' | transloco" />
             @if (errorFor('sku')) {
-              <small class="field-error">{{ errorFor('sku') }}</small>
+              <small class="field-error ui-field-error">{{ errorFor('sku') }}</small>
             }
           </label>
 
-          <label class="field">
-            <span>{{ 'admin.products.stock' | transloco }}</span>
+          <label class="field ui-field">
+            <span>{{ 'admin.products.stock' | transloco }} <span class="field-req">{{ 'admin.common.requiredMark' | transloco }}</span></span>
             <!-- The starting stock of a new option. After that: "Adjust stock" in the list,
                  so every change is in the stock history with its reason. -->
             <input type="number" formControlName="stock_quantity" min="0" step="1" [readonly]="editingId() !== null" />
             @if (editingId() !== null) {
-              <small class="muted">{{ 'admin.stock.useAdjust' | transloco }}</small>
+              <small class="muted ui-field-hint">{{ 'admin.stock.useAdjust' | transloco }}</small>
             }
             @if (errorFor('stock_quantity')) {
-              <small class="field-error">{{ errorFor('stock_quantity') }}</small>
+              <small class="field-error ui-field-error">{{ errorFor('stock_quantity') }}</small>
             }
           </label>
 
-          <label class="field">
+          <label class="field ui-field">
             <span>{{ 'admin.variants.priceLabel' | transloco }}</span>
             <input type="number" formControlName="price" min="0" step="0.01" />
             @if (errorFor('price')) {
-              <small class="field-error">{{ errorFor('price') }}</small>
+              <small class="field-error ui-field-error">{{ errorFor('price') }}</small>
             }
           </label>
 
-          <label class="field">
+          <label class="field ui-field">
             <span>{{ 'admin.variants.salePrice' | transloco }}</span>
             <input type="number" formControlName="sale_price" min="0" step="0.01" />
             @if (errorFor('sale_price')) {
-              <small class="field-error">{{ errorFor('sale_price') }}</small>
+              <small class="field-error ui-field-error">{{ errorFor('sale_price') }}</small>
             }
           </label>
         </div>
@@ -104,7 +105,7 @@
             }
             <div class="grid">
               @for (attribute of pickers().list; track attribute.id) {
-                <label class="field">
+                <label class="field ui-field">
                   <span>{{ attribute | localized }}</span>
                   <select (change)="setOption(attribute.id, $event)">
                     <option value="" [selected]="!selected()[attribute.id]">{{ 'admin.variants.choose' | transloco }}</option>
@@ -126,10 +127,10 @@
         </label>
 
         <div class="form-actions">
-          <button type="submit" class="primary-button" [disabled]="saving()">
+          <button type="submit" class="ui-btn" [disabled]="saving()">
             {{ (saving() ? 'common.saving' : 'admin.variants.save') | transloco }}
           </button>
-          <button type="button" class="secondary-button" (click)="cancelForm()" [disabled]="saving()">{{ 'common.cancel' | transloco }}</button>
+          <button type="button" class="ui-btn ui-btn--secondary" (click)="cancelForm()" [disabled]="saving()">{{ 'common.cancel' | transloco }}</button>
         </div>
       </form>
     }
@@ -138,8 +139,8 @@
     @if (variants().length === 0 && !formOpen()) {
       <p class="state-text">{{ 'admin.variants.empty' | transloco }}</p>
     } @else if (variants().length > 0) {
-      <div class="table-wrap">
-        <table class="variants-table">
+      <div class="table-box">
+        <table class="ui-table variants-table">
           <thead>
             <tr>
               <th>{{ 'admin.variants.options' | transloco }}</th>
@@ -175,7 +176,7 @@
                   }
                 </td>
                 <td>
-                  <span class="status-badge" [class.inactive]="!variant.is_active">
+                  <span class="ui-status" [class.ui-status--success]="variant.is_active" [class.ui-status--danger]="!variant.is_active">
                     {{ (variant.is_active ? 'admin.common.active' : 'admin.coupons.status.inactive') | transloco }}
                   </span>
                 </td>

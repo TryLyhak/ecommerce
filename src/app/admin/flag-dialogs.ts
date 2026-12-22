@@ -76,7 +76,7 @@ export async function openFlagDialog(
     html:
       '<p id="flag-what" class="refund-dialog-text"></p>' +
       '<p id="flag-extra" class="refund-dialog-muted"></p>' +
-      '<label class="stock-dialog-label" for="flag-note" id="flag-note-label"></label>' +
+      '<label class="stock-dialog-label" for="flag-note"><span id="flag-note-label"></span></label>' +
       '<textarea id="flag-note" class="swal2-textarea" maxlength="500"></textarea>',
     icon: action === 'review' ? 'question' : 'warning',
     showCancelButton: true,

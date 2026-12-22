@@ -131,7 +131,8 @@
       "one": "Show {{ count }} result",
       "other": "Show {{ count }} results"
     },
-    "showResultsPlain": "Show results"
+    "showResultsPlain": "Show results",
+    "requiredMark": "(required)"
   },
   "orders": {
     "searchPlaceholder": "Order number, name, email or phone",

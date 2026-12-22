@@ -10,7 +10,7 @@ import { showToast } from '../../utils/toast';
 import { apiErrorMessage } from '../../utils/api-error';
 
 import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
-import { showDialogError } from '../../utils/dialog-error';
+import { fillRequiredMarks, showDialogError } from '../../utils/dialog-error';
 // What the two-field prompt returns
 interface TwoTexts {
   first: string;
@@ -216,14 +216,20 @@ export class AdminOptions {
   ): Promise<TwoTexts | null> {
     const result = await Swal.fire({
       title,
+      // Visible labels above the boxes (not only placeholders); the texts are put in by code
       html:
-        `<input id="opt-first" class="swal2-input" placeholder="${firstLabel}" maxlength="100">` +
-        `<input id="opt-second" class="swal2-input" placeholder="${secondLabel}" maxlength="100">`,
+        `<label class="dialog-label" for="opt-first"><span id="opt-first-label"></span> <span class="field-req" data-required-mark></span></label>` +
+        `<input id="opt-first" class="swal2-input" maxlength="100">` +
+        `<label class="dialog-label" for="opt-second" id="opt-second-label"></label>` +
+        `<input id="opt-second" class="swal2-input" maxlength="100">`,
       showCancelButton: true,
       confirmButtonText: translate('common.save'),
       cancelButtonText: translate('common.cancel'),
       // The old values are put in with code (not typed into the HTML), so odd characters are safe
       didOpen: () => {
+        (document.getElementById('opt-first-label') as HTMLElement).textContent = firstLabel;
+        (document.getElementById('opt-second-label') as HTMLElement).textContent = secondLabel;
+        fillRequiredMarks();
         (document.getElementById('opt-first') as HTMLInputElement).value =
           first;
         (document.getElementById('opt-second') as HTMLInputElement).value =

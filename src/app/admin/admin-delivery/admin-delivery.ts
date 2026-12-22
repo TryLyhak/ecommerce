@@ -17,6 +17,7 @@ import { ProvinceNamePipe } from '../../pipes/province-name.pipe';
 import { LocalizedPipe } from '../../pipes/localized.pipe';
 import { LanguageService } from '../../services/language.service';
 import { FORM_ERRORS } from '../../directives/field-error.directive';
+import { FormProblems } from '../../ui/form-problems/form-problems';
 
 // The form of one zone
 type ZoneForm = FormGroup<{
@@ -29,7 +30,7 @@ type ZoneForm = FormGroup<{
   selector: 'app-admin-delivery',
   // The new admin look and the shared list styles (admin-shared.css)
   host: { class: 'admin-new admin-list' },
-  imports: [ReactiveFormsModule, FORM_ERRORS, TranslocoPipe, ProvinceNamePipe, LocalizedPipe],
+  imports: [FormProblems, ReactiveFormsModule, FORM_ERRORS, TranslocoPipe, ProvinceNamePipe, LocalizedPipe],
   templateUrl: './admin-delivery.html',
   styleUrl: './admin-delivery.css',
 })

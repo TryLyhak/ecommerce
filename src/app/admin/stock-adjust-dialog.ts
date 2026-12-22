@@ -5,7 +5,7 @@ import { StockMovement } from '../models/stock.model';
 import { AdminStockService } from '../services/admin-stock.service';
 import { apiErrorMessage } from '../utils/api-error';
 import { showToast } from '../utils/toast';
-import { showDialogError } from '../utils/dialog-error';
+import { fillRequiredMarks, showDialogError } from '../utils/dialog-error';
 
 // What is being adjusted: a product without options, or one option of a product
 export interface StockAdjustTarget {
@@ -33,10 +33,10 @@ export async function openStockAdjustDialog(
     html:
       '<p id="stock-name" class="stock-dialog-name"></p>' +
       '<p id="stock-now" class="stock-dialog-now"></p>' +
-      '<label class="stock-dialog-label" for="stock-change" id="stock-change-label"></label>' +
+      '<label class="stock-dialog-label" for="stock-change"><span id="stock-change-label"></span> <span class="field-req" data-required-mark></span></label>' +
       '<input id="stock-change" class="swal2-input" type="number" step="1" inputmode="numeric">' +
       '<p id="stock-after" class="stock-dialog-after" aria-live="polite"></p>' +
-      '<label class="stock-dialog-label" for="stock-reason" id="stock-reason-label"></label>' +
+      '<label class="stock-dialog-label" for="stock-reason"><span id="stock-reason-label"></span></label>' +
       '<textarea id="stock-reason" class="swal2-textarea" maxlength="500"></textarea>',
     showCancelButton: true,
     confirmButtonText: translate('admin.stock.save'),
@@ -50,6 +50,7 @@ export async function openStockAdjustDialog(
       text('stock-now', translate('admin.stock.nowInStock', { count: target.current }));
       text('stock-change-label', translate('admin.stock.changeLabel'));
       text('stock-reason-label', translate('admin.stock.reasonLabel'));
+      fillRequiredMarks();
       const changeBox = document.getElementById('stock-change') as HTMLInputElement;
       const reasonBox = document.getElementById('stock-reason') as HTMLTextAreaElement;
       changeBox.placeholder = translate('admin.stock.changePlaceholder');

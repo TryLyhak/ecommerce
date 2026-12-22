@@ -167,7 +167,7 @@ describe('AdminBanners', () => {
     http.expectOne(url).flush({ data: [banner(1, { is_active: false, state: 'off' })], meta: { max_active: 5, active_count: 5 } });
     fixture.detectChanges();
 
-    expect((fixture.nativeElement as HTMLElement).querySelector('.form-error')?.textContent).toContain(message);
+    expect((fixture.nativeElement as HTMLElement).querySelector('.form-alert')?.textContent).toContain(message);
   });
 
   it('moves a banner down by saving the whole new order', () => {

@@ -128,27 +128,47 @@
   flex: none;
 }
 
-/* The table box: the table scrolls inside it (sideways on a phone), and the header row stays
-   at the top while the rows scroll */
+/* The table box. The page scrolls normally (the box has no height limit).
+   Phones and narrow screens: a table wider than the box scrolls sideways inside it.
+   Computers (1200px and up, where every list fits): the box does not scroll at all, so the
+   header row can stick to the top of the page, just under the admin top bar. (A box that
+   scrolls in any direction would catch the sticky header, which is why this needs the width.) */
 .admin-list .table-box {
   position: relative; /* keeps screen-reader-only text inside the box */
-  max-height: 70vh;
-  overflow: auto;
+  overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   background: var(--surface);
 }
 
 .admin-list .table-box .ui-table th {
-  position: sticky;
-  top: 0;
-  z-index: 1;
   height: 40px;
   padding-block: 0;
   border-bottom: 0;
   background: var(--surface-2);
-  box-shadow: inset 0 -1px 0 var(--line); /* a border that sticks with the header */
+  box-shadow: inset 0 -1px 0 var(--line); /* a border that moves with the sticky header */
   font-size: var(--fs-xs);
+}
+
+@media (min-width: 1200px) {
+  .admin-list .table-box {
+    overflow: visible;
+  }
+
+  .admin-list .table-box .ui-table th {
+    position: sticky;
+    top: 70px; /* the height of the admin top bar (admin-layout.css) */
+    z-index: 1;
+  }
+
+  /* The header's tint follows the box's rounded corners */
+  .admin-list .table-box .ui-table th:first-child {
+    border-start-start-radius: var(--r-md);
+  }
+
+  .admin-list .table-box .ui-table th:last-child {
+    border-start-end-radius: var(--r-md);
+  }
 }
 
 .admin-list .table-box .ui-table td {
@@ -177,6 +197,12 @@
 
 .admin-list .ui-table .actions-col {
   text-align: end;
+  white-space: normal; /* undoes the older .admin-main .actions-col rule */
+}
+
+/* On a computer the action buttons may go onto a second line when space is short, so the table
+   still fits its box; each button keeps its words together (phones: nothing wraps, see below) */
+.admin-list .ui-table .actions-col .link-button {
   white-space: nowrap;
 }
 
@@ -324,27 +350,3 @@
   margin-bottom: 1rem;
 }
 
-.admin-list .error-box {
-  background: var(--danger-bg);
-  border-radius: var(--r-sm);
-  color: var(--danger-text);
-  font-size: var(--fs-sm);
-  margin-bottom: 1rem;
-  padding: 0.8rem 1rem;
-}
-
-.admin-list .field-error {
-  color: var(--danger-text);
-  font-size: var(--fs-xs);
-}
-
-.admin-list .grid {
-  display: grid;
-  gap: 0.9rem;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  margin-bottom: 1rem;
-}
-
-.admin-list .field.wide {
-  margin-bottom: 1rem;
-}

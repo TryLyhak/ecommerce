@@ -31,6 +31,7 @@ import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
 import { LocalizedPipe, localizedField } from '../../pipes/localized.pipe';
 import { LanguageService } from '../../services/language.service';
 import { FORM_ERRORS } from '../../directives/field-error.directive';
+import { FormProblems } from '../../ui/form-problems/form-problems';
 // The stock must be a whole number
 function wholeNumber(control: AbstractControl): ValidationErrors | null {
   const value = control.value;
@@ -41,9 +42,10 @@ function wholeNumber(control: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-admin-product-variants',
-  imports: [PluralKeyPipe, ReactiveFormsModule, FORM_ERRORS, RouterLink, CurrencyPipe, TranslocoPipe, LocalizedPipe],
+  imports: [FormProblems, PluralKeyPipe, ReactiveFormsModule, FORM_ERRORS, RouterLink, CurrencyPipe, TranslocoPipe, LocalizedPipe],
   templateUrl: './admin-product-variants.html',
   styleUrl: './admin-product-variants.css',
+  host: { class: 'admin-new admin-list' },
 })
 export class AdminProductVariants {
   private route = inject(ActivatedRoute);

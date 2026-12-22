@@ -22,6 +22,7 @@ import { apiErrorMessage } from '../../utils/api-error';
 import { showToast } from '../../utils/toast';
 import { LocalizedPipe } from '../../pipes/localized.pipe';
 import { FORM_ERRORS } from '../../directives/field-error.directive';
+import { FormProblems } from '../../ui/form-problems/form-problems';
 
 // The position must be a whole number
 function wholeNumber(control: AbstractControl): ValidationErrors | null {
@@ -35,7 +36,7 @@ function wholeNumber(control: AbstractControl): ValidationErrors | null {
   selector: 'app-admin-categories',
   // The new admin look and the shared list styles (admin-shared.css)
   host: { class: 'admin-new admin-list' },
-  imports: [ReactiveFormsModule, FORM_ERRORS, NgTemplateOutlet, TranslocoPipe, LocalizedPipe],
+  imports: [FormProblems, ReactiveFormsModule, FORM_ERRORS, NgTemplateOutlet, TranslocoPipe, LocalizedPipe],
   templateUrl: './admin-categories.html',
   styleUrl: './admin-categories.css',
 })
