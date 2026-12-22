@@ -1,59 +1,18 @@
+/* Compare: one column per product. Each row name is a grey bar above its values,
+   and its text stays at the left while the table scrolls sideways. */
 .compare-page {
-  max-width: var(--page-wide);
-}
-
-.compare-heading {
-  align-items: baseline;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  margin-bottom: 1rem;
-}
-
-.compare-heading h1 {
-  font-family: var(--font-display);
-  margin: 0;
-}
-
-.count-text,
-.hint {
-  color: var(--muted);
-  font-size: var(--fs-sm);
-}
-
-.clear-all,
-.link-button {
-  background: none;
-  border: 0;
-  color: var(--accent);
-  font-weight: 700;
-  margin-left: auto;
-  padding: 0;
+  padding-block: var(--space-5) var(--space-8);
 }
 
 .state-text {
-  padding: 2.5rem 0;
+  padding-block: var(--space-8);
   text-align: center;
 }
 
-.state-text.error {
-  color: var(--danger-text);
-}
-
-.empty-box {
-  padding: 3rem 0;
-  text-align: center;
-}
-
-.empty-box i {
-  color: var(--accent);
-  display: block;
-  font-size: var(--fs-4xl);
-}
-
-.shop-link {
-  color: var(--accent);
-  font-weight: 700;
+.hint {
+  margin: 0 0 var(--space-3);
+  color: var(--muted);
+  font-size: var(--fs-sm);
 }
 
 /* The swipe hint only matters when not all columns fit */
@@ -61,7 +20,6 @@
   display: none;
 }
 
-/* The table: one column per product; a label line above each row stays at the left */
 .compare-scroll {
   border: 1px solid var(--line);
   border-radius: var(--r-md);
@@ -77,31 +35,34 @@
 }
 
 .cell {
-  border-left: 1px solid var(--line);
-  color: var(--ink);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-inline-start: 1px solid var(--line);
   font-size: var(--fs-sm);
   overflow-wrap: anywhere;
-  padding: 0.55rem 0.9rem 0.8rem;
   scroll-snap-align: start;
 }
 
+/* No line left of the first column (the first head, and the first value after each row name) */
+.cell:first-child,
+.row-label + .cell {
+  border-inline-start: 0;
+}
+
 .row-label {
-  background: var(--surface-2);
-  color: var(--muted);
-  font-size: var(--fs-xs);
-  font-weight: 700;
   grid-column: 1 / -1;
-  letter-spacing: var(--track-caps);
-  padding: 0.4rem 0;
-  text-transform: uppercase;
+  padding-block: var(--space-2);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 600;
 }
 
 /* The bar is as wide as the whole table, so only its text stays at the left when swiping */
 .row-label span {
-  display: inline-block;
-  left: 0;
-  padding: 0 0.9rem;
   position: sticky;
+  left: 0;
+  display: inline-block;
+  padding-inline: var(--space-4);
 }
 
 .differs:not(.row-label) {
@@ -109,90 +70,53 @@
 }
 
 .row-label.differs span::after {
-  color: var(--accent);
   content: ' •';
 }
 
+/* The product heads */
 .head {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding-top: 0.9rem;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+}
+
+.head-photo {
   position: relative;
+  width: 100%;
+  max-width: 240px; /* two products on a wide screen: the photos stay a sensible size */
 }
 
 .head-image {
-  align-items: center;
+  display: grid;
+  place-items: center;
   aspect-ratio: 1;
-  background: var(--media-bg);
-  border-radius: var(--r-sm);
-  display: flex;
-  justify-content: center;
   overflow: hidden;
+  border-radius: var(--r-sm);
+  background: var(--media-bg);
+  color: var(--on-media);
 }
 
 .head-image img {
+  width: 100%;
   height: 100%;
   object-fit: cover;
-  width: 100%;
 }
 
-.no-image {
-  color: var(--on-media);
-  font-size: var(--fs-xs);
+.remove-button {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
 }
 
 .head-name {
   color: var(--ink);
-  font-weight: 700;
-  text-decoration: none;
+  font-weight: 600;
 }
 
-.head-price {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.2rem 0.5rem;
-}
-
-.head-price s,
 .head-price small {
   color: var(--muted);
-}
-
-.remove-button {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  color: var(--ink);
-  height: 2rem;
-  position: absolute;
-  right: 1.2rem;
-  top: 1.2rem;
-  width: 2rem;
-  z-index: 1;
-}
-
-.stock-badge {
-  align-self: start;
-  border-radius: var(--r-pill);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  padding: 0.15rem 0.55rem;
-}
-
-.stock-badge.out {
-  background: var(--danger-bg);
-  color: var(--danger-text);
-}
-
-.stock-badge.low {
-  background: var(--warning-bg);
-  color: var(--warning-text);
-}
-
-.stock-badge.in {
-  background: var(--success-bg);
-  color: var(--success-text);
 }
 
 .busy-row {
@@ -210,10 +134,6 @@
   }
 
   .cell {
-    padding: 0.5rem 0.6rem 0.7rem;
-  }
-
-  .remove-button {
-    right: 0.9rem;
+    padding-inline: var(--space-3);
   }
 }

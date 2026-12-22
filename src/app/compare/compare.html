@@ -1,24 +1,26 @@
-<main class="compare-page container py-4 py-lg-5">
-  <div class="compare-heading">
-    <h1>{{ 'compare.title' | transloco }}</h1>
-    <span class="count-text">{{ 'compare.count' | transloco: { count: products().length, max: max } }}</span>
+<main class="compare-page ui-container">
+  <app-page-header [title]="'compare.title' | transloco" [subtitle]="'compare.count' | transloco: { count: products().length, max: max }">
+    <app-breadcrumbs crumbs [items]="[{ label: 'common.home' | transloco, link: '/' }, { label: 'compare.title' | transloco }]" />
     @if (products().length > 0) {
-      <button type="button" class="clear-all" (click)="clearAll()" [disabled]="busy()">{{ 'compare.clearAll' | transloco }}</button>
+      <button actions type="button" class="ui-btn ui-btn--secondary ui-btn--sm" (click)="clearAll()" [disabled]="busy()">
+        {{ 'compare.clearAll' | transloco }}
+      </button>
     }
-  </div>
+  </app-page-header>
 
   @if (loading() && products().length === 0) {
     <p class="state-text" role="status">{{ 'compare.loading' | transloco }}</p>
   } @else if (errorMessage()) {
-    <p class="state-text error" role="alert">
+    <p class="ui-field-error" role="alert">
+      <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
       {{ errorMessage() }}
-      <button type="button" class="link-button" (click)="load()">{{ 'common.tryAgain' | transloco }}</button>
+      <button type="button" class="ui-btn ui-btn--quiet ui-btn--sm" (click)="load()">{{ 'common.tryAgain' | transloco }}</button>
     </p>
   } @else if (products().length === 0) {
     <div class="empty-box">
-      <i class="bi bi-layout-three-columns" aria-hidden="true"></i>
-      <p>{{ 'compare.empty' | transloco: { max: max } }}</p>
-      <a routerLink="/product-page" class="shop-link">{{ 'home.browse' | transloco }}</a>
+      <app-empty-state icon="bi-layout-three-columns" [title]="'compare.empty' | transloco: { max: max }">
+        <a routerLink="/product-page" class="ui-btn">{{ 'home.browse' | transloco }}</a>
+      </app-empty-state>
     </div>
   } @else {
     @if (products().length === 1) {
@@ -26,24 +28,33 @@
     }
     <p class="hint swipe-hint"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> {{ 'compare.swipe' | transloco }}</p>
 
-    <!-- The table scrolls sideways; on a phone 2 products fit on the screen -->
+    <!-- The table scrolls sideways; on a phone 2 products fit on the screen.
+         Each row name sits on its own line above the values and stays at the left when swiping. -->
     <div class="compare-scroll" role="region" [attr.aria-label]="'compare.title' | transloco" tabindex="0">
       <div class="compare-grid" [style.--count]="products().length" [class.busy-row]="busy()">
         @for (product of products(); track product.id) {
           <div class="cell head">
-            <button type="button" class="remove-button" (click)="remove(product)" [disabled]="busy()" [attr.aria-label]="'compare.remove' | transloco: { name: product | localized }">
-              <i class="bi bi-x-lg" aria-hidden="true"></i>
-            </button>
-            <a [routerLink]="['/product', product.slug]" class="head-image">
-              @if (product.main_image) {
-                <img [src]="product.main_image" [alt]="product | localized" />
-              } @else {
-                <span class="no-image">{{ 'product.noImage' | transloco }}</span>
-              }
-            </a>
+            <div class="head-photo">
+              <a [routerLink]="['/product', product.slug]" class="head-image" tabindex="-1" aria-hidden="true">
+                @if (product.main_image) {
+                  <img [src]="product.main_image" alt="" />
+                } @else {
+                  <i class="bi bi-image"></i>
+                }
+              </a>
+              <button
+                type="button"
+                class="ui-circle-btn remove-button"
+                (click)="remove(product)"
+                [disabled]="busy()"
+                [attr.aria-label]="'compare.remove' | transloco: { name: product | localized }"
+              >
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
+              </button>
+            </div>
             <a [routerLink]="['/product', product.slug]" class="head-name">{{ product | localized }}</a>
-            <div class="head-price">
-              <strong>
+            <div class="head-price ui-price-row">
+              <strong class="ui-price">
                 @if (product.has_variants) {
                   {{ 'product.priceFrom' | transloco: { price: (product.current_price | currency) } }}
                 } @else {
@@ -51,16 +62,16 @@
                 }
               </strong>
               @if (product.on_sale) {
-                <s>{{ product.price | currency }}</s>
+                <s class="ui-price-old">{{ product.price | currency }}</s>
               }
               <small>{{ product.current_price | toKHR }}</small>
             </div>
             @if (product.stock_status === 'out_of_stock') {
-              <span class="stock-badge out">{{ 'product.outOfStock' | transloco }}</span>
+              <span class="ui-status ui-status--danger stock-badge out">{{ 'product.outOfStock' | transloco }}</span>
             } @else if (product.stock_status === 'low_stock') {
-              <span class="stock-badge low">{{ 'wishlist.lowStock' | transloco }}</span>
+              <span class="ui-status ui-status--warning stock-badge low">{{ 'wishlist.lowStock' | transloco }}</span>
             } @else {
-              <span class="stock-badge in">{{ 'compare.inStock' | transloco }}</span>
+              <span class="ui-status ui-status--success stock-badge in">{{ 'compare.inStock' | transloco }}</span>
             }
           </div>
         }

@@ -13,16 +13,23 @@ import { apiErrorMessage } from '../utils/api-error';
 
 import { PluralKeyPipe } from '../pipes/plural-key.pipe';
 import { loyaltyNoteKey } from '../utils/loyalty-note';
+import { loyaltyTypeTone } from '../utils/status-tone';
+import { PageHeader } from '../ui/page-header/page-header';
+import { Breadcrumbs } from '../ui/breadcrumbs/breadcrumbs';
+import { EmptyState } from '../ui/empty-state/empty-state';
+import { Pagination } from '../ui/pagination/pagination';
 // /account/loyalty: the customer's points balance, the rules and the history
 @Component({
   selector: 'app-loyalty',
-  imports: [PluralKeyPipe, CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe],
+  imports: [PluralKeyPipe, CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, PageHeader, Breadcrumbs, EmptyState, Pagination],
   templateUrl: './loyalty.html',
   styleUrl: './loyalty.css',
 })
 export class LoyaltyPage implements OnInit {
   // The note under a row: a translated text for the shop's own notes (see loyaltyNoteKey)
   readonly noteKey = loyaltyNoteKey;
+  // The colour of the type chip (the words say the type)
+  readonly typeTone = loyaltyTypeTone;
 
   private loyaltyService = inject(LoyaltyService);
   private location = inject(Location);

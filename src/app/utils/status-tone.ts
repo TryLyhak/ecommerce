@@ -17,3 +17,21 @@ export function orderStatusTone(status: OrderStatus): StatusTone {
       return 'info'; // confirmed, processing, ready to ship, shipped
   }
 }
+
+// The colour of a points history chip (earned, redeemed, ...): the words say the type
+export function loyaltyTypeTone(type: string): StatusTone {
+  switch (type) {
+    case 'earned':
+    case 'refunded':
+      return 'success';
+    case 'redeemed':
+      return 'info';
+    case 'reversed':
+    case 'expired':
+      return 'danger';
+    case 'adjusted':
+      return 'warning';
+    default:
+      return '';
+  }
+}

@@ -1,66 +1,62 @@
-<main class="wishlist-page container py-4 py-lg-5">
-  <div class="wishlist-heading">
-    <h1>{{ 'nav.wishlist' | transloco }}</h1>
-    <span class="count-text">{{ 'wishlist.count' | pluralKey: wishlist.products().length | transloco: { count: wishlist.products().length } }}</span>
-  </div>
+<main class="wishlist-page ui-container">
+  <app-page-header
+    [title]="'nav.wishlist' | transloco"
+    [subtitle]="'wishlist.count' | pluralKey: wishlist.products().length | transloco: { count: wishlist.products().length }"
+  >
+    <app-breadcrumbs crumbs [items]="[{ label: 'common.home' | transloco, link: '/' }, { label: 'nav.wishlist' | transloco }]" />
+  </app-page-header>
 
   @if (loading()) {
-    <p class="state-text">{{ 'wishlist.loading' | transloco }}</p>
+    <p class="state-text" role="status">{{ 'wishlist.loading' | transloco }}</p>
   } @else if (errorMessage()) {
-    <p class="state-text error">{{ errorMessage() }}</p>
+    <p class="ui-field-error" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ errorMessage() }}</p>
   } @else if (wishlist.products().length === 0) {
-    <div class="empty-box">
-      <i class="bi bi-heart"></i>
-      <p>{{ 'wishlist.empty' | transloco }}</p>
-      <a routerLink="/product-page" class="shop-link">{{ 'home.browse' | transloco }}</a>
-    </div>
+    <app-empty-state icon="bi-heart" [title]="'wishlist.empty' | transloco">
+      <a routerLink="/product-page" class="ui-btn">{{ 'home.browse' | transloco }}</a>
+    </app-empty-state>
   } @else {
-    <div class="wishlist-list">
+    <ul class="wishlist-list">
       @for (product of wishlist.products(); track product.id) {
-        <div class="wishlist-row">
-          <a [routerLink]="['/product', product.slug]" class="row-image">
+        <li class="wishlist-item">
+          <!-- The photo repeats the name link: one tab stop per product -->
+          <a [routerLink]="['/product', product.slug]" class="item-photo" tabindex="-1" aria-hidden="true">
             @if (product.main_image) {
-              <img [src]="product.main_image" [alt]="product | localized" />
+              <img [src]="product.main_image" alt="" />
             } @else {
-              <span class="no-image">{{ 'product.noImage' | transloco }}</span>
+              <i class="bi bi-image"></i>
             }
           </a>
 
-          <div class="row-info">
-            <a [routerLink]="['/product', product.slug]" class="row-name">{{ product | localized }}</a>
-            <div class="row-price">
-              <strong>{{ product.current_price | currency }}</strong>
+          <div class="item-info">
+            <a [routerLink]="['/product', product.slug]" class="item-name">{{ product | localized }}</a>
+            <div class="ui-price-row">
+              <span class="ui-price">{{ product.current_price | currency }}</span>
               @if (product.on_sale) {
-                <span class="old-price">{{ product.price | currency }}</span>
+                <span class="ui-price-old">{{ product.price | currency }}</span>
               }
             </div>
             @if (product.stock_status === 'out_of_stock') {
-              <span class="stock-badge out">{{ 'product.outOfStock' | transloco }}</span>
+              <span class="ui-status ui-status--danger">{{ 'product.outOfStock' | transloco }}</span>
             } @else if (product.stock_status === 'low_stock') {
-              <span class="stock-badge low">{{ 'wishlist.lowStock' | transloco }}</span>
+              <span class="ui-status ui-status--warning">{{ 'wishlist.lowStock' | transloco }}</span>
             }
           </div>
 
-          <div class="row-actions">
+          <div class="item-actions">
             <button
               type="button"
-              class="move-button"
+              class="ui-btn ui-btn--sm"
               [disabled]="product.stock_status === 'out_of_stock' || busyId() !== null"
               (click)="moveToCart(product)"
             >
-              {{ 'wishlist.moveToCart' | transloco }}
+              {{ 'wishlist.moveToCart' | transloco }}<span class="visually-hidden">: {{ product | localized }}</span>
             </button>
-            <button
-              type="button"
-              class="remove-button"
-              [disabled]="busyId() !== null"
-              (click)="remove(product)"
-            >
-              {{ 'common.remove' | transloco }}
+            <button type="button" class="ui-btn ui-btn--quiet ui-btn--sm" [disabled]="busyId() !== null" (click)="remove(product)">
+              {{ 'common.remove' | transloco }}<span class="visually-hidden">: {{ product | localized }}</span>
             </button>
           </div>
-        </div>
+        </li>
       }
-    </div>
+    </ul>
   }
 </main>

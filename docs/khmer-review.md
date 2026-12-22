@@ -86,3 +86,9 @@ ones we are least sure about. Check each one in the app (switch to ខ្មែ�
 | `checkout.steps.delivery` | Checkout stepper (Part 6): Delivery | ដឹកជញ្ជូន |
 | `checkout.steps.payment` | Checkout stepper (Part 6): Payment | បង់ប្រាក់ |
 | `checkout.steps.review` | Checkout stepper (Part 6): Review | ពិនិត្យ |
+| `orders.col.order` | Orders table column (Part 7): Order | ការបញ្ជាទិញ |
+| `orders.col.date` | Orders table column (Part 7): Date | កាលបរិច្ឆេទ |
+| `orders.col.items` | Orders table column (Part 7): Items | ទំនិញ |
+| `orders.col.payment` | Orders table column (Part 7): Payment | ការបង់ប្រាក់ |
+| `orders.col.status` | Orders table column (Part 7): Status | ស្ថានភាព |
+| `orders.col.total` | Orders table column (Part 7): Total | សរុប |

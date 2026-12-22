@@ -498,6 +498,14 @@
       "text": "We received a payment for this order, but it did not match automatically. You do not need to pay again: our team is checking it, and we will let you know.",
       "questions": "Questions?",
       "contact": "Contact us"
+    },
+    "col": {
+      "order": "Order",
+      "date": "Date",
+      "items": "Items",
+      "payment": "Payment",
+      "status": "Status",
+      "total": "Total"
     }
   },
   "checkout": {
@@ -560,7 +568,6 @@
     }
   },
   "account": {
-    "eyebrow": "Your account",
     "title": "Account overview",
     "subtitle": "Manage your personal information, orders, and delivery addresses.",
     "personal": "Personal information",
@@ -576,7 +583,6 @@
       "phone": "Enter a valid phone number.",
       "currentPasswordRequired": "Enter your current password to change your email address."
     },
-    "quickAccess": "Quick access",
     "shoppingInfo": "Your shopping information",
     "ordersLink": "Order history",
     "ordersHint": "View orders, payment status, and delivery progress.",
@@ -590,7 +596,6 @@
     "updated": "Account details updated",
     "currentPassword": "Current password",
     "currentPasswordHint": "You are changing your email address. Enter your current password to confirm it is you. Other devices will be signed out.",
-    "security": "Security",
     "passwordTitle": "Password",
     "passwordText": "Change your password regularly, and never share it with anyone.",
     "changePassword": "Change password",
@@ -712,7 +717,6 @@
     "bell": "Notifications",
     "bellUnread": "Notifications, {{ count }} unread",
     "title": "Notifications",
-    "eyebrow": "Your account",
     "markAll": "Mark all as read",
     "viewAll": "View all notifications",
     "empty": "No notifications yet.",

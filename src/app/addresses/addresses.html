@@ -1,102 +1,104 @@
-<main class="addresses-page container py-4 py-lg-5">
-  <button type="button" class="back-button" (click)="goBack()">
-    <i class="bi bi-arrow-left" aria-hidden="true"></i>
-    {{ 'common.back' | transloco }}
-  </button>
-
-  <div class="addresses-heading">
-    <div>
-      <p class="eyebrow">{{ 'account.eyebrow' | transloco }}</p>
-      <h1>{{ 'addresses.title' | transloco }}</h1>
-      <p class="addresses-subtitle">{{ 'addresses.subtitle' | transloco }}</p>
+<main class="addresses-page ui-container">
+  <app-page-header [title]="'addresses.title' | transloco" [subtitle]="'addresses.subtitle' | transloco">
+    <div crumbs class="crumb-row">
+      <button type="button" class="back-button" (click)="goBack()">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+        {{ 'common.back' | transloco }}
+      </button>
+      <app-breadcrumbs
+        [items]="[
+          { label: 'common.home' | transloco, link: '/' },
+          { label: 'account.title' | transloco, link: '/account' },
+          { label: 'addresses.title' | transloco }
+        ]"
+      />
     </div>
-    <button
-      type="button"
-      class="primary-button"
-      (click)="openAdd()"
-      [disabled]="addresses().length >= maxAddresses"
-    >
-      <i class="bi bi-plus-lg"></i> {{ 'addresses.add' | transloco }}
+    <button actions type="button" class="ui-btn" (click)="openAdd()" [disabled]="addresses().length >= maxAddresses">
+      <i class="bi bi-plus-lg" aria-hidden="true"></i> {{ 'addresses.add' | transloco }}
     </button>
-  </div>
+  </app-page-header>
 
   @if (addresses().length >= maxAddresses) {
-    <p class="limit-note">{{ 'addresses.limit' | transloco: { max: maxAddresses } }}</p>
+    <p class="limit-note" role="status">
+      <i class="bi bi-info-circle" aria-hidden="true"></i> {{ 'addresses.limit' | transloco: { max: maxAddresses } }}
+    </p>
   }
 
   @if (showForm()) {
-    <section class="address-form-card">
-      <h2>{{ (editingId() === null ? 'addresses.new' : 'addresses.edit') | transloco }}</h2>
+    <section class="ui-card address-form" aria-labelledby="address-form-title">
+      <h2 id="address-form-title">{{ (editingId() === null ? 'addresses.new' : 'addresses.edit') | transloco }}</h2>
+
+      <app-error-summary [problems]="problems()" />
 
       <form [formGroup]="form" (ngSubmit)="save()" novalidate>
         <div class="form-grid">
-          <label>
-            <span>{{ 'addresses.label' | transloco }}</span>
-            <input type="text" formControlName="label" [placeholder]="'addresses.labelPlaceholder' | transloco" />
+          <div class="ui-field">
+            <label for="address-label">{{ 'addresses.label' | transloco }}</label>
+            <input id="address-label" type="text" formControlName="label" [placeholder]="'addresses.labelPlaceholder' | transloco" />
             @if (form.controls.label.touched && form.controls.label.invalid) {
-              <small class="field-error">{{ 'addresses.errors.label' | transloco }}</small>
+              <p class="ui-field-error field-error">{{ 'addresses.errors.label' | transloco }}</p>
             }
             @if (serverError('label')) {
-              <small class="field-error">{{ serverError('label') }}</small>
+              <p class="ui-field-error field-error">{{ serverError('label') }}</p>
             }
-          </label>
+          </div>
 
-          <label>
-            <span>{{ 'addresses.recipient' | transloco }}</span>
-            <input type="text" formControlName="recipient_name" autocomplete="name" />
+          <div class="ui-field">
+            <label for="address-recipient">{{ 'addresses.recipient' | transloco }}</label>
+            <input id="address-recipient" type="text" formControlName="recipient_name" autocomplete="name" />
             @if (form.controls.recipient_name.touched && form.controls.recipient_name.invalid) {
-              <small class="field-error">{{ 'addresses.errors.recipient' | transloco }}</small>
+              <p class="ui-field-error field-error">{{ 'addresses.errors.recipient' | transloco }}</p>
             }
             @if (serverError('recipient_name')) {
-              <small class="field-error">{{ serverError('recipient_name') }}</small>
+              <p class="ui-field-error field-error">{{ serverError('recipient_name') }}</p>
             }
-          </label>
+          </div>
 
-          <label>
-            <span>{{ 'addresses.phone' | transloco }}</span>
-            <input type="tel" formControlName="phone" autocomplete="tel" placeholder="012 345 678" />
+          <div class="ui-field">
+            <label for="address-phone">{{ 'addresses.phone' | transloco }}</label>
+            <input id="address-phone" type="tel" formControlName="phone" autocomplete="tel" placeholder="012 345 678" />
             @if (form.controls.phone.touched && form.controls.phone.invalid) {
-              <small class="field-error">{{ 'addresses.errors.phone' | transloco }}</small>
+              <p class="ui-field-error field-error">{{ 'addresses.errors.phone' | transloco }}</p>
             }
             @if (serverError('phone')) {
-              <small class="field-error">{{ serverError('phone') }}</small>
+              <p class="ui-field-error field-error">{{ serverError('phone') }}</p>
             }
-          </label>
+          </div>
 
-          <label>
-            <span>{{ 'addresses.province' | transloco }}</span>
-            <select formControlName="province">
+          <div class="ui-field">
+            <label for="address-province">{{ 'addresses.province' | transloco }}</label>
+            <select id="address-province" formControlName="province">
               <option value="" disabled>{{ 'addresses.chooseProvince' | transloco }}</option>
               @for (province of provinces(); track province) {
                 <option [value]="province">{{ province | provinceName }}</option>
               }
             </select>
             @if (form.controls.province.touched && form.controls.province.invalid) {
-              <small class="field-error">{{ 'addresses.errors.province' | transloco }}</small>
+              <p class="ui-field-error field-error">{{ 'addresses.errors.province' | transloco }}</p>
             }
             @if (serverError('province')) {
-              <small class="field-error">{{ serverError('province') }}</small>
+              <p class="ui-field-error field-error">{{ serverError('province') }}</p>
             }
-          </label>
+          </div>
 
-          <label>
-            <span>{{ 'addresses.district' | transloco }}</span>
-            <input type="text" formControlName="district" />
+          <div class="ui-field">
+            <label for="address-district">{{ 'addresses.district' | transloco }}</label>
+            <input id="address-district" type="text" formControlName="district" />
             @if (serverError('district')) {
-              <small class="field-error">{{ serverError('district') }}</small>
+              <p class="ui-field-error field-error">{{ serverError('district') }}</p>
             }
-          </label>
+          </div>
 
-          <label class="full-row">
-            <span>{{ 'addresses.street' | transloco }}</span>
-            <textarea formControlName="address_line" rows="2"></textarea>
+          <div class="ui-field full-row">
+            <label for="address-street">{{ 'addresses.street' | transloco }}</label>
+            <textarea id="address-street" formControlName="address_line" rows="2"></textarea>
             @if (form.controls.address_line.touched && form.controls.address_line.invalid) {
-              <small class="field-error">{{ 'addresses.errors.street' | transloco }}</small>
+              <p class="ui-field-error field-error">{{ 'addresses.errors.street' | transloco }}</p>
             }
             @if (serverError('address_line')) {
-              <small class="field-error">{{ serverError('address_line') }}</small>
+              <p class="ui-field-error field-error">{{ serverError('address_line') }}</p>
             }
-          </label>
+          </div>
         </div>
 
         <!-- A default address cannot be switched off: choose another one as the default instead -->
@@ -108,14 +110,14 @@
         }
 
         @if (formError()) {
-          <p class="form-error" role="alert">{{ formError() }}</p>
+          <p class="ui-field-error" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ formError() }}</p>
         }
 
         <div class="form-actions">
-          <button type="submit" class="primary-button" [disabled]="saving()">
+          <button type="submit" class="ui-btn" [disabled]="saving()">
             {{ (saving() ? 'common.saving' : 'addresses.save') | transloco }}
           </button>
-          <button type="button" class="ghost-button" (click)="closeForm()" [disabled]="saving()">
+          <button type="button" class="ui-btn ui-btn--secondary" (click)="closeForm()" [disabled]="saving()">
             {{ 'common.cancel' | transloco }}
           </button>
         </div>
@@ -124,27 +126,22 @@
   }
 
   @if (loading()) {
-    <p class="text-center py-5">{{ 'addresses.loading' | transloco }}</p>
+    <p class="state-text" role="status">{{ 'addresses.loading' | transloco }}</p>
   } @else if (loadError()) {
-    <p class="text-center py-5 text-danger">{{ loadError() }}</p>
+    <p class="ui-field-error" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ loadError() }}</p>
   } @else if (addresses().length === 0 && !showForm()) {
-    <section class="empty-addresses">
-      <div class="empty-icon"><i class="bi bi-geo-alt"></i></div>
-      <h2>{{ 'addresses.emptyTitle' | transloco }}</h2>
-      <p>{{ 'addresses.emptyText' | transloco }}</p>
-    </section>
+    <app-empty-state icon="bi-geo-alt" [title]="'addresses.emptyTitle' | transloco" [text]="'addresses.emptyText' | transloco" />
   } @else {
-    <div class="address-list">
+    <ul class="address-list">
       @for (address of addresses(); track address.id) {
-        <article class="address-card">
-          <div class="address-top">
-            <strong>{{ address.label }}</strong>
+        <li class="ui-card address-card">
+          <h2 class="address-label">
+            {{ address.label }}
             @if (address.is_default) {
-              <span class="default-badge">{{ 'common.default' | transloco }}</span>
+              <span class="ui-status ui-status--success">{{ 'common.default' | transloco }}</span>
             }
-          </div>
-
-          <p class="address-name">{{ address.recipient_name }} · {{ address.phone }}</p>
+          </h2>
+          <p>{{ address.recipient_name }}, {{ address.phone }}</p>
           <p class="address-text">
             {{ address.address_line }}<br />
             @if (address.district) { {{ address.district }}, }{{ address.province | provinceName }}
@@ -152,13 +149,13 @@
 
           <div class="address-actions">
             @if (!address.is_default) {
-              <button type="button" class="link-button" (click)="setDefault(address)">{{ 'addresses.setDefault' | transloco }}</button>
+              <button type="button" class="ui-btn ui-btn--quiet" (click)="setDefault(address)">{{ 'addresses.setDefault' | transloco }}<span class="visually-hidden">: {{ address.label }}</span></button>
             }
-            <button type="button" class="link-button" (click)="openEdit(address)">{{ 'common.edit' | transloco }}</button>
-            <button type="button" class="link-button danger" (click)="remove(address)">{{ 'common.delete' | transloco }}</button>
+            <button type="button" class="ui-btn ui-btn--quiet" (click)="openEdit(address)">{{ 'common.edit' | transloco }}<span class="visually-hidden">: {{ address.label }}</span></button>
+            <button type="button" class="ui-btn ui-btn--quiet delete-button" (click)="remove(address)">{{ 'common.delete' | transloco }}<span class="visually-hidden">: {{ address.label }}</span></button>
           </div>
-        </article>
+        </li>
       }
-    </div>
+    </ul>
   }
 </main>

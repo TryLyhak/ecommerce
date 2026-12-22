@@ -11,10 +11,13 @@ import { showToast } from '../utils/toast';
 import { newPasswordValidators, passwordsMatch } from '../utils/password-rules';
 import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { FORM_ERRORS } from '../directives/field-error.directive';
+import { PageHeader } from '../ui/page-header/page-header';
+import { Breadcrumbs } from '../ui/breadcrumbs/breadcrumbs';
+import { EmptyState } from '../ui/empty-state/empty-state';
 
 @Component({
   selector: 'app-account',
-  imports: [ReactiveFormsModule, FORM_ERRORS, RouterLink, TranslocoPipe],
+  imports: [ReactiveFormsModule, FORM_ERRORS, RouterLink, TranslocoPipe, PageHeader, Breadcrumbs, EmptyState],
   templateUrl: './account.html',
   styleUrl: './account.css',
 })

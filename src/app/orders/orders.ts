@@ -9,9 +9,14 @@ import { OrderService } from '../services/order.service';
 import { apiErrorMessage } from '../utils/api-error';
 
 import { PluralKeyPipe } from '../pipes/plural-key.pipe';
+import { PageHeader } from '../ui/page-header/page-header';
+import { Breadcrumbs } from '../ui/breadcrumbs/breadcrumbs';
+import { EmptyState } from '../ui/empty-state/empty-state';
+import { Pagination } from '../ui/pagination/pagination';
+import { orderStatusTone } from '../utils/status-tone';
 @Component({
   selector: 'app-orders',
-  imports: [PluralKeyPipe, CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe],
+  imports: [PluralKeyPipe, CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, PageHeader, Breadcrumbs, EmptyState, Pagination],
   templateUrl: './orders.html',
   styleUrl: './orders.css',
 })
@@ -20,7 +25,8 @@ export class Orders {
   private location = inject(Location);
   private router = inject(Router);
 
-  // Friendly texts for the screen (never show the raw codes)
+  // The colour of the status chip (the words say the status)
+  readonly statusTone = orderStatusTone;
 
   // Signals: the template updates automatically when they change
   orders = signal<Order[]>([]);

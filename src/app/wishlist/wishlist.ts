@@ -12,9 +12,12 @@ import { apiErrorMessage } from '../utils/api-error';
 import { reloadWhenFlashSaleEnds } from '../utils/flash-sale-end';
 
 import { PluralKeyPipe } from '../pipes/plural-key.pipe';
+import { PageHeader } from '../ui/page-header/page-header';
+import { Breadcrumbs } from '../ui/breadcrumbs/breadcrumbs';
+import { EmptyState } from '../ui/empty-state/empty-state';
 @Component({
   selector: 'app-wishlist',
-  imports: [PluralKeyPipe, CurrencyPipe, RouterLink, TranslocoPipe, LocalizedPipe],
+  imports: [PluralKeyPipe, CurrencyPipe, RouterLink, TranslocoPipe, LocalizedPipe, PageHeader, Breadcrumbs, EmptyState],
   templateUrl: './wishlist.html',
   styleUrl: './wishlist.css',
 })

@@ -1,54 +1,61 @@
-<main class="orders-page container py-4 py-lg-5">
-  <button type="button" class="back-button" (click)="goBack()">
-    <i class="bi bi-arrow-left" aria-hidden="true"></i>
-    {{ 'common.back' | transloco }}
-  </button>
-
-  <div class="orders-heading">
-    <p class="eyebrow">{{ 'account.eyebrow' | transloco }}</p>
-    <h1>{{ 'orders.title' | transloco }}</h1>
-  </div>  
+<main class="orders-page ui-container">
+  <app-page-header [title]="'orders.title' | transloco">
+    <div crumbs class="crumb-row">
+      <button type="button" class="back-button" (click)="goBack()">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+        {{ 'common.back' | transloco }}
+      </button>
+      <app-breadcrumbs
+        [items]="[
+          { label: 'common.home' | transloco, link: '/' },
+          { label: 'account.title' | transloco, link: '/account' },
+          { label: 'orders.title' | transloco }
+        ]"
+      />
+    </div>
+  </app-page-header>
 
   @if (loading()) {
-    <p class="text-center py-5">{{ 'orders.loading' | transloco }}</p>
+    <p class="state-text" role="status">{{ 'orders.loading' | transloco }}</p>
   } @else if (errorMessage()) {
-    <p class="text-center py-5 text-danger">{{ errorMessage() }}</p>
+    <p class="ui-field-error" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ errorMessage() }}</p>
   } @else if (orders().length === 0) {
-    <section class="empty-orders">
-      <div class="empty-icon"><i class="bi bi-receipt"></i></div>
-      <h2>{{ 'orders.emptyTitle' | transloco }}</h2>
-      <p>{{ 'orders.emptyText' | transloco }}</p>
-      <a routerLink="/product-page" class="primary-link">{{ 'slider.slide2Cta' | transloco }}</a>
-    </section>
+    <app-empty-state icon="bi-receipt" [title]="'orders.emptyTitle' | transloco" [text]="'orders.emptyText' | transloco">
+      <a routerLink="/product-page" class="ui-btn">{{ 'slider.slide2Cta' | transloco }}</a>
+    </app-empty-state>
   } @else {
-    <div class="order-list">
-      @for (order of orders(); track order.id) {
-        <a class="order-card" [routerLink]="['/orders', order.id]">
-          <div class="order-top">
-            <strong>{{ order.order_number }}</strong>
-            <span class="status-badge status-{{ order.status }}">{{ ('orders.status.' + order.status) | transloco }}</span>
-          </div>
-          <p class="order-meta">
-            {{ order.created_at | localDate: 'medium' }} · {{ 'orders.itemCount' | pluralKey: itemCount(order) | transloco: { count: itemCount(order) } }}
-          </p>
-          <div class="order-bottom">
-            <span class="payment-text">{{ ('orders.payment.' + order.payment_status) | transloco }}</span>
-            <strong>{{ order.total | currency }}</strong>
-          </div>
-        </a>
-      }
-    </div>
+    <!-- A table on wide screens; each row becomes a card on phones -->
+    <table class="ui-table ui-table--stack orders-table">
+      <thead>
+        <tr>
+          <th scope="col">{{ 'orders.col.order' | transloco }}</th>
+          <th scope="col">{{ 'orders.col.date' | transloco }}</th>
+          <th scope="col">{{ 'orders.col.items' | transloco }}</th>
+          <th scope="col">{{ 'orders.col.payment' | transloco }}</th>
+          <th scope="col">{{ 'orders.col.status' | transloco }}</th>
+          <th scope="col" class="num">{{ 'orders.col.total' | transloco }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (order of orders(); track order.id) {
+          <tr>
+            <td [attr.data-label]="'orders.col.order' | transloco">
+              <a class="order-card" [routerLink]="['/orders', order.id]">{{ order.order_number }}</a>
+            </td>
+            <td [attr.data-label]="'orders.col.date' | transloco">{{ order.created_at | localDate: 'medium' }}</td>
+            <td [attr.data-label]="'orders.col.items' | transloco">
+              {{ 'orders.itemCount' | pluralKey: itemCount(order) | transloco: { count: itemCount(order) } }}
+            </td>
+            <td [attr.data-label]="'orders.col.payment' | transloco">{{ ('orders.payment.' + order.payment_status) | transloco }}</td>
+            <td [attr.data-label]="'orders.col.status' | transloco">
+              <span class="ui-status" [class]="'ui-status--' + statusTone(order.status)">{{ ('orders.status.' + order.status) | transloco }}</span>
+            </td>
+            <td class="num total" [attr.data-label]="'orders.col.total' | transloco">{{ order.total | currency }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
 
-    @if (lastPage() > 1) {
-      <nav class="pagination-bar">
-        <button type="button" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1">
-          <i class="bi bi-arrow-left"></i> {{ 'common.previous' | transloco }}
-        </button>
-        <span>{{ 'common.pageOf' | transloco: { page: currentPage(), last: lastPage() } }}</span>
-        <button type="button" (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === lastPage()">
-          {{ 'common.next' | transloco }} <i class="bi bi-arrow-right"></i>
-        </button>
-      </nav>
-    }
+    <app-pagination [page]="currentPage()" [last]="lastPage()" (pageChange)="goToPage($event)" />
   }
 </main>

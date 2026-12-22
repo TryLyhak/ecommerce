@@ -9,6 +9,9 @@ import { CatalogService } from '../services/catalog.service';
 import { COMPARE_MAX, CompareStore } from '../services/compare-store.service';
 import { LanguageService } from '../services/language.service';
 import { showToast } from '../utils/toast';
+import { PageHeader } from '../ui/page-header/page-header';
+import { Breadcrumbs } from '../ui/breadcrumbs/breadcrumbs';
+import { EmptyState } from '../ui/empty-state/empty-state';
 
 // One row of the table: its label and one text per product ('' = not given)
 interface CompareRow {
@@ -22,7 +25,7 @@ interface CompareRow {
 // On a phone 2 columns show at a time, and the table is swiped sideways.
 @Component({
   selector: 'app-compare',
-  imports: [RouterLink, TranslocoPipe, CurrencyPipe, LocalizedPipe, toKHRPipe],
+  imports: [RouterLink, TranslocoPipe, CurrencyPipe, LocalizedPipe, toKHRPipe, PageHeader, Breadcrumbs, EmptyState],
   templateUrl: './compare.html',
   styleUrl: './compare.css',
 })

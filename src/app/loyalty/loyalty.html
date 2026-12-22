@@ -1,80 +1,84 @@
-<main class="loyalty-page container py-4 py-lg-5">
-  <button type="button" class="back-button" (click)="goBack()">
-    <i class="bi bi-arrow-left" aria-hidden="true"></i>
-    {{ 'common.back' | transloco }}
-  </button>
+<main class="loyalty-page ui-container">
+  <app-page-header [title]="'account.pointsLink' | transloco">
+    <div crumbs class="crumb-row">
+      <button type="button" class="back-button" (click)="goBack()">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+        {{ 'common.back' | transloco }}
+      </button>
+      <app-breadcrumbs
+        [items]="[
+          { label: 'common.home' | transloco, link: '/' },
+          { label: 'account.title' | transloco, link: '/account' },
+          { label: 'account.pointsLink' | transloco }
+        ]"
+      />
+    </div>
+  </app-page-header>
 
-  <header class="loyalty-heading">
-    <p class="eyebrow">{{ 'account.eyebrow' | transloco }}</p>
-    <h1>{{ 'account.pointsLink' | transloco }}</h1>
-  </header>
-
-  <!-- The balance and the rules -->
+  <!-- The balance and the rules (every number comes from the server) -->
   @if (info(); as i) {
-    <section class="balance-card">
+    <section class="balance" aria-labelledby="balance-title">
       <div class="balance-main">
-        <span class="balance-icon" aria-hidden="true"><i class="bi bi-coin"></i></span>
-        <div>
-          <p class="balance-label">{{ 'loyalty.balance' | transloco }}</p>
-          <p class="balance-number" [class.negative]="i.balance < 0">{{ 'loyalty.points' | transloco: { points: i.balance } }}</p>
-          <p class="balance-value">{{ 'loyalty.worth' | transloco: { value: (balanceValue() | currency) } }}</p>
-        </div>
+        <h2 id="balance-title" class="balance-label">{{ 'loyalty.balance' | transloco }}</h2>
+        <p class="balance-number" [class.negative]="i.balance < 0">{{ 'loyalty.points' | transloco: { points: i.balance } }}</p>
+        <p class="balance-value">{{ 'loyalty.worth' | transloco: { value: (balanceValue() | currency) } }}</p>
       </div>
 
       @if (i.enabled) {
         <ul class="rules">
-          <li><i class="bi bi-bag-check"></i> {{ 'loyalty.ruleEarn' | pluralKey: i.earn_rate | transloco: { rate: i.earn_rate } }}</li>
-          <li><i class="bi bi-cash-coin"></i> {{ 'loyalty.ruleValue' | transloco: { points: pointsPerDollar() } }}</li>
-          <li><i class="bi bi-sliders"></i> {{ 'loyalty.ruleLimits' | transloco: { min: i.min_redeem, percent: i.max_redeem_percent } }}</li>
+          <li><i class="bi bi-bag-check" aria-hidden="true"></i> {{ 'loyalty.ruleEarn' | pluralKey: i.earn_rate | transloco: { rate: i.earn_rate } }}</li>
+          <li><i class="bi bi-cash-coin" aria-hidden="true"></i> {{ 'loyalty.ruleValue' | transloco: { points: pointsPerDollar() } }}</li>
+          <li><i class="bi bi-sliders" aria-hidden="true"></i> {{ 'loyalty.ruleLimits' | transloco: { min: i.min_redeem, percent: i.max_redeem_percent } }}</li>
           @if (i.expiry_months) {
-            <li><i class="bi bi-hourglass-split"></i> {{ 'loyalty.ruleExpiry' | transloco: { months: i.expiry_months } }}</li>
+            <li><i class="bi bi-hourglass-split" aria-hidden="true"></i> {{ 'loyalty.ruleExpiry' | transloco: { months: i.expiry_months } }}</li>
           }
         </ul>
       } @else {
-        <p class="muted">{{ 'loyalty.paused' | transloco }}</p>
+        <p class="rules-paused">{{ 'loyalty.paused' | transloco }}</p>
       }
 
       @if (i.balance < 0) {
         <p class="negative-note">
-          {{ 'loyalty.negative' | transloco }}
+          <i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ 'loyalty.negative' | transloco }}
         </p>
       }
     </section>
   } @else if (infoError()) {
-    <p class="state-text error" role="alert">{{ infoError() }}</p>
+    <p class="ui-field-error" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ infoError() }}</p>
   }
 
-  <!-- The history -->
-  <section class="history-card">
-    <h2>{{ 'loyalty.history' | transloco }}</h2>
+  <!-- The history: a table on wide screens, cards on phones -->
+  <section class="history" aria-labelledby="history-title">
+    <h2 id="history-title">{{ 'loyalty.history' | transloco }}</h2>
 
     @if (loading()) {
-      <p class="state-text">{{ 'loyalty.loading' | transloco }}</p>
+      <p class="state-text" role="status">{{ 'loyalty.loading' | transloco }}</p>
     } @else if (historyError()) {
-      <p class="state-text error" role="alert">{{ historyError() }}</p>
+      <p class="ui-field-error" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ historyError() }}</p>
     } @else if (transactions().length === 0) {
-      <p class="state-text">
-        {{ 'loyalty.empty' | transloco }}
-        <a routerLink="/product-page">{{ 'loyalty.startShopping' | transloco }}</a>
-      </p>
+      <app-empty-state icon="bi-coin" [level]="3" [title]="'loyalty.empty' | transloco">
+        <a routerLink="/product-page" class="ui-btn">{{ 'loyalty.startShopping' | transloco }}</a>
+      </app-empty-state>
     } @else {
-      <div class="table-wrap">
-        <table class="history-table">
-          <thead>
+      <table class="ui-table ui-table--stack">
+        <thead>
+          <tr>
+            <th scope="col">{{ 'loyalty.col.date' | transloco }}</th>
+            <th scope="col">{{ 'loyalty.col.type' | transloco }}</th>
+            <th scope="col">{{ 'loyalty.col.details' | transloco }}</th>
+            <th scope="col" class="num">{{ 'loyalty.col.points' | transloco }}</th>
+            <th scope="col" class="num">{{ 'loyalty.col.balance' | transloco }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of transactions(); track row.id) {
             <tr>
-              <th>{{ 'loyalty.col.date' | transloco }}</th>
-              <th>{{ 'loyalty.col.type' | transloco }}</th>
-              <th>{{ 'loyalty.col.details' | transloco }}</th>
-              <th class="num">{{ 'loyalty.col.points' | transloco }}</th>
-              <th class="num">{{ 'loyalty.col.balance' | transloco }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (row of transactions(); track row.id) {
-              <tr>
-                <td>{{ row.created_at | localDate: 'mediumDate' }}</td>
-                <td><span class="type-badge type-{{ row.type }}">{{ ('loyalty.type.' + row.type) | transloco }}</span></td>
-                <td>
+              <td [attr.data-label]="'loyalty.col.date' | transloco">{{ row.created_at | localDate: 'mediumDate' }}</td>
+              <td [attr.data-label]="'loyalty.col.type' | transloco">
+                <span class="ui-status" [class]="'ui-status--' + typeTone(row.type)">{{ ('loyalty.type.' + row.type) | transloco }}</span>
+              </td>
+              <td [attr.data-label]="'loyalty.col.details' | transloco">
+                <span class="details">
                   @if (row.order) {
                     <a [routerLink]="['/orders', row.order.id]">{{ row.order.order_number }}</a>
                   }
@@ -83,24 +87,18 @@
                   } @else if (row.note) {
                     <small>{{ row.note }}</small>
                   }
-                </td>
-                <td class="num points" [class.plus]="row.points > 0" [class.minus]="row.points < 0">
-                  {{ row.points > 0 ? '+' : '' }}{{ row.points }}
-                </td>
-                <td class="num">{{ row.balance_after }}</td>
-              </tr>
-            }
-          </tbody>
-        </table>
-      </div>
+                </span>
+              </td>
+              <td class="num points" [class.plus]="row.points > 0" [class.minus]="row.points < 0" [attr.data-label]="'loyalty.col.points' | transloco">
+                {{ row.points > 0 ? '+' : '' }}{{ row.points }}
+              </td>
+              <td class="num" [attr.data-label]="'loyalty.col.balance' | transloco">{{ row.balance_after }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
 
-      @if (lastPage() > 1) {
-        <nav class="pagination-bar" [attr.aria-label]="'loyalty.pages' | transloco">
-          <button type="button" (click)="goToPage(page() - 1)" [disabled]="page() === 1">{{ 'common.previous' | transloco }}</button>
-          <span>{{ 'common.pageOf' | transloco: { page: page(), last: lastPage() } }}</span>
-          <button type="button" (click)="goToPage(page() + 1)" [disabled]="page() === lastPage()">{{ 'common.next' | transloco }}</button>
-        </nav>
-      }
+      <app-pagination [page]="page()" [last]="lastPage()" (pageChange)="goToPage($event)" />
     }
   </section>
 </main>

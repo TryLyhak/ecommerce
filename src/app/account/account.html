@@ -1,28 +1,47 @@
-<main class="account-page container py-4 py-lg-5">
-  <button type="button" class="back-button" (click)="goBack()">
-    <i class="bi bi-arrow-left" aria-hidden="true"></i>
-    {{ 'common.back' | transloco }}
-  </button>
-
-  <header class="account-heading">
-    <p class="eyebrow">{{ 'account.eyebrow' | transloco }}</p>
-    <h1>{{ 'account.title' | transloco }}</h1>
-    <p>{{ 'account.subtitle' | transloco }}</p>
-  </header>
+<main class="account-page ui-container">
+  <app-page-header [title]="'account.title' | transloco" [subtitle]="'account.subtitle' | transloco">
+    <div crumbs class="crumb-row">
+      <button type="button" class="back-button" (click)="goBack()">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+        {{ 'common.back' | transloco }}
+      </button>
+      <app-breadcrumbs [items]="[{ label: 'common.home' | transloco, link: '/' }, { label: 'account.title' | transloco }]" />
+    </div>
+  </app-page-header>
 
   @if (auth.user(); as user) {
-    <section class="profile-card" aria-labelledby="profile-title">
-      <div class="profile-avatar" aria-hidden="true">
-        {{ user.name.charAt(0).toUpperCase() }}
-      </div>
-      <div class="profile-content">
-        <div class="profile-heading">
-          <div>
-            <p class="eyebrow">{{ 'account.personal' | transloco }}</p>
-            <h2 id="profile-title">{{ user.name }}</h2>
-          </div>
+    <!-- Where to go next: orders, addresses, points -->
+    <nav class="account-links" [attr.aria-label]="'account.shoppingInfo' | transloco">
+      <a routerLink="/orders" class="account-link">
+        <i class="bi bi-receipt" aria-hidden="true"></i>
+        <span>
+          <strong>{{ 'account.ordersLink' | transloco }}</strong>
+          <small>{{ 'account.ordersHint' | transloco }}</small>
+        </span>
+      </a>
+      <a routerLink="/account/addresses" class="account-link">
+        <i class="bi bi-geo-alt" aria-hidden="true"></i>
+        <span>
+          <strong>{{ 'account.addressesLink' | transloco }}</strong>
+          <small>{{ 'account.addressesHint' | transloco }}</small>
+        </span>
+      </a>
+      <a routerLink="/account/loyalty" class="account-link">
+        <i class="bi bi-coin" aria-hidden="true"></i>
+        <span>
+          <strong>{{ 'account.pointsLink' | transloco }}</strong>
+          <small>{{ 'account.pointsHint' | transloco }}</small>
+        </span>
+      </a>
+    </nav>
+
+    <div class="account-cards">
+      <!-- Personal information -->
+      <section class="ui-card account-card" aria-labelledby="profile-title">
+        <div class="card-head">
+          <h2 id="profile-title">{{ 'account.personal' | transloco }}</h2>
           @if (!editing()) {
-            <button type="button" class="edit-button" (click)="startEditing()">
+            <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" (click)="startEditing()">
               <i class="bi bi-pencil" aria-hidden="true"></i>
               {{ 'account.editDetails' | transloco }}
             </button>
@@ -30,40 +49,40 @@
         </div>
 
         @if (editing()) {
-          <form class="profile-form" [formGroup]="form" (ngSubmit)="saveProfile()" novalidate>
+          <form class="account-form" [formGroup]="form" (ngSubmit)="saveProfile()" novalidate>
             @if (formError()) {
-              <p class="form-error" role="alert">{{ formError() }}</p>
+              <p class="ui-field-error" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ formError() }}</p>
             }
 
-            <div class="form-field">
+            <div class="ui-field">
               <label for="profile-name">{{ 'auth.register.name' | transloco }}</label>
               <input id="profile-name" type="text" formControlName="name" autocomplete="name" />
               @if (form.controls.name.touched && form.controls.name.hasError('required')) {
-                <small class="field-error">{{ 'account.errors.nameRequired' | transloco }}</small>
+                <p class="ui-field-error field-error">{{ 'account.errors.nameRequired' | transloco }}</p>
               } @else if (form.controls.name.touched && form.controls.name.hasError('maxlength')) {
-                <small class="field-error">{{ 'account.errors.nameTooLong' | transloco }}</small>
+                <p class="ui-field-error field-error">{{ 'account.errors.nameTooLong' | transloco }}</p>
               } @else if (serverError('name')) {
-                <small class="field-error">{{ serverError('name') }}</small>
+                <p class="ui-field-error field-error">{{ serverError('name') }}</p>
               }
             </div>
 
-            <div class="form-field">
+            <div class="ui-field">
               <label for="profile-email">{{ 'account.email' | transloco }}</label>
               <input id="profile-email" type="email" formControlName="email" autocomplete="email" />
               @if (form.controls.email.touched && form.controls.email.hasError('required')) {
-                <small class="field-error">{{ 'account.errors.emailRequired' | transloco }}</small>
+                <p class="ui-field-error field-error">{{ 'account.errors.emailRequired' | transloco }}</p>
               } @else if (form.controls.email.touched && form.controls.email.hasError('email')) {
-                <small class="field-error">{{ 'auth.errors.email' | transloco }}</small>
+                <p class="ui-field-error field-error">{{ 'auth.errors.email' | transloco }}</p>
               } @else if (form.controls.email.touched && form.controls.email.hasError('maxlength')) {
-                <small class="field-error">{{ 'account.errors.emailTooLong' | transloco }}</small>
+                <p class="ui-field-error field-error">{{ 'account.errors.emailTooLong' | transloco }}</p>
               } @else if (serverError('email')) {
-                <small class="field-error">{{ serverError('email') }}</small>
+                <p class="ui-field-error field-error">{{ serverError('email') }}</p>
               }
             </div>
 
             <!-- Only when the email address is changed: the server asks for the current password -->
             @if (emailChanged()) {
-              <div class="form-field">
+              <div class="ui-field">
                 <label for="profile-current-password">{{ 'account.currentPassword' | transloco }}</label>
                 <input
                   id="profile-current-password"
@@ -72,36 +91,40 @@
                   autocomplete="current-password"
                   aria-describedby="profile-current-password-hint"
                 />
-                <small id="profile-current-password-hint" class="field-hint">{{ 'account.currentPasswordHint' | transloco }}</small>
+                <p id="profile-current-password-hint" class="ui-field-hint">{{ 'account.currentPasswordHint' | transloco }}</p>
                 @if (form.controls.currentPassword.touched && !form.controls.currentPassword.value) {
-                  <small class="field-error">{{ 'account.errors.currentPasswordRequired' | transloco }}</small>
+                  <p class="ui-field-error field-error">{{ 'account.errors.currentPasswordRequired' | transloco }}</p>
                 } @else if (serverError('current_password')) {
-                  <small class="field-error">{{ serverError('current_password') }}</small>
+                  <p class="ui-field-error field-error">{{ serverError('current_password') }}</p>
                 }
               </div>
             }
 
-            <div class="form-field">
-              <label for="profile-phone">{{ 'account.phone' | transloco }} <span>{{ 'common.optional' | transloco }}</span></label>
+            <div class="ui-field">
+              <label for="profile-phone">{{ 'account.phone' | transloco }} <span class="optional">{{ 'common.optional' | transloco }}</span></label>
               <input id="profile-phone" type="tel" formControlName="phone" autocomplete="tel" />
               @if (form.controls.phone.touched && form.controls.phone.hasError('pattern')) {
-                <small class="field-error">{{ 'account.errors.phone' | transloco }}</small>
+                <p class="ui-field-error field-error">{{ 'account.errors.phone' | transloco }}</p>
               } @else if (serverError('phone')) {
-                <small class="field-error">{{ serverError('phone') }}</small>
+                <p class="ui-field-error field-error">{{ serverError('phone') }}</p>
               }
             </div>
 
             <div class="form-actions">
-              <button type="button" class="cancel-button" [disabled]="saving()" (click)="cancelEditing()">
-                {{ 'common.cancel' | transloco }}
-              </button>
-              <button type="submit" class="save-button" [disabled]="saving()">
+              <button type="submit" class="ui-btn" [disabled]="saving()">
                 {{ (saving() ? 'common.saving' : 'common.saveChanges') | transloco }}
+              </button>
+              <button type="button" class="ui-btn ui-btn--secondary" [disabled]="saving()" (click)="cancelEditing()">
+                {{ 'common.cancel' | transloco }}
               </button>
             </div>
           </form>
         } @else {
-          <dl class="profile-details">
+          <dl class="details">
+            <div>
+              <dt>{{ 'auth.register.name' | transloco }}</dt>
+              <dd>{{ user.name }}</dd>
+            </div>
             <div>
               <dt>{{ 'account.email' | transloco }}</dt>
               <dd>{{ user.email }}</dd>
@@ -112,22 +135,14 @@
             </div>
           </dl>
         }
-      </div>
-    </section>
+      </section>
 
-    <!-- Change password: this device stays signed in, the API signs out the others -->
-    <section class="profile-card security-card" aria-labelledby="password-title">
-      <div class="profile-avatar" aria-hidden="true">
-        <i class="bi bi-shield-lock"></i>
-      </div>
-      <div class="profile-content">
-        <div class="profile-heading">
-          <div>
-            <p class="eyebrow">{{ 'account.security' | transloco }}</p>
-            <h2 id="password-title">{{ 'account.passwordTitle' | transloco }}</h2>
-          </div>
+      <!-- Change password: this device stays signed in, the API signs out the others -->
+      <section class="ui-card account-card" aria-labelledby="password-title">
+        <div class="card-head">
+          <h2 id="password-title">{{ 'account.passwordTitle' | transloco }}</h2>
           @if (!changingPassword()) {
-            <button type="button" class="edit-button" (click)="startChangingPassword()">
+            <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" (click)="startChangingPassword()">
               <i class="bi bi-key" aria-hidden="true"></i>
               {{ 'account.changePassword' | transloco }}
             </button>
@@ -135,101 +150,61 @@
         </div>
 
         @if (changingPassword()) {
-          <form class="profile-form" [formGroup]="passwordForm" (ngSubmit)="savePassword()" novalidate>
+          <form class="account-form" [formGroup]="passwordForm" (ngSubmit)="savePassword()" novalidate>
             @if (passwordFormError()) {
-              <p class="form-error full-row" role="alert">{{ passwordFormError() }}</p>
+              <p class="ui-field-error" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ passwordFormError() }}</p>
             }
 
-            <div class="form-field full-row">
+            <div class="ui-field">
               <label for="pw-current">{{ 'account.currentPassword' | transloco }}</label>
               <input id="pw-current" type="password" formControlName="current_password" autocomplete="current-password" />
               @if (passwordForm.controls.current_password.touched && passwordForm.controls.current_password.invalid) {
-                <small class="field-error">{{ 'auth.errors.password' | transloco }}</small>
+                <p class="ui-field-error field-error">{{ 'auth.errors.password' | transloco }}</p>
               } @else if (passwordServerError('current_password')) {
-                <small class="field-error">{{ passwordServerError('current_password') }}</small>
+                <p class="ui-field-error field-error">{{ passwordServerError('current_password') }}</p>
               }
             </div>
 
-            <div class="form-field">
+            <div class="ui-field">
               <label for="pw-new">{{ 'auth.reset.newPassword' | transloco }}</label>
-              <input id="pw-new" type="password" formControlName="password" autocomplete="new-password" />
+              <input id="pw-new" type="password" formControlName="password" autocomplete="new-password" aria-describedby="pw-hint" />
+              <p id="pw-hint" class="ui-field-hint">{{ 'account.changePasswordHint' | transloco }}</p>
               @if (passwordForm.controls.password.touched && passwordForm.controls.password.invalid) {
-                <small class="field-error">{{ 'auth.register.errors.passwordMin' | transloco }}</small>
+                <p class="ui-field-error field-error">{{ 'auth.register.errors.passwordMin' | transloco }}</p>
               } @else if (passwordServerError('password')) {
-                <small class="field-error">{{ passwordServerError('password') }}</small>
+                <p class="ui-field-error field-error">{{ passwordServerError('password') }}</p>
               }
             </div>
 
-            <div class="form-field">
+            <div class="ui-field">
               <label for="pw-confirm">{{ 'auth.register.confirmPassword' | transloco }}</label>
               <input id="pw-confirm" type="password" formControlName="password_confirmation" autocomplete="new-password" />
               @if (passwordForm.controls.password_confirmation.touched && passwordForm.hasError('passwordMismatch')) {
-                <small class="field-error">{{ 'auth.register.errors.mismatch' | transloco }}</small>
+                <p class="ui-field-error field-error">{{ 'auth.register.errors.mismatch' | transloco }}</p>
               }
             </div>
 
-            <small class="field-hint full-row">{{ 'account.changePasswordHint' | transloco }}</small>
-
             <div class="form-actions">
-              <button type="button" class="cancel-button" [disabled]="savingPassword()" (click)="cancelChangingPassword()">
-                {{ 'common.cancel' | transloco }}
-              </button>
-              <button type="submit" class="save-button" [disabled]="savingPassword()">
+              <button type="submit" class="ui-btn" [disabled]="savingPassword()">
                 {{ (savingPassword() ? 'common.saving' : 'account.changePassword') | transloco }}
+              </button>
+              <button type="button" class="ui-btn ui-btn--secondary" [disabled]="savingPassword()" (click)="cancelChangingPassword()">
+                {{ 'common.cancel' | transloco }}
               </button>
             </div>
           </form>
         } @else {
-          <p class="field-hint security-text">{{ 'account.passwordText' | transloco }}</p>
+          <p class="card-text">{{ 'account.passwordText' | transloco }}</p>
         }
-      </div>
-    </section>
-
-    <section class="account-section" aria-labelledby="account-links-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">{{ 'account.quickAccess' | transloco }}</p>
-          <h2 id="account-links-title">{{ 'account.shoppingInfo' | transloco }}</h2>
-        </div>
-      </div>
-
-      <div class="account-links">
-        <a routerLink="/orders" class="account-link-card">
-          <span class="account-link-icon"><i class="bi bi-receipt"></i></span>
-          <span class="account-link-copy">
-            <strong>{{ 'account.ordersLink' | transloco }}</strong>
-            <small>{{ 'account.ordersHint' | transloco }}</small>
-          </span>
-          <i class="bi bi-arrow-right account-link-arrow" aria-hidden="true"></i>
-        </a>
-
-        <a routerLink="/account/addresses" class="account-link-card">
-          <span class="account-link-icon"><i class="bi bi-geo-alt"></i></span>
-          <span class="account-link-copy">
-            <strong>{{ 'account.addressesLink' | transloco }}</strong>
-            <small>{{ 'account.addressesHint' | transloco }}</small>
-          </span>
-          <i class="bi bi-arrow-right account-link-arrow" aria-hidden="true"></i>
-        </a>
-
-        <a routerLink="/account/loyalty" class="account-link-card">
-          <span class="account-link-icon"><i class="bi bi-coin"></i></span>
-          <span class="account-link-copy">
-            <strong>{{ 'account.pointsLink' | transloco }}</strong>
-            <small>{{ 'account.pointsHint' | transloco }}</small>
-          </span>
-          <i class="bi bi-arrow-right account-link-arrow" aria-hidden="true"></i>
-        </a>
-      </div>
-    </section>
+      </section>
+    </div>
   } @else if (loading()) {
     <p class="account-state" role="status">{{ 'account.loading' | transloco }}</p>
   } @else {
-    <section class="account-state" role="alert">
-      <i class="bi bi-person-exclamation" aria-hidden="true"></i>
-      <h2>{{ 'account.loadErrorTitle' | transloco }}</h2>
-      <p>{{ loadError() || ('account.pleaseRetry' | transloco) }}</p>
-      <button type="button" class="retry-button" (click)="loadProfile()">{{ 'common.tryAgain' | transloco }}</button>
-    </section>
+    <div role="alert">
+      <app-empty-state icon="bi-person-exclamation" [title]="'account.loadErrorTitle' | transloco" [text]="loadError() || ('account.pleaseRetry' | transloco)">
+        <button type="button" class="ui-btn" (click)="loadProfile()">{{ 'common.tryAgain' | transloco }}</button>
+      </app-empty-state>
+    </div>
   }
 </main>

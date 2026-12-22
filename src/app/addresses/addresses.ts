@@ -13,10 +13,31 @@ import { apiErrorMessage } from '../utils/api-error';
 import { showToast } from '../utils/toast';
 import { ProvinceNamePipe } from '../pipes/province-name.pipe';
 import { FORM_ERRORS } from '../directives/field-error.directive';
+import { PageHeader } from '../ui/page-header/page-header';
+import { Breadcrumbs } from '../ui/breadcrumbs/breadcrumbs';
+import { EmptyState } from '../ui/empty-state/empty-state';
+import { ErrorSummary, FieldProblem } from '../ui/error-summary/error-summary';
+
+// The id of each field on the page, and the message shown under it (for the error summary)
+const FIELD_IDS: Record<string, string> = {
+  label: 'address-label',
+  recipient_name: 'address-recipient',
+  phone: 'address-phone',
+  province: 'address-province',
+  district: 'address-district',
+  address_line: 'address-street',
+};
+const FIELD_MESSAGES: Record<string, string> = {
+  label: 'addresses.errors.label',
+  recipient_name: 'addresses.errors.recipient',
+  phone: 'addresses.errors.phone',
+  province: 'addresses.errors.province',
+  address_line: 'addresses.errors.street',
+};
 
 @Component({
   selector: 'app-addresses',
-  imports: [ReactiveFormsModule, FORM_ERRORS, TranslocoPipe, ProvinceNamePipe],
+  imports: [ReactiveFormsModule, FORM_ERRORS, TranslocoPipe, ProvinceNamePipe, PageHeader, Breadcrumbs, EmptyState, ErrorSummary],
   templateUrl: './addresses.html',
   styleUrl: './addresses.css',
 })
@@ -40,6 +61,10 @@ export class Addresses {
   saving = signal(false);
   formError = signal('');
   serverErrors = signal<Record<string, string[]>>({});
+
+  // The same problems as under the fields, listed above the form (each one links to its field).
+  // The keyboard focus still goes to the first wrong field, as before.
+  problems = signal<FieldProblem[]>([]);
 
   // The form and its rules (checked in the browser before anything is sent)
   form = this.fb.nonNullable.group({
@@ -143,6 +168,11 @@ export class Addresses {
   save(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched(); // show every field error at once
+      this.problems.set(
+        Object.entries(this.form.controls)
+          .filter(([name, control]) => control.invalid && FIELD_MESSAGES[name])
+          .map(([name]) => ({ fieldId: FIELD_IDS[name], message: translate(FIELD_MESSAGES[name]) })),
+      );
       return;
     }
 
@@ -216,6 +246,11 @@ export class Addresses {
     ) {
       // Validation errors from Laravel, grouped by field name
       this.serverErrors.set(err.error.errors);
+      this.problems.set(
+        Object.entries(err.error.errors as Record<string, string[]>)
+          .filter(([name]) => FIELD_IDS[name])
+          .map(([name, messages]) => ({ fieldId: FIELD_IDS[name], message: messages[0] })),
+      );
     } else {
       this.formError.set(apiErrorMessage(err));
     }
@@ -224,5 +259,6 @@ export class Addresses {
   private clearErrors(): void {
     this.formError.set('');
     this.serverErrors.set({});
+    this.problems.set([]);
   }
 }

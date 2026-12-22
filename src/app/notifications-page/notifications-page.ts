@@ -8,13 +8,18 @@ import { NotificationTextPipe } from '../pipes/notification-text.pipe';
 import { NotificationService } from '../services/notification.service';
 import { apiErrorMessage } from '../utils/api-error';
 import { notificationIcon, notificationLink } from '../utils/notification-view';
+import { PageHeader } from '../ui/page-header/page-header';
+import { Breadcrumbs } from '../ui/breadcrumbs/breadcrumbs';
+import { EmptyState } from '../ui/empty-state/empty-state';
+import { Pagination } from '../ui/pagination/pagination';
+import { Tabs } from '../ui/tabs/tabs';
 
 // The full list of the user's notifications, with pages and an "unread only" filter.
 // The same page serves /account/notifications (shop) and /admin/notifications (staff):
-// the route's data { admin: true } only changes the heading.
+// the route's data { admin: true } picks the admin's own look (the shop has the new one).
 @Component({
   selector: 'app-notifications-page',
-  imports: [TranslocoPipe, LocalDatePipe, NotificationTextPipe],
+  imports: [TranslocoPipe, LocalDatePipe, NotificationTextPipe, PageHeader, Breadcrumbs, EmptyState, Pagination, Tabs],
   templateUrl: './notifications-page.html',
   styleUrl: './notifications-page.css',
 })
