@@ -794,6 +794,12 @@
   },
   "ui": {
     "size": "Size",
-    "colour": "Colour"
+    "colour": "Colour",
+    "breadcrumb": "Breadcrumb",
+    "pagination": "Pages",
+    "pageN": "Page {{ page }}",
+    "steps": "Steps",
+    "stepDone": "Done",
+    "errorSummary": "Please check these fields"
   }
 }

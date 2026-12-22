@@ -1,0 +1,36 @@
+@if (last() > 1) {
+  <nav class="pager" [attr.aria-label]="'ui.pagination' | transloco">
+    <button type="button" class="pager-btn pager-step" [disabled]="page() <= 1" (click)="go(page() - 1)">
+      <i class="bi bi-chevron-left" aria-hidden="true"></i>
+      <span>{{ 'common.previous' | transloco }}</span>
+    </button>
+
+    <ol class="pager-numbers">
+      @for (n of numbers(); track $index) {
+        <li>
+          @if (n === null) {
+            <span class="pager-gap" aria-hidden="true">…</span>
+          } @else {
+            <button
+              type="button"
+              class="pager-btn"
+              [class.is-current]="n === page()"
+              [attr.aria-current]="n === page() ? 'page' : null"
+              [attr.aria-label]="'ui.pageN' | transloco: { page: n }"
+              (click)="go(n)"
+            >
+              {{ n }}
+            </button>
+          }
+        </li>
+      }
+    </ol>
+
+    <p class="pager-phone">{{ 'common.pageOf' | transloco: { page: page(), last: last() } }}</p>
+
+    <button type="button" class="pager-btn pager-step" [disabled]="page() >= last()" (click)="go(page() + 1)">
+      <span>{{ 'common.next' | transloco }}</span>
+      <i class="bi bi-chevron-right" aria-hidden="true"></i>
+    </button>
+  </nav>
+}

@@ -19,3 +19,7 @@ ones we are least sure about. Check each one in the app (switch to ខ្មែ�
 | `admin.categories.intro`, `switchOffText`, `switchOffTextChildren` | Admin > Categories (page text and the switch-off question) | Rewritten: a switched-off category now hides its products too |
 | `nav.cartCount` | Shop header: the cart button's name, and the screen-reader message when the cart count changes | កន្ត្រក ទំនិញ {{ count }} (e.g. "Cart, 2 items") |
 | `ui.size`, `ui.colour` | Product page (from Batch 6): the titles above the size boxes and colour circles | Short labels: ទំហំ, ពណ៌ |
+| `ui.breadcrumb` | Screen readers only: the name of the "Home / Fashion / ..." trail | ផ្លូវរុករក ("navigation path"): is there a more natural word? |
+| `ui.pagination`, `ui.pageN` | Screen readers: the page-number row ("Pages") and each number ("Page 3") | ទំព័រ, ទំព័រ {{ page }} |
+| `ui.steps`, `ui.stepDone` | Checkout steps (later part): the list name, and "Done" read after a finished step | ជំហាន, រួចរាល់ |
+| `ui.errorSummary` | The red box at the top of a long form after a failed save | សូមពិនិត្យប្រអប់ទាំងនេះ ("please check these boxes"): polite enough? |

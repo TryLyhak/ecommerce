@@ -1,0 +1,24 @@
+<ol class="steps" [attr.aria-label]="'ui.steps' | transloco">
+  @for (step of steps(); track $index; let i = $index) {
+    <li
+      class="step"
+      [class.is-done]="i < current()"
+      [class.is-current]="i === current()"
+      [attr.aria-current]="i === current() ? 'step' : null"
+    >
+      <span class="step-mark" aria-hidden="true">
+        @if (i < current()) {
+          <i class="bi bi-check-lg"></i>
+        } @else {
+          {{ i + 1 }}
+        }
+      </span>
+      <span class="step-label">
+        {{ step }}
+        @if (i < current()) {
+          <span class="visually-hidden">({{ 'ui.stepDone' | transloco }})</span>
+        }
+      </span>
+    </li>
+  }
+</ol>

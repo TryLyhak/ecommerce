@@ -1,0 +1,15 @@
+@if (problems().length) {
+  <div class="error-summary" tabindex="-1" [attr.aria-labelledby]="titleId">
+    <h2 class="error-summary-title" [id]="titleId">
+      <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+      {{ 'ui.errorSummary' | transloco }}
+    </h2>
+    <ul class="error-summary-list">
+      @for (problem of problems(); track problem.fieldId) {
+        <li>
+          <a [href]="'#' + problem.fieldId" (click)="goToField($event, problem.fieldId)">{{ problem.message }}</a>
+        </li>
+      }
+    </ul>
+  </div>
+}

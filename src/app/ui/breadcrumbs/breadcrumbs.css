@@ -1,0 +1,33 @@
+.crumbs-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+/* A "/" between the steps, drawn by CSS so screen readers do not read it */
+.crumbs-item + .crumbs-item::before {
+  content: '/';
+  margin-inline-end: var(--space-2);
+  color: var(--muted);
+}
+
+.crumbs-item a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.crumbs-item a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+/* The current page: in ink, and long names wrap instead of running off the screen */
+.crumbs-item [aria-current='page'] {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}

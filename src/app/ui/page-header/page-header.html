@@ -1,0 +1,12 @@
+<header class="page-head">
+  <div class="page-head-crumbs"><ng-content select="[crumbs]" /></div>
+  <div class="page-head-row">
+    <div class="page-head-text">
+      <h1 class="page-head-title">{{ title() }}</h1>
+      @if (subtitle()) {
+        <p class="page-head-subtitle">{{ subtitle() }}</p>
+      }
+    </div>
+    <div class="page-head-actions"><ng-content select="[actions]" /></div>
+  </div>
+</header>

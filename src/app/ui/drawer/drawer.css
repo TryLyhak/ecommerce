@@ -36,7 +36,7 @@
 
 /* The page behind is darkened so the panel stands out */
 .ui-drawer::backdrop {
-  background: rgb(14 20 33 / 0.5);
+  background: var(--backdrop);
 }
 
 .drawer-inner {

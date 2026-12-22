@@ -1,0 +1,71 @@
+.steps {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+/* Each step takes an equal share; a line joins it to the next one */
+.step {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.step:not(:last-child)::after {
+  content: '';
+  flex: 1;
+  min-width: var(--space-3);
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.step-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  font-variant-numeric: tabular-nums;
+}
+
+.step.is-current,
+.step.is-done {
+  color: var(--ink);
+}
+
+.step.is-current .step-mark,
+.step.is-done .step-mark {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Phones: only the numbers, plus the name of the current step */
+@media (max-width: 575.98px) {
+  .step:not(.is-current) .step-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .step {
+    flex: none;
+  }
+
+  .step.is-current {
+    flex: 1;
+  }
+}

@@ -1,4 +1,7 @@
 .footer {
+  /* This panel is dark in both themes: keyboard focus rings are white inside it (3:1 or more) */
+  --focus-outline: 2px solid var(--on-inverse);
+  --focus-ring: 0 0 0 2px var(--on-inverse);
   background: var(--inverse-bg);
   color: white;
   margin-top: 4rem;

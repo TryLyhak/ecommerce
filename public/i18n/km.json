@@ -794,6 +794,12 @@
   },
   "ui": {
     "size": "ទំហំ",
-    "colour": "ពណ៌"
+    "colour": "ពណ៌",
+    "breadcrumb": "ផ្លូវរុករក",
+    "pagination": "ទំព័រ",
+    "pageN": "ទំព័រ {{ page }}",
+    "steps": "ជំហាន",
+    "stepDone": "រួចរាល់",
+    "errorSummary": "សូមពិនិត្យប្រអប់ទាំងនេះ"
   }
 }

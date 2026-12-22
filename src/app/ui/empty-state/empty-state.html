@@ -1,0 +1,12 @@
+<div class="empty">
+  <span class="empty-picture" aria-hidden="true"><i class="bi" [class]="icon()"></i></span>
+  @if (level() === 2) {
+    <h2 class="empty-title">{{ title() }}</h2>
+  } @else {
+    <h3 class="empty-title">{{ title() }}</h3>
+  }
+  @if (text()) {
+    <p class="empty-text">{{ text() }}</p>
+  }
+  <div class="empty-actions"><ng-content /></div>
+</div>

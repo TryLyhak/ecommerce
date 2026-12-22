@@ -1,0 +1,666 @@
+/* ==== Shared shop pieces: every class starts with "ui-" ====
+   Plain CSS classes for the small things every page needs: buttons, fields, badges, tables...
+   Bigger pieces with behaviour (tabs, pagination, breadcrumbs, the checkout steps...) are Angular
+   components in src/app/ui/. All colours come from the tokens in styles.css, so light and dark
+   mode work without extra rules. The admin does not use these classes yet. */
+
+/* ---- Page container: the content width with page margins ---- */
+.ui-container {
+  width: 100%;
+  max-width: calc(var(--page-wide) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---- Buttons ----
+   .ui-btn                 the main action: black (light in dark mode)
+   .ui-btn--secondary      outlined in ink, for the second choice
+   .ui-btn--quiet          looks like a link (for "View all", "Clear")
+   .ui-btn--danger         delete and other risky actions
+   .ui-btn--sm             36px tall (dense places), .ui-btn--block full width
+   aria-busy="true"        shows a small spinner while saving (add the "Saving..." text yourself) */
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--accent);
+  border-radius: var(--r-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 600 var(--fs-sm) / 1.2 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.ui-btn:hover:not(:disabled) {
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
+  color: var(--on-accent);
+}
+
+.ui-btn--secondary {
+  border-color: var(--ink);
+  background: transparent;
+  color: var(--ink);
+}
+
+.ui-btn--secondary:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.ui-btn--quiet {
+  padding-inline: var(--space-2);
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.ui-btn--quiet:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.ui-btn--danger {
+  border-color: var(--danger-text);
+  background: transparent;
+  color: var(--danger-text);
+}
+
+.ui-btn--danger:hover:not(:disabled) {
+  border-color: var(--danger-text);
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.ui-btn--sm {
+  min-height: 36px;
+  padding-inline: var(--space-4);
+}
+
+.ui-btn--block {
+  width: 100%;
+}
+
+.ui-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* The small spinner while something is being saved */
+.ui-btn[aria-busy='true']::before {
+  content: '';
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: ui-spin 0.8s linear infinite;
+}
+
+@keyframes ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* A small arrow icon after a button or link text ("Shop now", "View all").
+   Put aria-hidden="true" on the <i>: the words already say where it goes. */
+.ui-arrow {
+  font-size: 0.9em;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+a:hover > .ui-arrow,
+button:hover > .ui-arrow {
+  transform: translateX(2px);
+}
+
+/* ---- Icon-only buttons: they always need an aria-label ----
+   .ui-icon-btn            44px, round, no background (header icons, close buttons)
+   .ui-square-btn          44px, square, black (the search button)
+   .ui-square-btn--outline 44px, square, white with a grey border (the cart button on cards) */
+.ui-icon-btn,
+.ui-square-btn {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--fs-lg);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.ui-icon-btn:hover {
+  background: var(--surface-2);
+}
+
+.ui-square-btn {
+  border: 1px solid var(--accent);
+  border-radius: var(--r-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.ui-square-btn:hover:not(:disabled) {
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
+}
+
+.ui-square-btn--outline {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.ui-square-btn--outline:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: var(--surface);
+}
+
+.ui-square-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---- Fields: the label above the box, a hint or an error below it ---- */
+.ui-field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.ui-field > label {
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.ui-field input,
+.ui-field select,
+.ui-field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--input-bg);
+  color: var(--ink);
+  font: inherit;
+}
+
+/* The focus ring replaces the outline on fields (see --focus-ring) */
+.ui-field input:focus-visible,
+.ui-field select:focus-visible,
+.ui-field textarea:focus-visible {
+  border-color: var(--ink);
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.ui-field [aria-invalid='true'] {
+  border-color: var(--danger-text);
+}
+
+.ui-field-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+/* An error under a field: an icon and words, never colour alone */
+.ui-field-error {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--danger-text);
+  font-size: var(--fs-sm);
+}
+
+/* ---- Checkboxes and radio buttons: the whole 44px row can be clicked ---- */
+.ui-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.ui-check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+/* A choice shown as a card (saved addresses, payment methods at checkout) */
+.ui-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.ui-choice:has(input:checked) {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.ui-choice input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--ink);
+}
+
+/* ---- Badges (on products) and status chips (orders, payments, reviews) ----
+   The words carry the meaning; the colour only helps. */
+.ui-badge,
+.ui-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 24px;
+  padding: 0 var(--space-3);
+  border-radius: var(--r-pill);
+  background: var(--neutral-bg);
+  color: var(--neutral-text);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ui-badge--sale {
+  background: var(--sale);
+  color: var(--on-sale);
+}
+
+.ui-badge--low,
+.ui-status--warning {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.ui-status--success {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.ui-status--danger {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.ui-status--info {
+  background: var(--info-bg);
+  color: var(--info-text);
+}
+
+/* Khmer words are long: chips may wrap instead of overflowing */
+html[lang='km'] .ui-status,
+html[lang='km'] .ui-badge {
+  white-space: normal;
+}
+
+/* ---- Tags: a chosen filter you can remove ("Shoes ×"). A real <button> with an aria-label. ---- */
+.ui-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+
+.ui-tag:hover {
+  border-color: var(--ink);
+}
+
+/* ---- Cards and panels ---- */
+.ui-card {
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+/* A section title with a "View all" link on the other side */
+.ui-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.ui-section-head h2 {
+  margin: 0;
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  letter-spacing: var(--track-tight);
+}
+
+/* ---- The product card shell (the product card itself moves to it in Part 3) ----
+   <article class="ui-pcard">
+     <div class="ui-pcard-media"> photo, .ui-pcard-sale, .ui-pcard-actions (heart, compare) </div>
+     <div class="ui-pcard-body"> name, category, rating, .ui-price-row </div>
+   </article> */
+.ui-pcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.ui-pcard-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--media-bg);
+}
+
+/* Any photo fits: the whole picture is shown on the grey well */
+.ui-pcard-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ui-pcard-sale {
+  position: absolute;
+  inset-block-start: var(--space-3);
+  inset-inline-start: var(--space-3);
+}
+
+.ui-pcard-actions {
+  position: absolute;
+  inset-block-start: var(--space-1);
+  inset-inline-end: var(--space-1);
+  display: grid;
+}
+
+/* A white circle on the photo (heart, compare). The button is 44px; the circle inside is 34px.
+   The photo well is light in both themes, so these colours stay the same in dark mode. */
+.ui-circle-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #111111; /* 18.9:1 on the white circle */
+  cursor: pointer;
+}
+
+.ui-circle-btn::before {
+  content: '';
+  grid-area: 1 / 1;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.ui-circle-btn > i {
+  grid-area: 1 / 1;
+  position: relative;
+}
+
+/* A saved product: the filled heart in terracotta (5.4:1 on the white circle) */
+.ui-circle-btn[aria-pressed='true'] {
+  color: #a5532f;
+}
+
+.ui-pcard-body {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: var(--space-1);
+  padding: var(--space-4);
+}
+
+.ui-pcard-name {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* Khmer names get a third line instead of being cut */
+html[lang='km'] .ui-pcard-name {
+  line-height: 1.6;
+  -webkit-line-clamp: 3;
+}
+
+.ui-pcard-category {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+/* ---- Prices: tabular figures, so columns of prices line up ---- */
+.ui-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+
+.ui-price {
+  color: var(--ink);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-price-old {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  text-decoration: line-through;
+}
+
+/* Small terracotta text: a deal or a sale detail (never the only sign of it) */
+.ui-terra {
+  color: var(--terra);
+}
+
+/* ---- Tables (the admin moves to them later) ----
+   Add .ui-table--stack to turn every row into a small card on phones; each <td> then needs
+   data-label="Column name" for the label shown in front of its value. */
+.ui-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+
+.ui-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+
+.ui-table th,
+.ui-table td {
+  height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.ui-table th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.ui-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ui-table tbody tr:hover {
+  background: var(--accent-soft);
+}
+
+.ui-table .ui-num {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+@media (max-width: 767.98px) {
+  .ui-table--stack thead {
+    display: none;
+  }
+
+  .ui-table--stack tr {
+    display: grid;
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ui-table--stack td {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    height: auto;
+    padding: var(--space-1) 0;
+    border: 0;
+  }
+
+  .ui-table--stack td::before {
+    content: attr(data-label);
+    color: var(--muted);
+  }
+
+  .ui-table--stack .ui-num {
+    text-align: end;
+  }
+}
+
+/* ---- Accordions: a native <details> with <summary> (keyboard and screen readers for free) ----
+   <details class="ui-accordion"><summary>Shop</summary> ...links... </details> */
+.ui-accordion {
+  border-bottom: 1px solid var(--line);
+}
+
+.ui-accordion > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 48px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.ui-accordion > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The chevron: drawn with two borders in the text colour, turned when open */
+.ui-accordion > summary::after {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: var(--space-2);
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.ui-accordion[open] > summary::after {
+  transform: rotate(-135deg);
+}
+
+.ui-accordion-body {
+  padding-bottom: var(--space-4);
+}
+
+/* ---- sweetalert2 pop-ups and toasts in the shop (the admin keeps its own look) ---- */
+html:not(.admin-area) .swal2-popup {
+  border-radius: var(--r-md);
+  font-family: var(--font-body);
+}
+
+html:not(.admin-area) .swal2-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+}
+
+html:not(.admin-area) .swal2-container.swal2-backdrop-show {
+  background: var(--backdrop);
+}
+
+/* Toasts: a dark panel with white text in both themes (it stays readable on any page) */
+html:not(.admin-area) .swal2-popup.swal2-toast {
+  border: 1px solid var(--inverse-line);
+  background: var(--inverse-bg);
+  box-shadow: var(--shadow-lg);
+  color: var(--on-inverse);
+}
+
+html:not(.admin-area) .swal2-toast .swal2-title {
+  color: var(--on-inverse);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+html:not(.admin-area) .swal2-toast .swal2-close {
+  color: var(--inverse-muted);
+}
+
+html:not(.admin-area) .swal2-toast .swal2-close:hover {
+  color: var(--on-inverse);
+}
+
+html:not(.admin-area) .swal2-toast .swal2-timer-progress-bar {
+  background: var(--inverse-muted);
+}

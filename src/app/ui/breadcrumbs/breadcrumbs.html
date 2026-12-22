@@ -1,0 +1,13 @@
+<nav class="crumbs" [attr.aria-label]="'ui.breadcrumb' | transloco">
+  <ol class="crumbs-list">
+    @for (item of items(); track $index; let last = $last) {
+      <li class="crumbs-item">
+        @if (last || !item.link) {
+          <span [attr.aria-current]="last ? 'page' : null">{{ item.label }}</span>
+        } @else {
+          <a [routerLink]="item.link">{{ item.label }}</a>
+        }
+      </li>
+    }
+  </ol>
+</nav>

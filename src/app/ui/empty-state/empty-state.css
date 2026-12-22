@@ -1,0 +1,41 @@
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding: var(--space-7) var(--space-4);
+  text-align: center;
+}
+
+/* The picture: a large outline icon in a soft round panel */
+.empty-picture {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin-bottom: var(--space-2);
+  border-radius: 50%;
+  background: var(--circle);
+  color: var(--ink);
+  font-size: 2.5rem;
+}
+
+.empty-title {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: 700;
+}
+
+.empty-text {
+  margin: 0;
+  color: var(--muted);
+}
+
+.empty-actions:not(:empty) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}

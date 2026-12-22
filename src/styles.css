@@ -1,98 +1,114 @@
-/* Fonts are self-hosted: DM Sans, Playfair Display (Latin letters only) and Noto Sans Khmer
-   come from the @fontsource packages, listed in angular.json "styles" (no Google Fonts, no CDN). */
+/* Fonts are self-hosted: DM Sans (Latin letters only) and Noto Sans Khmer come from the
+   @fontsource packages, listed in angular.json "styles" (no Google Fonts, no CDN).
+   Playfair Display is still loaded for the admin (see "The admin area" below). */
 
+/* The shared shop pieces: buttons, fields, badges, tables... (all start with "ui-") */
+@import './ui.css';
+
+/* ==== Design tokens (the new Scott Shop design, Batch 6) ====
+   White and soft grey everywhere, warm cream only for the big home panels, near-black buttons,
+   and terracotta only where a deal needs your eye. Every colour pair below was checked for
+   WCAG AA in light and dark (text 4.5:1 or more; field borders, focus rings and icons 3:1 or more):
+   see src/app/ui/tokens-contrast.spec.ts, which checks them on every "npm test".
+   The admin area keeps its own look for now: see "The admin area" further down. */
 :root {
-  --color-text: #172033;
-  --color-muted: #5f6a7c; /* darker for WCAG AA on the cream page */
-  --color-page: #f7f5f0;
-  --color-surface: #ffffff;
-  --color-surface-subtle: #f6f4ef;
-  --color-accent: #b84a2a; /* darker coral: small text passes WCAG AA (4.5:1) on the page, panels and white */
-  --color-accent-hover: #a8432a;
-  --color-border: #e8e5de;
-  --color-success: #27834a;
-  --color-warning: #b77919;
-  --color-danger: #a44c4c;
+  --color-text: #111111; /* near-black text: 18.9:1 on white */
+  --color-muted: #5c5c5c; /* quieter text: 6.7:1 on white, 5.6:1 on the warm panel */
+  --color-page: #ffffff;
+  --color-surface: #ffffff; /* cards, menus, pop-ups */
+  --color-surface-subtle: #f5f4f1; /* soft grey bands: the top bar, table heads, filter panels */
+  --color-accent: #111111; /* the main action (black button) and links */
+  --color-accent-hover: #333333; /* white text on it: 12.6:1 */
+  --color-border: #e6e6e6; /* quiet lines between parts of a page */
+  --color-success: #256b40;
+  --color-warning: #8f5300;
+  --color-danger: #b3261e; /* errors (always with an icon and words, never colour alone) */
 
+  /* One font family for Latin letters (headings 700, text 400); Khmer: see the Khmer block */
   --font-body: 'DM Sans', sans-serif;
-  --font-display: 'Playfair Display', serif;
+  --font-display: 'DM Sans', sans-serif;
 
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4rem; /* gaps between big page sections */
-  --space-9: 6rem;
+  /* ---- Spacing: steps of 4px ---- */
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem; /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-5: 1.5rem; /* 24px */
+  --space-6: 2rem; /* 32px */
+  --space-7: 3rem; /* 48px: gaps between home sections on a phone */
+  --space-8: 4rem; /* 64px: gaps between home sections on a desktop */
+  --space-9: 6rem; /* 96px */
 
-  /* ---- Type scale: the only 9 text sizes. 12px (--fs-xs) is the smallest text anywhere. ---- */
+  /* ---- Type scale: 12 14 16 18 20 24 30, then two title sizes that grow with the screen.
+     12px (--fs-xs) is the smallest text anywhere. ---- */
   --fs-xs: 0.75rem; /* 12px: small labels, badges */
   --fs-sm: 0.875rem; /* 14px: secondary text, table cells, buttons */
   --fs-md: 1rem; /* 16px: body text */
   --fs-lg: 1.125rem; /* 18px */
   --fs-xl: 1.25rem; /* 20px: card titles */
   --fs-2xl: 1.5rem; /* 24px: section titles */
-  --fs-3xl: 1.875rem; /* 30px */
-  --fs-4xl: 2.25rem; /* 36px: page titles */
-  --fs-5xl: 3rem; /* 48px */
+  --fs-3xl: 1.875rem; /* 30px: page titles */
+  --fs-4xl: clamp(1.875rem, 1.45rem + 1.4vw, 2.375rem); /* 30 -> 38px: big titles */
+  --fs-5xl: clamp(2.125rem, 1.25rem + 3vw, 3.5rem); /* 34 -> 56px: the home hero */
 
   /* ---- Letter spacing. In Khmer all four are 0 (see the Khmer block below),
      because extra space between letters breaks Khmer words apart. ---- */
   --track-tight: -0.02em; /* big headings */
   --track-snug: 0.02em;
-  --track-caps: 0.06em; /* small CAPITAL-LETTER labels */
-  --track-wide: 0.15em; /* the small coloured line above a page title */
+  --track-caps: 0.06em;
+  --track-wide: 0.15em;
 
-  /* ---- Corners ---- */
-  --r-sm: 0.5rem; /* 8px: buttons, inputs, small boxes */
-  --r-md: 0.75rem; /* 12px: cards */
-  --r-lg: 1rem; /* 16px: big panels */
-  --r-pill: 999px; /* fully round ends: pills, badges */
+  /* ---- Corners (from the reference picture) ---- */
+  --r-sm: 0.375rem; /* 6px: buttons, fields, chips, small boxes */
+  --r-md: 0.625rem; /* 10px: cards, promo tiles, drawers, pop-ups */
+  --r-lg: 0.75rem; /* 12px: the home hero and big panels */
+  --r-pill: 999px; /* fully round ends: badges, counters */
 
-  /* ---- Shadows: three levels ---- */
-  --shadow-sm: 0 1px 3px rgb(23 32 51 / 0.12); /* small round buttons on pictures */
-  --shadow-md: 0 8px 24px rgb(23 32 51 / 0.05); /* cards and panels at rest */
-  --shadow-lg: 0 14px 32px rgb(23 32 51 / 0.12); /* hover lift, menus, pop-up panels */
-  --shadow-accent: 0 8px 18px rgb(231 111 81 / 0.25); /* the soft coral glow under a coral button */
+  /* ---- Shadows: almost none. Cards are flat with a thin line; only things that float
+     (menus, drawers, sticky bars, toasts) get a soft shadow. ---- */
+  --shadow-sm: 0 1px 2px rgb(17 17 17 / 0.08); /* small round buttons on photos */
+  --shadow-md: 0 1px 2px rgb(17 17 17 / 0.04); /* cards and panels at rest: nearly flat */
+  --shadow-lg: 0 8px 24px rgb(17 17 17 / 0.1); /* menus, drawers, sticky bars, toasts */
+  --shadow-accent: none;
 
-  /* ---- Motion: three durations. All of them become (almost) 0 for people who asked their
-     device for less motion: see the "prefers-reduced-motion" rule further down. ---- */
-  --dur-fast: 120ms; /* small changes: colour, border */
-  --dur: 200ms; /* most hover and open/close changes */
-  --dur-slow: 320ms; /* bigger movements: page entrance, sliding panels */
-  --ease-out: cubic-bezier(0.2, 0.65, 0.3, 1); /* quick start, gentle stop: things arriving */
+  /* ---- Motion: only after something you did (open, add, choose). All of it becomes
+     (almost) 0 for people who asked their device for less motion: see "prefers-reduced-motion". ---- */
+  --dur-fast: 120ms; /* colour changes */
+  --dur: 180ms; /* open and close */
+  --dur-slow: 240ms; /* drawers */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1); /* quick start, gentle stop */
 
-  /* ---- Page widths ---- */
-  --page-wide: 1240px; /* product lists, home, compare, cart, contact */
+  /* ---- Page widths. Breakpoints (in @media rules; CSS variables cannot be used there):
+     phones from 360px, tablets 768px, desktops 1024px, wide screens 1440px. ---- */
+  --page-wide: 1320px; /* home, product lists, cart, checkout */
   --page-mid: 1080px; /* product page, account */
   --page-narrow: 900px; /* wishlist, points, notifications */
+  --gutter: clamp(1rem, 3vw, 2rem); /* page margin: 16px on a phone, 32px on a desktop */
+  --measure: 40rem; /* the longest comfortable line of text */
 
-  /* ---- The "photo well": the soft panel behind product photos.
-     It stays light in dark mode too, so photos with a white background look intentional. ---- */
-  --media-bg: var(--color-surface-subtle);
-  --on-media: var(--color-muted); /* text and icons drawn on the photo well (4.5:1 or more) */
+  /* ---- The "photo well": the light grey panel behind product photos.
+     It stays light in dark mode too, so any photo looks right. ---- */
+  --media-bg: #eeeeee;
+  --on-media: #5c5c5c; /* text and icons drawn on the photo well: 5.8:1 */
 
-  /* ---- Colours that are the same in light and dark mode ---- */
-  --heart: #e11d48; /* wishlist heart */
-  --star: #f59e0b; /* rating stars */
-  --on-photo: #fff; /* text on top of a darkened photo (the home hero) */
-  --on-inverse: #fff; /* text on a panel that is dark in both themes */
-  --inverse-muted: #c1c8d3; /* quieter text on those dark panels */
-  --inverse-accent: #ffc6b8; /* pink highlights on dark panels and the hero */
-  --inverse-brand: #f08a6c; /* coral on the dark admin sidebar */
-  --inverse-surface: #2a354a; /* a box inside a dark panel */
-  --inverse-line: #344057; /* a line inside a dark panel */
+  /* ---- Colours that do not come from the base palette ---- */
+  --heart: #a5532f; /* a saved (filled) wishlist heart */
+  --star: #b07812; /* rating stars: 3.8:1 on white */
+  --on-photo: #fff; /* text on top of a darkened photo */
+  --on-inverse: #fff; /* text on a panel that is dark in both themes (the footer) */
+  --inverse-muted: #b3b3b6; /* quieter text on those dark panels: 8.4:1 */
+  --inverse-accent: #f0a27e; /* terracotta on the dark footer */
+  --inverse-brand: #f08a6c; /* the admin sidebar mark */
+  --inverse-surface: #26262a; /* a box inside a dark panel */
+  --inverse-line: #3a3a3f; /* a line inside a dark panel */
 
-  --line-strong: #d1d5db; /* a border that must show a little more than --line */
-  --skeleton: #f1efea; /* the grey "loading" shapes... */
-  --skeleton-shine: #e8e5de; /* ...and the light that moves across them */
+  --line-strong: #8a8a8a; /* field, checkbox and size-box borders: 3.5:1, so you can see the box */
+  --skeleton: #f0f0ee; /* the grey "loading" shapes... */
+  --skeleton-shine: #e6e6e3; /* ...and the light that moves across them */
 
-  --focus-outline: 3px solid var(--accent);
-  /* For text fields: a solid 2px ring around the box (the outline is removed there).
-     Solid, so it stands out from the page by at least 3:1 in light and dark mode. */
-  --focus-ring: 0 0 0 2px var(--accent);
+  --focus-outline: 2px solid var(--ink);
+  /* For text fields: a solid 2px ring around the box (the outline is removed there) */
+  --focus-ring: 0 0 0 2px var(--ink);
 
   --ink: var(--color-text);
   --muted: var(--color-muted);
@@ -102,39 +118,50 @@
   --accent-dark: var(--color-accent-hover);
   --line: var(--color-border);
 
-  /* ---- Theme tokens (added for dark mode). Components use these instead of fixed colours. ---- */
-  --surface-2: var(--color-surface-subtle); /* a slightly different panel, e.g. table header */
+  /* ---- Theme tokens. Components use these instead of fixed colours. ---- */
+  --surface-2: var(--color-surface-subtle);
   --input-bg: #ffffff;
   --on-ink: #ffffff; /* text on a button whose background is var(--ink) */
   --on-accent: #ffffff; /* text on a button whose background is var(--accent) */
-  --inverse-bg: #172033; /* panels that stay dark in both themes (footer, contact card) */
-  /* A pale tint of the accent, e.g. a highlighted row or the flash sale countdown.
-     9% keeps coral text on it at 4.5:1 or more (WCAG AA). */
-  --accent-soft: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  --inverse-bg: #19191b; /* panels that stay dark in both themes (the footer) */
+  --accent-soft: color-mix(in srgb, var(--accent) 5%, var(--surface)); /* a highlighted row */
 
-  /* Badges and messages: a soft background with a strong text colour (both pass WCAG AA) */
-  --success-bg: #dcfce7;
-  --success-text: #166534;
-  --warning-bg: #fef3c7;
-  --warning-text: #92400e;
-  --danger-bg: #fdecea;
-  --danger-text: #b42318;
-  --on-danger: #ffffff; /* text on a button whose background is var(--color-danger) */
-  --info-bg: #dbeafe;
-  --info-text: #1e40af;
-  --neutral-bg: #eef1f5;
-  --neutral-text: #3d4a5c;
+  /* Badges and messages: a soft background with a strong text colour (5.4:1 or more) */
+  --success-bg: #e5f2e8;
+  --success-text: #256b40;
+  --warning-bg: #fbf0dc;
+  --warning-text: #8f5300;
+  --danger-bg: #fce9e7;
+  --danger-text: #b3261e;
+  --on-danger: #ffffff;
+  --info-bg: #e7eef8;
+  --info-text: #2e5a8f;
+  --neutral-bg: #efefef;
+  --neutral-text: #3d3d3d;
+
+  /* ---- New in this design ---- */
+  --warm: #f0eae5; /* the warm cream panel: home hero, first promo tile */
+  --warm-soft: #faf6f3; /* a lighter cream band: the trust strip, "thank you" panel */
+  --tile-grey: #f4f4f4; /* the grey promo tile */
+  --circle: #f6f6f6; /* behind the round category pictures */
+  --terra: #a5532f; /* small terracotta text: 5.4:1 on white, 4.5:1 on the warm panel */
+  --terra-display: #b66b4b; /* ONLY for big text (24px and up): the hero headline's 2nd line */
+  --sale: #a5532f; /* the sale pill ("-20%", "Hot")... */
+  --on-sale: #ffffff; /* ...with white text: 5.4:1 */
+  --dark-tile: #1f1f1f; /* the dark promo tile... */
+  --dark-tile-kicker: #d9c08a; /* ...its small gold line: 9.3:1 */
+  --backdrop: rgb(17 17 17 / 0.5); /* behind drawers and pop-ups */
 
   /* Form controls and scrollbars follow the theme */
   color-scheme: light;
 }
 
 /* ---- Khmer: the Noto Sans Khmer font (self-hosted, from @fontsource) only when <html lang="km">.
-   Latin letters keep our normal fonts; Khmer letters fall through to Noto Sans Khmer.
+   Latin letters keep DM Sans; Khmer letters fall through to Noto Sans Khmer.
    The font files download only when Khmer letters are on the page (unicode-range). ---- */
 html[lang='km'] {
   --font-body: 'DM Sans', 'Noto Sans Khmer', sans-serif;
-  --font-display: 'Playfair Display', 'Noto Sans Khmer', serif;
+  --font-display: 'DM Sans', 'Noto Sans Khmer', sans-serif;
 
   /* No extra space between letters: it would spread Khmer words apart */
   --track-tight: 0;
@@ -148,59 +175,82 @@ html[lang='km'] body {
   line-height: 1.7;
 }
 
+html[lang='km']:not(.admin-area) body {
+  line-height: 1.75;
+}
+
+html[lang='km']:not(.admin-area) :is(h1, h2, h3, h4) {
+  line-height: 1.45;
+}
+
 /* ---- Dark theme: the same names with dark values. Set on <html> by the script in index.html. ---- */
 [data-theme='dark'] {
-  --color-text: #ecebe7;
-  --color-muted: #a3abb9;
-  --color-page: #14161a;
-  --color-surface: #1d2027;
-  --color-surface-subtle: #252932;
-  --color-accent: #f08a6c; /* lighter than the light-mode coral, so small text stays readable */
-  --color-accent-hover: #f4a287;
-  --color-border: #343944;
-  --color-success: #5cc98a;
-  --color-warning: #e0a84a;
-  --color-danger: #e07a7a;
+  --color-text: #f2f2f2;
+  --color-muted: #ababab; /* 7.6:1 on the cards */
+  --color-page: #141414;
+  --color-surface: #1a1a1a;
+  --color-surface-subtle: #1f1f1f;
+  --color-accent: #f2f2f2; /* buttons turn light, with dark text */
+  --color-accent-hover: #ffffff;
+  --color-border: #2e2e2e;
+  --color-success: #86d3a0;
+  --color-warning: #f2c36b;
+  --color-danger: #ff9c91;
 
-  /* Dark mode separates panels mostly with borders, so the shadows stay soft */
-  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.4);
-  --shadow-md: 0 10px 28px rgb(0 0 0 / 0.3);
-  --shadow-lg: 0 18px 40px rgb(0 0 0 / 0.45);
+  /* Dark mode separates panels with lines, so the shadows stay soft */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: none;
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.5);
 
-  --media-bg: #e9e6df; /* the photo well stays light (see the light-mode comment) */
-  --on-media: #545e6f; /* 5.2:1 on the light photo well */
-  --line-strong: var(--color-border);
-  --skeleton: var(--color-surface-subtle);
-  --skeleton-shine: var(--color-border);
+  --media-bg: #e6e6e6; /* the photo well stays light */
+  --on-media: #5c5c5c; /* 5.4:1 on it */
+  --heart: #e89a78;
+  --star: #e8b950;
+  --inverse-surface: #1f1f22;
+  --inverse-line: #303035;
+  --line-strong: #7d7d7d; /* 4.1:1 on the cards */
+  --skeleton: #1f1f1f;
+  --skeleton-shine: #2a2a2a;
 
-  --input-bg: #161a20;
-  --on-ink: #14161a;
-  --on-accent: #14161a;
-  --inverse-bg: #0d0f13;
-  --accent-soft: color-mix(in srgb, var(--accent) 11%, var(--surface)); /* dark mode keeps 11% (5.5:1) */
+  --input-bg: #141414;
+  --on-ink: #141414;
+  --on-accent: #141414;
+  --inverse-bg: #0e0e0f;
+  --accent-soft: color-mix(in srgb, var(--accent) 8%, var(--surface));
 
-  --success-bg: #163a26;
-  --success-text: #86efac;
-  --warning-bg: #3d2e12;
-  --warning-text: #fcd34d;
-  --danger-bg: #3f1d1d;
-  --danger-text: #fca5a5;
-  --on-danger: #14161a;
-  --info-bg: #1b2a4a;
-  --info-text: #93c5fd;
-  --neutral-bg: #2a2f38;
-  --neutral-text: #cbd2dc;
+  --success-bg: #16301f;
+  --success-text: #86d3a0;
+  --warning-bg: #33270f;
+  --warning-text: #f2c36b;
+  --danger-bg: #3b1a18;
+  --danger-text: #ff9c91;
+  --on-danger: #141414;
+  --info-bg: #18263c;
+  --info-text: #9dc0f0;
+  --neutral-bg: #262626;
+  --neutral-text: #d0d0d0;
+
+  --warm: #27221e;
+  --warm-soft: #211d1a;
+  --tile-grey: #1f1f1f;
+  --circle: #1f1f1f;
+  --terra: #e89a78;
+  --terra-display: #d08a6a;
+  --dark-tile: #0b0b0b;
+  --backdrop: rgb(0 0 0 / 0.6);
 
   color-scheme: dark;
 }
 
-/* ==== The admin area keeps its earlier look (the admin polish comes later) ====
+/* ==== The admin area keeps its earlier look (the admin parts of the redesign come later) ====
    <html class="admin-area"> is set by index.html on load and by App when the address
-   starts with /admin. These blocks put back the values the admin was built with. */
+   starts with /admin. These blocks put back the values the admin was built with,
+   for every token whose value the new shop design changes. */
 html.admin-area {
   --color-text: #172033;
   --color-muted: #5f6a7c;
   --color-page: #f7f5f0;
+  --color-surface: #ffffff;
   --color-surface-subtle: #f6f4ef;
   --color-accent: #b84a2a;
   --color-accent-hover: #a8432a;
@@ -208,11 +258,7 @@ html.admin-area {
   --color-success: #27834a;
   --color-warning: #b77919;
   --color-danger: #a44c4c;
-  --font-body: 'DM Sans', sans-serif;
   --font-display: 'Playfair Display', serif;
-  --fs-xl: 1.25rem;
-  --fs-2xl: 1.5rem;
-  --fs-3xl: 1.875rem;
   --fs-4xl: 2.25rem;
   --fs-5xl: 3rem;
   --r-sm: 0.5rem;
@@ -222,10 +268,10 @@ html.admin-area {
   --shadow-md: 0 8px 24px rgb(23 32 51 / 0.05);
   --shadow-lg: 0 14px 32px rgb(23 32 51 / 0.12);
   --shadow-accent: 0 8px 18px rgb(231 111 81 / 0.25);
-  --dur-fast: 120ms;
   --dur: 200ms;
   --dur-slow: 320ms;
   --ease-out: cubic-bezier(0.2, 0.65, 0.3, 1);
+  --page-wide: 1240px;
   --media-bg: var(--color-surface-subtle);
   --on-media: var(--color-muted);
   --heart: #e11d48;
@@ -237,6 +283,11 @@ html.admin-area {
   --line-strong: #d1d5db;
   --skeleton: #f1efea;
   --skeleton-shine: #e8e5de;
+  --focus-outline: 3px solid var(--accent);
+  --focus-ring: 0 0 0 2px var(--accent);
+  --input-bg: #ffffff;
+  --on-ink: #ffffff;
+  --on-accent: #ffffff;
   --inverse-bg: #172033;
   --accent-soft: color-mix(in srgb, var(--accent) 9%, var(--surface));
   --success-bg: #dcfce7;
@@ -245,6 +296,7 @@ html.admin-area {
   --warning-text: #92400e;
   --danger-bg: #fdecea;
   --danger-text: #b42318;
+  --on-danger: #ffffff;
   --info-bg: #dbeafe;
   --info-text: #1e40af;
   --neutral-bg: #eef1f5;
@@ -459,31 +511,6 @@ a:active {
   }
 }
 
-::view-transition-old(root) {
-  animation: route-fade-out var(--dur-fast) ease-out both;
-}
-
-::view-transition-new(root) {
-  animation: route-fade-in var(--dur-slow) cubic-bezier(0.2, 0.65, 0.3, 1) both;
-}
-
-@keyframes route-fade-out {
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes route-fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 .skeleton-grid {
   align-items: stretch;
 }
@@ -623,11 +650,6 @@ a:active {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: 0.01ms !important;
   }
 
   *,
@@ -941,27 +963,6 @@ a:active {
   display: block;
   text-align: center;
   text-decoration: none;
-}
-
-/* ==== Shared pieces ("ui-" classes) ==== */
-
-/* A round 44px button that holds only an icon (it always needs an aria-label) */
-.ui-icon-btn {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  border-radius: var(--r-pill);
-  background: transparent;
-  color: var(--ink);
-  font-size: var(--fs-lg);
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-out);
-}
-
-.ui-icon-btn:hover {
-  background: var(--surface-2);
 }
 
 /* While a drawer (app-drawer) is open, the page behind it does not scroll */
