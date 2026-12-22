@@ -37,11 +37,24 @@ describe('Slider (home carousel)', () => {
     expect(page.querySelectorAll('.carousel-item').length).toBe(0);
   });
 
-  it('shows the 2 standard slides when no banner is showing', () => {
+  it('shows our own slide (two-tone headline, no arrows) when no banner is showing', () => {
     const page = render([]);
-    expect(page.querySelectorAll('.carousel-item').length).toBe(2);
-    expect(page.querySelector('.carousel-item img')?.getAttribute('src')).toBe('/pic1.avif');
-    expect(page.querySelector('.carousel-control-next')).not.toBeNull();
+    expect(page.querySelectorAll('.carousel-item').length).toBe(1);
+    expect(page.querySelector('.carousel-item img')?.getAttribute('src')).toBe('/pic2.jpg');
+    expect(page.querySelector('h1.hero-title .hero-accent')).not.toBeNull();
+    expect(page.querySelector('.hero-controls')).toBeNull();
+  });
+
+  it('never plays by itself, and shows three true trust badges', () => {
+    const page = render([banner(1), banner(2)]);
+    const carousel = page.querySelector('.carousel')!;
+    expect(carousel.hasAttribute('data-bs-ride')).toBeFalse();
+    expect(carousel.getAttribute('data-bs-interval')).toBe('false');
+    expect([...page.querySelectorAll('.hero-trust li')].map((li) => li.textContent!.trim())).toEqual([
+      'Cash on delivery',
+      'KHQR payments',
+      'Delivery to your province',
+    ]);
   });
 
   it('shows the banners in order, with shop links only', () => {
@@ -52,9 +65,11 @@ describe('Slider (home carousel)', () => {
     ]);
 
     const slides = [...page.querySelectorAll('.carousel-item')];
-    expect(slides.map((slide) => slide.querySelector('h5')?.textContent?.trim())).toEqual(['Rainy sale', 'Banner 3', 'Banner 9']);
+    expect(slides.map((slide) => slide.querySelector('h2')?.textContent?.trim())).toEqual(['Rainy sale', 'Banner 3', 'Banner 9']);
     expect(slides[0].classList).toContain('active');
-    expect(slides[0].querySelector('img')?.getAttribute('alt')).toBe('Rainy sale');
+    // The title is on the page as text, so the photo needs no second name
+    expect(slides[0].querySelector('img')?.getAttribute('alt')).toBe('');
+    expect(page.querySelectorAll('h1').length).toBe(1); // the page title, for screen readers
     expect(slides[0].querySelector('p')?.textContent).toContain('Up to 30% off');
 
     const links = slides.map((slide) => slide.querySelector('a'));
@@ -70,7 +85,7 @@ describe('Slider (home carousel)', () => {
   it('has no arrows or dots for a single banner', () => {
     const page = render([banner(1)]);
     expect(page.querySelectorAll('.carousel-item').length).toBe(1);
-    expect(page.querySelector('.carousel-control-next')).toBeNull();
+    expect(page.querySelector('.hero-controls')).toBeNull();
     expect(page.querySelector('.carousel-indicators')).toBeNull();
   });
 });

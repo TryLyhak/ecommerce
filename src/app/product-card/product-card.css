@@ -1,251 +1,82 @@
-/* Main product card */
+/* The card uses the shared shell in ui.css (.ui-pcard...); only the parts below are its own */
+:host {
+  display: block;
+  height: 100%;
+}
+
 .product-card {
   height: 100%;
 }
 
-.product-card .card {
-  height: 100%;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  overflow: hidden;
-  background: var(--surface);
-  position: relative;
-  transition: transform var(--dur) ease, box-shadow var(--dur) ease;
+/* The photo fills the 4:3 grey well, whatever its own shape */
+.card-photo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
 }
 
-.product-card .card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-lg);
+.card-photo img {
+  min-height: 0;
 }
 
-/* Product image area */
-.product-image-link {
-  aspect-ratio: 4 / 3;
-  display: block;
-  background: var(--media-bg);
-  overflow: hidden;
+.card-drawing {
+  width: 38%;
+  color: var(--on-media);
+}
+
+/* The name is the card's link; the whole name is clickable */
+.ui-pcard-name a {
+  color: inherit;
   text-decoration: none;
 }
 
-.pro-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  padding: clamp(12px, 4%, 22px);
-  transition: transform var(--dur-slow) ease;
+.ui-pcard-name a:hover {
+  text-decoration: underline;
 }
 
-.product-card .card:hover .pro-img {
-  transform: scale(1.04);
-}
-
-/* Image placeholder */
-.no-image {
-  width: 100%;
-  height: 100%;
+/* Prices on the left, the square cart button on the right, at the bottom of the card */
+.card-buy {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  background: var(--media-bg);
-  color: var(--on-media);
+  flex-wrap: wrap; /* a narrow card (2 columns on a phone): the button goes under the price */
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+.card-prices {
+  flex: 1 1 7.5rem;
+  min-width: 0;
+}
+
+.card-khr {
+  white-space: nowrap;
+}
+
+.card-buy .ui-square-btn {
+  margin-inline-start: auto;
+}
+
+@media (max-width: 575.98px) {
+  .ui-pcard-body {
+    padding: var(--space-3);
+  }
+}
+
+.card-prices p,
+.card-out {
+  margin: 0;
+}
+
+.card-khr,
+.card-out {
+  color: var(--muted);
   font-size: var(--fs-sm);
 }
 
-/* Category badge */
-.category-badge {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 2;
-  background: var(--inverse-bg);
-  color: var(--on-inverse);
-  padding: 5px 10px;
-  font-size: var(--fs-xs);
-  border-radius: var(--r-lg);
-}
-
-/* Card content */
-.product-card .card-body {
+.ui-pcard-body {
   display: flex;
   flex-direction: column;
-  padding: 18px;
-  flex: 1;
-}
-
-/* Product name */
-.product-title {
-  font-size: var(--fs-lg);
-  font-weight: 600;
-  color: var(--ink);
-  margin-bottom: 12px;
-
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* USD price */
-.price-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 4px;
-}
-
-.price {
-  font-size: var(--fs-lg);
-  font-weight: 700;
-  color: var(--ink);
-}
-
-/* Original price shown struck through */
-.old-price {
-  color: var(--muted);
-  font-size: var(--fs-sm);
-  text-decoration: line-through;
-}
-
-/* "-20%" next to the old price */
-.discount-pill {
-  background: var(--danger-bg);
-  border-radius: var(--r-pill);
-  color: var(--danger-text);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  padding: 0.1rem 0.45rem;
-}
-
-/* The flash sale countdown under the price */
-.flash-row {
-  margin-bottom: 6px;
-}
-
-/* Khmer Riel price */
-.price-khr {
-  font-size: var(--fs-sm);
-  color: var(--muted);
-  margin-bottom: 12px;
-}
-
-/* Product description */
-.product-description {
-  font-size: var(--fs-sm);
-  color: var(--muted);
-  line-height: 1.5;
-  margin-bottom: 18px;
-
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* Add to cart button */
-.add-button {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-
-  width: 100%;
-  padding: 10px 16px;
-
-  border: none;
-  border-radius: var(--r-sm);
-
-  background: var(--ink);
-  color: var(--on-ink);
-
-  font-size: var(--fs-sm);
-  font-weight: 500;
-
-  cursor: pointer;
-  transition: all var(--dur) ease;
-
-  margin-top: auto;
-}
-
-.add-button:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--ink) 82%, var(--surface));
-  transform: translateX(2px);
-}
-
-/* The "Choose your options" link looks like the button */
-a.add-button {
-  text-decoration: none;
-}
-
-a.add-button:hover {
-  color: var(--on-ink);
-}
-
-.add-button:disabled {
-  background: var(--line);
-  color: var(--muted);
-  cursor: not-allowed;
-  box-shadow: none;
-  transform: none;
-}
-/* Heart button in the top right corner of the card */
-.product-card .card {
-  position: relative;
-}
-
-.wishlist-heart {
-  align-items: center;
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  border: 0;
-  border-radius: 50%;
-  box-shadow: var(--shadow-sm);
-  color: var(--muted);
-  cursor: pointer;
-  display: flex;
-  font-size: var(--fs-md);
-  height: 2.2rem;
-  justify-content: center;
-  position: absolute;
-  right: 0.7rem;
-  top: 0.7rem;
-  width: 2.2rem;
-  z-index: 3;
-}
-
-.wishlist-heart:hover {
-  color: var(--heart);
-}
-
-.wishlist-heart.saved {
-  color: var(--heart);
-}
-
-.wishlist-heart:disabled {
-  cursor: wait;
-  opacity: 0.6;
-}
-
-/* The compare button sits under the heart */
-.compare-toggle {
-  top: 3.3rem;
-}
-
-.compare-toggle:hover,
-.compare-toggle.saved {
-  color: var(--accent);
-}
-
-/* Responsive */
-@media (max-width: 576px) {
-  .product-card .card-body {
-    padding: 14px;
-  }
-
-  .product-title {
-    font-size: var(--fs-md);
-  }
-
-  .price {
-    font-size: var(--fs-md);
-  }
 }

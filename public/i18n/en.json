@@ -201,7 +201,6 @@
     "days": "{{ days }}d"
   },
   "home": {
-    "curated": "Curated for you",
     "titleStart": "Find something",
     "titleEm": "beautiful.",
     "viewAll": "View all products",
@@ -212,33 +211,46 @@
     "emptyText": "There are no products to show right now. Browse the full collection soon.",
     "browse": "Browse products",
     "sections": {
-      "featured": "Featured products",
       "categories": "Shop by category",
       "newArrivals": "New arrivals",
       "bestSellers": "Best sellers",
-      "recentlyViewed": "Recently viewed"
+      "recentlyViewed": "Recently viewed",
+      "trending": "Trending now",
+      "recommended": "Recommended for you"
     },
-    "seeMore": "See all",
     "productCount": {
       "one": "{{ count }} product",
       "other": "{{ count }} products"
     },
     "clearRecent": "Clear",
     "recentlyCleared": "Your recently viewed list was cleared.",
-    "recentlyClearFailed": "We couldn't clear the list. Please try again."
+    "recentlyClearFailed": "We couldn't clear the list. Please try again.",
+    "viewAllShort": "View all",
+    "scrollBack": "Show earlier categories",
+    "scrollForward": "Show more categories",
+    "tiles": {
+      "upTo": "Up to -{{ percent }}%",
+      "flashTitle": "Deals for a short time",
+      "flashAction": "Shop the deals",
+      "newTitle": "Fresh in the shop",
+      "newAction": "Explore now",
+      "bestTitle": "Our customers' favourites",
+      "bestAction": "See the favourites"
+    },
+    "trust": {
+      "cod": "Cash on delivery",
+      "codText": "Pay when your order arrives.",
+      "khqr": "KHQR payments",
+      "khqrText": "Scan and pay with your bank app.",
+      "province": "Delivery to your province",
+      "provinceText": "The delivery fee is shown at checkout.",
+      "chat": "Live chat help",
+      "chatText": "Ask us in the chat on any page."
+    }
   },
   "slider": {
-    "showFirst": "Show first promotion",
-    "showSecond": "Show second promotion",
-    "slide1Alt": "Summer sale promotion",
-    "slide1Kicker": "The seasonal edit",
     "slide1Text": "Thoughtful finds for everyday living, curated just for you.",
-    "slide1Cta": "Shop the sale",
-    "slide2Alt": "Featured products from the new collection",
     "slide2Kicker": "Thoughtful by design",
-    "slide2TitleStart": "Made to be",
-    "slide2TitleEm": "loved.",
-    "slide2Text": "Discover pieces that bring a little more joy to your routine.",
     "slide2Cta": "Explore products",
     "prev": "Previous promotion",
     "next": "Next promotion",
@@ -285,7 +297,9 @@
       "zoomIn": "Zoom in",
       "zoomOut": "Zoom out",
       "resetZoom": "Reset zoom"
-    }
+    },
+    "addNamed": "Add {{ name }} to cart",
+    "chooseOptionsFor": "Choose options for {{ name }}"
   },
   "catalog": {
     "eyebrow": "SCOTT. STORE / COLLECTION",

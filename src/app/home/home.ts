@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Slider } from '../slider/slider';
@@ -11,24 +11,51 @@ import { Banner, FlashSale, HomeSections, Product } from '../models/product.mode
 import { Countdown } from '../countdown/countdown';
 import { LocalizedPipe } from '../pipes/localized.pipe';
 import { PluralKeyPipe } from '../pipes/plural-key.pipe';
+import { LineArt } from '../ui/line-art/line-art';
+import { EmptyState } from '../ui/empty-state/empty-state';
 
-// One product row of the home page (its title and the products the server chose)
+// One product row of the home page (its title and the products the server chose).
+// The id is the anchor: the header's "Best sellers" link jumps to #home-bestSellers.
 interface ProductSection {
-  key: 'featured' | 'newArrivals' | 'bestSellers';
+  id: string;
+  title: string; // translation key
   products: Product[];
-  link: string | null; // "View all" goes here (null = no link)
+}
+
+// A promo tile, built only from what the server sent (no invented offers)
+interface PromoTile {
+  kind: 'flash' | 'new' | 'best';
+  kicker: string; // translation keys
+  title: string;
+  titleParams?: Record<string, unknown>;
+  action: string;
+  fragment: string; // the home section it jumps to
+  photo: string | null; // the first product photo of that group
+  endsAt?: string; // flash sale only: the countdown
 }
 
 @Component({
   selector: 'app-home',
-  imports: [Slider, ProductCard, RouterModule, NgTemplateOutlet, Countdown, TranslocoPipe, LocalizedPipe, PluralKeyPipe],
+  imports: [
+    Slider,
+    ProductCard,
+    RouterModule,
+    NgTemplateOutlet,
+    Countdown,
+    TranslocoPipe,
+    LocalizedPipe,
+    PluralKeyPipe,
+    LineArt,
+    EmptyState,
+  ],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
 export class Home {
   private catalog = inject(CatalogService);
   private recentlyViewedStore = inject(RecentlyViewedStore);
-  readonly skeletonCards = Array.from({ length: 4 });
+  readonly skeletonCards = Array.from({ length: 5 });
+  private readonly categoryRow = viewChild<ElementRef<HTMLElement>>('categoryRow');
 
   // Signals: the template re-renders automatically when they change
   sections = signal<HomeSections | null>(null);
@@ -42,26 +69,82 @@ export class Home {
   // The flash sales running right now (the section is hidden when there are none)
   flashSales = signal<FlashSale[]>([]);
 
-  // Featured, then (after the categories) New arrivals and Best sellers. An empty one is hidden.
-  readonly firstSections = computed(() => this.productSections().slice(0, 1));
-  readonly laterSections = computed(() => this.productSections().slice(1));
   readonly categories = computed(() => this.sections()?.categories ?? []);
+
+  // "Trending now" (best sellers) comes after the tiles; "Recommended for you" (featured) and
+  // "New arrivals" after the trust strip. An empty one is hidden.
+  readonly trending = computed<ProductSection>(() => ({
+    id: 'home-bestSellers',
+    title: 'home.sections.trending',
+    products: this.sections()?.best_sellers ?? [],
+  }));
+  readonly laterSections = computed<ProductSection[]>(() => [
+    { id: 'home-featured', title: 'home.sections.recommended', products: this.sections()?.featured ?? [] },
+    { id: 'home-newArrivals', title: 'home.sections.newArrivals', products: this.sections()?.new_arrivals ?? [] },
+  ]);
 
   // The last products this visitor looked at (their own list only; hidden when empty)
   readonly recentlyViewed = computed(() => this.recentlyViewedStore.products() ?? []);
   clearing = signal(false);
 
   // True when the shop has no product to show at all
-  readonly empty = computed(() => this.productSections().every((section) => section.products.length === 0));
+  readonly empty = computed(
+    () => this.trending().products.length === 0 && this.laterSections().every((section) => section.products.length === 0),
+  );
 
-  private productSections = computed<ProductSection[]>(() => {
+  // The promo tiles: the running flash sale (only while one runs), new arrivals, best sellers
+  readonly tiles = computed<PromoTile[]>(() => {
     const home = this.sections();
-    return [
-      { key: 'featured', products: home?.featured ?? [], link: null },
-      { key: 'newArrivals', products: home?.new_arrivals ?? [], link: '/product-page' },
-      { key: 'bestSellers', products: home?.best_sellers ?? [], link: null },
-    ];
+    const tiles: PromoTile[] = [];
+    const sale = this.flashSales().find((item) => item.products.length > 0);
+    if (sale) {
+      // The biggest discount among the products the server put in this sale
+      const best = Math.max(
+        0,
+        ...sale.products.map((item) =>
+          item.price > 0 ? Math.round(((item.price - item.current_price) / item.price) * 100) : 0,
+        ),
+      );
+      tiles.push({
+        kind: 'flash',
+        kicker: 'flash.title',
+        title: best > 0 ? 'home.tiles.upTo' : 'home.tiles.flashTitle',
+        titleParams: { percent: best },
+        action: 'home.tiles.flashAction',
+        fragment: 'deals',
+        photo: sale.products[0].main_image,
+        endsAt: sale.ends_at,
+      });
+    }
+    if (home?.new_arrivals.length) {
+      tiles.push({
+        kind: 'new',
+        kicker: 'home.sections.newArrivals',
+        title: 'home.tiles.newTitle',
+        action: 'home.tiles.newAction',
+        fragment: 'home-newArrivals',
+        photo: home.new_arrivals[0].main_image,
+      });
+    }
+    if (home?.best_sellers.length) {
+      tiles.push({
+        kind: 'best',
+        kicker: 'home.sections.bestSellers',
+        title: 'home.tiles.bestTitle',
+        action: 'home.tiles.bestAction',
+        fragment: 'home-bestSellers',
+        photo: home.best_sellers[0].main_image,
+      });
+    }
+    return tiles;
   });
+
+  // The ‹ › buttons of the category row (phones): scroll by most of its width
+  scrollCategories(direction: 1 | -1): void {
+    const row = this.categoryRow()?.nativeElement;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    row?.scrollBy({ left: direction * row.clientWidth * 0.8, behavior: still ? 'auto' : 'smooth' });
+  }
 
   ngOnInit(): void {
     this.loadProducts();

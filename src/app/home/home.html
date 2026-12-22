@@ -1,107 +1,138 @@
-<main class="home-page container py-4 py-lg-5">
+<main class="home-page ui-container">
   <app-slider [banners]="banners()"></app-slider>
 
-  <!-- Flash sales: only shown while a sale is live. "Top deals" in the header jumps here (#deals). -->
-  <div id="deals" class="deals-anchor">
-  @for (sale of flashSales(); track sale.id) {
-    @if (sale.products.length > 0) {
-      <section class="flash-section" [attr.aria-label]="sale.name">
-        <div class="section-heading flash-heading">
-          <div>
-            <p class="eyebrow"><i class="bi bi-lightning-charge-fill"></i> {{ 'flash.title' | transloco }}</p>
-            <h2>{{ sale.name }}</h2>
-            @if (sale.description) {
-              <p class="flash-description">{{ sale.description }}</p>
-            }
-          </div>
-          <app-countdown [endsAt]="sale.ends_at" size="large" (ended)="onFlashSaleEnded()" />
-        </div>
-
-        <div class="product-grid">
-          @for (item of sale.products.slice(0, 8); track item.id) {
-            <app-product-card [product]="item"></app-product-card>
-          }
-        </div>
-      </section>
-    }
-  }
-  </div>
-
-  <div class="section-heading">
-    <div>
-      <p class="eyebrow">{{ 'home.curated' | transloco }}</p>
-      <h1>{{ 'home.titleStart' | transloco }} <em>{{ 'home.titleEm' | transloco }}</em></h1>
-    </div>
-    <a routerLink="/product-page" class="view-all">{{ 'home.viewAll' | transloco }} <i class="bi bi-arrow-up-right"></i></a>
-  </div>
-
   @if (loading()) {
-    <div class="product-grid skeleton-grid" role="status" [attr.aria-label]="'home.loadingProducts' | transloco" aria-busy="true">
+    <div class="home-grid home-section" role="status" [attr.aria-label]="'home.loadingProducts' | transloco" aria-busy="true">
       @for (card of skeletonCards; track $index) {
         <div class="skeleton-card" aria-hidden="true">
           <span class="skeleton-media"></span>
           <div class="skeleton-content">
             <span class="skeleton-line skeleton-line--title"></span>
             <span class="skeleton-line skeleton-line--price"></span>
-            <span class="skeleton-line skeleton-line--copy"></span>
-            <span class="skeleton-line skeleton-line--button"></span>
           </div>
         </div>
       }
     </div>
   } @else if (errorMessage()) {
-    <section class="home-state" role="alert">
-      <i class="bi bi-cloud-slash" aria-hidden="true"></i>
-      <h2>{{ 'home.loadErrorTitle' | transloco }}</h2>
-      <p>{{ errorMessage() | transloco }}</p>
-      <button type="button" class="state-button" (click)="loadProducts()" [disabled]="loading()">
-        {{ 'common.tryAgain' | transloco }}
-      </button>
+    <section class="home-section" role="alert">
+      <app-empty-state icon="bi-cloud-slash" [title]="'home.loadErrorTitle' | transloco" [text]="errorMessage() | transloco">
+        <button type="button" class="ui-btn" (click)="loadProducts()" [disabled]="loading()">
+          {{ 'common.tryAgain' | transloco }}
+        </button>
+      </app-empty-state>
     </section>
   } @else if (empty()) {
-    <section class="home-state">
-      <i class="bi bi-bag" aria-hidden="true"></i>
-      <h2>{{ 'home.emptyTitle' | transloco }}</h2>
-      <p>{{ 'home.emptyText' | transloco }}</p>
-      <a routerLink="/product-page" class="state-button">{{ 'home.browse' | transloco }}</a>
+    <section class="home-section">
+      <app-empty-state icon="bi-bag" [title]="'home.emptyTitle' | transloco" [text]="'home.emptyText' | transloco">
+        <a routerLink="/product-page" class="ui-btn">{{ 'home.browse' | transloco }}</a>
+      </app-empty-state>
     </section>
   } @else {
-    <!-- Featured -->
-    @for (section of firstSections(); track section.key) {
-      <ng-container *ngTemplateOutlet="productRow; context: { $implicit: section }" />
-    }
-
-    <!-- Categories: each opens the product list filtered on it -->
+    <!-- Shop by category: round pictures (our own line drawings until categories have photos) -->
     @if (categories().length > 0) {
       <section class="home-section" aria-labelledby="home-categories">
-        <h2 id="home-categories" class="section-title">{{ 'home.sections.categories' | transloco }}</h2>
-        <ul class="category-list">
-          @for (category of categories(); track category.id) {
-            <li>
-              <a [routerLink]="['/product-page']" [queryParams]="{ category: category.slug }" class="category-link">
-                <span>{{ category | localized: 'name' }}</span>&ngsp;<small>{{ 'home.productCount' | pluralKey: category.product_count | transloco: { count: category.product_count } }}</small>
-              </a>
-            </li>
-          }
-        </ul>
+        <div class="ui-section-head">
+          <h2 id="home-categories">{{ 'home.sections.categories' | transloco }}</h2>
+          <a routerLink="/product-page" class="view-all">
+            {{ 'home.viewAllShort' | transloco }} <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="category-scroller">
+          <button type="button" class="ui-icon-btn scroll-button" (click)="scrollCategories(-1)" [attr.aria-label]="'home.scrollBack' | transloco">
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+          </button>
+          <ul class="category-row" #categoryRow>
+            @for (category of categories(); track category.id) {
+              <li>
+                <a [routerLink]="['/product-page']" [queryParams]="{ category: category.slug }" class="category-link">
+                  <span class="category-circle"><app-line-art [words]="[category.slug, category.name]" /></span>
+                  <span class="category-name">{{ category | localized: 'name' }}</span>&ngsp;<small>{{ 'home.productCount' | pluralKey: category.product_count | transloco: { count: category.product_count } }}</small>
+                </a>
+              </li>
+            }
+          </ul>
+          <button type="button" class="ui-icon-btn scroll-button" (click)="scrollCategories(1)" [attr.aria-label]="'home.scrollForward' | transloco">
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
       </section>
     }
 
-    <!-- New arrivals, Best sellers -->
-    @for (section of laterSections(); track section.key) {
+    <!-- Promo tiles: only real things (a running flash sale, new arrivals, best sellers) -->
+    @if (tiles().length > 0) {
+      <ul class="tiles home-section">
+        @for (tile of tiles(); track tile.kind) {
+          <li class="tile" [class]="'tile--' + tile.kind">
+            <div class="tile-text">
+              <p class="tile-kicker">{{ tile.kicker | transloco }}</p>
+              <h2 class="tile-title">{{ tile.title | transloco: tile.titleParams }}</h2>
+              @if (tile.endsAt) {
+                <app-countdown [endsAt]="tile.endsAt" size="small" (ended)="onFlashSaleEnded()" />
+              }
+              <a routerLink="/" [fragment]="tile.fragment" class="tile-link">
+                {{ tile.action | transloco }} <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+            <span class="tile-photo" aria-hidden="true">
+              @if (tile.photo) {
+                <img [src]="tile.photo" alt="" loading="lazy" />
+              } @else {
+                <app-line-art />
+              }
+            </span>
+          </li>
+        }
+      </ul>
+    }
+
+    <!-- Trending now (best sellers) -->
+    <ng-container *ngTemplateOutlet="productRow; context: { $implicit: trending() }" />
+
+    <!-- Flash sales: only while a sale is live. "Top deals" in the header jumps here (#deals). -->
+    <div id="deals">
+      @for (sale of flashSales(); track sale.id) {
+        @if (sale.products.length > 0) {
+          <section class="home-section" [attr.aria-labelledby]="'sale-' + sale.id">
+            <div class="ui-section-head">
+              <div>
+                <p class="tile-kicker">{{ 'flash.title' | transloco }}</p>
+                <h2 [id]="'sale-' + sale.id">{{ sale | localized }}</h2>
+              </div>
+              <app-countdown [endsAt]="sale.ends_at" size="large" (ended)="onFlashSaleEnded()" />
+            </div>
+            <div class="home-grid">
+              @for (item of sale.products.slice(0, 10); track item.id) {
+                <app-product-card [product]="item"></app-product-card>
+              }
+            </div>
+          </section>
+        }
+      }
+    </div>
+
+    <!-- Four things that are true for every order -->
+    <ul class="trust-strip home-section">
+      <li><i class="bi bi-cash-coin" aria-hidden="true"></i><span><strong>{{ 'home.trust.cod' | transloco }}</strong>{{ 'home.trust.codText' | transloco }}</span></li>
+      <li><i class="bi bi-qr-code" aria-hidden="true"></i><span><strong>{{ 'home.trust.khqr' | transloco }}</strong>{{ 'home.trust.khqrText' | transloco }}</span></li>
+      <li><i class="bi bi-truck" aria-hidden="true"></i><span><strong>{{ 'home.trust.province' | transloco }}</strong>{{ 'home.trust.provinceText' | transloco }}</span></li>
+      <li><i class="bi bi-chat-dots" aria-hidden="true"></i><span><strong>{{ 'home.trust.chat' | transloco }}</strong>{{ 'home.trust.chatText' | transloco }}</span></li>
+    </ul>
+
+    <!-- Recommended for you (featured), New arrivals -->
+    @for (section of laterSections(); track section.id) {
       <ng-container *ngTemplateOutlet="productRow; context: { $implicit: section }" />
     }
 
     <!-- Recently viewed: this visitor's own list (out-of-stock cards show their label) -->
     @if (recentlyViewed().length > 0) {
       <section class="home-section" aria-labelledby="home-recentlyViewed">
-        <div class="section-title-row">
-          <h2 id="home-recentlyViewed" class="section-title">{{ 'home.sections.recentlyViewed' | transloco }}</h2>
-          <button type="button" class="view-all clear-button" (click)="clearRecentlyViewed()" [disabled]="clearing()">
-            {{ 'home.clearRecent' | transloco }} <i class="bi bi-x-lg"></i>
+        <div class="ui-section-head">
+          <h2 id="home-recentlyViewed">{{ 'home.sections.recentlyViewed' | transloco }}</h2>
+          <button type="button" class="ui-btn ui-btn--quiet ui-btn--sm" (click)="clearRecentlyViewed()" [disabled]="clearing()">
+            {{ 'home.clearRecent' | transloco }} <i class="bi bi-x-lg" aria-hidden="true"></i>
           </button>
         </div>
-        <div class="product-grid">
+        <div class="home-grid">
           @for (item of recentlyViewed(); track item.id) {
             <app-product-card [product]="item"></app-product-card>
           }
@@ -111,17 +142,17 @@
   }
 </main>
 
-<!-- One product section: a title, an optional "View all" link and up to 8 cards -->
+<!-- One product section: a title, "View all" and the cards the server chose -->
 <ng-template #productRow let-section>
   @if (section.products.length > 0) {
-    <section class="home-section" [attr.aria-labelledby]="'home-' + section.key">
-      <div class="section-title-row">
-        <h2 [id]="'home-' + section.key" class="section-title">{{ ('home.sections.' + section.key) | transloco }}</h2>
-        @if (section.link) {
-          <a [routerLink]="section.link" class="view-all">{{ 'home.seeMore' | transloco }} <i class="bi bi-arrow-up-right"></i></a>
-        }
+    <section class="home-section" [id]="section.id" [attr.aria-labelledby]="section.id + '-title'">
+      <div class="ui-section-head">
+        <h2 [id]="section.id + '-title'">{{ section.title | transloco }}</h2>
+        <a routerLink="/product-page" class="view-all">
+          {{ 'home.viewAllShort' | transloco }} <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
       </div>
-      <div class="product-grid">
+      <div class="home-grid">
         @for (item of section.products; track item.id) {
           <app-product-card [product]="item"></app-product-card>
         }

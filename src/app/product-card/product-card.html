@@ -1,118 +1,101 @@
-<div class="product-card">
-  <div class="card h-100">
-
-    @if (product().category) {
-      <div class="category-badge">
-        {{ product().category | localized }}
-      </div>
-    }
-
-        <!-- Heart button: save to wishlist -->
-    <button
-      type="button"
-      class="wishlist-heart"
-      [class.saved]="isSaved()"
-      [disabled]="saving()"
-      (click)="toggleWishlist()"
-      [attr.aria-label]="(isSaved() ? 'product.removeFromWishlist' : 'product.saveToWishlist') | transloco"
-      [attr.aria-pressed]="isSaved()"
-    >
-      <i class="bi" [class.bi-heart]="!isSaved()" [class.bi-heart-fill]="isSaved()"></i>
-    </button>
-
-    <!-- Compare button: add to / remove from the compare list -->
-    <button
-      type="button"
-      class="wishlist-heart compare-toggle"
-      [class.saved]="inCompare()"
-      [disabled]="comparing()"
-      (click)="toggleCompare()"
-      [attr.aria-label]="(inCompare() ? 'product.removeFromCompare' : 'product.addToCompare') | transloco"
-      [attr.aria-pressed]="inCompare()"
-    >
-      <i class="bi" [class.bi-layout-three-columns]="!inCompare()" [class.bi-check2-square]="inCompare()"></i>
-    </button>
-
-    <a
-      [routerLink]="['/product', product().slug]"
-      class="product-image-link"
-    >
+<article class="ui-pcard product-card">
+  <div class="ui-pcard-media">
+    <!-- The photo is a second link to the same page: hidden from the keyboard and screen readers,
+         the name below is the real link -->
+    <a [routerLink]="['/product', product().slug]" class="card-photo" tabindex="-1" aria-hidden="true">
       @if (product().main_image) {
-        <img
-          [src]="product().main_image"
-          class="card-img-top pro-img"
-          [alt]="product() | localized"
-        />
+        <img [src]="product().main_image" alt="" loading="lazy" />
       } @else {
-        <div class="no-image">
-          <span>{{ 'product.noImage' | transloco }}</span>
-        </div>
+        <app-line-art class="card-drawing" [words]="[product().category?.slug, product().category?.name]" />
       }
     </a>
 
-    <div class="card-body">
+    @if (discountPercent() > 0) {
+      <span class="ui-badge ui-badge--sale ui-pcard-sale">-{{ discountPercent() }}%</span>
+    }
 
-      <h5 class="card-title product-title">
-        {{ product() | localized }}
-      </h5>
-            @if ((product().reviews_count ?? 0) > 0) {
-        <app-star-rating [rating]="product().rating_average ?? 0" [count]="product().reviews_count ?? 0" />
-      }
-
-      <div class="price-row">
-        @if (fromPrice() !== null) {
-          <!-- Options: "From $15", the cheapest option (its normal price is crossed out below when on sale) -->
-          <span class="price">
-            {{ 'product.priceFrom' | transloco: { price: (fromPrice() | currency) } }}
-          </span>
-        } @else {
-        <span class="price">
-          {{ product().current_price | currency }}
-        </span>
-        }
-
-        @if (product().on_sale) {
-          <span class="old-price">
-            {{ product().price | currency }}
-          </span>
-          @if (discountPercent() > 0) {
-            <span class="discount-pill">-{{ discountPercent() }}%</span>
-          }
-        }
-      </div>
-
-      <!-- Flash sale: the countdown to the end (the price itself comes from the server) -->
-      @if (product().flash_sale; as flash) {
-        <div class="flash-row">
-          <app-countdown [endsAt]="flash.ends_at" size="small" />
-        </div>
-      }
-
-      <div class="price-khr">
-        {{ (fromPrice() ?? product().current_price) | toKHR }}
-      </div>
-
-      <p class="product-description">
-        {{ product() | localized: 'description' }}
-      </p>
-
-      @if (product().stock_status === 'out_of_stock') {
-        <button class="add-button" disabled>
-          {{ 'product.outOfStock' | transloco }}
-        </button>
-      } @else if (product().has_variants) {
-        <!-- Size, colour...: chosen on the product page, so the card links there -->
-        <a class="add-button" [routerLink]="['/product', product().slug]">
-          <span>{{ 'product.chooseOptionsButton' | transloco }}</span>
-          <i class="bi bi-sliders" aria-hidden="true"></i>
-        </a>
-      } @else {
-        <button class="add-button" (click)="addToCart()">
-          <span>{{ 'product.addToCart' | transloco }}</span>
-          <i class="bi bi-arrow-right"></i>
-        </button>
-      }
-
+    <div class="ui-pcard-actions">
+      <!-- Heart: save to wishlist -->
+      <button
+        type="button"
+        class="ui-circle-btn"
+        [disabled]="saving()"
+        (click)="toggleWishlist()"
+        [attr.aria-label]="(isSaved() ? 'product.removeFromWishlist' : 'product.saveToWishlist') | transloco"
+        [attr.aria-pressed]="isSaved()"
+      >
+        <i class="bi" [class.bi-heart]="!isSaved()" [class.bi-heart-fill]="isSaved()" aria-hidden="true"></i>
+      </button>
+      <!-- Compare: add to / remove from the compare list -->
+      <button
+        type="button"
+        class="ui-circle-btn"
+        [disabled]="comparing()"
+        (click)="toggleCompare()"
+        [attr.aria-label]="(inCompare() ? 'product.removeFromCompare' : 'product.addToCompare') | transloco"
+        [attr.aria-pressed]="inCompare()"
+      >
+        <i class="bi" [class.bi-layout-three-columns]="!inCompare()" [class.bi-check2-square]="inCompare()" aria-hidden="true"></i>
+      </button>
     </div>
   </div>
-</div>
+
+  <div class="ui-pcard-body">
+    <h3 class="ui-pcard-name">
+      <a [routerLink]="['/product', product().slug]">{{ product() | localized }}</a>
+    </h3>
+    @if (product().category) {
+      <p class="ui-pcard-category">{{ product().category | localized }}</p>
+    }
+    <!-- Stars only when the product has reviews -->
+    @if ((product().reviews_count ?? 0) > 0) {
+      <app-star-rating [rating]="product().rating_average ?? 0" [count]="product().reviews_count ?? 0" />
+    }
+
+    <div class="card-buy">
+      <div class="card-prices">
+        <!-- Every price comes from the server; with options it is the cheapest option ("From $15") -->
+        <p class="ui-price-row">
+          @if (fromPrice() !== null) {
+            <span class="ui-price">{{ 'product.priceFrom' | transloco: { price: (fromPrice() | currency) } }}</span>
+          } @else {
+            <span class="ui-price">{{ product().current_price | currency }}</span>
+          }
+          @if (product().on_sale) {
+            <s class="ui-price-old">{{ product().price | currency }}</s>
+          }
+        </p>
+        <p class="card-khr">{{ (fromPrice() ?? product().current_price) | toKHR }}</p>
+      </div>
+
+      @if (product().stock_status === 'out_of_stock') {
+        <p class="card-out">{{ 'product.outOfStock' | transloco }}</p>
+      } @else if (product().has_variants) {
+        <!-- Size, colour...: chosen on the product page, so this opens it -->
+        <a
+          class="ui-square-btn ui-square-btn--outline"
+          [routerLink]="['/product', product().slug]"
+          [attr.aria-label]="'product.chooseOptionsFor' | transloco: { name: (product() | localized) }"
+          [attr.title]="'product.chooseOptionsButton' | transloco"
+        >
+          <i class="bi bi-bag-plus" aria-hidden="true"></i>
+        </a>
+      } @else {
+        <button
+          type="button"
+          class="ui-square-btn ui-square-btn--outline"
+          (click)="addToCart()"
+          [attr.aria-label]="'product.addNamed' | transloco: { name: (product() | localized) }"
+          [attr.title]="'product.addToCart' | transloco"
+        >
+          <i class="bi bi-bag-plus" aria-hidden="true"></i>
+        </button>
+      }
+    </div>
+
+    <!-- Flash sale: the countdown to the end (the price itself comes from the server) -->
+    @if (product().flash_sale; as flash) {
+      <app-countdown [endsAt]="flash.ends_at" size="small" />
+    }
+  </div>
+</article>

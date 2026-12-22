@@ -49,9 +49,9 @@ describe('Home sections', () => {
     return fixture.nativeElement as HTMLElement;
   };
 
-  const titles = (page: HTMLElement) => [...page.querySelectorAll('.section-title')].map((h) => h.textContent!.trim());
+  const titles = (page: HTMLElement) => [...page.querySelectorAll('.ui-section-head h2')].map((h) => h.textContent!.trim());
 
-  it('shows Featured, Categories, New arrivals and Best sellers in that order, and hides an empty one', () => {
+  it('shows Categories, Recommended (featured) and New arrivals in that order, and hides an empty one', () => {
     answer = () =>
       of({
         banners: [],
@@ -65,19 +65,58 @@ describe('Home sections', () => {
       });
     const page = render();
 
-    expect(titles(page)).toEqual(['Featured products', 'Shop by category', 'New arrivals']);
-    expect(page.querySelectorAll('section[aria-labelledby="home-newArrivals"] .card').length).toBe(2);
+    // Best sellers ("Trending now") is empty, so it is hidden
+    expect(titles(page)).toEqual(['Shop by category', 'Recommended for you', 'New arrivals']);
+    expect(page.querySelectorAll('section#home-newArrivals .card').length).toBe(2);
+    // Every section has "View all"
+    expect(page.querySelectorAll('.ui-section-head .view-all').length).toBe(3);
 
     const links = [...page.querySelectorAll<HTMLAnchorElement>('.category-link')];
     expect(links.map((a) => a.textContent!.replace(/\s+/g, ' ').trim())).toEqual(['Phones 3 products', 'Cases 1 product']);
     expect(links[0].getAttribute('href')).toBe('/product-page?category=phones');
   });
 
+  it('builds the promo tiles from real data only: no flash tile without a running sale', () => {
+    answer = () =>
+      of({ banners: [], featured: [], new_arrivals: [product(2, 'Mug')], best_sellers: [product(1, 'Lamp')], categories: [] });
+    const page = render();
+
+    const tiles = [...page.querySelectorAll('.tile')];
+    expect(tiles.map((tile) => tile.querySelector('.tile-title')!.textContent!.trim())).toEqual([
+      'Fresh in the shop',
+      "Our customers' favourites",
+    ]);
+    // "Best sellers" in the header jumps to the Trending now section
+    expect(page.querySelector('section#home-bestSellers h2')!.textContent!.trim()).toBe('Trending now');
+  });
+
+  it('shows "Up to -X%" on the flash tile, worked out from the sale\'s own products', () => {
+    const sale = {
+      id: 4,
+      name: 'Rain sale',
+      description: null,
+      starts_at: '',
+      ends_at: new Date(Date.now() + 3_600_000).toISOString(),
+      products: [
+        { ...product(1, 'Lamp'), price: 20, current_price: 15 }, // -25%
+        { ...product(2, 'Mug'), price: 10, current_price: 6 }, // -40%
+      ],
+    };
+    answer = () => of({ banners: [], featured: [product(1, 'Lamp')], new_arrivals: [], best_sellers: [], categories: [] });
+    TestBed.configureTestingModule({});
+    TestBed.overrideProvider(CatalogService, {
+      useValue: { getHome: () => answer(), getActiveFlashSales: () => of([sale]), lookupProducts: () => of({ data: [], missing: [] }) },
+    });
+    const page = render();
+
+    expect(page.querySelector('.tile--flash .tile-title')!.textContent!.trim()).toBe('Up to -40%');
+  });
+
   it('shows the "nothing yet" message when no section has a product', () => {
     answer = () => of({ banners: [], featured: [], new_arrivals: [], best_sellers: [], categories: [] });
     const page = render();
 
-    expect(page.querySelector('.home-state h2')?.textContent).toContain('New finds are on the way');
+    expect(page.querySelector('.empty-title')?.textContent).toContain('New finds are on the way');
     expect(titles(page)).toEqual([]);
   });
 
@@ -87,7 +126,7 @@ describe('Home sections', () => {
 
     expect(page.querySelector('[role=alert]')?.textContent).toContain("We couldn't load the products");
     answer = () => of({ banners: [], featured: [product(1, 'Lamp')], new_arrivals: [], best_sellers: [], categories: [] });
-    (page.querySelector('.state-button') as HTMLButtonElement).click();
+    (page.querySelector('[role=alert] .ui-btn') as HTMLButtonElement).click();
     expect(calls).toBe(2);
   });
 });
@@ -120,12 +159,12 @@ describe('Home: recently viewed', () => {
     fixture.detectChanges();
     const page = fixture.nativeElement as HTMLElement;
 
-    const titles = [...page.querySelectorAll('.section-title')].map((h) => h.textContent!.trim());
+    const titles = [...page.querySelectorAll('.ui-section-head h2')].map((h) => h.textContent!.trim());
     expect(titles[titles.length - 1]).toBe('Recently viewed');
     const section = page.querySelector('section[aria-labelledby="home-recentlyViewed"]')!;
     expect([...section.querySelectorAll('.card')].map((c) => c.textContent)).toEqual(['Viewed 3', 'Viewed 1']);
 
-    (section.querySelector('.clear-button') as HTMLButtonElement).click();
+    (section.querySelector('.ui-section-head button') as HTMLButtonElement).click();
     fixture.detectChanges();
     expect(page.querySelector('section[aria-labelledby="home-recentlyViewed"]')).toBeNull();
     expect(localStorage.getItem(key)).toBeNull();

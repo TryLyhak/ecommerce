@@ -441,6 +441,14 @@ html[lang='km'] .ui-badge {
   position: relative;
 }
 
+/* The photo well stays light in both themes, so the ring is always dark here
+   (in dark mode the normal light ring would be too faint on it) */
+.ui-circle-btn:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 0;
+  border-radius: 50%;
+}
+
 /* A saved product: the filled heart in terracotta (5.4:1 on the white circle) */
 .ui-circle-btn[aria-pressed='true'] {
   color: #a5532f;

@@ -30,3 +30,25 @@ ones we are least sure about. Check each one in the app (switch to ខ្មែ�
 | `nav.shopMenu`, `nav.menu`, `nav.openMenu`, `nav.allIn`, `nav.settings` | Phone menu drawer: its title, the ☰ button (screen readers), "All in Fashion", "Language and theme" | ម៉ឺនុយហាង, ម៉ឺនុយ, បើកម៉ឺនុយ, ទាំងអស់ក្នុង {{ name }}, ភាសា និងពណ៌ផ្ទៃ |
 | `footer.weAccept`, `footer.cod` | Footer: "We accept" with the two payment chips | យើងទទួលការបង់ប្រាក់, បង់ប្រាក់ពេលទទួលទំនិញ |
 | `cart.viewCart`, `cart.quantityShort` | Mini cart (the drawer that opens from the cart icon) | មើលកន្ត្រក, ចំនួន {{ count }} |
+| `home.sections.trending` | Home page (Part 3): Trending now | កំពុងពេញនិយម |
+| `home.sections.recommended` | Home page (Part 3): Recommended for you | ណែនាំសម្រាប់អ្នក |
+| `home.viewAllShort` | Home page (Part 3): View all | មើលទាំងអស់ |
+| `home.scrollBack` | Home page (Part 3): Show earlier categories | បង្ហាញប្រភេទមុន |
+| `home.scrollForward` | Home page (Part 3): Show more categories | បង្ហាញប្រភេទបន្ថែម |
+| `home.tiles.upTo` | Home page (Part 3): Up to -{{ percent }}% | បញ្ចុះតម្លៃរហូតដល់ {{ percent }}% |
+| `home.tiles.flashTitle` | Home page (Part 3): Deals for a short time | តម្លៃពិសេសសម្រាប់រយៈពេលខ្លី |
+| `home.tiles.flashAction` | Home page (Part 3): Shop the deals | ទិញទំនិញបញ្ចុះតម្លៃ |
+| `home.tiles.newTitle` | Home page (Part 3): Fresh in the shop | ទំនិញថ្មីក្នុងហាង |
+| `home.tiles.newAction` | Home page (Part 3): Explore now | មើលឥឡូវនេះ |
+| `home.tiles.bestTitle` | Home page (Part 3): Our customers' favourites | ទំនិញដែលអតិថិជនចូលចិត្តបំផុត |
+| `home.tiles.bestAction` | Home page (Part 3): See the favourites | មើលទំនិញពេញនិយម |
+| `home.trust.cod` | Home page (Part 3): Cash on delivery | បង់ប្រាក់ពេលទទួលទំនិញ |
+| `home.trust.codText` | Home page (Part 3): Pay when your order arrives. | បង់ប្រាក់នៅពេលទំនិញមកដល់។ |
+| `home.trust.khqr` | Home page (Part 3): KHQR payments | ការបង់ប្រាក់តាម KHQR |
+| `home.trust.khqrText` | Home page (Part 3): Scan and pay with your bank app. | ស្កេន ហើយបង់ប្រាក់ជាមួយកម្មវិធីធនាគាររបស់អ្នក។ |
+| `home.trust.province` | Home page (Part 3): Delivery to your province | ដឹកជញ្ជូនដល់ខេត្តរបស់អ្នក |
+| `home.trust.provinceText` | Home page (Part 3): The delivery fee is shown at checkout. | តម្លៃដឹកជញ្ជូនបង្ហាញនៅពេលទូទាត់ប្រាក់។ |
+| `home.trust.chat` | Home page (Part 3): Live chat help | ជំនួយតាមការជជែកផ្ទាល់ |
+| `home.trust.chatText` | Home page (Part 3): Ask us in the chat on any page. | សួរយើងតាមប្រអប់ជជែកនៅគ្រប់ទំព័រ។ |
+| `product.addNamed` | Product cards, the square cart button (screen readers): Add {{ name }} to cart | ដាក់ {{ name }} ចូលកន្ត្រក |
+| `product.chooseOptionsFor` | Product cards, the cart button of a product with options (screen readers): Choose options for {{ name }} | ជ្រើសរើសជម្រើសសម្រាប់ {{ name }} |

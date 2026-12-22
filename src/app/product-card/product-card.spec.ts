@@ -42,48 +42,64 @@ describe('ProductCard', () => {
     });
   });
 
-  it('shows "Add to cart" for a product without options', () => {
+  const cartButton = (card: HTMLElement) => card.querySelector<HTMLElement>('.card-buy .ui-square-btn');
+
+  it('has a square cart button named "Add T-shirt to cart" for a product without options', () => {
     const card = render(product());
 
-    expect(card.querySelector('button.add-button')?.textContent).toContain('Add to cart');
-    expect(card.querySelector('a.add-button')).toBeNull();
+    const button = cartButton(card)!;
+    expect(button.tagName).toBe('BUTTON');
+    expect(button.getAttribute('aria-label')).toBe('Add T-shirt to cart');
   });
 
-  it('links to the product page for a product with options', () => {
+  it('turns the cart button into a "Choose options" link to the product page for a product with options', () => {
     const card = render(product({ has_variants: true }));
-    const link = card.querySelector<HTMLAnchorElement>('a.add-button');
 
-    expect(link?.textContent).toContain('Choose your options');
-    expect(link?.getAttribute('href')).toBe('/product/t-shirt');
-    expect(card.querySelector('button.add-button')).toBeNull();
+    const link = cartButton(card)!;
+    expect(link.tagName).toBe('A');
+    expect(link.getAttribute('aria-label')).toBe('Choose options for T-shirt');
+    expect(link.getAttribute('href')).toBe('/product/t-shirt');
+  });
+
+  it('makes the name the link, and keeps the photo link out of the Tab order', () => {
+    const card = render(product());
+
+    expect(card.querySelector('.ui-pcard-name a')!.getAttribute('href')).toBe('/product/t-shirt');
+    expect(card.querySelector('.card-photo')!.getAttribute('tabindex')).toBe('-1');
   });
 
   // The server sends the cheapest active option's prices on the product itself
   it('shows "From" the price the server gives for the cheapest option', () => {
     const card = render(product({ has_variants: true, price: 15, current_price: 15, on_sale: false }));
 
-    expect(card.querySelector('.price')?.textContent?.trim()).toBe('From $15.00');
-    expect(card.querySelector('.old-price')).toBeNull();
+    expect(card.querySelector('.ui-price')?.textContent?.trim()).toBe('From $15.00');
+    expect(card.querySelector('.ui-price-old')).toBeNull();
+    expect(card.querySelector('.ui-pcard-sale')).toBeNull();
   });
 
-  it('crosses out the normal price when the cheapest option is on sale', () => {
+  it('crosses out the normal price and shows the "-27%" pill when the cheapest option is on sale', () => {
     const card = render(product({ has_variants: true, price: 11, sale_price: 8, current_price: 8, on_sale: true }));
 
-    expect(card.querySelector('.price')?.textContent?.trim()).toBe('From $8.00');
-    expect(card.querySelector('.old-price')?.textContent?.trim()).toBe('$11.00');
-    expect(card.querySelector('.discount-pill')?.textContent?.trim()).toBe('-27%');
+    expect(card.querySelector('.ui-price')?.textContent?.trim()).toBe('From $8.00');
+    expect(card.querySelector('s.ui-price-old')?.textContent?.trim()).toBe('$11.00');
+    expect(card.querySelector('.ui-pcard-sale')?.textContent?.trim()).toBe('-27%');
   });
 
   it('shows the normal price for a product without options', () => {
     const card = render(product({ current_price: 9.5 }));
 
-    expect(card.querySelector('.price')?.textContent?.trim()).toBe('$9.50');
+    expect(card.querySelector('.ui-price')?.textContent?.trim()).toBe('$9.50');
   });
 
-  it('still says "Out of stock" when no option is left', () => {
+  it('shows stars only when the product has reviews', () => {
+    expect(render(product()).querySelector('app-star-rating')).toBeNull();
+    expect(render(product({ reviews_count: 3, rating_average: 4.5 })).querySelector('app-star-rating')).not.toBeNull();
+  });
+
+  it('says "Out of stock" instead of a cart button when nothing is left', () => {
     const card = render(product({ has_variants: true, stock_status: 'out_of_stock' }));
 
-    expect(card.querySelector('button.add-button')?.hasAttribute('disabled')).toBeTrue();
-    expect(card.querySelector('a.add-button')).toBeNull();
+    expect(cartButton(card)).toBeNull();
+    expect(card.querySelector('.card-out')?.textContent?.trim()).toBe('Out of stock');
   });
 });

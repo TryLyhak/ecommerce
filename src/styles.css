@@ -94,7 +94,6 @@
   /* ---- Colours that do not come from the base palette ---- */
   --heart: #a5532f; /* a saved (filled) wishlist heart */
   --star: #b07812; /* rating stars: 3.8:1 on white */
-  --on-photo: #fff; /* text on top of a darkened photo */
   --on-inverse: #fff; /* text on a panel that is dark in both themes (the footer) */
   --inverse-muted: #b3b3b6; /* quieter text on those dark panels: 8.4:1 */
   --inverse-accent: #f0a27e; /* terracotta on the dark footer */

@@ -13,14 +13,15 @@ import { loginUrlTree } from '../utils/safe-return-url';
 import { apiErrorMessage } from '../utils/api-error';
 import { StarRating } from '../star-rating/star-rating';
 import { Countdown } from '../countdown/countdown';
-
-
+import { LineArt } from '../ui/line-art/line-art';
 import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { LocalizedPipe } from '../pipes/localized.pipe';
+// A product in a grid (home, product list, related products). The server decides the price, the
+// sale and the stock; the card only shows them.
 @Component({
   selector: 'app-product-card',
   standalone: true,
-  imports: [CurrencyPipe, toKHRPipe, RouterLink, StarRating, Countdown, TranslocoPipe, LocalizedPipe],
+  imports: [CurrencyPipe, toKHRPipe, RouterLink, StarRating, Countdown, LineArt, TranslocoPipe, LocalizedPipe],
   templateUrl: './product-card.html',
   styleUrls: ['./product-card.css'],
 })

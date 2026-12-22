@@ -1,159 +1,175 @@
-.shop-hero {
-  /* The picture is always darkened, so the text stays white in both themes
-     (Bootstrap's dark theme would turn the captions, dots and arrows black) */
-  --bs-carousel-caption-color: var(--on-photo);
-  --bs-carousel-indicator-active-bg: var(--on-photo);
-  --bs-carousel-control-icon-filter: none;
-  border-radius: var(--r-lg);
+/* The hero: one cream panel. Phones: photo on top, text below. Computers: text left, photo right. */
+.hero {
   overflow: hidden;
-  animation: soft-rise var(--dur-slow) 0.08s ease-out both;
+  border-radius: var(--r-lg);
+  background: var(--warm);
+  color: var(--ink);
 }
 
-.shop-hero .carousel-item {
-  height: clamp(360px, 42vw, 520px);
+.hero-placeholder {
+  min-height: 460px;
 }
 
-/* A soft dark shade behind the text, on every slide (also the banners uploaded in the admin),
-   so white text stays readable even on a pure white photo: 58% black gives 5.3:1 at worst
-   (50% gave only 4.0:1). Where the text is, the shade is steady; it fades out away from the text.
-   Desktop: the caption sits on the left and is never wider than 6rem + 520px,
-   so the shade is solid up to there and fades out to the right. */
-.shop-hero .carousel-item::after {
-  background: linear-gradient(
-    90deg,
-    rgb(0 0 0 / 0.58) 0,
-    rgb(0 0 0 / 0.58) calc(6rem + 520px),
-    transparent calc(6rem + 520px + 25%)
-  );
-  content: '';
-  inset: 0;
-  pointer-events: none;
-  position: absolute;
+.hero-slide {
+  display: flex;
+  flex-direction: column-reverse;
 }
 
-/* The text sits above the shade */
-.shop-hero .carousel-caption {
-  z-index: 1;
+.hero-photo {
+  aspect-ratio: 16 / 10;
 }
 
-.shop-hero img {
+.hero-photo img {
+  width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(0.7);
-  transition: transform 1.2s ease;
 }
 
-.shop-hero .carousel-item.active img {
-  transform: scale(1.03);
+.hero-text {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-5) var(--space-3);
 }
 
-.shop-hero .carousel-caption {
-  bottom: 16%;
-  left: clamp(1.5rem, 9%, 6rem);
-  max-width: min(520px, calc(100% - 3rem));
-  right: auto;
-  text-align: left;
-  text-shadow: 0 2px 18px rgb(0 0 0 / 0.35);
-}
-
-.shop-hero h5 {
-  font-family: var(--font-display);
-  font-size: clamp(2.4rem, 5vw, 4.5rem);
-  line-height: 1.02;
-  margin-bottom: 0.75rem;
-}
-
-/* Text on a photo stays white: a coloured word could not be read on a light photo,
-   even with the shade. (The terracotta headline belongs to the new cream hero.) */
-.shop-hero h5 em {
-  color: var(--on-photo);
-  font-style: normal;
-}
-
-.shop-hero p:not(.hero-kicker) {
-  font-size: var(--fs-md);
-  max-width: 360px;
-  margin-bottom: 1.25rem;
+.hero-kicker,
+.hero-copy,
+.hero-title {
+  margin: 0;
 }
 
 .hero-kicker {
-  color: var(--on-photo);
-  font-size: var(--fs-xs);
+  color: var(--terra);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.hero-title {
+  max-width: 14em;
+  font-size: var(--fs-5xl);
   font-weight: 700;
-  letter-spacing: var(--track-wide);
-  text-transform: uppercase;
+  line-height: 1.08;
+  letter-spacing: var(--track-tight);
+  overflow-wrap: anywhere;
+}
+
+/* Line 2 of our own headline (large text: 3:1 or more is enough) */
+.hero-accent {
+  display: block;
+  color: var(--terra-display);
+}
+
+.hero-copy {
+  max-width: 34rem;
+  color: var(--muted);
+  font-size: var(--fs-md);
 }
 
 .hero-cta {
-  align-items: center;
-  background: var(--surface);
-  border-radius: var(--r-sm);
-  color: var(--ink);
-  display: inline-flex;
+  margin-top: var(--space-2);
+}
+
+/* Three true facts under the text */
+.hero-trust {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0 var(--space-5) var(--space-5);
+  list-style: none;
   font-size: var(--fs-sm);
-  font-weight: 700;
-  gap: 0.5rem;
-  padding: 0.8rem 1rem;
-  text-decoration: none;
-  text-shadow: none;
-  transition: background var(--dur) ease, color var(--dur) ease, transform var(--dur) ease;
+  font-weight: 600;
 }
 
-.hero-cta:hover {
-  background: var(--accent);
-  color: var(--on-accent);
-  transform: translateY(-2px);
+.hero-trust li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
-@media (max-width: 767px) {
-  .shop-hero .carousel-item {
-    height: 380px;
-  }
-
-  /* Phones: the caption fills the width and can grow almost to the top (Khmer text and long
-     banner titles are taller), so the shade is a steady 58% over the whole picture */
-  .shop-hero .carousel-item::after {
-    background: rgb(0 0 0 / 0.58);
-  }
-
-  .shop-hero img {
-    object-position: center;
-  }
-
-  .shop-hero .carousel-caption {
-    bottom: 14%;
-    left: 1.5rem;
-    max-width: calc(100% - 3rem);
-  }
-
-  .shop-hero h5 {
-    font-size: clamp(2rem, 8vw, 3rem);
-  }
-
-  .shop-hero p:not(.hero-kicker) {
-    font-size: var(--fs-sm);
-    max-width: 300px;
-  }
-}
-/* While the home page loads: the same size, no picture yet */
-.hero-placeholder {
-  background: var(--surface-2);
-  height: clamp(360px, 42vw, 520px);
+.hero-trust i {
+  font-size: var(--fs-lg);
 }
 
-@media (max-width: 767px) {
-  .hero-placeholder {
-    height: 380px;
-  }
+/* Arrows and dots (only with 2+ banners) */
+.hero-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 var(--space-3) var(--space-3);
 }
 
-/* Keyboard focus on the arrows. Bootstrap removes the outline from these buttons
-   (".carousel-control-prev:focus { outline: 0 }"), and the button is a tall invisible strip,
-   so the ring goes around the arrow icon instead: white with a dark edge, readable on any photo. */
-.carousel-control-prev:focus-visible .carousel-control-prev-icon,
-.carousel-control-next:focus-visible .carousel-control-next-icon {
-  border-radius: var(--r-pill);
-  outline: 3px solid var(--on-photo);
-  outline-offset: 4px;
-  box-shadow: 0 0 0 9px rgb(0 0 0 / 0.55);
+.hero-controls .carousel-indicators {
+  position: static;
+  margin: 0;
+  gap: 0;
+}
+
+/* Each dot is a 24px button; the visible dot is drawn inside it */
+.hero-controls .carousel-indicators [data-bs-target] {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  opacity: 1;
+  text-indent: 0;
+}
+
+.hero-controls .carousel-indicators [data-bs-target]::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.hero-controls .carousel-indicators .active::before {
+  background: var(--ink);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    position: relative;
+  }
+
+  /* Text on the left; the photo fills the right and fades into the cream (never under the text) */
+  .hero-slide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    min-height: 460px;
+  }
+
+  .hero-photo {
+    aspect-ratio: auto;
+    mask-image: linear-gradient(to right, transparent, #000 30%);
+  }
+
+  .hero-text {
+    align-content: center;
+    gap: var(--space-4);
+    padding: var(--space-7) var(--space-6) 7rem clamp(var(--space-6), 5vw, var(--space-8));
+  }
+
+  /* The badges sit under the text of every slide */
+  .hero-trust {
+    position: absolute;
+    inset-block-end: var(--space-6);
+    inset-inline-start: clamp(var(--space-6), 5vw, var(--space-8));
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    max-width: 46%;
+    padding: 0;
+  }
+
+  .hero-controls {
+    position: absolute;
+    inset-block-end: var(--space-3);
+    inset-inline-end: var(--space-3);
+    padding: 0;
+    border-radius: var(--r-pill);
+    background: var(--surface);
+  }
 }
