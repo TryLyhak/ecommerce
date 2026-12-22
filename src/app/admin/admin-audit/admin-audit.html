@@ -6,7 +6,7 @@
   {{ 'admin.audit.intro' | transloco }}
 </p>
 
-<div class="filters-bar">
+<app-admin-filters [count]="total()" [active]="hasFilters()" (clear)="clearFilters(searchBox, fromBox, toBox)">
   <label class="search-box">
     <span>{{ 'admin.common.search' | transloco }}</span>
     <input
@@ -60,11 +60,8 @@
     <input #toBox type="date" [value]="dateTo()" (change)="setDates(fromBox.value, toBox.value)" />
   </label>
 
-  <button type="button" class="search-button" (click)="applySearch(searchBox.value)">{{ 'admin.common.search' | transloco }}</button>
-  @if (hasFilters()) {
-    <button type="button" class="clear-button" (click)="clearFilters(searchBox, fromBox, toBox)">{{ 'admin.common.clearFilters' | transloco }}</button>
-  }
-</div>
+  <button type="button" class="ui-btn ui-btn--sm" (click)="applySearch(searchBox.value)">{{ 'admin.common.search' | transloco }}</button>
+</app-admin-filters>
 
 @if (dateError()) {
   <p class="date-error">{{ dateError() | transloco }}</p>
@@ -77,8 +74,8 @@
 } @else if (entries().length === 0) {
   <p class="state-text">{{ 'admin.audit.noMatch' | transloco }}</p>
 } @else {
-  <div class="table-wrap">
-    <table class="audit-table">
+  <div class="table-box">
+    <table class="ui-table audit-table">
       <thead>
         <tr>
           <th>{{ 'admin.audit.when' | transloco }}</th>
@@ -91,7 +88,7 @@
       <tbody>
         @for (entry of entries(); track entry.id) {
           <tr>
-            <td class="when">{{ entry.created_at | localDate: 'medium' }}</td>
+            <td class="nowrap">{{ entry.created_at | localDate: 'medium' }}</td>
             <td>
               @if (entry.actor) {
                 <strong>{{ entry.actor.name }}</strong>
@@ -100,7 +97,7 @@
                 <span class="muted">{{ 'admin.common.deletedAccount' | transloco }}</span>
               }
             </td>
-            <td><span class="action-badge">{{ actionLabel(entry.action) }}</span></td>
+            <td><span class="ui-status">{{ actionLabel(entry.action) }}</span></td>
             <td lang="en">{{ entry.description }}</td>
             <td class="actions-col">
               <button type="button" class="link-button" (click)="toggle(entry.id)">
@@ -122,10 +119,10 @@
                   </p>
 
                   @if (entry.subject_type === 'user' && entry.action.startsWith('customer.') && entry.subject_id && canOpenCustomers()) {
-                    <a [routerLink]="['/admin/customers', entry.subject_id]" class="detail-link">{{ 'admin.audit.viewCustomer' | transloco }}</a>
+                    <a [routerLink]="['/admin/customers', entry.subject_id]" class="row-link">{{ 'admin.audit.viewCustomer' | transloco }}</a>
                   }
                   @if (entry.subject_type === 'delivery_zone' && canOpenDelivery()) {
-                    <a routerLink="/admin/delivery" class="detail-link">{{ 'admin.audit.openDelivery' | transloco }}</a>
+                    <a routerLink="/admin/delivery" class="row-link">{{ 'admin.audit.openDelivery' | transloco }}</a>
                   }
                 </div>
               </td>
@@ -136,17 +133,7 @@
     </table>
   </div>
 
-  @if (lastPage() > 1) {
-    <nav class="pagination-bar">
-      <button type="button" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1">
-        <i class="bi bi-arrow-left"></i> {{ 'common.previous' | transloco }}
-      </button>
-      <span>{{ 'common.pageOf' | transloco: { page: currentPage(), last: lastPage() } }}</span>
-      <button type="button" (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === lastPage()">
-        {{ 'common.next' | transloco }} <i class="bi bi-arrow-right"></i>
-      </button>
-    </nav>
-  }
+  <app-pagination [page]="currentPage()" [last]="lastPage()" (pageChange)="goToPage($event)" />
 
   <p class="footnote">
     {{ 'admin.audit.timeNote' | transloco }}

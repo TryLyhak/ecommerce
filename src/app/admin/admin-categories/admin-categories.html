@@ -1,8 +1,8 @@
 <div class="page-heading">
   <h1>{{ 'admin.menu.categories' | transloco }}</h1>
   @if (canCreate()) {
-    <button type="button" class="new-button" (click)="openAdd(null)">
-      <i class="bi bi-plus-lg"></i> {{ 'admin.categories.new' | transloco }}
+    <button type="button" class="ui-btn ui-btn--sm heading-action" (click)="openAdd(null)">
+      <i class="bi bi-plus-lg" aria-hidden="true"></i> {{ 'admin.categories.new' | transloco }}
     </button>
   }
 </div>
@@ -97,7 +97,7 @@
     <td class="num">{{ category.products_count }}</td>
     <td class="num">{{ category.sort_order }}</td>
     <td>
-      <span class="state-badge" [class.state-off]="!category.is_active">
+      <span class="ui-status" [class.ui-status--success]="category.is_active" [class.ui-status--danger]="!category.is_active">
         {{ (category.is_active ? 'admin.common.active' : 'admin.flash.status.inactive') | transloco }}
       </span>
     </td>
@@ -134,8 +134,8 @@
 } @else if (categories().length === 0) {
   <p class="state-text">{{ 'admin.categories.empty' | transloco }}</p>
 } @else {
-  <div class="table-wrap">
-    <table class="categories-table">
+  <div class="table-box">
+    <table class="ui-table categories-table">
       <thead>
         <tr>
           <th>{{ 'admin.products.category' | transloco }}</th>

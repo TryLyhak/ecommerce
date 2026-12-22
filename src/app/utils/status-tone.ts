@@ -35,3 +35,40 @@ export function loyaltyTypeTone(type: string): StatusTone {
       return '';
   }
 }
+
+// A payment chip: paid = green, refund waiting = orange, failed = red, the rest grey
+export function paymentStatusTone(status: string): StatusTone {
+  switch (status) {
+    case 'paid':
+      return 'success';
+    case 'refund_pending':
+      return 'warning';
+    case 'failed':
+      return 'danger';
+    default:
+      return '';
+  }
+}
+
+// The status of a product, coupon, flash sale, banner or review (the same colours as before)
+export function recordStatusTone(status: string): StatusTone {
+  switch (status) {
+    case 'active':
+    case 'live':
+    case 'approved':
+      return 'success';
+    case 'scheduled':
+      return 'info';
+    case 'draft':
+    case 'pending':
+    case 'expired':
+    case 'used_up':
+    case 'ended':
+      return 'warning';
+    case 'off':
+    case 'hidden':
+      return 'danger';
+    default:
+      return ''; // archived
+  }
+}

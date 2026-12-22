@@ -110,11 +110,12 @@ describe('Account pages', () => {
       expect(page.querySelector('[role="tabpanel"]')?.id).toBe('notifications-panel-unread');
     });
 
-    it('admin: keeps its own heading and filter buttons (no shop tabs)', () => {
+    it('admin: the admin list look with the shared tabs, and no second <main>', () => {
       const page = render(true).nativeElement as HTMLElement;
-      expect(page.querySelector('app-tabs')).toBeNull();
-      expect(page.querySelector('.page-heading .eyebrow')).not.toBeNull();
-      expect(page.querySelectorAll('.filter button').length).toBe(2);
+      expect(page.querySelector('.notifications-admin.admin-list .page-heading h1')).not.toBeNull();
+      expect(Array.from(page.querySelectorAll<HTMLButtonElement>('[role="tab"]')).map(text)).toEqual(['All', 'Unread (1)']);
+      expect(page.querySelector('app-page-header')).toBeNull(); // no shop breadcrumbs in the admin
+      expect(page.querySelector('main')).toBeNull(); // the admin layout already has the <main>
     });
   });
 

@@ -8,6 +8,7 @@ import { LocalDatePipe } from '../../pipes/local-date.pipe';
 import { AdminDashboardService } from '../../services/admin-dashboard.service';
 import { AuthService } from '../../services/auth.service';
 import { apiErrorMessage } from '../../utils/api-error';
+import { orderStatusTone } from '../../utils/status-tone';
 
 import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
 import { LocalizedPipe } from '../../pipes/localized.pipe';
@@ -17,6 +18,8 @@ import { LocalizedPipe } from '../../pipes/localized.pipe';
   imports: [PluralKeyPipe, CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, LocalizedPipe],
   templateUrl: './admin-home.html',
   styleUrl: './admin-home.css',
+  // "admin-new": the dashboard already uses the new admin look (see admin-shared.css)
+  host: { class: 'admin-new' },
 })
 export class AdminHome {
   readonly auth = inject(AuthService);
@@ -32,6 +35,9 @@ export class AdminHome {
   readonly canEditProducts = computed(() =>
     this.auth.hasPermission('products.update'),
   );
+
+  // The colour of an order status chip (the same map as the shop's order pages)
+  readonly statusTone = orderStatusTone;
 
   // Signals: the template updates automatically when they change
   dashboard = signal<Dashboard | null>(null);

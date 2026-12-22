@@ -2,12 +2,12 @@
   <h1>{{ 'admin.menu.banners' | transloco }}</h1>
   <span class="count-text">{{ 'admin.banners.activeCount' | transloco: { count: activeCount(), max: maxActive() } }}</span>
   @if (!formOpen()) {
-    <button type="button" class="primary-button push-right" (click)="openForm()">
-      <i class="bi bi-plus-lg"></i> {{ 'admin.banners.new' | transloco }}
+    <button type="button" class="ui-btn ui-btn--sm heading-action" (click)="openForm()">
+      <i class="bi bi-plus-lg" aria-hidden="true"></i> {{ 'admin.banners.new' | transloco }}
     </button>
   }
 </div>
-<p class="muted intro">{{ 'admin.banners.intro' | transloco: { max: maxActive() } }}</p>
+<p class="intro">{{ 'admin.banners.intro' | transloco: { max: maxActive() } }}</p>
 
 <!-- The create / edit form -->
 @if (formOpen()) {
@@ -107,14 +107,14 @@
           @if (banner.link_url) {
             <small class="muted link-text">{{ banner.link_url }}</small>
           }
-          <span class="status-badge status-{{ banner.state }}">{{ ('admin.banners.state.' + banner.state) | transloco }}</span>
+          <span class="ui-status ui-status--{{ statusTone(banner.state) }}">{{ ('admin.banners.state.' + banner.state) | transloco }}</span>
         </div>
         <div class="banner-actions">
           <button type="button" class="icon-button" (click)="move(i, -1)" [disabled]="busy() || first" [attr.aria-label]="'admin.banners.moveUp' | transloco: { name: banner.title }">
-            <i class="bi bi-arrow-up"></i>
+            <i class="bi bi-arrow-up" aria-hidden="true"></i>
           </button>
           <button type="button" class="icon-button" (click)="move(i, 1)" [disabled]="busy() || last" [attr.aria-label]="'admin.banners.moveDown' | transloco: { name: banner.title }">
-            <i class="bi bi-arrow-down"></i>
+            <i class="bi bi-arrow-down" aria-hidden="true"></i>
           </button>
           <button type="button" class="link-button" (click)="openForm(banner)" [disabled]="busy()">{{ 'common.edit' | transloco }}</button>
           <button type="button" class="link-button" (click)="toggleActive(banner)" [disabled]="busy()">

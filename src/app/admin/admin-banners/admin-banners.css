@@ -1,30 +1,3 @@
-.page-heading {
-  align-items: baseline;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-}
-
-.page-heading h1 {
-  color: var(--ink);
-  font-size: var(--fs-2xl);
-  margin: 0;
-}
-
-.count-text,
-.muted {
-  color: var(--muted);
-  font-size: var(--fs-xs);
-}
-
-.push-right {
-  margin-left: auto;
-}
-
-.intro {
-  margin: 0.4rem 0 1rem;
-}
-
 button:disabled {
   cursor: not-allowed;
   opacity: 0.55;
@@ -53,22 +26,11 @@ button:disabled {
   padding: 0.6rem 0.8rem;
 }
 
-.grid {
-  display: grid;
-  gap: 0.9rem;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  margin-bottom: 1rem;
-}
-
 .field {
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
   min-width: 0;
-}
-
-.field.wide {
-  margin-bottom: 1rem;
 }
 
 .field > span {
@@ -87,11 +49,6 @@ button:disabled {
   font-size: var(--fs-sm);
   max-width: 100%;
   padding: 0.55rem 0.7rem;
-}
-
-.field-error {
-  color: var(--danger-text);
-  font-size: var(--fs-xs);
 }
 
 .form-actions {
@@ -117,24 +74,28 @@ button:disabled {
   width: 240px;
 }
 
-/* The list */
+/* The list: one row per banner, in the order the shop shows them */
 .banner-list {
   display: grid;
-  gap: 0.75rem;
-  list-style: none;
+  gap: var(--space-3);
   margin: 0;
   padding: 0;
+  list-style: none;
 }
 
 .banner-row {
-  align-items: center;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
   display: flex;
   flex-wrap: wrap;
-  gap: 0.9rem;
-  padding: 0.75rem;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.banner-row:hover {
+  background: var(--accent-soft);
 }
 
 .banner-thumb {
@@ -145,12 +106,19 @@ button:disabled {
   display: flex;
   flex: 1 1 220px;
   flex-direction: column;
-  gap: 0.2rem;
+  align-items: flex-start;
+  gap: var(--space-1);
   min-width: 0;
+  font-size: var(--fs-sm);
 }
 
 .banner-info strong {
   color: var(--ink);
+}
+
+.banner-info small {
+  color: var(--muted);
+  font-size: var(--fs-xs);
 }
 
 .link-text {
@@ -158,58 +126,30 @@ button:disabled {
 }
 
 .banner-actions {
-  align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 0.6rem;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
 }
 
+/* Move up / down */
 .icon-button {
-  background: transparent;
-  border: 1px solid var(--line);
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line-strong);
   border-radius: var(--r-sm);
+  background: transparent;
   color: var(--ink);
-  height: 34px;
-  width: 34px;
-}
-
-.status-badge {
-  align-self: start;
-  background: var(--neutral-bg);
-  border-radius: var(--r-pill);
-  color: var(--neutral-text);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  padding: 0.2rem 0.6rem;
-  text-transform: uppercase;
-}
-
-.status-live {
-  background: var(--success-bg);
-  color: var(--success-text);
-}
-
-.status-scheduled {
-  background: var(--info-bg);
-  color: var(--info-text);
-}
-
-.status-ended {
-  background: var(--warning-bg);
-  color: var(--warning-text);
-}
-
-.status-off {
-  background: var(--danger-bg);
-  color: var(--danger-text);
-}
-
-.link-button {
-  background: none;
-  border: 0;
-  color: var(--accent);
   cursor: pointer;
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  padding: 0;
+}
+
+.icon-button:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.icon-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
 }

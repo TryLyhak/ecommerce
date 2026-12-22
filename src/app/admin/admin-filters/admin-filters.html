@@ -1,0 +1,36 @@
+<!-- The page's fields, written once: shown in the bar (computer) or in the drawer (phone) -->
+<ng-template #fields><ng-content /></ng-template>
+
+@if (phone()) {
+  <div class="filters-phone-row">
+    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" aria-haspopup="dialog" (click)="drawerOpen.set(true)">
+      <i class="bi bi-funnel" aria-hidden="true"></i> {{ 'admin.common.filters' | transloco }}
+    </button>
+    @if (active()) {
+      <button type="button" class="ui-btn ui-btn--quiet ui-btn--sm" (click)="clear.emit()">{{ 'admin.common.clearFilters' | transloco }}</button>
+    }
+  </div>
+
+  <app-drawer [(open)]="drawerOpen" [heading]="'admin.common.filters' | transloco">
+    <div class="filters-bar filters-bar--drawer">
+      <ng-container [ngTemplateOutlet]="fields" />
+    </div>
+    <div class="filters-foot">
+      <button type="button" class="ui-btn ui-btn--secondary" (click)="clear.emit()">{{ 'admin.common.clearFilters' | transloco }}</button>
+      <button type="button" class="ui-btn" (click)="drawerOpen.set(false)">
+        @if (count() === null) {
+          {{ 'admin.common.showResultsPlain' | transloco }}
+        } @else {
+          {{ 'admin.common.showResults' | pluralKey: count() | transloco: { count: count() } }}
+        }
+      </button>
+    </div>
+  </app-drawer>
+} @else {
+  <div class="filters-bar">
+    <ng-container [ngTemplateOutlet]="fields" />
+    @if (active()) {
+      <button type="button" class="ui-btn ui-btn--quiet ui-btn--sm" (click)="clear.emit()">{{ 'admin.common.clearFilters' | transloco }}</button>
+    }
+  </div>
+}

@@ -1,8 +1,8 @@
 <div class="page-heading">
   <h1>{{ 'admin.menu.staff' | transloco }}</h1>
   <span class="count-text">{{ 'admin.staff.count' | pluralKey: total() | transloco: { count: total() } }}</span>
-  <button type="button" class="new-button" (click)="openAdd()">
-    <i class="bi bi-plus-lg"></i> {{ 'admin.staff.new' | transloco }}
+  <button type="button" class="ui-btn ui-btn--sm heading-action" (click)="openAdd()">
+    <i class="bi bi-plus-lg" aria-hidden="true"></i> {{ 'admin.staff.new' | transloco }}
   </button>
 </div>
 
@@ -79,7 +79,7 @@
   </section>
 }
 
-<div class="filters-bar">
+<app-admin-filters [count]="total()" [active]="hasFilters()" (clear)="clearFilters(searchBox)">
   <label class="search-box">
     <span>{{ 'admin.common.search' | transloco }}</span>
     <input
@@ -110,11 +110,8 @@
     </select>
   </label>
 
-  <button type="button" class="search-button" (click)="applySearch(searchBox.value)">{{ 'admin.common.search' | transloco }}</button>
-  @if (hasFilters()) {
-    <button type="button" class="clear-button" (click)="clearFilters(searchBox)">{{ 'admin.common.clearFilters' | transloco }}</button>
-  }
-</div>
+  <button type="button" class="ui-btn ui-btn--sm" (click)="applySearch(searchBox.value)">{{ 'admin.common.search' | transloco }}</button>
+</app-admin-filters>
 
 @if (loading()) {
   <p class="state-text">{{ 'admin.staff.loading' | transloco }}</p>
@@ -123,8 +120,8 @@
 } @else if (staff().length === 0) {
   <p class="state-text">{{ 'admin.staff.noMatch' | transloco }}</p>
 } @else {
-  <div class="table-wrap">
-    <table class="staff-table">
+  <div class="table-box">
+    <table class="ui-table staff-table">
       <thead>
         <tr>
           <th>{{ 'admin.staff.member' | transloco }}</th>
@@ -140,20 +137,20 @@
           <tr [class.off-row]="!member.is_active" [class.busy-row]="busyId() === member.id">
             <td>
               <strong>{{ member.name }}</strong>
-              @if (member.is_you) { <em class="you-badge">{{ 'admin.staff.you' | transloco }}</em> }
+              @if (member.is_you) { <span class="ui-status ui-status--info you-badge">{{ 'admin.staff.you' | transloco }}</span> }
               <small>{{ member.email }}</small>
             </td>
             <td>{{ member.phone || '—' }}</td>
             <td>
               <div class="chips">
                 @for (role of member.roles; track role.name) {
-                  <span class="chip">{{ ('admin.roles.' + role.name) | transloco }}</span>
+                  <span class="ui-status">{{ ('admin.roles.' + role.name) | transloco }}</span>
                 }
               </div>
             </td>
             <td>{{ member.created_at | localDate: 'mediumDate' }}</td>
             <td>
-              <span class="state-badge" [class.state-off]="!member.is_active">
+              <span class="ui-status" [class.ui-status--success]="member.is_active" [class.ui-status--danger]="!member.is_active">
                 {{ (member.is_active ? 'admin.common.active' : 'admin.common.deactivated') | transloco }}
               </span>
             </td>
@@ -181,17 +178,7 @@
     </table>
   </div>
 
-  @if (lastPage() > 1) {
-    <nav class="pagination-bar">
-      <button type="button" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1">
-        <i class="bi bi-arrow-left"></i> {{ 'common.previous' | transloco }}
-      </button>
-      <span>{{ 'common.pageOf' | transloco: { page: currentPage(), last: lastPage() } }}</span>
-      <button type="button" (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === lastPage()">
-        {{ 'common.next' | transloco }} <i class="bi bi-arrow-right"></i>
-      </button>
-    </nav>
-  }
+  <app-pagination [page]="currentPage()" [last]="lastPage()" (pageChange)="goToPage($event)" />
 }
 
 <section class="card roles-card">
@@ -207,7 +194,7 @@
       <p class="role-description">{{ ('admin.roleDescriptions.' + role.name) | transloco }}</p>
       <div class="chips">
         @for (permission of role.permissions; track permission) {
-          <span class="chip" [title]="permission">{{ ('admin.permissions.' + permission) | transloco }}</span>
+          <span class="ui-status" [title]="permission">{{ ('admin.permissions.' + permission) | transloco }}</span>
         }
       </div>
     </details>

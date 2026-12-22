@@ -1,7 +1,7 @@
 <div class="page-heading">
   <h1>{{ 'admin.menu.reports' | transloco }}</h1>
   @if (canExport() && report()) {
-    <button type="button" class="primary-button export-button" (click)="exportCsv()" [disabled]="exporting()">
+    <button type="button" class="ui-btn ui-btn--sm heading-action" (click)="exportCsv()" [disabled]="exporting()">
       <i class="bi bi-download" aria-hidden="true"></i>
       {{ (exporting() ? 'admin.reports.exporting' : 'admin.reports.export') | transloco }}
     </button>
@@ -9,14 +9,23 @@
 </div>
 <p class="intro">{{ 'admin.reports.intro' | transloco }}</p>
 
-<!-- One tab per report -->
-<nav class="report-tabs" [attr.aria-label]="'admin.reports.choose' | transloco">
-  @for (value of types; track value) {
-    <button type="button" [class.active]="type() === value" [attr.aria-pressed]="type() === value" (click)="choose({ type: value })">
-      {{ ('admin.reports.type.' + value) | transloco }}
-    </button>
-  }
-</nav>
+<!-- One tab per report; everything below is the open tab's panel -->
+<app-tabs
+  idPrefix="reports"
+  [label]="'admin.reports.choose' | transloco"
+  [tabs]="[
+    { id: 'sales', label: 'admin.reports.type.sales' | transloco },
+    { id: 'orders', label: 'admin.reports.type.orders' | transloco },
+    { id: 'products', label: 'admin.reports.type.products' | transloco },
+    { id: 'inventory', label: 'admin.reports.type.inventory' | transloco },
+    { id: 'customers', label: 'admin.reports.type.customers' | transloco }
+  ]"
+  [selected]="type()"
+  (selectedChange)="onTab($event)"
+/>
+
+<div class="reports-panel" role="tabpanel" [id]="'reports-panel-' + type()" [attr.aria-labelledby]="'reports-tab-' + type()">
+
 
 @if (dated()) {
   <div class="filters-bar">
@@ -29,7 +38,7 @@
       <input #toBox type="date" [value]="dateTo() || (report()?.date_to ?? '')" (change)="choose({ date_from: fromBox.value, date_to: toBox.value })" />
     </label>
     @if (dateFrom() || dateTo()) {
-      <button type="button" class="clear-button" (click)="resetRange(fromBox, toBox)">{{ 'admin.reports.last30' | transloco }}</button>
+      <button type="button" class="ui-btn ui-btn--quiet ui-btn--sm" (click)="resetRange(fromBox, toBox)">{{ 'admin.reports.last30' | transloco }}</button>
     }
   </div>
   <p class="hint">{{ 'admin.reports.daysHint' | transloco: { days: maxDays } }}</p>
@@ -64,8 +73,8 @@
   @if (r.rows.length === 0) {
     <p class="state-text">{{ 'admin.reports.empty' | transloco }}</p>
   } @else {
-    <div class="table-wrap">
-      <table class="report-table">
+    <div class="table-box">
+      <table class="ui-table report-table">
         <thead>
           <tr>
             @for (column of r.columns; track column.key) {
@@ -100,3 +109,4 @@
   }
 }
 }
+</div>

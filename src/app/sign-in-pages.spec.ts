@@ -73,13 +73,15 @@ describe('Sign-in pages and small pages', () => {
     page.remove();
   });
 
-  it('reset password: the summary points to the new password field', async () => {
+  it('reset password: the summary points to both fields, and an empty confirm field says why', async () => {
     TestBed.overrideProvider(ActivatedRoute, {
       useValue: { snapshot: { queryParamMap: convertToParamMap({ token: 't', email: 'dara@test.com' }) } },
     });
     const page = await sendEmpty(TestBed.createComponent(ResetPassword));
 
-    expect(summaryTargets(page)).toEqual(['reset-password']);
+    expect(summaryTargets(page)).toEqual(['reset-password', 'reset-confirm']);
+    const confirmField = page.querySelector('#reset-confirm')!.closest('.ui-field');
+    expect(text(confirmField?.querySelector('.field-error') ?? null)).toBe('Please type your new password again.');
     page.remove();
   });
 

@@ -58,7 +58,7 @@ describe('AdminAudit page', () => {
       entry({ id: 3, action: 'product_image.main_set' }),
     ]);
 
-    const badges = [...fixture.nativeElement.querySelectorAll('.action-badge')].map((badge: Element) =>
+    const badges = [...fixture.nativeElement.querySelectorAll('td .ui-status')].map((badge: Element) =>
       badge.textContent!.trim(),
     );
     expect(badges).toEqual(['Points adjusted', 'Order status changed', 'Main image changed']);

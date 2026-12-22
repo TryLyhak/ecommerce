@@ -1,8 +1,8 @@
 <div class="page-heading">
   <h1>{{ 'admin.menu.options' | transloco }}</h1>
   <span class="count-text">{{ 'admin.options.count' | pluralKey: attributes().length | transloco: { count: attributes().length } }}</span>
-  <button type="button" class="new-button" (click)="addAttribute()" [disabled]="busy()">
-    <i class="bi bi-plus-lg"></i> {{ 'admin.options.newType' | transloco }}
+  <button type="button" class="ui-btn ui-btn--sm heading-action" (click)="addAttribute()" [disabled]="busy()">
+    <i class="bi bi-plus-lg" aria-hidden="true"></i> {{ 'admin.options.newType' | transloco }}
   </button>
 </div>
 <p class="intro">
@@ -36,16 +36,16 @@
 
         <div class="value-chips">
           @for (value of attribute.values; track value.id) {
-            <span class="chip">
+            <span class="value-tag">
               {{ value.value }}
               @if (value.value_km) {
                 <small>{{ value.value_km }}</small>
               }
               <button type="button" [attr.aria-label]="'admin.options.editValueLabel' | transloco" (click)="editValue(attribute, value)" [disabled]="busy()">
-                <i class="bi bi-pencil"></i>
+                <i class="bi bi-pencil" aria-hidden="true"></i>
               </button>
               <button type="button" [attr.aria-label]="'admin.options.deleteValueLabel' | transloco" (click)="deleteValue(attribute, value)" [disabled]="busy()">
-                <i class="bi bi-x-lg"></i>
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
               </button>
             </span>
           } @empty {
@@ -53,7 +53,7 @@
           }
         </div>
 
-        <button type="button" class="small-button" (click)="addValue(attribute)" [disabled]="busy()">+ {{ 'admin.options.addValue' | transloco }}</button>
+        <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" (click)="addValue(attribute)" [disabled]="busy()">+ {{ 'admin.options.addValue' | transloco }}</button>
       </section>
     }
   </div>

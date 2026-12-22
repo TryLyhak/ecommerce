@@ -33,6 +33,8 @@ function wholeNumber(control: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-admin-categories',
+  // The new admin look and the shared list styles (admin-shared.css)
+  host: { class: 'admin-new admin-list' },
   imports: [ReactiveFormsModule, FORM_ERRORS, NgTemplateOutlet, TranslocoPipe, LocalizedPipe],
   templateUrl: './admin-categories.html',
   styleUrl: './admin-categories.css',

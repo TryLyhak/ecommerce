@@ -1,11 +1,10 @@
-/* Computers: the form on the left, the contact details and the map on the right. Phones: stacked. */
+/* One card with the ways to reach us: one column on phones, two from 768px */
 .contact-page {
   padding-block: var(--space-5) var(--space-8);
 }
 
-.contact-layout {
-  display: grid;
-  gap: var(--space-5);
+.contact-card {
+  max-width: 880px;
   margin-top: var(--space-5);
 }
 
@@ -14,42 +13,32 @@ h2 {
   font-size: var(--fs-xl);
 }
 
-.contact-form {
-  display: grid;
-  gap: var(--space-5);
-}
-
-.form-row {
-  display: grid;
-  gap: var(--space-5);
-}
-
-.contact-side {
-  display: grid;
-  gap: var(--space-5);
-  align-content: start;
-}
-
-.info-text {
-  margin: calc(-1 * var(--space-2)) 0 var(--space-4);
-  color: var(--muted);
-}
-
 .contact-list {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-3) var(--space-5);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* A link, a button or plain text: all look the same (icon circle + small label + value) */
 .contact-item {
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  width: 100%;
   min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--ink);
+  font: inherit;
+  text-align: start;
   text-decoration: none;
+}
+
+button.contact-item {
+  cursor: pointer;
 }
 
 .contact-item small {
@@ -64,7 +53,7 @@ h2 {
   overflow-wrap: anywhere; /* the email address wraps on small phones */
 }
 
-.contact-item:hover strong {
+:is(a, button).contact-item:hover strong {
   text-decoration: underline;
 }
 
@@ -80,40 +69,8 @@ h2 {
   font-size: var(--fs-lg);
 }
 
-.social-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1);
-  margin-top: var(--space-4);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: var(--fs-sm);
-}
-
-.social-links span {
-  margin-inline-end: var(--space-2);
-}
-
-.map-card iframe {
-  display: block;
-  width: 100%;
-  height: 280px;
-  border: 0;
-  border-radius: var(--r-sm);
-  background: var(--surface-2);
-}
-
 @media (min-width: 768px) {
-  .form-row {
+  .contact-list {
     grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (min-width: 992px) {
-  .contact-layout {
-    grid-template-columns: 7fr 5fr;
-    align-items: start;
   }
 }

@@ -1,124 +1,105 @@
+/* The dashboard: the new admin look (calm and dense). Its colours come from "admin-new"
+   on this component (admin-shared.css); cards, tables, buttons and chips are the shared ui- pieces. */
+:host {
+  color: var(--ink);
+  display: block;
+  font-size: var(--fs-sm); /* the admin's dense body text: 14px */
+}
+
 .page-heading {
   align-items: center;
   display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
   justify-content: space-between;
-  margin-bottom: 1.25rem;
+  margin-bottom: var(--space-5);
 }
 
 .page-heading h1 {
-  color: var(--ink);
+  font-family: var(--font-display);
   font-size: var(--fs-2xl);
+  font-weight: 700;
   margin: 0;
 }
 
-.refresh-button {
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: var(--r-sm);
-  color: var(--ink);
-  cursor: pointer;
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  padding: 0.5rem 0.9rem;
-}
-
-.refresh-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
+.intro,
+.muted-text,
+.state-text {
+  color: var(--muted);
+  margin: 0;
 }
 
 .intro {
-  color: var(--muted);
-  font-size: var(--fs-sm);
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--space-5);
 }
 
 .state-text {
-  color: var(--muted);
-  padding: 2rem 0;
+  padding: var(--space-6) 0;
   text-align: center;
 }
 
-/* The figures */
+h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  margin: 0 0 var(--space-3);
+}
+
+/* Every block is a shared card, a little tighter than in the shop (20px instead of 24px) */
+.section-card {
+  margin-bottom: var(--space-4);
+  padding: 1.25rem;
+}
+
+/* ---- The figures: 2 per row on phones, 3 from 768px ---- */
 .stat-grid {
   display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  margin-bottom: 1.25rem;
+  gap: var(--space-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: var(--space-4);
 }
 
 .stat-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  box-shadow: var(--shadow-md);
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  padding: 1.1rem 1.2rem;
+  gap: var(--space-1);
+  padding: var(--space-4);
 }
 
 .stat-label {
   color: var(--muted);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: var(--track-caps);
-  text-transform: uppercase;
+  font-weight: 600;
 }
 
 .stat-value {
-  color: var(--ink);
-  font-size: var(--fs-2xl);
+  font-family: var(--font-display);
+  font-size: var(--fs-xl); /* phones: 20px, so "$32,830.27" fits on one line */
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  overflow-wrap: break-word; /* breaks a number only if it really cannot fit */
 }
 
-.stat-card small {
+.stat-card small,
+.list-row small,
+.stock-cell small {
   color: var(--muted);
   font-size: var(--fs-xs);
 }
 
+/* Needs action: a terracotta edge on the left and a terracotta number */
 .alert-card {
-  border-color: color-mix(in srgb, var(--danger-text) 35%, var(--surface));
+  box-shadow: inset 3px 0 0 var(--terra);
 }
 
 .alert-card .stat-value {
-  color: var(--danger-text);
+  color: var(--terra);
 }
 
-/* The cards */
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  box-shadow: var(--shadow-md);
-  margin-bottom: 1.25rem;
-  padding: 1.3rem;
-}
-
-.card h2 {
-  color: var(--ink);
-  font-size: var(--fs-md);
-  margin-bottom: 1rem;
-}
-
-.two-columns {
-  display: grid;
-  gap: 1.25rem;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.two-columns .card {
-  margin-bottom: 0;
-}
-
-.two-columns + .card {
-  margin-top: 1.25rem;
-}
-
-/* The 7-day chart */
+/* ---- The 7-day chart ---- */
 .bars {
-  align-items: flex-end;
+  align-items: end;
   display: grid;
-  gap: 0.6rem;
+  gap: var(--space-2);
   grid-template-columns: repeat(7, minmax(0, 1fr));
 }
 
@@ -126,36 +107,16 @@
   align-items: center;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--space-1);
+  min-width: 0;
   text-align: center;
 }
 
-.bar-value {
-  color: var(--ink);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-}
-
-.bar-track {
-  align-items: flex-end;
-  background: var(--surface-2);
-  border-radius: var(--r-sm);
-  display: flex;
-  height: 140px;
-  overflow: hidden;
-  width: 100%;
-}
-
-.bar {
-  background: var(--accent);
-  border-radius: 8px 8px 0 0;
-  width: 100%;
-}
-
+.bar-value,
 .bar-label {
-  color: var(--ink);
   font-size: var(--fs-xs);
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .bar-col small {
@@ -163,95 +124,158 @@
   font-size: var(--fs-xs);
 }
 
+/* No grey box behind the bars any more: only a thin baseline at the bottom.
+   A day with no sales shows just that line, not a tall grey block. */
+.bar-track {
+  align-items: flex-end;
+  border-bottom: 2px solid var(--line-strong);
+  display: flex;
+  height: 140px;
+  justify-content: center;
+  width: 100%;
+}
+
+.bar {
+  background: var(--accent);
+  border-radius: var(--r-sm) var(--r-sm) 0 0;
+  max-width: 48px; /* calm, slim bars */
+  width: 100%;
+}
+
 .chart-note {
   color: var(--muted);
   font-size: var(--fs-xs);
-  margin: 1rem 0 0;
+  margin: var(--space-3) 0 0;
 }
 
-/* The lists */
+/* The chart's numbers as a table, for screen readers (not shown on screen) */
+.visually-hidden {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* ---- Recent orders + best sellers: side by side from 992px ---- */
+.two-columns {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.two-columns .section-card {
+  margin-bottom: 0;
+}
+
+/* Dense table rows (about 44px) */
+.ui-table th,
+.ui-table td {
+  padding: var(--space-2) var(--space-3);
+  vertical-align: middle;
+}
+
+.ui-table th:first-child,
+.ui-table td:first-child {
+  padding-inline-start: 0;
+}
+
+.ui-table th:last-child,
+.ui-table td:last-child {
+  padding-inline-end: 0;
+}
+
+.row-link {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.row-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* ---- Best sellers and low stock: simple rows ---- */
+.row-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
 .list-row {
   align-items: center;
   display: flex;
-  gap: 1rem;
+  gap: var(--space-4);
   justify-content: space-between;
-  padding: 0.55rem 0;
+  min-height: 44px;
+  padding: var(--space-2) 0;
 }
 
 .list-row + .list-row {
   border-top: 1px solid var(--line);
 }
 
-.list-row div {
+.list-row > div {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
-.list-row small {
-  color: var(--muted);
-  font-size: var(--fs-xs);
+.num {
+  font-variant-numeric: tabular-nums;
 }
 
-.row-link {
-  color: var(--accent);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.stock-text {
-  color: var(--warning-text);
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  text-align: right;
-}
-
-.stock-text.out {
-  color: var(--danger-text);
-}
-
-.stock-text small {
-  color: var(--muted);
-  display: block;
-  font-weight: 400;
-}
-
-.muted-text {
-  color: var(--muted);
-  font-size: var(--fs-sm);
-  margin: 0;
+.stock-cell {
+  align-items: flex-end;
+  flex: none;
+  gap: var(--space-1);
+  text-align: end;
 }
 
 .updated-text {
   color: var(--muted);
   font-size: var(--fs-xs);
-  text-align: right;
+  margin: 0 0 var(--space-4);
+  text-align: end;
 }
 
-/* The access card (shown to everyone) */
+/* ---- "Your access": the permission chips ---- */
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.chip {
-  background: var(--neutral-bg);
-  border-radius: var(--r-pill);
-  color: var(--neutral-text);
+.chips .ui-status {
   font-size: var(--fs-xs);
-  padding: 0.25rem 0.7rem;
 }
 
-@media (max-width: 767px) {
+@media (min-width: 768px) {
+  .stat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .stat-value {
+    font-size: var(--fs-2xl);
+  }
+}
+
+@media (min-width: 992px) {
   .two-columns {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  .bars {
-    gap: 0.3rem;
-  }
-
-  .bar-value {
-    font-size: var(--fs-xs);
+/* Phones: the dense row padding above must not undo the stacked table's cards */
+@media (max-width: 767.98px) {
+  .ui-table--stack td,
+  .ui-table--stack td:first-child,
+  .ui-table--stack td:last-child {
+    padding: 0;
   }
 }

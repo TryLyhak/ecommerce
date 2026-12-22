@@ -11,6 +11,8 @@ import { AuthService } from '../../services/auth.service';
 import { apiErrorMessage } from '../../utils/api-error';
 
 import { pluralKey } from '../../utils/plural';
+import { AdminFilters } from '../admin-filters/admin-filters';
+import { Pagination } from '../../ui/pagination/pagination';
 // The actions we record, for the filter menu.
 // Their names are translation keys: admin.audit.action.customer.activated and so on.
 export const ACTIONS = [
@@ -99,7 +101,9 @@ function translateOr(key: string, fallback: string): string {
 
 @Component({
   selector: 'app-admin-audit',
-  imports: [LocalDatePipe, RouterLink, TranslocoPipe],
+  // The new admin look and the shared list styles (admin-shared.css)
+  host: { class: 'admin-new admin-list' },
+  imports: [LocalDatePipe, RouterLink, TranslocoPipe, AdminFilters, Pagination],
   templateUrl: './admin-audit.html',
   styleUrl: './admin-audit.css',
 })

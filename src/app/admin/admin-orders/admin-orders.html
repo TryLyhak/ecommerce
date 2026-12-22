@@ -3,7 +3,7 @@
   <span class="count-text">{{ 'admin.dashboard.ordersCount' | pluralKey: total() | transloco: { count: total() } }}</span>
 </div>
 
-<div class="filters-bar">
+<app-admin-filters [count]="total()" [active]="hasFilters()" (clear)="clearFilters(searchBox)">
   <label class="search-box">
     <span>{{ 'admin.common.search' | transloco }}</span>
     <input
@@ -55,11 +55,8 @@
     </select>
   </label>
 
-  <button type="button" class="search-button" (click)="applySearch(searchBox.value)">{{ 'admin.common.search' | transloco }}</button>
-  @if (hasFilters()) {
-    <button type="button" class="clear-button" (click)="clearFilters(searchBox)">{{ 'admin.common.clearFilters' | transloco }}</button>
-  }
-</div>
+  <button type="button" class="ui-btn ui-btn--sm" (click)="applySearch(searchBox.value)">{{ 'admin.common.search' | transloco }}</button>
+</app-admin-filters>
 
 @if (loading()) {
   <p class="state-text">{{ 'admin.orders.loading' | transloco }}</p>
@@ -68,8 +65,8 @@
 } @else if (orders().length === 0) {
   <p class="state-text">{{ 'admin.orders.noMatch' | transloco }}</p>
 } @else {
-  <div class="table-wrap">
-    <table class="orders-table">
+  <div class="table-box">
+    <table class="ui-table orders-table">
       <thead>
         <tr>
           <th>{{ 'admin.orders.order' | transloco }}</th>
@@ -85,7 +82,7 @@
         @for (order of orders(); track order.id) {
           <tr>
             <td>
-              <a [routerLink]="['/admin/orders', order.id]" class="order-link">{{ order.order_number }}</a>
+              <a [routerLink]="['/admin/orders', order.id]" class="row-link">{{ order.order_number }}</a>
             </td>
             <td>
               {{ order.customer?.name }}
@@ -94,7 +91,7 @@
             <td>{{ order.created_at | localDate: 'medium' }}</td>
             <td>{{ order.items_count }}</td>
             <td>
-              <span class="status-badge status-{{ order.status }}">{{ ('orders.status.' + order.status) | transloco }}</span>
+              <span class="ui-status ui-status--{{ statusTone(order.status) }}">{{ ('orders.status.' + order.status) | transloco }}</span>
             </td>
             <td>
               {{ ('orders.method.' + order.payment_method) | transloco }}
@@ -107,15 +104,5 @@
     </table>
   </div>
 
-  @if (lastPage() > 1) {
-    <nav class="pagination-bar">
-      <button type="button" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1">
-        <i class="bi bi-arrow-left"></i> {{ 'common.previous' | transloco }}
-      </button>
-      <span>{{ 'common.pageOf' | transloco: { page: currentPage(), last: lastPage() } }}</span>
-      <button type="button" (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === lastPage()">
-        {{ 'common.next' | transloco }} <i class="bi bi-arrow-right"></i>
-      </button>
-    </nav>
-  }
+  <app-pagination [page]="currentPage()" [last]="lastPage()" (pageChange)="goToPage($event)" />
 }

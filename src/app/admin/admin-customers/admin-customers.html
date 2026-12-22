@@ -3,7 +3,7 @@
   <span class="count-text">{{ 'admin.customers.count' | pluralKey: total() | transloco: { count: total() } }}</span>
 </div>
 
-<div class="filters-bar">
+<app-admin-filters [count]="total()" [active]="hasFilters()" (clear)="clearFilters(searchBox)">
   <label class="search-box">
     <span>{{ 'admin.common.search' | transloco }}</span>
     <input
@@ -34,11 +34,8 @@
     </select>
   </label>
 
-  <button type="button" class="search-button" (click)="applySearch(searchBox.value)">{{ 'admin.common.search' | transloco }}</button>
-  @if (hasFilters()) {
-    <button type="button" class="clear-button" (click)="clearFilters(searchBox)">{{ 'admin.common.clearFilters' | transloco }}</button>
-  }
-</div>
+  <button type="button" class="ui-btn ui-btn--sm" (click)="applySearch(searchBox.value)">{{ 'admin.common.search' | transloco }}</button>
+</app-admin-filters>
 
 @if (loading()) {
   <p class="state-text">{{ 'admin.customers.loading' | transloco }}</p>
@@ -47,8 +44,8 @@
 } @else if (customers().length === 0) {
   <p class="state-text">{{ 'admin.customers.noMatch' | transloco }}</p>
 } @else {
-  <div class="table-wrap">
-    <table class="customers-table">
+  <div class="table-box">
+    <table class="ui-table customers-table">
       <thead>
         <tr>
           <th>{{ 'admin.common.customer' | transloco }}</th>
@@ -64,7 +61,7 @@
         @for (customer of customers(); track customer.id) {
           <tr [class.off-row]="!customer.is_active">
             <td>
-              <a [routerLink]="['/admin/customers', customer.id]" class="customer-link">{{ customer.name }}</a>
+              <a [routerLink]="['/admin/customers', customer.id]" class="row-link">{{ customer.name }}</a>
               <small>{{ customer.email }}</small>
             </td>
             <td>{{ customer.phone || '—' }}</td>
@@ -79,7 +76,7 @@
             </td>
             <td>{{ customer.created_at | localDate: 'mediumDate' }}</td>
             <td>
-              <span class="state-badge" [class.state-off]="!customer.is_active">
+              <span class="ui-status" [class.ui-status--success]="customer.is_active" [class.ui-status--danger]="!customer.is_active">
                 {{ (customer.is_active ? 'admin.common.active' : 'admin.common.deactivated') | transloco }}
               </span>
             </td>
@@ -91,15 +88,5 @@
 
   <p class="footnote">{{ 'admin.customers.orderedNote' | transloco }}</p>
 
-  @if (lastPage() > 1) {
-    <nav class="pagination-bar">
-      <button type="button" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1">
-        <i class="bi bi-arrow-left"></i> {{ 'common.previous' | transloco }}
-      </button>
-      <span>{{ 'common.pageOf' | transloco: { page: currentPage(), last: lastPage() } }}</span>
-      <button type="button" (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === lastPage()">
-        {{ 'common.next' | transloco }} <i class="bi bi-arrow-right"></i>
-      </button>
-    </nav>
-  }
+  <app-pagination [page]="currentPage()" [last]="lastPage()" (pageChange)="goToPage($event)" />
 }

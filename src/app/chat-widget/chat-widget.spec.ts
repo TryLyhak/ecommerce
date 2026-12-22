@@ -42,6 +42,20 @@ describe('ChatWidget (visitor)', () => {
     page.remove();
   });
 
+  it('closes with the X button and gives focus back to the chat button', async () => {
+    const { fixture, page } = setup();
+    page.querySelector<HTMLButtonElement>('.chat-fab')!.click();
+    fixture.detectChanges();
+
+    page.querySelector<HTMLButtonElement>('.chat-head .ui-icon-btn')!.click();
+    fixture.detectChanges();
+    await new Promise((resolve) => setTimeout(resolve));
+
+    expect(page.querySelector('.chat-panel')).toBeNull();
+    expect(document.activeElement).toBe(page.querySelector('.chat-fab'));
+    page.remove();
+  });
+
   it('closes on Escape and gives focus back to the chat button', async () => {
     const { fixture, page } = setup();
     page.querySelector<HTMLButtonElement>('.chat-fab')!.click();

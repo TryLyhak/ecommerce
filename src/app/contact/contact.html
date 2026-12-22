@@ -6,76 +6,39 @@
     <app-breadcrumbs crumbs [items]="[{ label: 'common.home' | transloco, link: '/' }, { label: 'titles.contact' | transloco }]" />
   </app-page-header>
 
-  <div class="contact-layout">
-    <!-- Left on computers: the message form -->
-    <section class="ui-card form-card" aria-labelledby="contact-form-title">
-      <h2 id="contact-form-title">{{ 'contact.formTitle' | transloco }}</h2>
-      <form class="contact-form" (submit)="$event.preventDefault()">
-        <div class="form-row">
-          <div class="ui-field">
-            <label for="name">{{ 'contact.name' | transloco }}</label>
-            <input type="text" id="name" autocomplete="name" [placeholder]="'contact.namePlaceholder' | transloco" required />
-          </div>
-          <div class="ui-field">
-            <label for="email">{{ 'account.email' | transloco }}</label>
-            <input type="email" id="email" autocomplete="email" placeholder="jane@example.com" required />
-          </div>
-        </div>
-        <div class="ui-field">
-          <label for="message">{{ 'contact.message' | transloco }}</label>
-          <textarea id="message" rows="6" [placeholder]="'contact.messagePlaceholder' | transloco" required></textarea>
-        </div>
-        <div>
-          <button type="submit" class="ui-btn">{{ 'contact.send' | transloco }}</button>
-        </div>
-      </form>
-    </section>
+  <!-- The real ways to reach the shop: chat, email, phone, and where we are based -->
+  <section class="ui-card contact-card" aria-labelledby="contact-ways-title">
+    <h2 id="contact-ways-title">{{ 'contact.hereForYou' | transloco }}</h2>
 
-    <!-- Right on computers: how to reach us, then the map -->
-    <div class="contact-side">
-      <section class="ui-card info-card" aria-labelledby="contact-info-title">
-        <h2 id="contact-info-title">{{ 'contact.hereForYou' | transloco }}</h2>
-        <p class="info-text">{{ 'contact.replyTime' | transloco }}</p>
-
-        <ul class="contact-list">
-          <li>
-            <a href="https://maps.google.com/?q=Phnom+Penh" class="contact-item">
-              <span class="contact-icon" aria-hidden="true"><i class="bi bi-geo-alt"></i></span>
-              <span><small>{{ 'contact.visit' | transloco }}</small><strong>{{ 'contact.address' | transloco }}</strong></span>
-            </a>
-          </li>
-          <li>
-            <a href="tel:+85512345678" class="contact-item">
-              <span class="contact-icon" aria-hidden="true"><i class="bi bi-telephone"></i></span>
-              <span><small>{{ 'contact.call' | transloco }}</small><strong>+855 612 420 10</strong></span>
-            </a>
-          </li>
-          <li>
-            <a href="mailto:trylyhak061@gmail.com" class="contact-item">
-              <span class="contact-icon" aria-hidden="true"><i class="bi bi-envelope"></i></span>
-              <span><small>{{ 'contact.emailUs' | transloco }}</small><strong>trylyhak061@gmail.com</strong></span>
-            </a>
-          </li>
-        </ul>
-
-        <div class="social-links">
-          <span>{{ 'contact.follow' | transloco }}</span>
-          <a href="#" class="ui-icon-btn" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
-          <a href="#" class="ui-icon-btn" aria-label="Twitter"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
-          <a href="#" class="ui-icon-btn" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+    <ul class="contact-list">
+      @if (chatAvailable()) {
+      <li>
+        <!-- Opens the floating chat (guests are asked to sign in there, as before) -->
+        <button #chatButton type="button" class="contact-item" (click)="openChat(chatButton)">
+          <span class="contact-icon" aria-hidden="true"><i class="bi bi-chat-dots"></i></span>
+          <span><small>{{ 'contact.chatHint' | transloco }}</small><strong>{{ 'chat.open' | transloco }}</strong></span>
+        </button>
+      </li>
+      }
+      <li>
+        <a href="mailto:trylyhak061@gmail.com" class="contact-item">
+          <span class="contact-icon" aria-hidden="true"><i class="bi bi-envelope"></i></span>
+          <span><small>{{ 'contact.emailUs' | transloco }}</small><strong>trylyhak061&#64;gmail.com</strong></span>
+        </a>
+      </li>
+      <li>
+        <a href="tel:+85561242010" class="contact-item">
+          <span class="contact-icon" aria-hidden="true"><i class="bi bi-telephone"></i></span>
+          <span><small>{{ 'contact.call' | transloco }}</small><strong>+855 612 420 10</strong></span>
+        </a>
+      </li>
+      <li>
+        <!-- Text only: an online shop with no shop to visit, so no map -->
+        <div class="contact-item">
+          <span class="contact-icon" aria-hidden="true"><i class="bi bi-geo-alt"></i></span>
+          <span><small>{{ 'contact.basedIn' | transloco }}</small><strong>{{ 'contact.address' | transloco }}</strong></span>
         </div>
-      </section>
-
-      <section class="ui-card map-card" aria-labelledby="contact-map-title">
-        <h2 id="contact-map-title">{{ 'contact.sayHello' | transloco }}</h2>
-        <!-- loading="lazy": the map loads only when it scrolls near the screen; the title names it for screen readers -->
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.476123022045!2d104.92310327481727!3d11.570327288640342!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3109514d5d3e2c13%3A0xd35b548b8a9f5d7a!2sPhnom%20Penh!5e0!3m2!1sen!2skh!4v1675862345678!5m2!1sen!2skh"
-          [title]="'contact.mapTitle' | transloco"
-          allowfullscreen=""
-          loading="lazy"
-        ></iframe>
-      </section>
-    </div>
-  </div>
+      </li>
+    </ul>
+  </section>
 </main>

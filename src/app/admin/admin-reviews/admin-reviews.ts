@@ -14,13 +14,21 @@ import { apiErrorMessage } from '../../utils/api-error';
 type StatusFilter = ReviewStatus | '';
 import { LocalizedPipe } from '../../pipes/localized.pipe';
 
+import { Pagination } from '../../ui/pagination/pagination';
+import { Tabs } from '../../ui/tabs/tabs';
+import { recordStatusTone } from '../../utils/status-tone';
 @Component({
   selector: 'app-admin-reviews',
-  imports: [LocalDatePipe, RouterLink, StarRating, TranslocoPipe, LocalizedPipe],
+  // The new admin look and the shared list styles (admin-shared.css)
+  host: { class: 'admin-new admin-list' },
+  imports: [Tabs, LocalDatePipe, RouterLink, StarRating, TranslocoPipe, LocalizedPipe, Pagination],
   templateUrl: './admin-reviews.html',
   styleUrl: './admin-reviews.css',
 })
 export class AdminReviews {
+  // The colour of a status chip
+  readonly statusTone = recordStatusTone;
+
   private reviewService = inject(AdminReviewService);
 
   // Signals: the template updates automatically when they change
@@ -82,6 +90,11 @@ export class AdminReviews {
   }
 
   // Any filter change starts again from page 1
+  // A tab was chosen: the "all" tab means no status filter
+  onTab(id: string): void {
+    this.setStatus((id === 'all' ? '' : id) as StatusFilter);
+  }
+
   setStatus(status: StatusFilter): void {
     this.statusFilter.set(status);
     this.load(1);

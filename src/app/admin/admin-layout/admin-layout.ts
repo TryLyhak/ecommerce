@@ -13,6 +13,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
 import {
+  ActivatedRouteSnapshot,
   NavigationEnd,
   Router,
   RouterLink,
@@ -28,6 +29,29 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { LanguageSwitcher } from '../../language-switcher/language-switcher';
 import { ThemeToggle } from '../../theme-toggle/theme-toggle';
 import { NotificationBell } from '../../notification-bell/notification-bell';
+
+// The menu groups, in the order they appear. main = the Dashboard alone, with no group name.
+// Grouping is only for the eye: which items show still depends on the permissions alone.
+type MenuGroupKey = 'main' | 'sales' | 'catalog' | 'people' | 'settings' | 'insights' | 'support';
+const MENU_GROUPS: { key: MenuGroupKey; labelKey: string | null }[] = [
+  { key: 'main', labelKey: null },
+  { key: 'sales', labelKey: 'admin.menu.groups.sales' },
+  { key: 'catalog', labelKey: 'admin.menu.groups.catalog' },
+  { key: 'people', labelKey: 'admin.menu.groups.people' },
+  { key: 'settings', labelKey: 'admin.menu.groups.settings' },
+  { key: 'insights', labelKey: 'admin.menu.groups.insights' },
+  { key: 'support', labelKey: 'admin.menu.groups.support' },
+];
+
+interface MenuItem {
+  labelKey: string;
+  path: string;
+  group: MenuGroupKey;
+  icon: string;
+  permission: string | null;
+  exact: boolean;
+  ready: boolean;
+}
 
 // The role names are translation keys: admin.roles.super_admin and so on (public/i18n/admin/*.json)
 @Component({
@@ -54,6 +78,9 @@ export class AdminLayout {
   // Unread customer chat messages: the badge on the "Support chat" menu item
   readonly chatUnread = this.adminChat.unreadTotal;
 
+  // The title key of the page on screen (the route's "title"), shown in the top bar
+  readonly pageTitleKey = signal(this.readTitleKey());
+
   // Phones: is the menu drawer open? (On wider screens the menu is always shown.)
   readonly menuOpen = signal(false);
   private sidebar = viewChild.required<ElementRef<HTMLElement>>('sidebar');
@@ -67,7 +94,10 @@ export class AdminLayout {
         filter((event) => event instanceof NavigationEnd),
         takeUntilDestroyed(this.destroyRef),
       )
-      .subscribe(() => this.closeMenu(false));
+      .subscribe(() => {
+        this.closeMenu(false);
+        this.pageTitleKey.set(this.readTitleKey());
+      });
 
     // While the drawer is open, the page behind it does not scroll
     effect(() => {
@@ -83,11 +113,12 @@ export class AdminLayout {
     });
   }
 
-  // Every menu item. "ready" is false until its page is built in a later step.
-  private menu = [
+  // Every menu item, in the order shown (grouped below). "ready" is false until its page is built in a later step.
+  private menu: MenuItem[] = [
     {
       labelKey: 'admin.menu.dashboard',
       path: '/admin',
+      group: 'main',
       icon: 'bi-speedometer2',
       permission: null,
       exact: true,
@@ -96,6 +127,7 @@ export class AdminLayout {
     {
       labelKey: 'admin.menu.orders',
       path: '/admin/orders',
+      group: 'sales',
       icon: 'bi-receipt',
       permission: 'orders.view',
       exact: false,
@@ -104,62 +136,16 @@ export class AdminLayout {
     {
       labelKey: 'admin.menu.payments',
       path: '/admin/payments',
+      group: 'sales',
       icon: 'bi-credit-card',
       permission: 'payments.view',
       exact: false,
       ready: true,
     },
     {
-      labelKey: 'admin.menu.reports',
-      path: '/admin/reports',
-      icon: 'bi-bar-chart-line',
-      permission: 'reports.view',
-      exact: false,
-      ready: true,
-    },
-    {
-      labelKey: 'admin.menu.customers',
-      path: '/admin/customers',
-      icon: 'bi-people',
-      permission: 'customers.view',
-      exact: false,
-      ready: true,
-    },
-    {
-      labelKey: 'admin.menu.staff',
-      path: '/admin/staff',
-      icon: 'bi-person-badge',
-      permission: 'staff.manage',
-      exact: false,
-      ready: true,
-    },
-    {
-      labelKey: 'admin.menu.audit',
-      path: '/admin/audit',
-      icon: 'bi-journal-text',
-      permission: 'audit.view',
-      exact: false,
-      ready: true,
-    },
-    {
-      labelKey: 'admin.menu.chat',
-      path: '/admin/chat',
-      icon: 'bi-chat-dots',
-      permission: 'chat.view',
-      exact: false,
-      ready: true,
-    },
-    {
-      labelKey: 'admin.menu.reviews',
-      path: '/admin/reviews',
-      icon: 'bi-star',
-      permission: 'reviews.moderate',
-      exact: false,
-      ready: true,
-    },
-    {
       labelKey: 'admin.menu.coupons',
       path: '/admin/coupons',
+      group: 'sales',
       icon: 'bi-ticket-perforated',
       permission: 'promotions.manage',
       exact: false,
@@ -168,6 +154,7 @@ export class AdminLayout {
     {
       labelKey: 'admin.menu.flashSales',
       path: '/admin/flash-sales',
+      group: 'sales',
       icon: 'bi-lightning-charge',
       permission: 'promotions.manage',
       exact: false,
@@ -176,6 +163,7 @@ export class AdminLayout {
     {
       labelKey: 'admin.menu.banners',
       path: '/admin/banners',
+      group: 'sales',
       icon: 'bi-images',
       permission: 'promotions.manage',
       exact: false,
@@ -184,6 +172,7 @@ export class AdminLayout {
     {
       labelKey: 'admin.menu.products',
       path: '/admin/products',
+      group: 'catalog',
       icon: 'bi-box-seam',
       permission: 'products.view',
       exact: false,
@@ -192,32 +181,90 @@ export class AdminLayout {
     {
       labelKey: 'admin.menu.options',
       path: '/admin/options',
+      group: 'catalog',
       icon: 'bi-sliders',
       permission: 'products.update',
       exact: false,
       ready: true,
     },
     {
-      labelKey: 'admin.menu.stock',
-      path: '/admin/stock',
-      icon: 'bi-clock-history',
-      permission: 'inventory.view',
-      exact: false,
-      ready: true,
-    },
-    {
       labelKey: 'admin.menu.categories',
       path: '/admin/categories',
+      group: 'catalog',
       icon: 'bi-diagram-3',
       permission: 'categories.view',
       exact: false,
       ready: true,
     },
     {
+      labelKey: 'admin.menu.stock',
+      path: '/admin/stock',
+      group: 'catalog',
+      icon: 'bi-clock-history',
+      permission: 'inventory.view',
+      exact: false,
+      ready: true,
+    },
+    {
+      labelKey: 'admin.menu.reviews',
+      path: '/admin/reviews',
+      group: 'catalog',
+      icon: 'bi-star',
+      permission: 'reviews.moderate',
+      exact: false,
+      ready: true,
+    },
+    {
+      labelKey: 'admin.menu.customers',
+      path: '/admin/customers',
+      group: 'people',
+      icon: 'bi-people',
+      permission: 'customers.view',
+      exact: false,
+      ready: true,
+    },
+    {
+      labelKey: 'admin.menu.staff',
+      path: '/admin/staff',
+      group: 'people',
+      icon: 'bi-person-badge',
+      permission: 'staff.manage',
+      exact: false,
+      ready: true,
+    },
+    {
       labelKey: 'admin.menu.delivery',
       path: '/admin/delivery',
+      group: 'settings',
       icon: 'bi-truck',
       permission: 'settings.manage',
+      exact: false,
+      ready: true,
+    },
+    {
+      labelKey: 'admin.menu.reports',
+      path: '/admin/reports',
+      group: 'insights',
+      icon: 'bi-bar-chart-line',
+      permission: 'reports.view',
+      exact: false,
+      ready: true,
+    },
+    {
+      labelKey: 'admin.menu.audit',
+      path: '/admin/audit',
+      group: 'insights',
+      icon: 'bi-journal-text',
+      permission: 'audit.view',
+      exact: false,
+      ready: true,
+    },
+    {
+      labelKey: 'admin.menu.chat',
+      path: '/admin/chat',
+      group: 'support',
+      icon: 'bi-chat-dots',
+      permission: 'chat.view',
       exact: false,
       ready: true,
     },
@@ -229,6 +276,14 @@ export class AdminLayout {
       (item) =>
         item.permission === null || this.auth.hasPermission(item.permission),
     ),
+  );
+
+  // The visible items sorted into their groups; a group with no visible item is left out
+  readonly visibleGroups = computed(() =>
+    MENU_GROUPS.map((group) => ({
+      ...group,
+      items: this.visibleMenu().filter((item) => item.group === group.key),
+    })).filter((group) => group.items.length > 0),
   );
 
   openMenu(): void {
@@ -275,6 +330,17 @@ export class AdminLayout {
     return Array.from(
       this.sidebar().nativeElement.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
     ).filter((element) => element.offsetParent !== null);
+  }
+
+  // The deepest route's title key, e.g. 'admin.titles.orders' (the dashboard when there is none)
+  private readTitleKey(): string {
+    let route: ActivatedRouteSnapshot | null = this.router.routerState.snapshot.root;
+    let key: string | undefined;
+    while (route) {
+      key = route.title ?? key;
+      route = route.firstChild;
+    }
+    return key ?? 'admin.titles.dashboard';
   }
 
   logout(): void {

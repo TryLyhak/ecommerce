@@ -12,9 +12,13 @@ import { apiErrorMessage } from '../../utils/api-error';
 import { LocalizedPipe, localizedField } from '../../pipes/localized.pipe';
 import { LanguageService } from '../../services/language.service';
 
+import { AdminFilters } from '../admin-filters/admin-filters';
+import { Pagination } from '../../ui/pagination/pagination';
 @Component({
   selector: 'app-admin-stock',
-  imports: [LocalDatePipe, PluralKeyPipe, RouterLink, TranslocoPipe, LocalizedPipe],
+  // The new admin look and the shared list styles (admin-shared.css)
+  host: { class: 'admin-new admin-list' },
+  imports: [LocalDatePipe, PluralKeyPipe, RouterLink, TranslocoPipe, LocalizedPipe, AdminFilters, Pagination],
   templateUrl: './admin-stock.html',
   styleUrl: './admin-stock.css',
 })

@@ -12,6 +12,7 @@ import { SHOP_UTC_OFFSET, toShopInput } from '../../utils/shop-time';
 import { showToast } from '../../utils/toast';
 import { FORM_ERRORS } from '../../directives/field-error.directive';
 
+import { recordStatusTone } from '../../utils/status-tone';
 // The picture rules (the server checks them again)
 export const BANNER_MIN_WIDTH = 1200;
 export const BANNER_MAX_BYTES = 4 * 1024 * 1024;
@@ -23,11 +24,16 @@ export const SHOP_LINK = /^\/(?![/\\])[\x21-\x7E]*$/;
 // Admin page: the banners of the home page carousel (needs promotions.manage)
 @Component({
   selector: 'app-admin-banners',
+  // The new admin look and the shared list styles (admin-shared.css)
+  host: { class: 'admin-new admin-list' },
   imports: [ReactiveFormsModule, FORM_ERRORS, LocalDatePipe, TranslocoPipe],
   templateUrl: './admin-banners.html',
   styleUrl: './admin-banners.css',
 })
 export class AdminBanners implements OnInit, OnDestroy {
+  // The colour of a status chip
+  readonly statusTone = recordStatusTone;
+
   private fb = inject(FormBuilder);
   private bannerService = inject(AdminBannerService);
 

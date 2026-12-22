@@ -1,16 +1,17 @@
 <!-- Styles shared by the admin pages (see admin-shared.css) -->
 <app-admin-shared-styles />
 <div class="admin-shell">
-  <!-- Phones: the menu is a drawer that slides in over the page -->
+  <!-- The white side menu. Phones: a drawer that slides in over the page.
+       "admin-new": this part already uses the new admin look (see admin-shared.css) -->
   <aside
     #sidebar
     id="admin-sidebar"
-    class="admin-sidebar"
+    class="admin-sidebar admin-new"
     [class.open]="menuOpen()"
     (keydown)="trapFocus($event)"
   >
     <div class="sidebar-head">
-      <a routerLink="/admin" class="admin-brand">Scott. <small>Admin</small></a>
+      <a routerLink="/admin" class="admin-brand">Scott Shop <small>Admin</small></a>
       <button
         type="button"
         class="drawer-close"
@@ -21,32 +22,47 @@
       </button>
     </div>
 
-    <nav class="admin-menu">
-      @for (item of visibleMenu(); track item.path) {
-        @if (item.ready) {
-          <a
-            [routerLink]="item.path"
-            routerLinkActive="active"
-            [routerLinkActiveOptions]="{ exact: item.exact }"
-            class="menu-link"
-          >
-            <i class="bi {{ item.icon }}"></i> {{ item.labelKey | transloco }}
-            @if (item.path === '/admin/chat' && chatUnread() > 0) {
-              <span class="menu-badge" [attr.aria-label]="'admin.chat.unreadCount' | transloco: { count: chatUnread() }">{{ chatUnread() > 99 ? '99+' : chatUnread() }}</span>
-            }
-          </a>
-        } @else {
-          <span class="menu-link disabled">
-            <i class="bi {{ item.icon }}"></i> {{ item.labelKey | transloco }} <em>{{ 'admin.menu.soon' | transloco }}</em>
-          </span>
+    <!-- The menu in groups. A group shows only when this person may open at least one of its pages.
+         The group names only help the eye; each list is named by its group for screen readers. -->
+    <nav class="admin-menu" [attr.aria-label]="'admin.menu.navLabel' | transloco">
+      @for (group of visibleGroups(); track group.key) {
+        @if (group.labelKey) {
+          <p class="menu-group-title" [id]="'menu-group-' + group.key">{{ group.labelKey | transloco }}</p>
         }
+        <ul class="menu-list" [attr.aria-labelledby]="group.labelKey ? 'menu-group-' + group.key : null">
+          @for (item of group.items; track item.path) {
+            <li>
+              @if (item.ready) {
+                <a
+                  [routerLink]="item.path"
+                  routerLinkActive="active"
+                  ariaCurrentWhenActive="page"
+                  [routerLinkActiveOptions]="{ exact: item.exact }"
+                  class="menu-link"
+                >
+                  <i class="bi {{ item.icon }}" aria-hidden="true"></i>
+                  <span>{{ item.labelKey | transloco }}</span>
+                  @if (item.path === '/admin/chat' && chatUnread() > 0) {
+                    <span class="menu-badge" [attr.aria-label]="'admin.chat.unreadCount' | transloco: { count: chatUnread() }">{{ chatUnread() > 99 ? '99+' : chatUnread() }}</span>
+                  }
+                </a>
+              } @else {
+                <span class="menu-link disabled">
+                  <i class="bi {{ item.icon }}" aria-hidden="true"></i>
+                  <span>{{ item.labelKey | transloco }}</span>
+                  <em>{{ 'admin.menu.soon' | transloco }}</em>
+                </span>
+              }
+            </li>
+          }
+        </ul>
       }
     </nav>
 
     <div class="sidebar-footer">
-      <a routerLink="/" class="menu-link"><i class="bi bi-shop"></i> {{ 'admin.menu.backToShop' | transloco }}</a>
+      <a routerLink="/" class="menu-link"><i class="bi bi-shop" aria-hidden="true"></i> <span>{{ 'admin.menu.backToShop' | transloco }}</span></a>
       <button type="button" class="menu-link logout" (click)="logout()">
-        <i class="bi bi-box-arrow-right"></i> {{ 'admin.menu.logout' | transloco }}
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i> <span>{{ 'admin.menu.logout' | transloco }}</span>
       </button>
     </div>
   </aside>
@@ -57,7 +73,7 @@
   }
 
   <section class="admin-content">
-    <header class="admin-topbar">
+    <header class="admin-topbar admin-new">
       <!-- Phones only: opens the menu drawer -->
       <button
         #menuButton
@@ -70,16 +86,22 @@
       >
         <i class="bi bi-list" aria-hidden="true"></i>
       </button>
-      <!-- Language and light / dark mode (the same choices as in the shop) -->
-      <app-language-switcher />
-      <app-theme-toggle />
-      <app-notification-bell class="topbar-bell" listLink="/admin/notifications" />
-      <span class="topbar-name">{{ auth.user()?.name ?? ('admin.menu.staff' | transloco) }}</span>
-      <small class="topbar-role">
-        @for (role of auth.roles(); track role; let last = $last) {
-          {{ ('admin.roles.' + role) | transloco }}{{ last ? '' : ', ' }}
-        }
-      </small>
+      <!-- The name of the page on screen (the page's own h1 stays the main heading) -->
+      <p class="topbar-title">{{ pageTitleKey() | transloco }}</p>
+      <div class="topbar-tools">
+        <!-- Language and light / dark mode (the same choices as in the shop) -->
+        <app-language-switcher />
+        <app-theme-toggle />
+        <app-notification-bell class="topbar-bell" listLink="/admin/notifications" />
+        <span class="topbar-user">
+          <span class="topbar-name">{{ auth.user()?.name ?? ('admin.menu.staff' | transloco) }}</span>
+          <small class="topbar-role">
+            @for (role of auth.roles(); track role; let last = $last) {
+              {{ ('admin.roles.' + role) | transloco }}{{ last ? '' : ', ' }}
+            }
+          </small>
+        </span>
+      </div>
     </header>
 
     <main class="admin-main">

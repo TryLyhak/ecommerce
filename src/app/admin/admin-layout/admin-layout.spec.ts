@@ -104,3 +104,121 @@ describe('AdminLayout menu drawer (phones)', () => {
     page.remove();
   });
 });
+
+
+// Part 9: the grouped menu shows exactly the pages each role's permissions allow (as before).
+// The permission lists are copied from the API's RolePermissionSeeder.
+describe('AdminLayout menu per role', () => {
+  const ROLE_PERMISSIONS: Record<string, string[]> = {
+    store_manager: [
+      'products.view', 'products.create', 'products.update', 'products.delete',
+      'categories.view', 'categories.create', 'categories.update', 'categories.delete',
+      'inventory.view', 'inventory.update', 'inventory.adjust',
+      'orders.view', 'orders.update_status', 'orders.cancel', 'customers.view', 'loyalty.adjust',
+      'payments.view', 'payments.verify', 'payments.refund', 'promotions.manage',
+      'reports.view', 'reports.export', 'reviews.moderate', 'chat.view', 'chat.reply',
+    ],
+    product_manager: [
+      'products.view', 'products.create', 'products.update', 'products.delete',
+      'categories.view', 'categories.create', 'categories.update', 'categories.delete',
+      'inventory.view', 'inventory.update', 'inventory.adjust',
+    ],
+    order_staff: ['orders.view', 'orders.update_status', 'orders.cancel', 'payments.view'],
+    customer_support: ['chat.view', 'chat.reply', 'orders.view', 'customers.view', 'reviews.moderate'],
+  };
+
+  const setup = (role: string, permissions: string[] | 'all') => {
+    TestBed.configureTestingModule({
+      imports: [AdminLayout, translocoTesting()],
+      providers: [
+        provideRouter([{ path: 'admin/orders', component: EmptyPage, title: 'admin.titles.orders' }]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        {
+          provide: AuthService,
+          useValue: {
+            user: signal({ id: 1, name: 'QA', language: 'en' }),
+            roles: signal([role]),
+            isLoggedIn: computed(() => true),
+            hasPermission: (name: string) => permissions === 'all' || permissions.includes(name),
+            logout: () => of(null),
+          },
+        },
+        { provide: AdminChatService, useValue: { unreadTotal: signal(0), start: () => {} } },
+      ],
+    }).overrideComponent(AdminLayout, {
+      remove: { imports: [NotificationBell] },
+      add: { imports: [FakeBell] },
+    });
+    const fixture = TestBed.createComponent(AdminLayout);
+    fixture.detectChanges();
+    return fixture;
+  };
+
+  // The menu links in order, and the group names shown
+  const menuOf = (page: HTMLElement) => ({
+    links: Array.from(page.querySelectorAll('.admin-menu a.menu-link')).map((link) => link.getAttribute('href')),
+    groups: Array.from(page.querySelectorAll('.menu-group-title')).map((title) => title.id.replace('menu-group-', '')),
+  });
+
+  it('super admin: every page, in 7 groups', () => {
+    const { links, groups } = menuOf(setup('super_admin', 'all').nativeElement);
+
+    expect(links).toEqual([
+      '/admin',
+      '/admin/orders', '/admin/payments', '/admin/coupons', '/admin/flash-sales', '/admin/banners',
+      '/admin/products', '/admin/options', '/admin/categories', '/admin/stock', '/admin/reviews',
+      '/admin/customers', '/admin/staff',
+      '/admin/delivery',
+      '/admin/reports', '/admin/audit',
+      '/admin/chat',
+    ]);
+    expect(groups).toEqual(['sales', 'catalog', 'people', 'settings', 'insights', 'support']);
+  });
+
+  it('store manager (qa.manager): no staff, audit or delivery', () => {
+    const { links } = menuOf(setup('store_manager', ROLE_PERMISSIONS['store_manager']).nativeElement);
+
+    expect(links).toEqual([
+      '/admin',
+      '/admin/orders', '/admin/payments', '/admin/coupons', '/admin/flash-sales', '/admin/banners',
+      '/admin/products', '/admin/options', '/admin/categories', '/admin/stock', '/admin/reviews',
+      '/admin/customers',
+      '/admin/reports',
+      '/admin/chat',
+    ]);
+  });
+
+  it('product manager (qa.product): catalog only, and no empty group names', () => {
+    const { links, groups } = menuOf(setup('product_manager', ROLE_PERMISSIONS['product_manager']).nativeElement);
+
+    expect(links).toEqual(['/admin', '/admin/products', '/admin/options', '/admin/categories', '/admin/stock']);
+    expect(groups).toEqual(['catalog']);
+  });
+
+  it('order staff (qa.orders): orders and payments', () => {
+    const { links, groups } = menuOf(setup('order_staff', ROLE_PERMISSIONS['order_staff']).nativeElement);
+
+    expect(links).toEqual(['/admin', '/admin/orders', '/admin/payments']);
+    expect(groups).toEqual(['sales']);
+  });
+
+  it('customer support (qa.support): orders, reviews, customers and chat', () => {
+    const { links, groups } = menuOf(setup('customer_support', ROLE_PERMISSIONS['customer_support']).nativeElement);
+
+    expect(links).toEqual(['/admin', '/admin/orders', '/admin/reviews', '/admin/customers', '/admin/chat']);
+    expect(groups).toEqual(['sales', 'catalog', 'people', 'support']);
+  });
+
+  it('each group list is named by its group, and the top bar shows the page title', async () => {
+    const fixture = setup('order_staff', ROLE_PERMISSIONS['order_staff']);
+    const page: HTMLElement = fixture.nativeElement;
+    const list = page.querySelector('#menu-group-sales + .menu-list');
+    expect(list?.getAttribute('aria-labelledby')).toBe('menu-group-sales');
+
+    await TestBed.inject(Router).navigateByUrl('/admin/orders');
+    fixture.detectChanges();
+    expect(page.querySelector('.topbar-title')?.textContent?.trim()).toBe('Orders');
+    expect(page.querySelector('a.menu-link[href="/admin/orders"]')?.getAttribute('aria-current')).toBe('page');
+  });
+});

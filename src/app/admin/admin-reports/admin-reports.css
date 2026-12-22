@@ -1,98 +1,32 @@
-.page-heading {
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 1rem;
-  justify-content: space-between;
-  margin-bottom: 0.5rem;
+/* Reports: the shared list rules are in admin-shared.css ("admin-list") */
+app-tabs {
+  display: block;
+  margin-bottom: var(--space-4);
 }
 
-.page-heading h1 {
-  color: var(--ink);
-  font-size: var(--fs-2xl);
-  margin: 0;
-}
-
-.export-button {
-  align-items: center;
-  display: inline-flex;
-  gap: 0.4rem;
-}
-
-.intro,
 .hint {
-  color: var(--muted);
-  font-size: var(--fs-sm);
   max-width: 720px;
-}
-
-.intro {
-  margin-bottom: 1rem;
-}
-
-/* The report tabs: they wrap onto a second line on a small screen */
-.report-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-bottom: 1rem;
-}
-
-.report-tabs button {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-pill);
-  color: var(--ink);
-  font-size: var(--fs-sm);
-  padding: 0.4rem 0.9rem;
-}
-
-.report-tabs button.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent); /* white in light mode, dark in dark mode (white on light coral is too faint) */
-  font-weight: 600;
-}
-
-.filters-bar {
-  align-items: flex-end;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.9rem;
-  margin-bottom: 0.5rem;
-}
-
-.filters-bar input {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-sm);
-  color: var(--ink);
-  font-size: var(--fs-sm);
-  padding: 0.55rem 0.7rem;
-}
-
-.state-text {
+  margin: var(--space-2) 0 var(--space-4);
   color: var(--muted);
-  padding: 2.5rem 0;
-  text-align: center;
+  font-size: var(--fs-sm);
 }
 
-/* The totals */
+/* The totals of the whole report */
 .summary-cards {
   display: grid;
-  gap: 0.75rem;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-  margin: 1rem 0;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
 }
 
 .summary-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
-  padding: 0.75rem 0.9rem;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
 }
 
 .summary-card span {
@@ -102,44 +36,7 @@
 
 .summary-card strong {
   color: var(--ink);
+  font-family: var(--font-display);
   font-size: var(--fs-lg);
-}
-
-.table-wrap {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  overflow-x: auto;
-}
-
-.report-table {
-  border-collapse: collapse;
-  font-size: var(--fs-sm);
-  width: 100%;
-}
-
-.report-table th {
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-  font-size: var(--fs-xs);
-  letter-spacing: var(--track-caps);
-  padding: 0.7rem 0.9rem;
-  text-align: left;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.report-table td {
-  border-bottom: 1px solid var(--line);
-  color: var(--ink);
-  padding: 0.6rem 0.9rem;
-}
-
-.report-table tr:last-child td {
-  border-bottom: 0;
-}
-
-.report-table .num {
-  text-align: right;
-  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }

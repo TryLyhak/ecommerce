@@ -102,8 +102,8 @@ describe('AdminBanners', () => {
     expect(rows.map((row) => row.querySelector('strong')?.textContent)).toEqual(['Rainy sale', 'Banner 1']);
     expect(rows[0].textContent).toContain('Dec 20, 2026, 9:00:00 AM');
     expect(rows[0].textContent).toContain('No end');
-    expect(rows[0].querySelector('.status-badge')?.textContent).toContain('Scheduled');
-    expect(rows[1].querySelector('.status-badge')?.textContent).toContain('Off');
+    expect(rows[0].querySelector('.ui-status')?.textContent).toContain('Scheduled');
+    expect(rows[1].querySelector('.ui-status')?.textContent).toContain('Off');
     expect(rows[1].textContent).toContain('Switch on');
   });
 

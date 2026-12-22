@@ -2,13 +2,13 @@
   <h1>{{ 'admin.menu.products' | transloco }}</h1>
   <span class="count-text">{{ 'admin.products.count' | pluralKey: total() | transloco: { count: total() } }}</span>
   @if (canCreate()) {
-  <a routerLink="/admin/products/new" class="new-button"
-    ><i class="bi bi-plus-lg"></i> {{ 'admin.products.new' | transloco }}</a
+  <a routerLink="/admin/products/new" class="ui-btn ui-btn--sm heading-action"
+    ><i class="bi bi-plus-lg" aria-hidden="true"></i> {{ 'admin.products.new' | transloco }}</a
   >
   }
 </div>
 
-<div class="filters-bar">
+<app-admin-filters [count]="total()" [active]="hasFilters()" (clear)="clearFilters(searchBox)">
   <label class="search-box">
     <span>{{ 'admin.common.search' | transloco }}</span>
     <input
@@ -74,17 +74,12 @@
 
   <button
     type="button"
-    class="search-button"
+    class="ui-btn ui-btn--sm"
     (click)="applySearch(searchBox.value)"
   >
     {{ 'admin.common.search' | transloco }}
   </button>
-  @if (hasFilters()) {
-  <button type="button" class="clear-button" (click)="clearFilters(searchBox)">
-    {{ 'admin.common.clearFilters' | transloco }}
-  </button>
-  }
-</div>
+</app-admin-filters>
 
 @if (loading()) {
 <p class="state-text">{{ 'admin.products.loading' | transloco }}</p>
@@ -93,8 +88,8 @@
 } @else if (products().length === 0) {
 <p class="state-text">{{ 'admin.products.noMatch' | transloco }}</p>
 } @else {
-<div class="table-wrap">
-  <table class="products-table">
+<div class="table-box">
+  <table class="ui-table products-table">
     <thead>
       <tr>
         <th></th>
@@ -113,7 +108,7 @@
           @if (product.main_image) {
           <img [src]="product.main_image" [alt]="product.name" class="thumb" />
           } @else {
-          <div class="thumb thumb-empty"><i class="bi bi-image"></i></div>
+          <div class="thumb thumb-empty"><i class="bi bi-image" aria-hidden="true"></i></div>
           }
         </td>
         <td>
@@ -137,8 +132,7 @@
           }
         </td>
         <td>
-          <span class="status-badge status-{{ product.status }}"
-            >{{ ('admin.products.status.' + product.status) | transloco }}</span
+          <span class="ui-status ui-status--{{ statusTone(product.status) }}">{{ ('admin.products.status.' + product.status) | transloco }}</span
           >
         </td>
         <td class="actions-col">
@@ -189,22 +183,4 @@
   </table>
 </div>
 
-@if (lastPage() > 1) {
-<nav class="pagination-bar">
-  <button
-    type="button"
-    (click)="goToPage(currentPage() - 1)"
-    [disabled]="currentPage() === 1"
-  >
-    <i class="bi bi-arrow-left"></i> {{ 'common.previous' | transloco }}
-  </button>
-  <span>{{ 'common.pageOf' | transloco: { page: currentPage(), last: lastPage() } }}</span>
-  <button
-    type="button"
-    (click)="goToPage(currentPage() + 1)"
-    [disabled]="currentPage() === lastPage()"
-  >
-    {{ 'common.next' | transloco }} <i class="bi bi-arrow-right"></i>
-  </button>
-</nav>
-} }
+<app-pagination [page]="currentPage()" [last]="lastPage()" (pageChange)="goToPage($event)" /> }

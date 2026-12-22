@@ -2,8 +2,8 @@
   <h1>{{ 'admin.menu.coupons' | transloco }}</h1>
   <span class="count-text">{{ 'admin.coupons.count' | pluralKey: total() | transloco: { count: total() } }}</span>
   @if (!formOpen()) {
-    <button type="button" class="primary-button push-right" (click)="openForm()">
-      <i class="bi bi-plus-lg"></i> {{ 'admin.coupons.new' | transloco }}
+    <button type="button" class="ui-btn ui-btn--sm heading-action" (click)="openForm()">
+      <i class="bi bi-plus-lg" aria-hidden="true"></i> {{ 'admin.coupons.new' | transloco }}
     </button>
   }
 </div>
@@ -110,19 +110,24 @@
 }
 
 <!-- Filters -->
-<div class="filters">
-  <input
-    type="search"
-    [placeholder]="'admin.coupons.searchPlaceholder' | transloco"
-    [attr.aria-label]="'admin.coupons.searchPlaceholder' | transloco"
-    [value]="search()"
-    (input)="onSearchInput($event)"
+<div class="filters-bar">
+  <label class="search-box">
+    <span>{{ 'admin.common.search' | transloco }}</span>
+    <input
+      type="search"
+      [placeholder]="'admin.coupons.searchPlaceholder' | transloco"
+      [value]="search()"
+      (input)="onSearchInput($event)"
   />
-  <select [value]="statusFilter()" (change)="onStatusChange($event)" [attr.aria-label]="'admin.common.filterByStatus' | transloco">
-    <option value="">{{ 'admin.coupons.all' | transloco }}</option>
-    <option value="active">{{ 'admin.coupons.switchedOn' | transloco }}</option>
-    <option value="inactive">{{ 'admin.coupons.switchedOff' | transloco }}</option>
-  </select>
+  </label>
+  <label>
+    <span>{{ 'admin.common.status' | transloco }}</span>
+    <select [value]="statusFilter()" (change)="onStatusChange($event)">
+      <option value="">{{ 'admin.coupons.all' | transloco }}</option>
+      <option value="active">{{ 'admin.coupons.switchedOn' | transloco }}</option>
+      <option value="inactive">{{ 'admin.coupons.switchedOff' | transloco }}</option>
+    </select>
+  </label>
 </div>
 
 <!-- The list -->
@@ -133,8 +138,8 @@
 } @else if (coupons().length === 0) {
   <p class="state-text">{{ 'admin.coupons.empty' | transloco }}</p>
 } @else {
-  <div class="table-wrap">
-    <table class="coupons-table">
+  <div class="table-box">
+    <table class="ui-table coupons-table">
       <thead>
         <tr>
           <th>{{ 'admin.coupons.code' | transloco }}</th>
@@ -190,7 +195,7 @@
               }
             </td>
             <td>
-              <span class="status-badge status-{{ coupon.status }}">{{ ('admin.coupons.status.' + coupon.status) | transloco }}</span>
+              <span class="ui-status ui-status--{{ statusTone(coupon.status) }}">{{ ('admin.coupons.status.' + coupon.status) | transloco }}</span>
             </td>
             <td class="actions-col">
               <button type="button" class="link-button" (click)="openForm(coupon)" [disabled]="busy()">{{ 'common.edit' | transloco }}</button>
@@ -207,11 +212,5 @@
     </table>
   </div>
 
-  @if (lastPage() > 1) {
-    <nav class="pagination-bar">
-      <button type="button" (click)="goToPage(page() - 1)" [disabled]="page() === 1">{{ 'common.previous' | transloco }}</button>
-      <span>{{ 'common.pageOf' | transloco: { page: page(), last: lastPage() } }}</span>
-      <button type="button" (click)="goToPage(page() + 1)" [disabled]="page() === lastPage()">{{ 'common.next' | transloco }}</button>
-    </nav>
-  }
+  <app-pagination [page]="page()" [last]="lastPage()" (pageChange)="goToPage($event)" />
 }

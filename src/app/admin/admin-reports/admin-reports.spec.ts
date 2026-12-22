@@ -99,7 +99,7 @@ describe('AdminReports page', () => {
     const router = TestBed.inject(Router);
     spyOn(router, 'navigate');
 
-    const tab = [...fixture.nativeElement.querySelectorAll('.report-tabs button')].find((b: HTMLElement) => b.textContent!.includes('Inventory')) as HTMLButtonElement;
+    const tab = [...fixture.nativeElement.querySelectorAll('[role=tab]')].find((b: HTMLElement) => b.textContent!.includes('Inventory')) as HTMLButtonElement;
     tab.click();
 
     expect(router.navigate).toHaveBeenCalledWith([], jasmine.objectContaining({

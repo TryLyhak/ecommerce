@@ -1,0 +1,350 @@
+/* ==== Admin list pages (Part 10 of the redesign) ====
+   A list page's host has the classes "admin-new admin-list": the new colours (above) plus
+   these shared rules, so the pages no longer copy them. Pages without "admin-list" are not touched. */
+
+/* Heading: page name, then the count */
+.admin-list .page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.admin-list .page-heading:has(+ .intro) {
+  margin-bottom: var(--space-2);
+}
+
+.admin-list .page-heading h1 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+}
+
+.admin-list .page-heading .heading-action {
+  margin-inline-start: auto;
+}
+
+.admin-list .count-text {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.admin-list .intro {
+  max-width: 680px;
+  margin: 0 0 var(--space-5);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.admin-list .state-text {
+  padding: var(--space-8) 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* The filters: one bar on a computer (in the drawer on a phone, see AdminFilters) */
+.admin-list .filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.admin-list .filters-bar label {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.admin-list .filters-bar label > span {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.admin-list .filters-bar input,
+.admin-list .filters-bar select {
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--input-bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-sm);
+}
+
+.admin-list .filters-bar input:focus-visible,
+.admin-list .filters-bar select:focus-visible {
+  border-color: var(--ink);
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.admin-list .filters-bar .search-box {
+  flex: 1 1 260px;
+}
+
+.admin-list .filters-bar .search-box input {
+  width: 100%;
+}
+
+.admin-list .filters-bar .check-filter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  color: var(--ink);
+  font-size: var(--fs-sm);
+}
+
+.admin-list .filters-bar .check-filter input {
+  min-height: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink);
+}
+
+/* In the drawer: one field per line, full width */
+.admin-list .filters-bar--drawer {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  border: 0;
+}
+
+.admin-list .filters-bar--drawer input,
+.admin-list .filters-bar--drawer select {
+  width: 100%;
+  min-height: 48px;
+}
+
+.admin-list .filters-bar--drawer .search-box {
+  flex: none;
+}
+
+/* The table box: the table scrolls inside it (sideways on a phone), and the header row stays
+   at the top while the rows scroll */
+.admin-list .table-box {
+  position: relative; /* keeps screen-reader-only text inside the box */
+  max-height: 70vh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.admin-list .table-box .ui-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 40px;
+  padding-block: 0;
+  border-bottom: 0;
+  background: var(--surface-2);
+  box-shadow: inset 0 -1px 0 var(--line); /* a border that sticks with the header */
+  font-size: var(--fs-xs);
+}
+
+.admin-list .table-box .ui-table td {
+  height: 48px;
+  padding-block: var(--space-2);
+  vertical-align: middle;
+}
+
+.admin-list .table-box .ui-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.admin-list .table-box .ui-table tbody tr:hover td {
+  background: var(--accent-soft);
+}
+
+.admin-list .ui-table small {
+  display: block;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+
+.admin-list .ui-table .num {
+  white-space: nowrap;
+}
+
+.admin-list .ui-table .actions-col {
+  text-align: end;
+  white-space: nowrap;
+}
+
+/* Links in a row (an order number, a name): bold and underlined; never broken over two lines */
+.admin-list .row-link {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.2em;
+  white-space: nowrap;
+}
+
+.admin-list .row-link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Phones: no wrapping in a table; the box scrolls sideways instead */
+@media (max-width: 767.98px) {
+  .admin-list .table-box .ui-table th,
+  .admin-list .table-box .ui-table td {
+    white-space: nowrap;
+  }
+}
+
+.admin-list .table-box .ui-table tr.off-row td {
+  background: var(--surface-2); /* a deactivated account or a hidden item */
+}
+
+.admin-list .footnote {
+  margin: var(--space-3) 0 0;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+
+.admin-list .muted {
+  color: var(--muted);
+}
+
+.admin-list .nowrap {
+  white-space: nowrap;
+}
+
+/* Read by screen readers only */
+.admin-list .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A tag with small buttons inside (an option value, "Product: ... x") */
+.admin-list .value-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 36px;
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.admin-list .value-tag small {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.admin-list .value-tag button {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--fs-xs);
+  cursor: pointer;
+}
+
+.admin-list .value-tag button:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.admin-list .value-tag button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.admin-list app-pagination {
+  display: block;
+  margin-top: var(--space-5);
+}
+
+/* A small text button in a row (Edit, Delete) */
+.admin-list .link-button {
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.admin-list .link-button:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.admin-list .link-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.admin-list .link-button.danger {
+  color: var(--danger-text);
+}
+
+/* Rules the list pages with a form (categories, staff, delivery, coupons, flash sales, banners)
+   repeated word for word; their forms get the new look in a later part */
+
+.admin-list .card {
+  background: var(--surface);
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+  margin-bottom: 1.5rem;
+  padding: 1.3rem;
+}
+
+.admin-list .card h2 {
+  color: var(--ink);
+  font-size: var(--fs-md);
+  margin-bottom: 1rem;
+}
+
+.admin-list .error-box {
+  background: var(--danger-bg);
+  border-radius: var(--r-sm);
+  color: var(--danger-text);
+  font-size: var(--fs-sm);
+  margin-bottom: 1rem;
+  padding: 0.8rem 1rem;
+}
+
+.admin-list .field-error {
+  color: var(--danger-text);
+  font-size: var(--fs-xs);
+}
+
+.admin-list .grid {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  margin-bottom: 1rem;
+}
+
+.admin-list .field.wide {
+  margin-bottom: 1rem;
+}

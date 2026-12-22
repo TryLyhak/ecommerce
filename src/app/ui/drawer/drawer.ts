@@ -40,6 +40,33 @@ export class Drawer {
     this.open.set(false);
   }
 
+  // Tab on the last control goes back to the first one (Shift+Tab: the other way round),
+  // so the keyboard focus stays in the panel instead of leaving for the browser's address bar
+  onKeydown(event: KeyboardEvent): void {
+    if (event.key !== 'Tab') {
+      return;
+    }
+    const dialog = this.dialog().nativeElement;
+    const controls = Array.from(
+      dialog.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ),
+    ).filter((control) => control.getClientRects().length > 0); // only the visible ones
+    if (controls.length === 0) {
+      return;
+    }
+    const first = controls[0];
+    const last = controls[controls.length - 1];
+    const active = document.activeElement;
+    if (event.shiftKey && active === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
   // A click on the dark area outside the panel closes it
   onDialogClick(event: MouseEvent): void {
     if (event.target === event.currentTarget) {

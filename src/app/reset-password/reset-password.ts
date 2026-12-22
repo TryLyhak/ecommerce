@@ -87,7 +87,9 @@ export class ResetPassword {
     if (this.form.controls.password.invalid) {
       problems.push({ fieldId: 'reset-password', message: translate('auth.register.errors.passwordMin') });
     }
-    if (this.form.hasError('passwordMismatch')) {
+    if (this.form.controls.password_confirmation.hasError('required')) {
+      problems.push({ fieldId: 'reset-confirm', message: translate('auth.register.errors.confirmRequired') });
+    } else if (this.form.hasError('passwordMismatch')) {
       problems.push({ fieldId: 'reset-confirm', message: translate('auth.register.errors.mismatch') });
     }
     return problems;

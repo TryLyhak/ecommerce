@@ -28,6 +28,8 @@ import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
 import { LocalizedPipe, localizedField } from '../../pipes/localized.pipe';
 import { LanguageService } from '../../services/language.service';
 import { FORM_ERRORS } from '../../directives/field-error.directive';
+import { Pagination } from '../../ui/pagination/pagination';
+import { recordStatusTone } from '../../utils/status-tone';
 // One product line of the form. name, name_km, price and has_variants are only for display.
 type ProductLine = FormGroup<{
   product_id: FormControl<number>;
@@ -41,11 +43,16 @@ type ProductLine = FormGroup<{
 
 @Component({
   selector: 'app-admin-flash-sales',
-  imports: [PluralKeyPipe, ReactiveFormsModule, FORM_ERRORS, CurrencyPipe, LocalDatePipe, TranslocoPipe, LocalizedPipe],
+  // The new admin look and the shared list styles (admin-shared.css)
+  host: { class: 'admin-new admin-list' },
+  imports: [PluralKeyPipe, ReactiveFormsModule, FORM_ERRORS, CurrencyPipe, LocalDatePipe, TranslocoPipe, LocalizedPipe, Pagination],
   templateUrl: './admin-flash-sales.html',
   styleUrl: './admin-flash-sales.css',
 })
 export class AdminFlashSales implements OnInit {
+  // The colour of a status chip
+  readonly statusTone = recordStatusTone;
+
   private fb = inject(FormBuilder);
   private flashSaleService = inject(AdminFlashSaleService);
   private productService = inject(AdminProductService);

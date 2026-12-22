@@ -23,6 +23,7 @@ import {
 } from '../models/chat.model';
 import { LocalDatePipe } from '../pipes/local-date.pipe';
 import { AuthService } from '../services/auth.service';
+import { ChatLauncher } from '../services/chat-launcher.service';
 import { ChatService } from '../services/chat.service';
 import { RealtimeService } from '../services/realtime.service';
 import { apiErrorMessage } from '../utils/api-error';
@@ -45,7 +46,11 @@ const STICK_PX = 80;
 export class ChatWidget {
   private chat = inject(ChatService);
   private auth = inject(AuthService);
+  private launcher = inject(ChatLauncher);
   readonly realtime = inject(RealtimeService);
+
+  // The page button that opened the panel (e.g. "Chat with us" on the contact page); null = the round button
+  private returnFocusTo: HTMLElement | null = null;
 
   private scroller = viewChild<ElementRef<HTMLElement>>('scroller');
   private input = viewChild<ElementRef<HTMLTextAreaElement>>('input');
@@ -73,14 +78,22 @@ export class ChatWidget {
   readonly visible = computed(() => this.isGuest() || this.isCustomer());
   readonly isClosed = computed(() => this.conversation()?.status === 'closed');
 
-  // Escape closes the open panel and gives focus back to the round chat button
+  // Escape closes the open panel (same as the X button)
   @HostListener('document:keydown.escape')
   onEscape(): void {
-    if (!this.open()) {
-      return;
+    if (this.open()) {
+      this.close();
     }
-    this.toggle();
-    setTimeout(() => this.fab()?.nativeElement.focus());
+  }
+
+  // The X button and Escape: close the panel and give focus back to the round chat button,
+  // so keyboard users carry on from where they opened it
+  close(): void {
+    this.open.set(false);
+    // Back to the button that opened it, if it is still on the page; otherwise the round button
+    const opener = this.returnFocusTo?.isConnected ? this.returnFocusTo : null;
+    this.returnFocusTo = null;
+    setTimeout(() => (opener ?? this.fab()?.nativeElement)?.focus());
   }
 
   // Shown while real-time is switched on but not working (the chat polls meanwhile)
@@ -122,6 +135,20 @@ export class ChatWidget {
       untracked(() => this.schedulePolling(customer && !live, open));
     });
 
+    // Another page asked to open the chat (ChatLauncher): open the panel and remember who asked
+    effect(() => {
+      const request = this.launcher.request();
+      if (!request) {
+        return;
+      }
+      untracked(() => {
+        if (!this.open()) {
+          this.toggle();
+        }
+        this.returnFocusTo = request.opener;
+      });
+    });
+
     // After every (re)connect, catch up with what happened while we were offline
     this.realtime.connected$.pipe(takeUntilDestroyed()).subscribe(() => {
       if (this.isCustomer()) {
@@ -137,6 +164,9 @@ export class ChatWidget {
 
   toggle(): void {
     this.open.update((isOpen) => !isOpen);
+    if (!this.open()) {
+      this.returnFocusTo = null; // closed with the round button: focus is already there
+    }
 
     if (!this.open() || !this.isCustomer()) {
       return;

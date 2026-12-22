@@ -19,12 +19,15 @@ import { AuthService } from '../../services/auth.service';
 import { apiErrorMessage } from '../../utils/api-error';
 import { blobErrorBody, rangeProblem, reportFileName } from '../../utils/report-range';
 import { showToast } from '../../utils/toast';
+import { Tabs } from '../../ui/tabs/tabs';
 
 // Sales, orders, products, stock and customers for a range of Phnom Penh days (needs reports.view).
 // Staff with reports.export can also download the whole report as a CSV file (audited).
 @Component({
   selector: 'app-admin-reports',
-  imports: [CurrencyPipe, DecimalPipe, LocalDatePipe, TranslocoPipe],
+  // The new admin look and the shared list styles (admin-shared.css)
+  host: { class: 'admin-new admin-list' },
+  imports: [CurrencyPipe, DecimalPipe, LocalDatePipe, TranslocoPipe, Tabs],
   templateUrl: './admin-reports.html',
   styleUrl: './admin-reports.css',
 })
@@ -119,6 +122,11 @@ export class AdminReports implements OnInit {
   }
 
   // A tab or a new range: written in the address, which loads the report
+  // A tab was chosen (the tabs list the same REPORT_TYPES as \"types\")
+  onTab(id: string): void {
+    this.choose({ type: id as ReportType });
+  }
+
   choose(changes: { type?: ReportType; date_from?: string; date_to?: string }): void {
     const next = {
       type: changes.type ?? this.type(),

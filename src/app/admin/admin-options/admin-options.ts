@@ -19,6 +19,8 @@ interface TwoTexts {
 
 @Component({
   selector: 'app-admin-options',
+  // The new admin look and the shared list styles (admin-shared.css)
+  host: { class: 'admin-new admin-list' },
   imports: [PluralKeyPipe, TranslocoPipe],
   templateUrl: './admin-options.html',
   styleUrl: './admin-options.css',

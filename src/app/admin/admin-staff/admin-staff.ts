@@ -22,6 +22,8 @@ import { showToast } from '../../utils/toast';
 
 import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
 import { FORM_ERRORS } from '../../directives/field-error.directive';
+import { AdminFilters } from '../admin-filters/admin-filters';
+import { Pagination } from '../../ui/pagination/pagination';
 // A strong password: at least 10 characters, with letters and numbers (the same rule as the server)
 function isStrongPassword(value: string): boolean {
   return value.length >= 10 && /\p{L}/u.test(value) && /\p{N}/u.test(value);
@@ -34,7 +36,9 @@ function strongPassword(control: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-admin-staff',
-  imports: [PluralKeyPipe, ReactiveFormsModule, FORM_ERRORS, LocalDatePipe, TranslocoPipe],
+  // The new admin look and the shared list styles (admin-shared.css)
+  host: { class: 'admin-new admin-list' },
+  imports: [PluralKeyPipe, ReactiveFormsModule, FORM_ERRORS, LocalDatePipe, TranslocoPipe, AdminFilters, Pagination],
   templateUrl: './admin-staff.html',
   styleUrl: './admin-staff.css',
 })

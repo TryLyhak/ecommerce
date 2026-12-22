@@ -1,236 +1,71 @@
-.page-heading {
-  align-items: baseline;
-  display: flex;
-  gap: 1rem;
-  margin-bottom: 0.6rem;
+/* Reviews: the shared list rules are in admin-shared.css ("admin-list") */
+app-tabs {
+  display: block;
+  margin-bottom: var(--space-4);
 }
 
-.page-heading h1 {
-  color: var(--ink);
-  font-size: var(--fs-2xl);
-  margin: 0;
-}
-
-.count-text {
-  color: var(--muted);
-  font-size: var(--fs-sm);
-}
-
-.intro {
-  color: var(--muted);
-  font-size: var(--fs-sm);
-  margin-bottom: 1.2rem;
-  max-width: 680px;
-}
-
-/* Tabs */
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-}
-
-.tab {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-pill);
-  color: var(--ink);
-  cursor: pointer;
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  padding: 0.5rem 1rem;
-}
-
-.tab.active {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--on-ink);
-}
-
-.tab-count {
-  background: color-mix(in srgb, var(--ink) 10%, transparent);
-  border-radius: var(--r-pill);
-  font-size: var(--fs-xs);
-  margin-left: 0.35rem;
-  padding: 0.1rem 0.5rem;
-}
-
-.tab.active .tab-count {
-  background: color-mix(in srgb, var(--on-ink) 22%, transparent);
-}
-
-/* Search */
 .filters-bar {
-  align-items: flex-end;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.9rem;
-  margin-bottom: 1.2rem;
-}
-
-.filters-bar input {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-sm);
-  color: var(--ink);
-  font-size: var(--fs-sm);
-  min-width: 260px;
-  padding: 0.55rem 0.7rem;
-}
-
-.state-text {
-  color: var(--muted);
-  padding: 2.5rem 0;
-  text-align: center;
-}
-
-.muted {
-  color: var(--muted);
-  font-size: var(--fs-sm);
+  margin-bottom: var(--space-4);
 }
 
 /* Review cards */
 .review-list {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: var(--space-3);
 }
 
 .review-card {
-  background: var(--surface);
+  padding: var(--space-4) var(--space-5);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
-  box-shadow: var(--shadow-md);
-  padding: 1.1rem 1.3rem;
+  background: var(--surface);
 }
 
 .review-top {
-  align-items: flex-start;
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  align-items: flex-start;
   justify-content: space-between;
-  margin-bottom: 0.6rem;
-}
-
-.product-link {
-  color: var(--ink);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.product-link:hover {
-  text-decoration: underline;
+  gap: var(--space-4);
+  margin-bottom: var(--space-2);
 }
 
 .reviewer {
+  margin-top: var(--space-1);
   color: var(--ink);
   font-size: var(--fs-sm);
-  margin-top: 0.15rem;
 }
 
 .review-meta {
-  align-items: flex-end;
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-}
-
-.status-badge {
-  border-radius: var(--r-pill);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: var(--track-caps);
-  padding: 0.22rem 0.65rem;
-  text-transform: uppercase;
-}
-
-.status-approved {
-  background: var(--success-bg);
-  color: var(--success-text);
-}
-
-.status-hidden {
-  background: var(--danger-bg);
-  color: var(--danger-text);
+  align-items: flex-end;
+  gap: var(--space-1);
+  font-size: var(--fs-sm);
 }
 
 .review-title {
+  margin: var(--space-1) 0;
   color: var(--ink);
   font-weight: 700;
-  margin: 0.3rem 0 0.2rem;
 }
 
 .review-comment {
+  margin: 0;
   color: var(--ink);
   font-size: var(--fs-sm);
-  margin: 0;
   white-space: pre-line;
 }
 
 .review-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 0.9rem;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
 }
 
-.action-button {
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: var(--r-sm);
-  color: var(--ink);
-  cursor: pointer;
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  padding: 0.5rem 1rem;
-}
-
-/* Solid green in both themes: --color-success is darker in light mode and lighter in dark mode,
-   and --on-ink is white in light mode and near-black in dark mode, so the text stays readable */
-.action-button.approve {
-  background: var(--color-success);
-  border-color: var(--color-success);
-  color: var(--on-ink);
-}
-
-.action-button.approve:hover:not(:disabled) {
-  filter: brightness(1.08);
-}
-
-.action-button.danger {
-  border-color: color-mix(in srgb, var(--danger-text) 45%, transparent);
-  color: var(--danger-text);
-}
-
-.action-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
-
-/* Previous / Next page buttons */
-.pagination-bar {
-  align-items: center;
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
-  margin-top: 1.5rem;
-}
-
-.pagination-bar button {
-  background: var(--ink);
-  border: 0;
-  border-radius: var(--r-sm);
-  color: var(--on-ink);
-  cursor: pointer;
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  padding: 0.6rem 1rem;
-}
-
-.pagination-bar button:disabled {
-  background: var(--muted);
-  cursor: not-allowed;
-  opacity: 0.6;
+/* A long product name may wrap in a card (only table rows keep links on one line) */
+.review-top .row-link {
+  white-space: normal;
 }

@@ -1,20 +1,25 @@
+/* The admin frame: a white side menu and a top bar (both "admin-new": the new admin look).
+   The pages themselves sit in .admin-main and keep their own look until their part of the redesign,
+   so nothing here sets colours or fonts that the pages would inherit. */
 .admin-shell {
   background: var(--cream);
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
+  grid-template-columns: 240px minmax(0, 1fr); /* the same width as before: the pages do not move */
   min-height: 100vh;
 }
 
+/* ---- The side menu ---- */
 .admin-sidebar {
   align-self: start;
-  background: var(--inverse-bg); /* the sidebar stays dark in both themes */
-  color: white;
+  background: var(--surface);
+  border-inline-end: 1px solid var(--line);
+  color: var(--ink);
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: var(--space-4);
   height: 100vh;
   overflow-y: auto;
-  padding: 1.5rem 1rem;
+  padding: var(--space-4) var(--space-3);
   position: sticky;
   top: 0;
 }
@@ -23,6 +28,7 @@
   align-items: center;
   display: flex;
   justify-content: space-between;
+  min-height: 40px;
 }
 
 /* The menu button (top bar) and the close button (drawer) exist for phones only */
@@ -32,35 +38,51 @@
 }
 
 .admin-brand {
-  color: white;
-  font-size: var(--fs-xl);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
   font-weight: 700;
-  padding: 0 0.6rem;
+  padding: 0 var(--space-3);
   text-decoration: none;
 }
 
 .admin-brand small {
-  /* The side menu is dark navy in both themes, so it always uses the light coral (6.6:1) */
-  color: var(--inverse-brand);
+  color: var(--muted);
   font-size: var(--fs-xs);
-  letter-spacing: var(--track-caps);
-  margin-left: 0.3rem;
-  text-transform: uppercase;
+  font-weight: 600;
+  margin-inline-start: var(--space-1);
 }
 
 .admin-menu {
   display: flex;
   flex-direction: column;
   flex-grow: 1;
-  gap: 0.25rem;
+}
+
+/* A quiet group name above each group of links (no capitals, no letter spacing: fine in Khmer) */
+.menu-group-title {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  margin: var(--space-4) 0 var(--space-1);
+  padding: 0 var(--space-3);
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .sidebar-footer {
-  border-top: 1px solid rgb(255 255 255 / 0.15);
+  border-top: 1px solid var(--line);
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  padding-top: 1rem;
+  gap: 2px;
+  padding-top: var(--space-3);
 }
 
 .menu-link {
@@ -68,77 +90,125 @@
   background: none;
   border: 0;
   border-radius: var(--r-sm);
-  color: rgb(255 255 255 / 0.8);
+  color: var(--muted);
   cursor: pointer;
   display: flex;
+  font: inherit;
   font-size: var(--fs-sm);
-  gap: 0.6rem;
-  padding: 0.65rem 0.8rem;
-  text-align: left;
+  gap: var(--space-3);
+  min-height: 36px;
+  padding: var(--space-1) var(--space-3);
+  text-align: start;
   text-decoration: none;
   width: 100%;
 }
 
-.menu-link:hover:not(.disabled),
-.menu-link.active {
-  background: rgb(255 255 255 / 0.12);
-  color: white;
+.menu-link i {
+  font-size: var(--fs-md);
 }
 
-/* Unread chat messages on the "Support chat" item */
+.menu-link:hover:not(.disabled) {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.menu-link:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: -2px;
+}
+
+/* The page you are on: bold ink text on soft grey, with a terracotta marker on the left
+   (the marker is extra: the weight, the background and aria-current also say it) */
+.menu-link.active {
+  background: var(--surface-2);
+  box-shadow: inset 3px 0 0 var(--terra);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+[dir='rtl'] .menu-link.active {
+  box-shadow: inset -3px 0 0 var(--terra);
+}
+
+/* Unread chat messages: an alert, so it is terracotta (white text on it: 5.4:1) */
 .menu-badge {
-  background: var(--accent);
+  background: var(--sale);
   border-radius: var(--r-pill);
-  color: var(--on-accent);
+  color: var(--on-sale);
   font-size: var(--fs-xs);
   font-weight: 700;
-  margin-left: auto;
-  min-width: 1.4rem;
-  padding: 0.1rem 0.45rem;
+  margin-inline-start: auto;
+  min-width: 1.5rem;
+  padding: 0 var(--space-2);
   text-align: center;
 }
 
 .menu-link.disabled {
   cursor: default;
-  opacity: 0.45;
+  opacity: 0.6;
 }
 
 .menu-link em {
-  background: rgb(255 255 255 / 0.15);
+  background: var(--neutral-bg);
   border-radius: var(--r-pill);
+  color: var(--neutral-text);
   font-size: var(--fs-xs);
   font-style: normal;
-  margin-left: auto;
-  padding: 0.1rem 0.45rem;
-  text-transform: uppercase;
+  margin-inline-start: auto;
+  padding: 0 var(--space-2);
 }
 
+/* ---- The page area ---- */
 .admin-content {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
+/* The top bar: the page name on the left, the tools on the right */
 .admin-topbar {
-  align-items: baseline;
+  align-items: center;
   background: var(--surface);
   border-bottom: 1px solid var(--line);
+  color: var(--ink);
   display: flex;
-  gap: 0.75rem;
-  justify-content: flex-end;
-  padding: 0.9rem 1.5rem;
+  gap: var(--space-3);
+  /* The same height as the old top bar (70px; 60px on phones): some pages size themselves
+     from the screen height minus the bar (the chat), so they must not move yet */
+  min-height: 70px;
+  padding: 0 var(--space-5);
   position: sticky;
   top: 0;
   z-index: 1;
 }
 
-/* The bell lines up with the switchers (the top bar aligns text on its baseline) */
-.topbar-bell {
-  align-self: center;
+.topbar-title {
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.topbar-tools {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: flex-end;
+}
+
+.topbar-user {
+  border-inline-start: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+  padding-inline-start: var(--space-3);
 }
 
 .topbar-name {
-  color: var(--ink);
   font-size: var(--fs-sm);
   font-weight: 700;
 }
@@ -153,14 +223,15 @@
   padding: 1.75rem 1.5rem;
 }
 
-/* Phones: the menu becomes a drawer that slides in from the left */
+/* ---- Phones: the menu becomes a drawer that slides in from the left ---- */
 @media (max-width: 767.98px) {
   .admin-shell {
     grid-template-columns: 1fr;
   }
 
   .admin-sidebar {
-    box-shadow: 0 0 40px rgb(0 0 0 / 0.35);
+    border: 0;
+    box-shadow: var(--shadow-lg);
     left: 0;
     position: fixed;
     top: 0;
@@ -180,7 +251,7 @@
   }
 
   .drawer-backdrop {
-    background: rgb(0 0 0 / 0.5);
+    background: var(--backdrop);
     inset: 0;
     position: fixed;
     z-index: 1040;
@@ -190,37 +261,35 @@
   .drawer-close {
     align-items: center;
     background: none;
-    border: 1px solid var(--line);
+    border: 1px solid var(--line-strong);
     border-radius: var(--r-sm);
     color: var(--ink);
     cursor: pointer;
     display: inline-flex;
-    font-size: var(--fs-xl);
-    height: 2.5rem;
+    flex: none;
+    font-size: var(--fs-lg);
+    height: 40px;
     justify-content: center;
-    width: 2.5rem;
-  }
-
-  /* The menu button sits on the left of the top bar */
-  .menu-toggle {
-    align-self: center;
-    margin-right: auto;
+    width: 40px;
   }
 
   .drawer-close {
-    border-color: rgb(255 255 255 / 0.2);
-    color: white;
     font-size: var(--fs-md);
   }
 
   .admin-topbar {
-    align-items: center;
     flex-wrap: wrap;
-    padding: 0.6rem 1rem;
+    min-height: 60px;
+    padding: 0 var(--space-4);
   }
 
-  /* Not enough room for the role next to the name */
-  .topbar-role {
+  /* Less room on a phone: a smaller page name (long Khmer names may still use two lines) */
+  .topbar-title {
+    font-size: var(--fs-sm);
+  }
+
+  /* Not enough room for the name and role next to the tools */
+  .topbar-user {
     display: none;
   }
 

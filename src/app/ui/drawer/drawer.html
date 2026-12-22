@@ -5,6 +5,7 @@
   [attr.aria-labelledby]="titleId"
   (close)="onClosed()"
   (click)="onDialogClick($event)"
+  (keydown)="onKeydown($event)"
 >
   <!-- The inner box fills the panel, so only a click on the dark backdrop reaches the <dialog> -->
   <div class="drawer-inner">

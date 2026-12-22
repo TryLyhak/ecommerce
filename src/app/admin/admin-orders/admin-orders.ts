@@ -14,16 +14,24 @@ import { AdminOrderService } from '../../services/admin-order.service';
 import { apiErrorMessage } from '../../utils/api-error';
 
 import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
+import { orderStatusTone } from '../../utils/status-tone';
+import { Pagination } from '../../ui/pagination/pagination';
+import { AdminFilters } from '../admin-filters/admin-filters';
+
 @Component({
   selector: 'app-admin-orders',
-  imports: [PluralKeyPipe, CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe],
+  imports: [PluralKeyPipe, CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, AdminFilters, Pagination],
+  // The new admin look and the shared list styles (admin-shared.css)
+  host: { class: 'admin-new admin-list' },
   templateUrl: './admin-orders.html',
-  styleUrl: './admin-orders.css',
 })
 export class AdminOrders {
   private orderService = inject(AdminOrderService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
+
+  // The colour of a status chip
+  readonly statusTone = orderStatusTone;
 
   // The choices for the filter menus (their names come from orders.status.* and so on)
   readonly statuses = ORDER_STATUSES;

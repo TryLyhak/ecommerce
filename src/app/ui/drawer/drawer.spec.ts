@@ -42,6 +42,31 @@ describe('Drawer', () => {
     expect(element.querySelector('#inside')).not.toBeNull();
   });
 
+  it('keeps the keyboard focus inside: Tab on the last control goes to the first, Shift+Tab back', () => {
+    const { fixture, element, dialog } = render();
+    (element.querySelector('#opener') as HTMLButtonElement).click();
+    fixture.detectChanges();
+
+    const close = dialog.querySelector('.ui-icon-btn') as HTMLButtonElement; // the first control
+    const inside = dialog.querySelector('#inside') as HTMLAnchorElement; // the last control
+    const tab = (shiftKey: boolean) => {
+      const event = new KeyboardEvent('keydown', { key: 'Tab', shiftKey, bubbles: true, cancelable: true });
+      document.activeElement!.dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+
+    inside.focus();
+    expect(tab(false)).toBeTrue();
+    expect(document.activeElement).toBe(close);
+
+    expect(tab(true)).toBeTrue();
+    expect(document.activeElement).toBe(inside);
+
+    // In the middle, Tab is left to the browser
+    close.focus();
+    expect(tab(false)).toBeFalse();
+  });
+
   it('closes with its close button', () => {
     const { fixture, element, dialog } = render();
     fixture.componentInstance.open.set(true);

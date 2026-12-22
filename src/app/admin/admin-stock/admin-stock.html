@@ -4,7 +4,7 @@
 </div>
 <p class="intro">{{ 'admin.stock.intro' | transloco }}</p>
 
-<div class="filters-bar">
+<app-admin-filters [count]="total()" [active]="hasFilters()" (clear)="clearFilters(searchBox, orderBox, fromBox, toBox)">
   <label class="search-box">
     <span>{{ 'admin.common.search' | transloco }}</span>
     <input
@@ -48,18 +48,13 @@
     <input #toBox type="date" [value]="dateTo()" (change)="setDates(fromBox.value, toBox.value)" />
   </label>
 
-  <button type="button" class="search-button" (click)="applySearch(searchBox.value, orderBox.value)">
+  <button type="button" class="ui-btn ui-btn--sm" (click)="applySearch(searchBox.value, orderBox.value)">
     {{ 'admin.common.search' | transloco }}
   </button>
-  @if (hasFilters()) {
-    <button type="button" class="clear-button" (click)="clearFilters(searchBox, orderBox, fromBox, toBox)">
-      {{ 'admin.common.clearFilters' | transloco }}
-    </button>
-  }
-</div>
+</app-admin-filters>
 
 @if (productId()) {
-  <p class="product-chip">
+  <p class="value-tag product-chip">
     {{ 'admin.stock.productFilter' | transloco: { name: productName() } }}
     <button type="button" (click)="removeProductFilter()" [attr.aria-label]="'admin.stock.removeProductFilter' | transloco">
       <i class="bi bi-x-lg" aria-hidden="true"></i>
@@ -74,8 +69,8 @@
 } @else if (movements().length === 0) {
   <p class="state-text">{{ 'admin.stock.noMatch' | transloco }}</p>
 } @else {
-  <div class="table-wrap">
-    <table class="stock-table">
+  <div class="table-box">
+    <table class="ui-table stock-table">
       <thead>
         <tr>
           <th>{{ 'admin.stock.colDate' | transloco }}</th>
@@ -92,7 +87,7 @@
             <td class="nowrap">{{ row.created_at | localDate: 'medium' }}</td>
             <td>
               @if (row.product) {
-                <a [routerLink]="['/admin/products', row.product.id, 'edit']" class="product-link">{{ row.product | localized }}</a>
+                <a [routerLink]="['/admin/products', row.product.id, 'edit']" class="row-link">{{ row.product | localized }}</a>
                 @if (row.variant_label) {
                   <small>{{ row.variant_label }}</small>
                 } @else if (row.product.sku) {
@@ -112,7 +107,7 @@
             <td>
               {{ ('admin.stock.reasons.' + row.reason) | transloco }}
               @if (row.order) {
-                <a [routerLink]="['/admin/orders', row.order.id]" class="order-link">{{ row.order.order_number }}</a>
+                <a [routerLink]="['/admin/orders', row.order.id]" class="row-link order-ref">{{ row.order.order_number }}</a>
               }
               @if (row.note) {
                 <small class="note">“{{ row.note }}”</small>
@@ -131,15 +126,5 @@
     </table>
   </div>
 
-  @if (lastPage() > 1) {
-    <nav class="pagination-bar">
-      <button type="button" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1">
-        <i class="bi bi-arrow-left" aria-hidden="true"></i> {{ 'common.previous' | transloco }}
-      </button>
-      <span>{{ 'common.pageOf' | transloco: { page: currentPage(), last: lastPage() } }}</span>
-      <button type="button" (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === lastPage()">
-        {{ 'common.next' | transloco }} <i class="bi bi-arrow-right" aria-hidden="true"></i>
-      </button>
-    </nav>
-  }
+  <app-pagination [page]="currentPage()" [last]="lastPage()" (pageChange)="goToPage($event)" />
 }

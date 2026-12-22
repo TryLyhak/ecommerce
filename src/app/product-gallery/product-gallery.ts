@@ -1,4 +1,4 @@
-import { Component, computed, effect, input, signal, untracked } from '@angular/core';
+import { Component, ElementRef, computed, effect, input, signal, untracked, viewChild } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { ImageViewer } from '../image-viewer/image-viewer';
 
@@ -25,6 +25,9 @@ export class ProductGallery {
   readonly zoomOrigin = signal('50% 50%'); // where the zoom is centered (follows the mouse)
   readonly zooming = signal(false); // true while the mouse is over the picture
   readonly lightboxOpen = signal(false); // the full-screen viewer
+
+  // The big picture that opens the viewer (focus goes back to it when the viewer closes)
+  private readonly opener = viewChild<ElementRef<HTMLElement>>('opener');
 
   // The picture that is shown right now
   readonly currentImage = computed(() => this.images()[this.selectedIndex()] ?? null);
@@ -69,7 +72,10 @@ export class ProductGallery {
     }
   }
 
+  // The viewer closed (Close button, Escape or a click on the dark background):
+  // give focus back to the picture that opened it
   closeLightbox(): void {
     this.lightboxOpen.set(false);
+    setTimeout(() => this.opener()?.nativeElement.focus());
   }
 }

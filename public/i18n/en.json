@@ -115,7 +115,8 @@
       "errors": {
         "name": "Please enter your name.",
         "passwordMin": "Your password needs at least 8 characters, with at least one letter and one number.",
-        "mismatch": "The two passwords do not match."
+        "mismatch": "The two passwords do not match.",
+        "confirmRequired": "Please type your new password again."
       }
     },
     "forgot": {
@@ -692,20 +693,11 @@
     "titleEm": "conversation.",
     "intro": "Have a question about an order, a product, or just want to say hello? Our team is here to help.",
     "hereForYou": "We’re here for you.",
-    "replyTime": "Drop us a line and we’ll get back to you within one business day.",
-    "visit": "Visit us",
+    "chatHint": "Products, orders or delivery",
     "address": "Khan Kombul, Phnom Penh",
+    "basedIn": "Based in",
     "call": "Call us",
-    "emailUs": "Email us",
-    "follow": "Follow along",
-    "formTitle": "Tell us what’s on your mind.",
-    "name": "Your name",
-    "namePlaceholder": "e.g. Sok Dara",
-    "message": "Message",
-    "messagePlaceholder": "How can we help?",
-    "send": "Send message",
-    "sayHello": "Come say hello.",
-    "mapTitle": "Map showing our Phnom Penh location"
+    "emailUs": "Email us"
   },
   "notifications": {
     "bell": "Notifications",
@@ -741,7 +733,7 @@
     "open": "Chat with us",
     "close": "Close chat",
     "title": "Chat with Scott Shop",
-    "subtitle": "We usually reply within a few hours.",
+    "subtitle": "Ask us about products, orders or delivery.",
     "loginPrompt": "Log in to chat with our team about products, orders or delivery.",
     "login": "Log in",
     "register": "Create an account",

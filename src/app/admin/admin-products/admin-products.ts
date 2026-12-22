@@ -18,13 +18,21 @@ import { RouterLink } from '@angular/router';
 
 import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
 import { LocalizedPipe } from '../../pipes/localized.pipe';
+import { AdminFilters } from '../admin-filters/admin-filters';
+import { Pagination } from '../../ui/pagination/pagination';
+import { recordStatusTone } from '../../utils/status-tone';
 @Component({
   selector: 'app-admin-products',
-  imports: [PluralKeyPipe, CurrencyPipe, RouterLink, TranslocoPipe, LocalizedPipe],
+  // The new admin look and the shared list styles (admin-shared.css)
+  host: { class: 'admin-new admin-list' },
+  imports: [PluralKeyPipe, CurrencyPipe, RouterLink, TranslocoPipe, LocalizedPipe, AdminFilters, Pagination],
   templateUrl: './admin-products.html',
   styleUrl: './admin-products.css',
 })
 export class AdminProducts {
+  // The colour of a status chip
+  readonly statusTone = recordStatusTone;
+
   private productService = inject(AdminProductService);
   private catalog = inject(CatalogService);
   private auth = inject(AuthService);

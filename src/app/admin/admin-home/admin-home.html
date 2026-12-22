@@ -1,7 +1,7 @@
 <div class="page-heading">
   <h1>{{ 'admin.dashboard.welcome' | transloco: { name: auth.user()?.name } }}</h1>
   @if (canSeeDashboard()) {
-    <button type="button" class="refresh-button" (click)="load()" [disabled]="loading()">
+    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm refresh-button" (click)="load()" [disabled]="loading()">
       {{ (loading() ? 'admin.dashboard.refreshing' : 'admin.dashboard.refresh') | transloco }}
     </button>
   }
@@ -12,119 +12,169 @@
     <p class="state-text error">{{ errorMessage() }}</p>
   } @else {
     @if (dashboard(); as d) {
+      <!-- The figures: 3 per row on computers, 2 on phones -->
       <div class="stat-grid">
-      <div class="stat-card">
-        <span class="stat-label">{{ 'admin.dashboard.revenue' | transloco }}</span>
-        <strong class="stat-value">{{ d.revenue | currency }}</strong>
-        <small>{{ 'admin.dashboard.revenueHint' | transloco }}</small>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">{{ 'admin.dashboard.sales' | transloco }}</span>
-        <strong class="stat-value">{{ d.sales | currency }}</strong>
-        <small>{{ 'admin.dashboard.salesHint' | transloco }}</small>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">{{ 'admin.dashboard.orders' | transloco }}</span>
-        <strong class="stat-value">{{ d.orders_total }}</strong>
-        <small>{{ 'admin.dashboard.pendingCount' | transloco: { count: d.orders_pending } }}</small>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">{{ 'admin.dashboard.customers' | transloco }}</span>
-        <strong class="stat-value">{{ d.customers_total }}</strong>
-        <small>{{ 'admin.dashboard.customersHint' | transloco }}</small>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">{{ 'admin.dashboard.products' | transloco }}</span>
-        <strong class="stat-value">{{ d.products_active }}</strong>
-        <small>{{ 'admin.dashboard.productsHint' | transloco: { total: d.products_total } }}</small>
-      </div>
-      <div class="stat-card" [class.alert-card]="d.low_stock_count > 0">
-        <span class="stat-label">{{ 'admin.dashboard.lowStock' | transloco }}</span>
-        <strong class="stat-value">{{ d.low_stock_count }}</strong>
-        <small>{{ 'admin.dashboard.lowStockHint' | transloco }}</small>
-      </div>
-    </div>
-
-    <section class="card">
-      <h2>{{ 'admin.dashboard.last7' | transloco }}</h2>
-      <div class="bars">
-        @for (day of d.last_7_days; track day.date) {
-          <div class="bar-col">
-            <span class="bar-value">{{ day.sales | currency }}</span>
-            <div class="bar-track">
-              <div class="bar" [style.height.%]="barHeight(day.sales)"></div>
-            </div>
-            <span class="bar-label">{{ day.date | localDate: 'EEE d' }}</span>
-            <small>{{ 'admin.dashboard.ordersCount' | pluralKey: day.orders | transloco: { count: day.orders } }}</small>
-          </div>
-        }
-      </div>
-      <p class="chart-note">{{ 'admin.dashboard.chartNote' | transloco }}</p>
-    </section>
-
-    <div class="two-columns">
-      <section class="card">
-        <h2>{{ 'admin.dashboard.recentOrders' | transloco }}</h2>
-        @if (d.recent_orders.length === 0) {
-          <p class="muted-text">{{ 'admin.dashboard.noOrders' | transloco }}</p>
-        }
-        @for (order of d.recent_orders; track order.id) {
-          <div class="list-row">
-            <div>
-              @if (canOpenOrders()) {
-                <a [routerLink]="['/admin/orders', order.id]" class="row-link">{{ order.order_number }}</a>
-              } @else {
-                <strong>{{ order.order_number }}</strong>
-              }
-              <small>{{ order.customer }} · {{ ('orders.status.' + order.status) | transloco }}</small>
-            </div>
-            <strong>{{ order.total | currency }}</strong>
-          </div>
-        }
-      </section>
-
-      <section class="card">
-        <h2>{{ 'admin.dashboard.bestSellers' | transloco }}</h2>
-        @if (d.best_sellers.length === 0) {
-          <p class="muted-text">{{ 'admin.dashboard.noSales' | transloco }}</p>
-        }
-        @for (item of d.best_sellers; track item.product_id) {
-          <div class="list-row">
-            <div>
-              <strong>{{ item | localized }}</strong>
-              <small>{{ 'admin.dashboard.sold' | transloco: { count: item.units } }}</small>
-            </div>
-            <strong>{{ item.revenue | currency }}</strong>
-          </div>
-        }
-      </section>
-    </div>
-
-    <section class="card">
-      <h2>{{ 'admin.dashboard.lowStock' | transloco }}</h2>
-      @if (d.low_stock_items.length === 0) {
-        <p class="muted-text">{{ 'admin.dashboard.nothingToRestock' | transloco }}</p>
-      }
-      @for (product of d.low_stock_items; track product.id) {
-        <div class="list-row">
-          <div>
-            @if (canEditProducts()) {
-              <a [routerLink]="['/admin/products', product.id, 'edit']" class="row-link">{{ product | localized }}</a>
-            } @else {
-              <strong>{{ product | localized }}</strong>
-            }
-            <small>{{ product.sku || ('admin.dashboard.noSku' | transloco) }}</small>
-          </div>
-          <span class="stock-text" [class.out]="product.stock_quantity === 0">
-            @if (product.stock_quantity === 0) { {{ 'admin.dashboard.outOfStock' | transloco }} } @else { {{ 'admin.dashboard.left' | transloco: { count: product.stock_quantity } }} }
-            <small>{{ 'admin.dashboard.warnsAt' | transloco: { count: product.low_stock_threshold } }}</small>
-          </span>
+        <div class="ui-card stat-card">
+          <span class="stat-label">{{ 'admin.dashboard.revenue' | transloco }}</span>
+          <strong class="stat-value">{{ d.revenue | currency }}</strong>
+          <small>{{ 'admin.dashboard.revenueHint' | transloco }}</small>
         </div>
-      }
-      @if (d.low_stock_count > d.low_stock_items.length) {
-        <p class="muted-text">{{ 'admin.dashboard.more' | transloco: { count: d.low_stock_count - d.low_stock_items.length } }}</p>
-      }
-    </section>
+        <div class="ui-card stat-card">
+          <span class="stat-label">{{ 'admin.dashboard.sales' | transloco }}</span>
+          <strong class="stat-value">{{ d.sales | currency }}</strong>
+          <small>{{ 'admin.dashboard.salesHint' | transloco }}</small>
+        </div>
+        <div class="ui-card stat-card">
+          <span class="stat-label">{{ 'admin.dashboard.orders' | transloco }}</span>
+          <strong class="stat-value">{{ d.orders_total }}</strong>
+          <small>{{ 'admin.dashboard.pendingCount' | transloco: { count: d.orders_pending } }}</small>
+        </div>
+        <div class="ui-card stat-card">
+          <span class="stat-label">{{ 'admin.dashboard.customers' | transloco }}</span>
+          <strong class="stat-value">{{ d.customers_total }}</strong>
+          <small>{{ 'admin.dashboard.customersHint' | transloco }}</small>
+        </div>
+        <div class="ui-card stat-card">
+          <span class="stat-label">{{ 'admin.dashboard.products' | transloco }}</span>
+          <strong class="stat-value">{{ d.products_active }}</strong>
+          <small>{{ 'admin.dashboard.productsHint' | transloco: { total: d.products_total } }}</small>
+        </div>
+        <!-- Products to restock need action: a terracotta edge and number (the words say it too) -->
+        <div class="ui-card stat-card" [class.alert-card]="d.low_stock_count > 0">
+          <span class="stat-label">{{ 'admin.dashboard.lowStock' | transloco }}</span>
+          <strong class="stat-value">{{ d.low_stock_count }}</strong>
+          <small>{{ 'admin.dashboard.lowStockHint' | transloco }}</small>
+        </div>
+      </div>
+
+      <!-- The 7-day chart. The bars are only a picture (hidden from screen readers);
+           the same numbers are in the table right after it. -->
+      <section class="ui-card section-card" aria-labelledby="chart-title">
+        <h2 id="chart-title">{{ 'admin.dashboard.last7' | transloco }}</h2>
+        <div class="bars" aria-hidden="true">
+          @for (day of d.last_7_days; track day.date) {
+            <div class="bar-col">
+              <span class="bar-value">{{ day.sales | currency }}</span>
+              <div class="bar-track">
+                <!-- A day with no sales: only the thin baseline under the bars -->
+                @if (barHeight(day.sales) > 0) {
+                  <div class="bar" [style.height.%]="barHeight(day.sales)"></div>
+                }
+              </div>
+              <span class="bar-label">{{ day.date | localDate: 'EEE d' }}</span>
+              <small>{{ 'admin.dashboard.ordersCount' | pluralKey: day.orders | transloco: { count: day.orders } }}</small>
+            </div>
+          }
+        </div>
+        <table class="visually-hidden">
+          <caption>{{ 'admin.dashboard.last7' | transloco }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ 'admin.common.date' | transloco }}</th>
+              <th scope="col">{{ 'admin.dashboard.sales' | transloco }}</th>
+              <th scope="col">{{ 'admin.dashboard.orders' | transloco }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (day of d.last_7_days; track day.date) {
+              <tr>
+                <th scope="row">{{ day.date | localDate: 'EEEE d MMMM' }}</th>
+                <td>{{ day.sales | currency }}</td>
+                <td>{{ day.orders }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        <p class="chart-note">{{ 'admin.dashboard.chartNote' | transloco }}</p>
+      </section>
+
+      <div class="two-columns">
+        <section class="ui-card section-card" aria-labelledby="recent-title">
+          <h2 id="recent-title">{{ 'admin.dashboard.recentOrders' | transloco }}</h2>
+          @if (d.recent_orders.length === 0) {
+            <p class="muted-text">{{ 'admin.dashboard.noOrders' | transloco }}</p>
+          } @else {
+            <table class="ui-table ui-table--stack">
+              <thead>
+                <tr>
+                  <th scope="col">{{ 'admin.orders.order' | transloco }}</th>
+                  <th scope="col">{{ 'admin.common.customer' | transloco }}</th>
+                  <th scope="col">{{ 'admin.common.status' | transloco }}</th>
+                  <th scope="col" class="num">{{ 'admin.common.total' | transloco }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (order of d.recent_orders; track order.id) {
+                  <tr>
+                    <td [attr.data-label]="'admin.orders.order' | transloco">
+                      @if (canOpenOrders()) {
+                        <a [routerLink]="['/admin/orders', order.id]" class="row-link">{{ order.order_number }}</a>
+                      } @else {
+                        <strong>{{ order.order_number }}</strong>
+                      }
+                    </td>
+                    <td [attr.data-label]="'admin.common.customer' | transloco">{{ order.customer }}</td>
+                    <td [attr.data-label]="'admin.common.status' | transloco">
+                      <span class="ui-status" [class]="'ui-status--' + statusTone(order.status)">{{ ('orders.status.' + order.status) | transloco }}</span>
+                    </td>
+                    <td class="num" [attr.data-label]="'admin.common.total' | transloco">{{ order.total | currency }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          }
+        </section>
+
+        <section class="ui-card section-card" aria-labelledby="best-title">
+          <h2 id="best-title">{{ 'admin.dashboard.bestSellers' | transloco }}</h2>
+          @if (d.best_sellers.length === 0) {
+            <p class="muted-text">{{ 'admin.dashboard.noSales' | transloco }}</p>
+          }
+          <ul class="row-list">
+            @for (item of d.best_sellers; track item.product_id) {
+              <li class="list-row">
+                <div>
+                  <strong>{{ item | localized }}</strong>
+                  <small>{{ 'admin.dashboard.sold' | transloco: { count: item.units } }}</small>
+                </div>
+                <strong class="num">{{ item.revenue | currency }}</strong>
+              </li>
+            }
+          </ul>
+        </section>
+      </div>
+
+      <section class="ui-card section-card" aria-labelledby="stock-title">
+        <h2 id="stock-title">{{ 'admin.dashboard.lowStock' | transloco }}</h2>
+        @if (d.low_stock_items.length === 0) {
+          <p class="muted-text">{{ 'admin.dashboard.nothingToRestock' | transloco }}</p>
+        }
+        <ul class="row-list">
+          @for (product of d.low_stock_items; track product.id) {
+            <li class="list-row">
+              <div>
+                @if (canEditProducts()) {
+                  <a [routerLink]="['/admin/products', product.id, 'edit']" class="row-link">{{ product | localized }}</a>
+                } @else {
+                  <strong>{{ product | localized }}</strong>
+                }
+                <small>{{ product.sku || ('admin.dashboard.noSku' | transloco) }}</small>
+              </div>
+              <div class="stock-cell">
+                @if (product.stock_quantity === 0) {
+                  <span class="ui-status ui-status--danger">{{ 'admin.dashboard.outOfStock' | transloco }}</span>
+                } @else {
+                  <span class="ui-status ui-status--warning">{{ 'admin.dashboard.left' | transloco: { count: product.stock_quantity } }}</span>
+                }
+                <small>{{ 'admin.dashboard.warnsAt' | transloco: { count: product.low_stock_threshold } }}</small>
+              </div>
+            </li>
+          }
+        </ul>
+        @if (d.low_stock_count > d.low_stock_items.length) {
+          <p class="muted-text">{{ 'admin.dashboard.more' | transloco: { count: d.low_stock_count - d.low_stock_items.length } }}</p>
+        }
+      </section>
 
       <p class="updated-text">{{ 'admin.dashboard.updated' | transloco: { date: (d.generated_at | localDate: 'medium') } }}</p>
     } @else {
@@ -137,14 +187,14 @@
   </p>
 }
 
-<section class="card access-card">
-  <h2>{{ 'admin.dashboard.access' | transloco: { count: auth.permissions().length } }}</h2>
+<section class="ui-card section-card" aria-labelledby="access-title">
+  <h2 id="access-title">{{ 'admin.dashboard.access' | transloco: { count: auth.permissions().length } }}</h2>
   @if (auth.permissions().length > 0) {
-    <div class="chips">
+    <ul class="chips">
       @for (permission of auth.permissions(); track permission) {
-        <span class="chip" [title]="permission">{{ ('admin.permissions.' + permission) | transloco }}</span>
+        <li class="ui-status" [title]="permission">{{ ('admin.permissions.' + permission) | transloco }}</li>
       }
-    </div>
+    </ul>
   } @else {
     <p class="intro">{{ 'admin.dashboard.noPermissions' | transloco }}</p>
   }

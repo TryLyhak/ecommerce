@@ -9,11 +9,14 @@ import { AdminCustomerService } from '../../services/admin-customer.service';
 import { apiErrorMessage } from '../../utils/api-error';
 
 import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
+import { AdminFilters } from '../admin-filters/admin-filters';
+import { Pagination } from '../../ui/pagination/pagination';
 @Component({
   selector: 'app-admin-customers',
-  imports: [PluralKeyPipe, CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe],
+  // The new admin look and the shared list styles (admin-shared.css)
+  host: { class: 'admin-new admin-list' },
+  imports: [PluralKeyPipe, CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, AdminFilters, Pagination],
   templateUrl: './admin-customers.html',
-  styleUrl: './admin-customers.css',
 })
 export class AdminCustomers {
   private customerService = inject(AdminCustomerService);

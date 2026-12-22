@@ -12,7 +12,6 @@ ones we are least sure about. Check each one in the app (switch to ខ្មែ�
 | `loyalty.note.*` (5) | My points page, admin customer points history | New sentences for the shop's own points notes |
 | `admin.permissions.*` (31) | Admin > Staff > What each role can do | New permission names |
 | `orders.sandboxLabel` | Order page, the test-payment banner | "របៀបសាកល្បង" (test mode) replaces the English word SANDBOX |
-| `contact.namePlaceholder` | Contact form, example in the name field | Example name: ឧទាហរណ៍ សុខ ដារា |
 | `admin.payments.sandbox` | Admin payments list, payment page, order page: tag on test payments | Short tag: សាកល្បង |
 | `admin.flash.nameKm`, `admin.flash.nameKmHint` | Admin > Flash sales form | New Khmer name field and its hint |
 | `cart.remove` | Cart, the "no longer available" line | Short button: ដកចេញ |
@@ -92,3 +91,8 @@ ones we are least sure about. Check each one in the app (switch to ខ្មែ�
 | `orders.col.payment` | Orders table column (Part 7): Payment | ការបង់ប្រាក់ |
 | `orders.col.status` | Orders table column (Part 7): Status | ស្ថានភាព |
 | `orders.col.total` | Orders table column (Part 7): Total | សរុប |
+| `auth.register.errors.confirmRequired` | Reset password page: under an empty "Confirm password" field and in the red box at the top | New sentence: សូមវាយពាក្យសម្ងាត់ថ្មីម្ដងទៀត។ ("please type the new password again") |
+| `contact.chatHint`, `contact.basedIn` | Contact page: the small labels above "Chat with us" and above the district | ផលិតផល ការបញ្ជាទិញ ឬការដឹកជញ្ជូន; មានមូលដ្ឋាននៅ ("based in"): natural enough? |
+| `chat.subtitle` | Chat panel, the small line under "Chat with Scott Shop" | Rewritten with no reply-time promise: សួរយើងអំពីផលិតផល ការបញ្ជាទិញ ឬការដឹកជញ្ជូន។ |
+| `admin.menu.navLabel`, `admin.menu.groups.*` (6) | Admin side menu: the group names above the links (the menu's name is for screen readers) | ម៉ឺនុយគ្រប់គ្រង; ការលក់ (Sales), ទំនិញ (Catalog), អតិថិជន និងបុគ្គលិក (People), ការកំណត់ (Settings), ការវិភាគ (Insights), ជំនួយអតិថិជន (Support): short and natural enough? |
+| `admin.common.filters`, `admin.common.showResults`, `admin.common.showResultsPlain` | Admin lists on a phone: the "Filters" button and drawer title, and the drawer's "Show 12 results" button | តម្រង; បង្ហាញលទ្ធផល {{ count }} (the same for one and many): natural enough? |

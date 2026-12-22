@@ -6,21 +6,19 @@
   {{ 'admin.reviews.intro' | transloco }}
 </p>
 
-<!-- Tabs with counts -->
-<div class="tabs">
-  <button type="button" class="tab" [class.active]="statusFilter() === 'pending'" (click)="setStatus('pending')">
-    {{ 'admin.reviews.status.pending' | transloco }} <span class="tab-count">{{ counts().pending }}</span>
-  </button>
-  <button type="button" class="tab" [class.active]="statusFilter() === 'approved'" (click)="setStatus('approved')">
-    {{ 'admin.reviews.status.approved' | transloco }} <span class="tab-count">{{ counts().approved }}</span>
-  </button>
-  <button type="button" class="tab" [class.active]="statusFilter() === 'hidden'" (click)="setStatus('hidden')">
-    {{ 'admin.reviews.status.hidden' | transloco }} <span class="tab-count">{{ counts().hidden }}</span>
-  </button>
-  <button type="button" class="tab" [class.active]="statusFilter() === ''" (click)="setStatus('')">
-    {{ 'admin.reviews.all' | transloco }} <span class="tab-count">{{ allCount() }}</span>
-  </button>
-</div>
+<!-- Tabs with counts: Pending | Approved | Hidden | All -->
+<app-tabs
+  idPrefix="reviews"
+  [label]="'admin.common.filterByStatus' | transloco"
+  [tabs]="[
+    { id: 'pending', label: ('admin.reviews.status.pending' | transloco) + ' (' + counts().pending + ')' },
+    { id: 'approved', label: ('admin.reviews.status.approved' | transloco) + ' (' + counts().approved + ')' },
+    { id: 'hidden', label: ('admin.reviews.status.hidden' | transloco) + ' (' + counts().hidden + ')' },
+    { id: 'all', label: ('admin.reviews.all' | transloco) + ' (' + allCount() + ')' }
+  ]"
+  [selected]="statusFilter() || 'all'"
+  (selectedChange)="onTab($event)"
+/>
 
 <div class="filters-bar">
   <label class="search-box">
@@ -33,103 +31,100 @@
       (keyup.enter)="applySearch(searchBox.value)"
     />
   </label>
-  <button type="button" class="search-button" (click)="applySearch(searchBox.value)">{{ 'admin.common.search' | transloco }}</button>
+  <button type="button" class="ui-btn ui-btn--sm" (click)="applySearch(searchBox.value)">{{ 'admin.common.search' | transloco }}</button>
 </div>
 
-@if (loading()) {
-  <p class="state-text">{{ 'reviews.loading' | transloco }}</p>
-} @else if (errorMessage()) {
-  <p class="state-text error">{{ errorMessage() }}</p>
-} @else if (reviews().length === 0) {
-  <p class="state-text">
-    @if (statusFilter() === 'pending' && !search()) {
-      {{ 'admin.reviews.noneWaiting' | transloco }} 🎉
-    } @else {
-      {{ 'admin.reviews.noMatch' | transloco }}
-    }
-  </p>
-} @else {
-  <div class="review-list">
-    @for (review of reviews(); track review.id) {
-      <article class="review-card">
-        <div class="review-top">
-          <div>
-            @if (review.product) {
-              <a [routerLink]="['/product', review.product.slug]" target="_blank" class="product-link">
-                {{ review.product | localized }}
-              </a>
-            } @else {
-              <span class="muted">{{ 'admin.reviews.deletedProduct' | transloco }}</span>
-            }
-            <div class="reviewer">
-              @if (review.reviewer) {
-                {{ review.reviewer.name }} <span class="muted">· {{ review.reviewer.email }}</span>
+<div
+  class="reviews-panel"
+  role="tabpanel"
+  [id]="'reviews-panel-' + (statusFilter() || 'all')"
+  [attr.aria-labelledby]="'reviews-tab-' + (statusFilter() || 'all')"
+>
+  @if (loading()) {
+    <p class="state-text">{{ 'reviews.loading' | transloco }}</p>
+  } @else if (errorMessage()) {
+    <p class="state-text error">{{ errorMessage() }}</p>
+  } @else if (reviews().length === 0) {
+    <p class="state-text">
+      @if (statusFilter() === 'pending' && !search()) {
+        {{ 'admin.reviews.noneWaiting' | transloco }} 🎉
+      } @else {
+        {{ 'admin.reviews.noMatch' | transloco }}
+      }
+    </p>
+  } @else {
+    <div class="review-list">
+      @for (review of reviews(); track review.id) {
+        <article class="review-card">
+          <div class="review-top">
+            <div>
+              @if (review.product) {
+                <a [routerLink]="['/product', review.product.slug]" target="_blank" class="row-link">
+                  {{ review.product | localized }}
+                </a>
               } @else {
-                <span class="muted">{{ 'admin.common.deletedAccount' | transloco }}</span>
+                <span class="muted">{{ 'admin.reviews.deletedProduct' | transloco }}</span>
               }
+              <div class="reviewer">
+                @if (review.reviewer) {
+                  {{ review.reviewer.name }} <span class="muted">· {{ review.reviewer.email }}</span>
+                } @else {
+                  <span class="muted">{{ 'admin.common.deletedAccount' | transloco }}</span>
+                }
+              </div>
+            </div>
+            <div class="review-meta">
+              <span class="ui-status ui-status--{{ statusTone(review.status) }}">{{ ('admin.reviews.status.' + review.status) | transloco }}</span>
+              <span class="muted">{{ review.created_at | localDate: 'medium' }}</span>
             </div>
           </div>
-          <div class="review-meta">
-            <span class="status-badge" [class]="'status-' + review.status">{{ ('admin.reviews.status.' + review.status) | transloco }}</span>
-            <span class="muted">{{ review.created_at | localDate: 'medium' }}</span>
+
+          <app-star-rating [rating]="review.rating" />
+
+          @if (review.title) {
+            <p class="review-title">{{ review.title }}</p>
+          }
+          @if (review.comment) {
+            <p class="review-comment">{{ review.comment }}</p>
+          }
+          @if (!review.title && !review.comment) {
+            <p class="muted">{{ 'admin.reviews.starsOnly' | transloco }}</p>
+          }
+
+          <div class="review-actions">
+            @if (review.status !== 'approved') {
+              <button
+                type="button"
+                class="ui-btn ui-btn--sm"
+                [disabled]="busyId() !== null"
+                (click)="changeStatus(review, 'approved')"
+              >
+                {{ 'admin.reviews.approve' | transloco }}
+              </button>
+            }
+            @if (review.status !== 'hidden') {
+              <button
+                type="button"
+                class="ui-btn ui-btn--sm ui-btn--secondary"
+                [disabled]="busyId() !== null"
+                (click)="changeStatus(review, 'hidden')"
+              >
+                {{ 'admin.reviews.hide' | transloco }}
+              </button>
+            }
+            <button
+              type="button"
+              class="ui-btn ui-btn--sm ui-btn--danger"
+              [disabled]="busyId() !== null"
+              (click)="remove(review)"
+            >
+              {{ 'common.delete' | transloco }}
+            </button>
           </div>
-        </div>
+        </article>
+      }
+    </div>
 
-        <app-star-rating [rating]="review.rating" />
-
-        @if (review.title) {
-          <p class="review-title">{{ review.title }}</p>
-        }
-        @if (review.comment) {
-          <p class="review-comment">{{ review.comment }}</p>
-        }
-        @if (!review.title && !review.comment) {
-          <p class="muted">{{ 'admin.reviews.starsOnly' | transloco }}</p>
-        }
-
-        <div class="review-actions">
-          @if (review.status !== 'approved') {
-            <button
-              type="button"
-              class="action-button approve"
-              [disabled]="busyId() !== null"
-              (click)="changeStatus(review, 'approved')"
-            >
-              {{ 'admin.reviews.approve' | transloco }}
-            </button>
-          }
-          @if (review.status !== 'hidden') {
-            <button
-              type="button"
-              class="action-button"
-              [disabled]="busyId() !== null"
-              (click)="changeStatus(review, 'hidden')"
-            >
-              {{ 'admin.reviews.hide' | transloco }}
-            </button>
-          }
-          <button
-            type="button"
-            class="action-button danger"
-            [disabled]="busyId() !== null"
-            (click)="remove(review)"
-          >
-            {{ 'common.delete' | transloco }}
-          </button>
-        </div>
-      </article>
-    }
-  </div>
-
-  @if (lastPage() > 1) {
-    <nav class="pagination-bar">
-      <button type="button" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1">
-        <i class="bi bi-arrow-left"></i> {{ 'common.previous' | transloco }}
-      </button>
-      <span>{{ 'common.pageOf' | transloco: { page: currentPage(), last: lastPage() } }}</span>
-      <button type="button" (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === lastPage()">
-        {{ 'common.next' | transloco }} <i class="bi bi-arrow-right"></i>
-      </button>
-    </nav>
+    <app-pagination [page]="currentPage()" [last]="lastPage()" (pageChange)="goToPage($event)" />
   }
-}
+</div>

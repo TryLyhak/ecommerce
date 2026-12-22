@@ -16,14 +16,22 @@ import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
 import { AdminPaymentService } from '../../services/admin-payment.service';
 import { apiErrorMessage } from '../../utils/api-error';
 
+import { AdminFilters } from '../admin-filters/admin-filters';
+import { Pagination } from '../../ui/pagination/pagination';
+import { paymentStatusTone } from '../../utils/status-tone';
 // Every payment, newest first, with its order, customer and refund (needs payments.view)
 @Component({
   selector: 'app-admin-payments',
-  imports: [CurrencyPipe, LocalDatePipe, PluralKeyPipe, RouterLink, TranslocoPipe],
+  // The new admin look and the shared list styles (admin-shared.css)
+  host: { class: 'admin-new admin-list' },
+  imports: [CurrencyPipe, LocalDatePipe, PluralKeyPipe, RouterLink, TranslocoPipe, AdminFilters, Pagination],
   templateUrl: './admin-payments.html',
   styleUrl: './admin-payments.css',
 })
 export class AdminPayments {
+  // The colour of a payment status chip
+  readonly statusTone = paymentStatusTone;
+
   private paymentService = inject(AdminPaymentService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);

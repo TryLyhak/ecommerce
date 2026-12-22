@@ -21,7 +21,16 @@
     "close": "Close menu",
     "stock": "Stock history",
     "reports": "Reports",
-    "banners": "Banners"
+    "banners": "Banners",
+    "navLabel": "Admin menu",
+    "groups": {
+      "sales": "Sales",
+      "catalog": "Catalog",
+      "people": "People",
+      "settings": "Settings",
+      "insights": "Insights",
+      "support": "Support"
+    }
   },
   "roles": {
     "super_admin": "Super Administrator",
@@ -116,7 +125,13 @@
     "tooHigh": "The value is too high.",
     "wholeNumber": "Please enter a whole number.",
     "slugPattern": "Use only letters, numbers, dashes and underscores.",
-    "keepIt": "Keep it"
+    "keepIt": "Keep it",
+    "filters": "Filters",
+    "showResults": {
+      "one": "Show {{ count }} result",
+      "other": "Show {{ count }} results"
+    },
+    "showResultsPlain": "Show results"
   },
   "orders": {
     "searchPlaceholder": "Order number, name, email or phone",
@@ -785,7 +800,6 @@
     "saved": "{{ name }} saved"
   },
   "notifications": {
-    "eyebrow": "Staff",
     "msg": {
       "staff_order_new": "New order {{ order_number }} from {{ customer_name }}: {{ total }} ({{ method }}).",
       "staff_payment_received": "Payment received for order {{ order_number }}: {{ amount }} by {{ method }}.",
