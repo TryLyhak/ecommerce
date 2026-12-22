@@ -27,14 +27,19 @@ import { KhqrCard } from './khqr-card/khqr-card';
 import { showToast } from '../utils/toast';
 import { TranslatedTitleStrategy } from '../i18n/translated-title.strategy';
 import { ProvinceNamePipe } from '../pipes/province-name.pipe';
+import { EmptyState } from '../ui/empty-state/empty-state';
+import { orderStatusTone } from '../utils/status-tone';
 
 @Component({
   selector: 'app-order-detail',
-  imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, LocalizedPipe, KhqrCard, ProvinceNamePipe],
+  imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, LocalizedPipe, KhqrCard, ProvinceNamePipe, EmptyState],
   templateUrl: './order-detail.html',
   styleUrl: './order-detail.css',
 })
 export class OrderDetail {
+  // The colour of the status chip (the words say the status)
+  readonly statusTone = orderStatusTone;
+
   private route = inject(ActivatedRoute);
   private orderService = inject(OrderService);
   private destroyRef = inject(DestroyRef);

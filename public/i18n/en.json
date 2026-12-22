@@ -152,9 +152,7 @@
         "other": "{{ count }} items were reduced to the available stock"
       }
     },
-    "eyebrow": "Your selection",
     "title": "Shopping cart",
-    "subtitle": "Review your items before checking out.",
     "continue": "Continue shopping",
     "loading": "Loading your cart",
     "itemsInCart": {
@@ -173,7 +171,6 @@
     "removeItem": "Remove item",
     "remove": "Remove",
     "summary": "Order summary",
-    "ready": "Ready when you are.",
     "items": "Items",
     "subtotal": "Subtotal",
     "delivery": "Delivery",
@@ -181,7 +178,6 @@
     "issuesNote": "Items with a warning are not included in the subtotal.",
     "guestNote": "Sign in to save your cart to your account. Prices are confirmed at checkout.",
     "checkout": "Checkout",
-    "secure": "Safe and secure payment",
     "emptyTitle": "Your cart is waiting.",
     "emptyText": "Discover something beautiful and it will appear here.",
     "removeTitle": "Remove this item?",
@@ -505,18 +501,15 @@
     }
   },
   "checkout": {
-    "eyebrow": "Almost there",
     "title": "Checkout",
     "loading": "Loading your checkout...",
     "emptyTitle": "Your cart is empty",
     "emptyText": "Add something to your cart before checking out.",
     "issuesNote": "Some items in your cart need attention, so you can't place the order yet.",
     "goToCart": "Go to your cart",
-    "step1": "1. Delivery address",
     "noAddress": "You have no saved address yet.",
     "addAddress": "Add an address",
     "manageAddresses": "Manage addresses",
-    "step2": "2. Payment method",
     "notAvailable": "Not available",
     "paymentHint": {
       "cod": "Pay in cash when your order arrives.",
@@ -525,7 +518,6 @@
       "acleda": "Pay with ACLEDA Mobile."
     },
     "sandboxNote": "Test mode: no real money is charged. You will see a sample QR code, not a real bank code.",
-    "step3": "3. Note for the courier (optional)",
     "notePlaceholder": "For example: please call before delivery",
     "couponApplied": "{{ code }} applied",
     "haveCoupon": "Have a coupon?",
@@ -554,7 +546,18 @@
     "couponCap": "{{ percent }}% off, up to {{ max }} off.",
     "couponCapReached": "You get the biggest discount this coupon gives.",
     "pointsToast": "Points applied",
-    "sandboxNotePayway": "Test mode (ABA PayWay sandbox): no real money is charged."
+    "sandboxNotePayway": "Test mode (ABA PayWay sandbox): no real money is charged.",
+    "stepAddress": "Delivery address",
+    "stepDelivery": "Delivery",
+    "stepPayment": "Payment method",
+    "stepReview": "Review your order",
+    "noteLabel": "Note for the courier (optional)",
+    "steps": {
+      "address": "Address",
+      "delivery": "Delivery",
+      "payment": "Payment",
+      "review": "Review"
+    }
   },
   "account": {
     "eyebrow": "Your account",

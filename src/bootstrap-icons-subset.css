@@ -83,6 +83,7 @@
 .bi-house::before { content: '\f425'; }
 .bi-image::before { content: '\f42a'; }
 .bi-images::before { content: '\f42b'; }
+.bi-info-circle::before { content: '\f431'; }
 .bi-instagram::before { content: '\f437'; }
 .bi-journal-text::before { content: '\f444'; }
 .bi-key::before { content: '\f44f'; }
@@ -107,7 +108,6 @@
 .bi-receipt::before { content: '\f50f'; }
 .bi-search::before { content: '\f52a'; }
 .bi-send-fill::before { content: '\f6b9'; }
-.bi-shield-check::before { content: '\f52f'; }
 .bi-shield-lock::before { content: '\f538'; }
 .bi-shop::before { content: '\f543'; }
 .bi-sliders::before { content: '\f56b'; }

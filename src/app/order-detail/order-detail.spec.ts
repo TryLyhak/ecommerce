@@ -220,4 +220,20 @@ describe('OrderDetail payment card', () => {
     expect(history).toContain('Refund of $11.50 approved');
     expect(page.querySelector('.pay-card')).toBeNull();
   });
+
+  it('shows the order number, a status chip with words, and the server totals in the summary', async () => {
+    const cod = { ...orderWith({}), payment_method: 'cod', payments: [], payment_expires_at: null } as unknown as Order;
+    const page = await open(cod);
+
+    expect(page.querySelector('h1')?.textContent).toContain('ORD-7');
+    const chip = page.querySelector('.order-heading .ui-status')!;
+    expect(chip.textContent?.trim()).toBe('Pending');
+    expect(chip.classList).toContain('ui-status--warning');
+
+    const rows = Array.from(page.querySelectorAll('.ui-summary dl > div')).map((row) =>
+      [row.querySelector('dt'), row.querySelector('dd')].map((cell) => cell?.textContent?.trim()).join(' '),
+    );
+    expect(rows).toEqual(['Subtotal $10.00', 'Delivery $1.50', 'Total $11.50']);
+    expect(page.querySelector('.pay-card')).toBeNull();
+  });
 });

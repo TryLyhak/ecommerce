@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { finalize, forkJoin } from 'rxjs';
@@ -16,10 +16,36 @@ import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { LocalizedPipe } from '../pipes/localized.pipe';
 import { ProvinceNamePipe } from '../pipes/province-name.pipe';
 import { FieldErrorDirective } from '../directives/field-error.directive';
+import { PageHeader } from '../ui/page-header/page-header';
+import { Breadcrumbs } from '../ui/breadcrumbs/breadcrumbs';
+import { EmptyState } from '../ui/empty-state/empty-state';
+import { Stepper } from '../ui/stepper/stepper';
+import { ErrorSummary, FieldProblem } from '../ui/error-summary/error-summary';
+
+// Which part of the page a refused field belongs to (the error summary links there)
+const PART_FOR_FIELD: Record<string, string> = {
+  address_id: 'part-address',
+  payment_method: 'part-payment',
+  coupon_code: 'coupon-code',
+  redeem_points: 'redeem-points',
+  customer_note: 'checkout-note',
+};
 
 @Component({
   selector: 'app-checkout',
-  imports: [CurrencyPipe, RouterLink, TranslocoPipe, LocalizedPipe, ProvinceNamePipe, FieldErrorDirective],
+  imports: [
+    CurrencyPipe,
+    RouterLink,
+    TranslocoPipe,
+    LocalizedPipe,
+    ProvinceNamePipe,
+    FieldErrorDirective,
+    PageHeader,
+    Breadcrumbs,
+    EmptyState,
+    Stepper,
+    ErrorSummary,
+  ],
   templateUrl: './checkout.html',
   styleUrl: './checkout.css',
 })
@@ -56,6 +82,20 @@ export class Checkout {
   note = signal('');
   placing = signal(false);
   errors = signal<string[]>([]);
+
+  // The same reasons for the error summary, each one linked to the part of the page it is about
+  problems = signal<FieldProblem[]>([]);
+  private errorSummary = viewChild(ErrorSummary);
+
+  // The stepper only shows progress (0 Address, 1 Delivery, 2 Payment, 3 Review):
+  // no address yet -> 0; waiting for the server's delivery fee -> 1; then a payment method is
+  // always chosen (cash by default), so the customer is at the review.
+  currentStep = computed(() => {
+    if (this.selectedAddressId() === null) {
+      return 0;
+    }
+    return this.quote() === null ? 1 : 3;
+  });
 
   // ---- Coupon ----
   couponInput = signal(''); // what the customer is typing
@@ -321,6 +361,7 @@ export class Checkout {
 
     this.placing.set(true);
     this.errors.set([]);
+    this.problems.set([]);
 
     const note = this.note().trim();
 
@@ -351,9 +392,26 @@ export class Checkout {
 
           // Nothing was changed on the server. Show why, and reload the real cart and fee.
           this.errors.set(apiErrorMessages(err));
+          this.problems.set(this.toProblems(err));
           this.cart.refresh().subscribe(() => this.loadQuote());
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          // Move the keyboard focus to the summary of reasons (it scrolls into view too)
+          setTimeout(() => this.errorSummary()?.focus());
         },
       });
+  }
+
+  // The refused order's reasons, each with the id of the part it is about.
+  // The words are the same as apiErrorMessages() gives; anything else links to the review part.
+  private toProblems(err: unknown): FieldProblem[] {
+    const fields = err instanceof HttpErrorResponse ? err.error?.errors : null;
+    if (err instanceof HttpErrorResponse && err.status === 422 && fields && typeof fields === 'object') {
+      const problems = Object.entries(fields as Record<string, string[]>).flatMap(([field, messages]) =>
+        messages.map((message) => ({ fieldId: PART_FOR_FIELD[field] ?? 'part-review', message })),
+      );
+      if (problems.length > 0) {
+        return problems;
+      }
+    }
+    return this.errors().map((message) => ({ fieldId: 'part-review', message }));
   }
 }

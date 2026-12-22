@@ -89,3 +89,57 @@ describe('Cart with a product that is no longer available', () => {
     expect(removed).toEqual([1]);
   });
 });
+
+// The new layout around the same cart: the server's subtotal, and one Checkout button per screen size
+describe('Cart summary and phone bar', () => {
+  it('shows the subtotal the server sent, in the summary and in the phone bar', () => {
+    TestBed.configureTestingModule({
+      imports: [cart, translocoTesting()],
+      providers: [
+        provideRouter([]),
+        {
+          provide: CartStore,
+          useValue: {
+            lines: signal([
+              {
+                id: 2,
+                quantity: 3,
+                unit_price: 4,
+                line_total: 12,
+                issue: null,
+                available_quantity: 5,
+                product: { id: 2, name: 'Mug', name_km: null, slug: 'mug', main_image: null, brand: null },
+                variant: null,
+                flash_sale: null,
+              },
+            ]),
+            loading: signal(false),
+            itemsCount: signal(3),
+            subtotal: signal(12),
+            hasIssues: signal(false),
+            refresh: () => of(null),
+          },
+        },
+        { provide: AuthService, useValue: { isLoggedIn: () => true, user: signal(null) } },
+      ],
+    });
+    const fixture = TestBed.createComponent(cart);
+    fixture.detectChanges();
+    const page = fixture.nativeElement as HTMLElement;
+    const text = (selector: string) => page.querySelector(selector)?.textContent?.replace(/\s+/g, ' ').trim();
+
+    expect(text('h1')).toBe('Shopping cart');
+    expect(text('.page-head-subtitle')).toBe('3 items in your cart');
+    const rows = Array.from(page.querySelectorAll('.ui-summary dl > div')).map((row) => [
+      row.querySelector('dt')?.textContent?.trim(),
+      row.querySelector('dd')?.textContent?.trim(),
+    ]);
+    expect(rows).toEqual([
+      ['Subtotal', '$12.00'],
+      ['Delivery', 'Calculated at checkout'],
+    ]);
+    expect(text('.ui-sticky-bar span')).toBe('Subtotal: $12.00');
+    expect(text('.ui-sticky-bar button')).toBe('Checkout');
+    expect(page.querySelectorAll('button.checkout-button, .ui-sticky-bar button').length).toBe(2);
+  });
+});

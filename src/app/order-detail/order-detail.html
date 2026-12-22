@@ -1,25 +1,22 @@
-<main class="order-page container py-4 py-lg-5">
+<main class="order-page ui-container">
   <a
     routerLink="/orders"
     [replaceUrl]="true"
     [state]="{ fromOrderDetail: true }"
     class="back-link"
   >
-    <i class="bi bi-arrow-left"></i> {{ 'orders.allOrders' | transloco }}
+    <i class="bi bi-arrow-left" aria-hidden="true"></i> {{ 'orders.allOrders' | transloco }}
   </a>
 
   @if (loading()) {
-  <p class="text-center py-5">{{ 'orders.loadingOne' | transloco }}</p>
+  <p class="order-state" role="status">{{ 'orders.loadingOne' | transloco }}</p>
   } @else if (notFound()) {
-  <section class="order-card text-center">
-    <h2>{{ 'orders.notFoundTitle' | transloco }}</h2>
-    <p>{{ 'orders.notFoundText' | transloco }}</p>
-  </section>
+  <app-empty-state icon="bi-receipt" [title]="'orders.notFoundTitle' | transloco" [text]="'orders.notFoundText' | transloco" />
   } @else if (errorMessage()) {
-  <p class="text-center py-5 text-danger">{{ errorMessage() }}</p>
+  <p class="ui-field-error" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ errorMessage() }}</p>
   } @else { @if (order(); as o) { @if (justPlaced() && o.status === 'pending') {
   <div class="thanks-banner">
-    <h2>{{ 'orders.thanks' | transloco }}</h2>
+    <h2><i class="bi bi-check-circle" aria-hidden="true"></i> {{ 'orders.thanks' | transloco }}</h2>
     @if (o.payment_method === 'cod' && o.payment_status === 'pending') {
     <p>{{ 'orders.codReady' | transloco: { amount: (o.total | currency) } }}</p>
     } @else if (o.payment_method !== 'cod' && o.payment_status === 'pending') {
@@ -29,17 +26,12 @@
   }
 
   <div class="order-heading">
-    <div>
-      <p class="eyebrow">{{ 'orders.order' | transloco }}</p>
-      <h1>{{ o.order_number }}</h1>
-      <p class="order-date">{{ 'orders.placedOn' | transloco: { date: (o.created_at | localDate: 'medium') } }}</p>
-    </div>
-    <span class="status-badge status-{{ o.status }}"
-      >{{ ('orders.status.' + o.status) | transloco }}</span
-    >
+    <h1><span class="visually-hidden">{{ 'orders.order' | transloco }} </span>{{ o.order_number }}</h1>
+    <span class="ui-status" [class]="'ui-status--' + statusTone(o.status)">{{ ('orders.status.' + o.status) | transloco }}</span>
+    <p class="order-date">{{ 'orders.placedOn' | transloco: { date: (o.created_at | localDate: 'medium') } }}</p>
   </div>
 
-  <div class="order-layout">
+  <div class="ui-split">
     <div class="order-main">
       @if (pendingOnlinePayment(); as pay) {
       <section class="order-card pay-card">
@@ -94,11 +86,11 @@
         }
         <div class="pay-actions">
           @if (abaButtonLink(); as link) {
-          <a class="pay-button" [href]="link">
+          <a class="ui-btn pay-button" [href]="link">
             <i class="bi bi-phone" aria-hidden="true"></i> {{ 'orders.openAba' | transloco }}
           </a>
           }
-          <button type="button" class="pay-button secondary" (click)="checkNow()" [disabled]="checking()">
+          <button type="button" class="ui-btn ui-btn--secondary pay-button secondary" (click)="checkNow()" [disabled]="checking()">
             {{ (checking() ? 'orders.checking' : 'orders.checkNow') | transloco }}
           </button>
         </div>
@@ -112,7 +104,7 @@
         @if (canSimulate() && !paymentExpired()) {
         <button
           type="button"
-          class="simulate-button"
+          class="ui-btn ui-btn--secondary simulate-button"
           (click)="simulatePayment()"
           [disabled]="simulating()"
         >
@@ -200,34 +192,32 @@
     </div>
 
     <aside class="order-side">
-      <section class="order-card">
+      <section class="ui-summary">
         <h2>{{ 'orders.summary' | transloco }}</h2>
-        <div class="summary-line">
-          <span>{{ 'cart.subtotal' | transloco }}</span><span>{{ o.subtotal | currency }}</span>
-        </div>
-        <div class="summary-line">
-          <span>{{ 'cart.delivery' | transloco }}</span>
-          <span
-            >@if (o.delivery_fee === 0) { {{ 'checkout.free' | transloco }} } @else { {{ o.delivery_fee | currency }} }</span
-          >
-        </div>
-        @if (o.discount_total > 0) {
-        <div class="summary-line">
-          <span>{{ 'orders.discount' | transloco }}@if (o.coupon_code) { ({{ o.coupon_code }}) }</span
-          ><span>-{{ o.discount_total | currency }}</span>
-        </div>
-        } @if ((o.loyalty_points_used ?? 0) > 0) {
-        <div class="summary-line">
-          <span>{{ 'orders.pointsUsed' | transloco: { points: o.loyalty_points_used } }}</span
-          ><span>-{{ (o.loyalty_discount ?? 0) | currency }}</span>
-        </div>
-        }
-        <div class="summary-total">
-          <span>{{ 'checkout.total' | transloco }}</span><strong>{{ o.total | currency }}</strong>
-        </div>
+        <!-- The amounts the server saved with the order -->
+        <dl>
+          <div><dt>{{ 'cart.subtotal' | transloco }}</dt><dd>{{ o.subtotal | currency }}</dd></div>
+          <div>
+            <dt>{{ 'cart.delivery' | transloco }}</dt>
+            <dd>@if (o.delivery_fee === 0) { {{ 'checkout.free' | transloco }} } @else { {{ o.delivery_fee | currency }} }</dd>
+          </div>
+          @if (o.discount_total > 0) {
+          <div>
+            <dt>{{ 'orders.discount' | transloco }}@if (o.coupon_code) { ({{ o.coupon_code }}) }</dt>
+            <dd>-{{ o.discount_total | currency }}</dd>
+          </div>
+          }
+          @if ((o.loyalty_points_used ?? 0) > 0) {
+          <div>
+            <dt>{{ 'orders.pointsUsed' | transloco: { points: o.loyalty_points_used } }}</dt>
+            <dd>-{{ (o.loyalty_discount ?? 0) | currency }}</dd>
+          </div>
+          }
+          <div class="ui-summary-total"><dt>{{ 'checkout.total' | transloco }}</dt><dd>{{ o.total | currency }}</dd></div>
+        </dl>
         @if ((o.loyalty_points_earned ?? 0) > 0) {
         <p class="plain-text">
-          <i class="bi bi-coin"></i>
+          <i class="bi bi-coin" aria-hidden="true"></i>
           {{ 'orders.pointsEarned' | transloco: { points: o.loyalty_points_earned } }}
           <a routerLink="/account/loyalty">{{ 'orders.seePoints' | transloco }}</a>
         </p>
@@ -255,7 +245,11 @@
               <span>{{ ('orders.method.' + payment.method) | transloco }}</span>
               <strong>{{ payment.amount | currency }}</strong>
             </div>
-            <span class="status-badge history-status history-{{ payment.under_review ? 'review' : payment.status }}">
+            <span
+              class="ui-status history-status"
+              [class.ui-status--success]="!payment.under_review && payment.status === 'paid'"
+              [class.ui-status--warning]="payment.under_review || payment.status === 'refund_pending'"
+            >
               {{ (payment.under_review ? 'orders.history.underReview' : 'orders.payment.' + payment.status) | transloco }}
             </span>
             @if (payment.paid_at) {
@@ -297,7 +291,7 @@
       @if (o.can_cancel) {
       <button
         type="button"
-        class="cancel-button"
+        class="ui-btn ui-btn--danger ui-btn--block cancel-button"
         (click)="cancelOrder()"
         [disabled]="cancelling()"
       >

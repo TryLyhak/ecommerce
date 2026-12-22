@@ -13,10 +13,13 @@ import { showToast } from '../utils/toast';
 import { reloadWhenFlashSaleEnds } from '../utils/flash-sale-end';
 
 import { PluralKeyPipe } from '../pipes/plural-key.pipe';
+import { PageHeader } from '../ui/page-header/page-header';
+import { Breadcrumbs } from '../ui/breadcrumbs/breadcrumbs';
+import { EmptyState } from '../ui/empty-state/empty-state';
 @Component({
   selector: 'app-cart',
   standalone: true,
-  imports: [PluralKeyPipe, CurrencyPipe, NgTemplateOutlet, RouterLink, TranslocoPipe, LocalizedPipe],
+  imports: [PluralKeyPipe, CurrencyPipe, NgTemplateOutlet, RouterLink, TranslocoPipe, LocalizedPipe, PageHeader, Breadcrumbs, EmptyState],
   templateUrl: './cart.html',
   styleUrls: ['./cart.css'],
 })

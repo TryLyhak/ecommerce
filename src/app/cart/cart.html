@@ -1,123 +1,97 @@
-<main class="cart-page container py-4 py-lg-5">
-  <div class="cart-heading">
-    <div>
-      <p class="eyebrow">{{ 'cart.eyebrow' | transloco }}</p>
-      <h1>{{ 'cart.title' | transloco }}</h1>
-      <p class="cart-subtitle">{{ 'cart.subtitle' | transloco }}</p>
-    </div>
-    <a routerLink="/product-page" class="continue-link">
-      {{ 'cart.continue' | transloco }} <i class="bi bi-arrow-up-right"></i>
-    </a>
-  </div>
+<main class="cart-page ui-container">
+  <app-page-header
+    [title]="'cart.title' | transloco"
+    [subtitle]="store.lines().length ? ('cart.itemsInCart' | pluralKey: store.itemsCount() | transloco: { count: store.itemsCount() }) : ''"
+  >
+    <app-breadcrumbs crumbs [items]="[{ label: 'common.home' | transloco, link: '/' }, { label: 'cart.title' | transloco }]" />
+    @if (store.lines().length) {
+      <a actions routerLink="/product-page" class="ui-btn ui-btn--quiet">{{ 'cart.continue' | transloco }}</a>
+    }
+  </app-page-header>
 
   @if (store.loading()) {
-  <div
-    class="cart-loading"
-    role="status"
-    [attr.aria-label]="'cart.loading' | transloco"
-    aria-busy="true"
-  >
-    <section class="cart-loading-items">
+  <div class="cart-layout" role="status" aria-busy="true" [attr.aria-label]="'cart.loading' | transloco">
+    <div class="cart-lines" aria-hidden="true">
       @for (row of loadingRows; track row) {
-      <div class="cart-loading-row" aria-hidden="true">
-        <span class="skeleton-media"></span>
-        <div class="cart-loading-copy">
+      <div class="cart-item">
+        <span class="item-photo skeleton-media"></span>
+        <div class="item-details">
           <span class="skeleton-line skeleton-line--title"></span>
-          <span class="skeleton-line skeleton-line--copy"></span>
+          <span class="skeleton-line skeleton-line--price"></span>
         </div>
-        <span class="skeleton-line skeleton-line--price"></span>
       </div>
       }
-    </section>
-    <aside class="cart-loading-summary" aria-hidden="true">
-      <span class="skeleton-line skeleton-line--title"></span>
-      <span class="skeleton-line"></span>
-      <span class="skeleton-line"></span>
-      <span class="skeleton-line skeleton-line--button"></span>
-    </aside>
+    </div>
   </div>
   } @else if (store.lines().length > 0) {
-  <div class="cart-layout">
-    <section class="items-panel">
-      <div class="items-toolbar">
-        <span class="select-control"
-          >{{ 'cart.itemsInCart' | pluralKey: store.itemsCount() | transloco: { count: store.itemsCount() } }}</span
-        >
-        <button
-          type="button"
-          class="clear-link"
-          (click)="clearCart()"
-          [disabled]="busy()"
-        >
-          {{ 'cart.clear' | transloco }}
-        </button>
-      </div>
-
+  <div class="cart-layout ui-split">
+    <section class="cart-lines" [attr.aria-label]="'cart.items' | transloco">
       @for (line of store.lines(); track line.id) {
       <article class="cart-item" [class.has-issue]="line.issue">
-        <!-- The picture links to the product page, except when the product left the shop (its page is gone) -->
-        <ng-template #picture>
+        <!-- The photo and the name link to the product page, except when the product left the shop -->
+        <ng-template #photo>
           @if (line.product.main_image) {
-          <img
-            [src]="line.product.main_image"
-            [alt]="line.product | localized"
-            class="item-image"
-          />
+          <img [src]="line.product.main_image" [alt]="line.product | localized" />
           } @else {
-          <div class="item-image item-image-empty">
-            <i class="bi bi-image"></i>
-          </div>
+          <i class="bi bi-image" aria-hidden="true"></i>
           }
         </ng-template>
         @if (line.issue === 'unavailable') {
-        <div class="item-image-link"><ng-container [ngTemplateOutlet]="picture" /></div>
+        <div class="item-photo"><ng-container [ngTemplateOutlet]="photo" /></div>
         } @else {
-        <a [routerLink]="['/product', line.product.slug]" class="item-image-link">
-          <ng-container [ngTemplateOutlet]="picture" />
+        <a [routerLink]="['/product', line.product.slug]" class="item-photo" tabindex="-1" aria-hidden="true">
+          <ng-container [ngTemplateOutlet]="photo" />
         </a>
         }
 
         <div class="item-details">
-          @if (line.product.brand) {
-          <span class="item-category">{{ line.product.brand }}</span>
-          }
-          <h2>{{ line.product | localized }}</h2>
+          <h2 class="item-name">
+            @if (line.issue === 'unavailable') {
+              {{ line.product | localized }}
+            } @else {
+              <a [routerLink]="['/product', line.product.slug]">{{ line.product | localized }}</a>
+            }
+          </h2>
           @if (line.variant; as variant) {
-          <p class="variant-text">
+          <p class="item-meta">
             @for (option of variant.options; track option.value_id) {
-              {{ option | localized: 'attribute' }}: <strong>{{ option | localized: 'value' }}</strong>@if (!$last) { · }
+              {{ option | localized: 'attribute' }}: {{ option | localized: 'value' }}@if (!$last) {, }
             }
           </p>
           }
-          <p>{{ 'cart.each' | transloco: { price: (line.unit_price | currency) } }}</p>
+          <p class="item-meta">{{ 'cart.each' | transloco: { price: (line.unit_price | currency) } }}</p>
 
-          @switch (line.issue) { @case ('out_of_stock') {
-          <p class="item-issue">{{ 'cart.issueOutOfStock' | transloco }}</p>
-          } @case ('unavailable') {
-          <!-- Hidden from the shop (archived, or its category was switched off): only Remove is possible -->
-          <p class="item-issue">
-            {{ 'cart.issueUnavailable' | transloco }}
-            <button type="button" class="issue-button" (click)="removeItem(line)" [disabled]="busy()">
-              {{ 'cart.remove' | transloco }}
-            </button>
-          </p>
-          } @case ('insufficient_stock') {
-          <p class="item-issue">
-            {{ 'cart.issueOnly' | transloco: { count: line.available_quantity } }}
-            <button
-              type="button"
-              class="issue-button"
-              (click)="changeQuantity(line, line.available_quantity ?? 1)"
-              [disabled]="busy()"
-            >
-              {{ 'cart.setTo' | transloco: { count: line.available_quantity } }}
-            </button>
-          </p>
-          } }
+          @switch (line.issue) {
+            @case ('out_of_stock') {
+            <p class="item-issue"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ 'cart.issueOutOfStock' | transloco }}</p>
+            }
+            @case ('unavailable') {
+            <!-- Hidden from the shop (archived, or its category was switched off): only Remove is possible -->
+            <p class="item-issue">
+              <i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ 'cart.issueUnavailable' | transloco }}
+              <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" (click)="removeItem(line)" [disabled]="busy()">
+                {{ 'cart.remove' | transloco }}
+              </button>
+            </p>
+            }
+            @case ('insufficient_stock') {
+            <p class="item-issue">
+              <i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ 'cart.issueOnly' | transloco: { count: line.available_quantity } }}
+              <button
+                type="button"
+                class="ui-btn ui-btn--secondary ui-btn--sm"
+                (click)="changeQuantity(line, line.available_quantity ?? 1)"
+                [disabled]="busy()"
+              >
+                {{ 'cart.setTo' | transloco: { count: line.available_quantity } }}
+              </button>
+            </p>
+            }
+          }
 
           <!-- Why "+" is switched off: the stock, or the limit per item -->
           @if (!line.issue && line.quantity >= maxFor(line)) {
-          <p class="item-limit" [id]="'limit-' + line.id">
+          <p class="item-meta" [id]="'limit-' + line.id">
             @if ((line.available_quantity ?? maxPerItem) < maxPerItem) {
               {{ 'cart.issueOnly' | transloco: { count: line.available_quantity } }}
             } @else {
@@ -127,92 +101,82 @@
           }
         </div>
 
-        @if (line.issue !== 'unavailable') {
-        <div class="quantity-control">
+        <div class="item-actions">
+          @if (line.issue !== 'unavailable') {
+          <div class="quantity-control" role="group" [attr.aria-label]="'cart.quantityShort' | transloco: { count: line.quantity }">
+            <button
+              type="button"
+              (click)="changeQuantity(line, line.quantity - 1)"
+              [disabled]="busy() || line.quantity <= 1"
+              [attr.aria-label]="'cart.decrease' | transloco"
+            >
+              <i class="bi bi-dash" aria-hidden="true"></i>
+            </button>
+            <span>{{ line.quantity }}</span>
+            <button
+              type="button"
+              (click)="changeQuantity(line, line.quantity + 1)"
+              [disabled]="busy() || line.quantity >= maxFor(line)"
+              [attr.aria-label]="'cart.increase' | transloco"
+              [attr.aria-describedby]="!line.issue && line.quantity >= maxFor(line) ? 'limit-' + line.id : null"
+            >
+              <i class="bi bi-plus" aria-hidden="true"></i>
+            </button>
+          </div>
+          }
+          <strong class="item-total">{{ line.line_total | currency }}</strong>
           <button
             type="button"
-            (click)="changeQuantity(line, line.quantity - 1)"
-            [disabled]="busy() || line.quantity <= 1"
-            [attr.aria-label]="'cart.decrease' | transloco"
+            class="ui-square-btn ui-square-btn--outline remove-button"
+            (click)="removeItem(line)"
+            [disabled]="busy()"
+            [attr.aria-label]="'cart.removeItem' | transloco"
           >
-            −
-          </button>
-          <span>{{ line.quantity }}</span>
-          <button
-            type="button"
-            (click)="changeQuantity(line, line.quantity + 1)"
-            [disabled]="busy() || line.quantity >= maxFor(line)"
-            [attr.aria-label]="'cart.increase' | transloco"
-            [attr.aria-describedby]="!line.issue && line.quantity >= maxFor(line) ? 'limit-' + line.id : null"
-          >
-            +
+            <i class="bi bi-trash3" aria-hidden="true"></i>
           </button>
         </div>
-        }
-
-        <strong class="item-total">{{ line.line_total | currency }}</strong>
-
-        <button
-          type="button"
-          class="remove-button"
-          (click)="removeItem(line)"
-          [disabled]="busy()"
-          [attr.aria-label]="'cart.removeItem' | transloco"
-        >
-          <i class="bi bi-trash3"></i>
-        </button>
       </article>
       }
+
+      <button type="button" class="ui-btn ui-btn--quiet clear-button" (click)="clearCart()" [disabled]="busy()">
+        {{ 'cart.clear' | transloco }}
+      </button>
     </section>
 
-    <aside class="summary-panel">
-      <p class="eyebrow">{{ 'cart.summary' | transloco }}</p>
-      <h2>{{ 'cart.ready' | transloco }}</h2>
-
-      <div class="summary-row">
-        <span>{{ 'cart.items' | transloco }}</span>
-        <strong>{{ store.itemsCount() }}</strong>
-      </div>
-      <div class="summary-total">
-        <span>{{ 'cart.subtotal' | transloco }}</span>
-        <strong>{{ store.subtotal() | currency }}</strong>
-      </div>
-      <div class="summary-row muted">
-        <span>{{ 'cart.delivery' | transloco }}</span>
-        <span>{{ 'cart.deliveryLater' | transloco }}</span>
-      </div>
+    <aside class="cart-summary ui-summary" aria-labelledby="cart-summary-title">
+      <h2 id="cart-summary-title">{{ 'cart.summary' | transloco }}</h2>
+      <!-- Every amount comes from the cart the server sent (a visitor's prices are checked again at checkout) -->
+      <dl>
+        <div><dt>{{ 'cart.subtotal' | transloco }}</dt><dd>{{ store.subtotal() | currency }}</dd></div>
+        <div><dt>{{ 'cart.delivery' | transloco }}</dt><dd>{{ 'cart.deliveryLater' | transloco }}</dd></div>
+      </dl>
 
       @if (store.hasIssues()) {
-      <p class="item-issue">
-        {{ 'cart.issuesNote' | transloco }}
-      </p>
-      } @if (!auth.isLoggedIn()) {
-      <p class="guest-note">
-        {{ 'cart.guestNote' | transloco }}
-      </p>
+      <p class="item-issue"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ 'cart.issuesNote' | transloco }}</p>
+      }
+      @if (!auth.isLoggedIn()) {
+      <p class="summary-note">{{ 'cart.guestNote' | transloco }}</p>
       }
 
-      <button
-        type="button"
-        class="checkout-button"
-        (click)="checkout()"
-        [disabled]="busy()"
-      >
-        {{ 'cart.checkout' | transloco }} <i class="bi bi-arrow-right"></i>
+      <button type="button" class="ui-btn ui-btn--block checkout-button" (click)="checkout()" [disabled]="busy()">
+        {{ 'cart.checkout' | transloco }}
       </button>
-      <p class="secure-note">
-        <i class="bi bi-shield-check"></i> {{ 'cart.secure' | transloco }}
-      </p>
+      <ul class="pay-notes">
+        <li><i class="bi bi-cash-coin" aria-hidden="true"></i> {{ 'home.trust.cod' | transloco }}</li>
+        <li><i class="bi bi-qr-code" aria-hidden="true"></i> {{ 'home.trust.khqr' | transloco }}</li>
+      </ul>
     </aside>
+
+    <!-- Phones: the subtotal and the Checkout button stay at the bottom of the screen while the
+         list scrolls (on phones this is the only Checkout button; computers use the one above) -->
+    <div class="ui-sticky-bar">
+      <span><span class="visually-hidden">{{ 'cart.subtotal' | transloco }}: </span>{{ store.subtotal() | currency }}</span>
+      <button type="button" class="ui-btn" (click)="checkout()" [disabled]="busy()">{{ 'cart.checkout' | transloco }}</button>
+    </div>
   </div>
   } @else {
-  <section class="empty-cart">
-    <div class="empty-icon"><i class="bi bi-bag"></i></div>
-    <h2>{{ 'cart.emptyTitle' | transloco }}</h2>
-    <p>{{ 'cart.emptyText' | transloco }}</p>
-    <a routerLink="/product-page" class="checkout-button">
-      {{ 'slider.slide2Cta' | transloco }} <i class="bi bi-arrow-up-right"></i>
-    </a>
-  </section>
+  <app-empty-state icon="bi-bag" [title]="'cart.emptyTitle' | transloco" [text]="'cart.emptyText' | transloco">
+    <a routerLink="/product-page" class="ui-btn">{{ 'slider.slide2Cta' | transloco }}</a>
+  </app-empty-state>
   }
 </main>

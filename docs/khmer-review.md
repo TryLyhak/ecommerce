@@ -77,3 +77,12 @@ ones we are least sure about. Check each one in the app (switch to ខ្មែ�
 | `product.delivery.zoneFee` | Product page (Part 5): {{ zone }}: {{ fee }} | {{ zone }}៖ {{ fee }} |
 | `product.delivery.checkout` | Product page (Part 5): Your exact delivery fee is shown at checkout, after you choose your address. | ថ្លៃដឹកជញ្ជូនពិតប្រាកដនឹងបង្ហាញនៅពេលទូទាត់ប្រាក់ បន្ទាប់ពីអ្នកជ្រើសរើសអាសយដ្ឋាន។ |
 | `product.delivery.payment` | Product page (Part 5): Pay with cash on delivery or by KHQR. | បង់ប្រាក់ពេលទទួលទំនិញ ឬតាម KHQR។ |
+| `checkout.stepAddress` | Checkout (Part 6): Delivery address | អាសយដ្ឋានដឹកជញ្ជូន |
+| `checkout.stepDelivery` | Checkout (Part 6): Delivery | ការដឹកជញ្ជូន |
+| `checkout.stepPayment` | Checkout (Part 6): Payment method | វិធីបង់ប្រាក់ |
+| `checkout.stepReview` | Checkout (Part 6): Review your order | ពិនិត្យការបញ្ជាទិញ |
+| `checkout.noteLabel` | Checkout (Part 6): Note for the courier (optional) | កំណត់ចំណាំសម្រាប់អ្នកដឹកជញ្ជូន (មិនចាំបាច់) |
+| `checkout.steps.address` | Checkout stepper (Part 6): Address | អាសយដ្ឋាន |
+| `checkout.steps.delivery` | Checkout stepper (Part 6): Delivery | ដឹកជញ្ជូន |
+| `checkout.steps.payment` | Checkout stepper (Part 6): Payment | បង់ប្រាក់ |
+| `checkout.steps.review` | Checkout stepper (Part 6): Review | ពិនិត្យ |

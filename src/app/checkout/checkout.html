@@ -1,303 +1,331 @@
-<main class="checkout-page container py-4 py-lg-5">
-  <div class="checkout-heading">
-    <p class="eyebrow">{{ 'checkout.eyebrow' | transloco }}</p>
-    <h1>{{ 'checkout.title' | transloco }}</h1>
-  </div>
+<main class="checkout-page ui-container">
+  <app-page-header [title]="'checkout.title' | transloco">
+    <app-breadcrumbs
+      crumbs
+      [items]="[{ label: 'common.home' | transloco, link: '/' }, { label: 'cart.title' | transloco, link: '/cart' }, { label: 'checkout.title' | transloco }]"
+    />
+  </app-page-header>
 
   @if (pageLoading()) {
-  <p class="text-center py-5">{{ 'checkout.loading' | transloco }}</p>
+  <p class="checkout-state" role="status">{{ 'checkout.loading' | transloco }}</p>
   } @else if (loadError()) {
-  <p class="text-center py-5 text-danger">{{ loadError() }}</p>
+  <p class="ui-field-error" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ loadError() }}</p>
   } @else if (cart.lines().length === 0) {
-  <section class="checkout-card checkout-empty">
-    <h2>{{ 'checkout.emptyTitle' | transloco }}</h2>
-    <p>{{ 'checkout.emptyText' | transloco }}</p>
-    <a routerLink="/product-page" class="primary-link">{{ 'slider.slide2Cta' | transloco }}</a>
-  </section>
+  <app-empty-state icon="bi-bag" [title]="'checkout.emptyTitle' | transloco" [text]="'checkout.emptyText' | transloco">
+    <a routerLink="/product-page" class="ui-btn">{{ 'slider.slide2Cta' | transloco }}</a>
+  </app-empty-state>
   } @else {
-  <div class="checkout-layout">
-    <div class="checkout-main">
-      @if (cart.hasIssues()) {
-      <div class="notice-box">
-        {{ 'checkout.issuesNote' | transloco }}
-        <a routerLink="/cart">{{ 'checkout.goToCart' | transloco }}</a>
-      </div>
-      } @if (errors().length > 0) {
-      <div class="error-box" role="alert">
-        @for (message of errors(); track message) {
-        <p>{{ message }}</p>
-        }
-      </div>
-      }
+  <!-- Where you are. It only shows progress: the four parts below are all on this one page. -->
+  <app-stepper
+    class="checkout-stepper"
+    [steps]="[
+      'checkout.steps.address' | transloco,
+      'checkout.steps.delivery' | transloco,
+      'checkout.steps.payment' | transloco,
+      'checkout.steps.review' | transloco
+    ]"
+    [current]="currentStep()"
+  />
 
-      <section class="checkout-card">
-        <h2>{{ 'checkout.step1' | transloco }}</h2>
+  <!-- After a refused order: the reasons, each one a link to the part it is about -->
+  <app-error-summary [problems]="problems()" />
+
+  @if (cart.hasIssues()) {
+  <p class="checkout-notice" role="status">
+    <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+    {{ 'checkout.issuesNote' | transloco }}
+    <a routerLink="/cart">{{ 'checkout.goToCart' | transloco }}</a>
+  </p>
+  }
+
+  <div class="ui-split">
+    <div class="checkout-parts">
+      <!-- 1. Address -->
+      <section class="checkout-part" aria-labelledby="part-address">
+        <h2 id="part-address" tabindex="-1"><span class="part-number" aria-hidden="true">1</span> {{ 'checkout.stepAddress' | transloco }}</h2>
 
         @if (addresses().length === 0) {
-        <p class="muted">{{ 'checkout.noAddress' | transloco }}</p>
-        <a routerLink="/account/addresses" class="primary-link"
-          >{{ 'checkout.addAddress' | transloco }}</a
-        >
+        <p class="part-text">{{ 'checkout.noAddress' | transloco }}</p>
+        <a routerLink="/account/addresses" class="ui-btn ui-btn--secondary">{{ 'checkout.addAddress' | transloco }}</a>
         } @else {
-        <div class="address-options">
+        <div class="choice-list" role="radiogroup" aria-labelledby="part-address">
           @for (address of addresses(); track address.id) {
-          <label
-            class="address-option"
-            [class.selected]="selectedAddressId() === address.id"
-          >
+          <label class="choice" [class.is-chosen]="selectedAddressId() === address.id">
             <input
               type="radio"
               name="address"
               [checked]="selectedAddressId() === address.id"
               (change)="selectAddress(address.id)"
             />
-            <span class="address-info">
+            <span class="choice-text">
               <strong>
-                {{ address.label }} @if (address.is_default) {
-                <em class="default-badge">{{ 'common.default' | transloco }}</em>
+                {{ address.label }}
+                @if (address.is_default) {
+                <span class="ui-status">{{ 'common.default' | transloco }}</span>
                 }
               </strong>
-              <small>{{ address.recipient_name }} · {{ address.phone }}</small>
-              <small>
-                {{ address.address_line }}, @if (address.district) { {{
-                address.district }}, }{{ address.province | provinceName }}
-              </small>
+              <span>{{ address.recipient_name }}, {{ address.phone }}</span>
+              <span>
+                {{ address.address_line }}, @if (address.district) { {{ address.district }}, }{{ address.province | provinceName }}
+              </span>
             </span>
           </label>
           }
         </div>
-        <a routerLink="/account/addresses" class="small-link"
-          >{{ 'checkout.manageAddresses' | transloco }}</a
-        >
+        <a routerLink="/account/addresses" class="part-link">{{ 'checkout.manageAddresses' | transloco }}</a>
         }
       </section>
 
-      <section class="checkout-card">
-        <h2>{{ 'checkout.step2' | transloco }}</h2>
-
-        @for (option of paymentOptions; track option.value) {
-        <label
-          class="address-option"
-          [class.selected]="paymentMethod() === option.value"
-          [class.disabled]="!availableMethods().includes(option.value)"
-        >
-          <input
-            type="radio"
-            name="payment"
-            [checked]="paymentMethod() === option.value"
-            [disabled]="!availableMethods().includes(option.value)"
-            (change)="selectPayment(option.value)"
-          />
-          <span class="address-info">
+      <!-- 2. Delivery: the zone and the fee, worked out by the server for the chosen address -->
+      <section class="checkout-part" aria-labelledby="part-delivery">
+        <h2 id="part-delivery" tabindex="-1"><span class="part-number" aria-hidden="true">2</span> {{ 'checkout.stepDelivery' | transloco }}</h2>
+        <div aria-live="polite">
+          @if (quoteLoading()) {
+          <p class="part-text">{{ 'checkout.calculating' | transloco }}</p>
+          } @else if (quoteError()) {
+          <p class="ui-field-error"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ quoteError() }}</p>
+          } @else {
+          @if (quote(); as q) {
+          <p class="delivery-line">
+            <i class="bi bi-truck" aria-hidden="true"></i>
+            <span>{{ 'checkout.deliveryZone' | transloco: { zone: (q.delivery | localized: 'zone') } }}</span>
             <strong>
-              {{ ('orders.method.' + option.value) | transloco }}
-              @if (!availableMethods().includes(option.value)) {
-                <em class="soon-badge">{{ 'checkout.notAvailable' | transloco }}</em>
-              }
+              @if (q.delivery.is_free) { {{ 'checkout.free' | transloco }} } @else { {{ q.delivery.fee | currency }} }
             </strong>
-            <small>{{ ('checkout.paymentHint.' + option.value) | transloco }}</small>
-          </span>
-        </label>
-        } @if (paymentMethod() !== 'cod' && sandboxMode()) {
+          </p>
+          @if (q.delivery.amount_to_free_delivery !== null) {
+          <p class="part-text">{{ 'checkout.freeHint' | transloco: { amount: (q.delivery.amount_to_free_delivery | currency) } }}</p>
+          }
+          } @else {
+          <p class="part-text">{{ 'checkout.chooseAddress' | transloco }}</p>
+          }
+          }
+        </div>
+      </section>
+
+      <!-- 3. Payment: the server says which methods work right now -->
+      <section class="checkout-part" aria-labelledby="part-payment">
+        <h2 id="part-payment" tabindex="-1"><span class="part-number" aria-hidden="true">3</span> {{ 'checkout.stepPayment' | transloco }}</h2>
+        <div class="choice-list" role="radiogroup" aria-labelledby="part-payment">
+          @for (option of paymentOptions; track option.value) {
+          <label
+            class="choice"
+            [class.is-chosen]="paymentMethod() === option.value"
+            [class.is-off]="!availableMethods().includes(option.value)"
+          >
+            <input
+              type="radio"
+              name="payment"
+              [checked]="paymentMethod() === option.value"
+              [disabled]="!availableMethods().includes(option.value)"
+              (change)="selectPayment(option.value)"
+            />
+            <span class="choice-text">
+              <strong>
+                {{ ('orders.method.' + option.value) | transloco }}
+                @if (!availableMethods().includes(option.value)) {
+                <span class="ui-status">{{ 'checkout.notAvailable' | transloco }}</span>
+                }
+              </strong>
+              <span>{{ ('checkout.paymentHint.' + option.value) | transloco }}</span>
+            </span>
+          </label>
+          }
+        </div>
+        @if (paymentMethod() !== 'cod' && sandboxMode()) {
         <p class="sandbox-note">
+          <i class="bi bi-info-circle" aria-hidden="true"></i>
           {{ (paymentMode() === 'simulated' ? 'checkout.sandboxNote' : 'checkout.sandboxNotePayway') | transloco }}
         </p>
         }
       </section>
 
-      <section class="checkout-card">
-        <h2>{{ 'checkout.step3' | transloco }}</h2>
-        <textarea
-          rows="3"
-          maxlength="500"
-          [placeholder]="'checkout.notePlaceholder' | transloco"
-          [attr.aria-label]="'checkout.notePlaceholder' | transloco"
-          [value]="note()"
-          (input)="onNoteInput($event)"
-        ></textarea>
+      <!-- 4. Review: coupon, points and a note; the order itself is in the summary -->
+      <section class="checkout-part" aria-labelledby="part-review">
+        <h2 id="part-review" tabindex="-1"><span class="part-number" aria-hidden="true">4</span> {{ 'checkout.stepReview' | transloco }}</h2>
+
+        <!-- Coupon -->
+        <div class="extra-box">
+          @if (appliedCoupon(); as code) {
+          <div class="applied-row">
+            <span><i class="bi bi-ticket-perforated" aria-hidden="true"></i> {{ 'checkout.couponApplied' | transloco: { code: code } }}</span>
+            <button type="button" class="ui-btn ui-btn--quiet ui-btn--sm" (click)="removeCoupon()">{{ 'common.remove' | transloco }}</button>
+          </div>
+          <!-- A percent coupon with a cap: "20% off, up to $5.00 off" (the server sends the numbers) -->
+          @if (quote()?.discount; as d) {
+            @if (d.max_discount !== null) {
+            <p class="ui-field-hint coupon-cap">
+              {{ 'checkout.couponCap' | transloco: { percent: d.value, max: (d.max_discount | currency) } }}
+              <!-- On its own line, so the two sentences do not run together -->
+              @if (d.capped) { <span class="coupon-cap-reached">{{ 'checkout.couponCapReached' | transloco }}</span> }
+            </p>
+            }
+          }
+          } @else {
+          <div class="ui-field">
+            <label for="coupon-code">{{ 'checkout.haveCoupon' | transloco }}</label>
+            <div class="field-row">
+              <input
+                id="coupon-code"
+                appFieldError="coupon-error"
+                type="text"
+                maxlength="40"
+                [placeholder]="'checkout.couponPlaceholder' | transloco"
+                autocomplete="off"
+                [value]="couponInput()"
+                (input)="onCouponInput($event)"
+                (keydown.enter)="applyCoupon()"
+              />
+              <button
+                type="button"
+                class="ui-btn ui-btn--secondary"
+                (click)="applyCoupon()"
+                [disabled]="applyingCoupon() || !couponInput().trim() || selectedAddressId() === null"
+              >
+                {{ (applyingCoupon() ? 'checkout.checking' : 'catalog.apply') | transloco }}
+              </button>
+            </div>
+            @if (selectedAddressId() === null) {
+            <p class="ui-field-hint">{{ 'checkout.addressFirst' | transloco }}</p>
+            }
+          </div>
+          }
+          @if (couponError()) {
+          <p id="coupon-error" class="ui-field-error" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ couponError() }}</p>
+          }
+        </div>
+
+        <!-- Loyalty points (every number comes from the server) -->
+        @if (showPointsBox() && loyalty(); as info) {
+        <div class="extra-box">
+          @if (appliedPoints(); as points) {
+          <div class="applied-row">
+            <span><i class="bi bi-coin" aria-hidden="true"></i> {{ 'checkout.pointsApplied' | transloco: { points: points } }}</span>
+            <button type="button" class="ui-btn ui-btn--quiet ui-btn--sm" (click)="removePoints()">{{ 'common.remove' | transloco }}</button>
+          </div>
+          } @else {
+          <div class="ui-field">
+            <label for="redeem-points">
+              {{ 'checkout.pointsBalance' | transloco: { points: info.balance, value: (balanceValue() | currency) } }}
+            </label>
+            <div class="field-row">
+              <input
+                id="redeem-points"
+                appFieldError="points-error"
+                type="number"
+                min="0"
+                step="1"
+                [placeholder]="'checkout.pointsPlaceholder' | transloco"
+                [value]="pointsInput()"
+                (input)="onPointsInput($event)"
+                (keydown.enter)="applyPoints()"
+              />
+              <button type="button" class="ui-btn ui-btn--quiet" (click)="useMaxPoints()" [disabled]="info.max_points < info.min_redeem">
+                {{ 'checkout.useMax' | transloco }}
+              </button>
+              <button
+                type="button"
+                class="ui-btn ui-btn--secondary"
+                (click)="applyPoints()"
+                [disabled]="applyingPoints() || !pointsInput() || selectedAddressId() === null"
+              >
+                {{ (applyingPoints() ? 'checkout.checking' : 'catalog.apply') | transloco }}
+              </button>
+            </div>
+            @if (info.max_points < info.min_redeem) {
+            <p class="ui-field-hint">{{ 'checkout.pointsTooSmall' | transloco: { min: info.min_redeem } }}</p>
+            } @else {
+            <p class="ui-field-hint">{{ 'checkout.pointsRange' | transloco: { min: info.min_redeem, max: info.max_points } }}</p>
+            }
+          </div>
+          }
+          @if (pointsError()) {
+          <p id="points-error" class="ui-field-error" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ pointsError() }}</p>
+          }
+        </div>
+        }
+
+        <div class="ui-field">
+          <label for="checkout-note">{{ 'checkout.noteLabel' | transloco }}</label>
+          <textarea
+            id="checkout-note"
+            rows="3"
+            maxlength="500"
+            [placeholder]="'checkout.notePlaceholder' | transloco"
+            [value]="note()"
+            (input)="onNoteInput($event)"
+          ></textarea>
+        </div>
       </section>
     </div>
 
-    <aside class="summary-card">
-      <h2>{{ 'cart.summary' | transloco }}</h2>
+    <aside class="ui-summary" aria-labelledby="checkout-summary-title">
+      <h2 id="checkout-summary-title">{{ 'cart.summary' | transloco }}</h2>
 
-      @for (line of cart.lines(); track line.id) {
-      <div class="summary-line">
-        <span>
-          {{ line.product | localized }} × {{ line.quantity }}
-          @if (line.variant; as variant) {
-          <small class="variant-text">
-            @for (option of variant.options; track option.value_id) {
-              {{ option | localized: 'attribute' }}: {{ option | localized: 'value' }}@if (!$last) { · }
+      <ul class="summary-items">
+        @for (line of cart.lines(); track line.id) {
+        <li>
+          <span>
+            {{ line.product | localized }} × {{ line.quantity }}
+            @if (line.variant; as variant) {
+            <small>
+              @for (option of variant.options; track option.value_id) {
+                {{ option | localized: 'attribute' }}: {{ option | localized: 'value' }}@if (!$last) {, }
+              }
+            </small>
             }
-          </small>
+          </span>
+          <strong>{{ line.line_total | currency }}</strong>
+        </li>
+        }
+      </ul>
+
+      <!-- Every amount below comes from the server's quote -->
+      <div aria-live="polite">
+        @if (quoteLoading()) {
+        <p class="part-text">{{ 'checkout.calculating' | transloco }}</p>
+        } @else if (quoteError()) {
+        <p class="ui-field-error"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ quoteError() }}</p>
+        } @else {
+        @if (quote(); as q) {
+        <dl>
+          <div><dt>{{ 'cart.subtotal' | transloco }}</dt><dd>{{ q.subtotal | currency }}</dd></div>
+          @if (q.discount; as d) {
+          <div class="discount-line"><dt>{{ 'checkout.discount' | transloco: { code: d.code } }}</dt><dd>-{{ d.amount | currency }}</dd></div>
           }
-        </span>
-        <strong>{{ line.line_total | currency }}</strong>
-      </div>
-      }
-
-      <hr />
-
-      <!-- Coupon -->
-      <div class="coupon-box">
-        @if (appliedCoupon(); as code) {
-        <div class="coupon-applied">
-          <span
-            ><i class="bi bi-ticket-perforated"></i>
-            {{ 'checkout.couponApplied' | transloco: { code: code } }}</span
-          >
-          <button type="button" class="coupon-remove" (click)="removeCoupon()">
-            {{ 'common.remove' | transloco }}
-          </button>
-        </div>
-        <!-- A percent coupon with a cap: "20% off, up to $5.00 off" (the server sends the numbers) -->
-        @if (quote()?.discount; as d) { @if (d.max_discount !== null) {
-        <small class="coupon-hint coupon-cap">
-          {{ 'checkout.couponCap' | transloco: { percent: d.value, max: (d.max_discount | currency) } }}
-          <!-- On its own line, so the two sentences do not run together -->
-          @if (d.capped) { <span class="coupon-cap-reached">{{ 'checkout.couponCapReached' | transloco }}</span> }
-        </small>
-        } }
+          @if (q.loyalty.points > 0) {
+          <div class="discount-line"><dt>{{ 'checkout.pointsDiscount' | transloco: { points: q.loyalty.points } }}</dt><dd>-{{ q.loyalty.amount | currency }}</dd></div>
+          }
+          <div>
+            <dt>{{ 'checkout.deliveryZone' | transloco: { zone: (q.delivery | localized: 'zone') } }}</dt>
+            <dd>@if (q.delivery.is_free) { {{ 'checkout.free' | transloco }} } @else { {{ q.delivery.fee | currency }} }</dd>
+          </div>
+          <div class="ui-summary-total"><dt>{{ 'checkout.total' | transloco }}</dt><dd>{{ q.total | currency }}</dd></div>
+        </dl>
         } @else {
-        <label class="coupon-label" for="coupon-code">{{ 'checkout.haveCoupon' | transloco }}</label>
-        <div class="coupon-row">
-          <input
-            id="coupon-code"
-            appFieldError="coupon-error"
-            type="text"
-            maxlength="40"
-            [placeholder]="'checkout.couponPlaceholder' | transloco"
-            autocomplete="off"
-            [value]="couponInput()"
-            (input)="onCouponInput($event)"
-            (keydown.enter)="applyCoupon()"
-          />
-          <button
-            type="button"
-            (click)="applyCoupon()"
-            [disabled]="applyingCoupon() || !couponInput().trim() || selectedAddressId() === null"
-          >
-            {{ (applyingCoupon() ? 'checkout.checking' : 'catalog.apply') | transloco }}
-          </button>
-        </div>
-        @if (selectedAddressId() === null) {
-        <small class="coupon-hint">{{ 'checkout.addressFirst' | transloco }}</small>
-        } } @if (couponError()) {
-        <small id="coupon-error" class="coupon-error" role="alert">{{ couponError() }}</small>
+        <p class="part-text">{{ 'checkout.chooseAddress' | transloco }}</p>
+        }
         }
       </div>
 
-      <!-- Loyalty points (every number comes from the server) -->
-      @if (showPointsBox() && loyalty(); as info) {
-      <div class="coupon-box">
-        @if (appliedPoints(); as points) {
-        <div class="coupon-applied">
-          <span
-            ><i class="bi bi-coin"></i>
-            {{ 'checkout.pointsApplied' | transloco: { points: points } }}</span
-          >
-          <button type="button" class="coupon-remove" (click)="removePoints()">
-            {{ 'common.remove' | transloco }}
-          </button>
-        </div>
-        } @else {
-        <label class="coupon-label" for="redeem-points">
-          {{ 'checkout.pointsBalance' | transloco: { points: info.balance, value: (balanceValue() | currency) } }}
-        </label>
-        <div class="coupon-row">
-          <input
-            id="redeem-points"
-            appFieldError="points-error"
-            type="number"
-            min="0"
-            step="1"
-            [placeholder]="'checkout.pointsPlaceholder' | transloco"
-            [value]="pointsInput()"
-            (input)="onPointsInput($event)"
-            (keydown.enter)="applyPoints()"
-          />
-          <button
-            type="button"
-            class="secondary-small"
-            (click)="useMaxPoints()"
-            [disabled]="info.max_points < info.min_redeem"
-          >
-            {{ 'checkout.useMax' | transloco }}
-          </button>
-          <button
-            type="button"
-            (click)="applyPoints()"
-            [disabled]="applyingPoints() || !pointsInput() || selectedAddressId() === null"
-          >
-            {{ (applyingPoints() ? 'checkout.checking' : 'catalog.apply') | transloco }}
-          </button>
-        </div>
-        @if (info.max_points < info.min_redeem) {
-        <small class="coupon-hint">
-          {{ 'checkout.pointsTooSmall' | transloco: { min: info.min_redeem } }}
-        </small>
-        } @else {
-        <small class="coupon-hint">
-          {{ 'checkout.pointsRange' | transloco: { min: info.min_redeem, max: info.max_points } }}
-        </small>
-        } } @if (pointsError()) {
-        <small id="points-error" class="coupon-error" role="alert">{{ pointsError() }}</small>
-        }
-      </div>
-      }
-
-      @if (quoteLoading()) {
-      <p class="muted">{{ 'checkout.calculating' | transloco }}</p>
-      } @else if (quoteError()) {
-      <p class="error-text">{{ quoteError() }}</p>
-      } @else { @if (quote(); as q) {
-      <div class="summary-line">
-        <span>{{ 'cart.subtotal' | transloco }}</span>
-        <strong>{{ q.subtotal | currency }}</strong>
-      </div>
-      @if (q.discount; as d) {
-      <div class="summary-line discount-line">
-        <span>{{ 'checkout.discount' | transloco: { code: d.code } }}</span>
-        <strong>-{{ d.amount | currency }}</strong>
-      </div>
-      } @if (q.loyalty.points > 0) {
-      <div class="summary-line discount-line">
-        <span>{{ 'checkout.pointsDiscount' | transloco: { points: q.loyalty.points } }}</span>
-        <strong>-{{ q.loyalty.amount | currency }}</strong>
-      </div>
-      }
-      <div class="summary-line">
-        <span>{{ 'checkout.deliveryZone' | transloco: { zone: (q.delivery | localized: 'zone') } }}</span>
-        <strong>
-          @if (q.delivery.is_free) { {{ 'checkout.free' | transloco }} } @else { {{ q.delivery.fee | currency }} }
-        </strong>
-      </div>
-      @if (q.delivery.amount_to_free_delivery !== null) {
-      <p class="free-hint">
-        {{ 'checkout.freeHint' | transloco: { amount: (q.delivery.amount_to_free_delivery | currency) } }}
-      </p>
-      }
-      <div class="summary-total">
-        <span>{{ 'checkout.total' | transloco }}</span>
-        <strong>{{ q.total | currency }}</strong>
-      </div>
-      } @else {
-      <p class="muted">{{ 'checkout.chooseAddress' | transloco }}</p>
-      } }
-
-      <button
-        type="button"
-        class="place-button"
-        (click)="placeOrder()"
-        [disabled]="!canPlaceOrder()"
-      >
+      <button type="button" class="ui-btn ui-btn--block place-button" (click)="placeOrder()" [disabled]="!canPlaceOrder()">
         {{ (placing() ? 'checkout.placing' : 'checkout.place') | transloco }}
       </button>
-      <p class="muted small-print">
+      <p class="part-text">
         @if (paymentMethod() === 'cod') { {{ 'checkout.payCod' | transloco }} } @else { {{ 'checkout.payNext' | transloco }} }
       </p>
     </aside>
+
+    <!-- Phones and tablets: the total and the only "Place order" button stay at the bottom of the screen -->
+    <div class="ui-sticky-bar">
+      <span>
+        <span class="visually-hidden">{{ 'checkout.total' | transloco }}: </span>
+        @if (quote(); as q) { {{ q.total | currency }} }
+      </span>
+      <button type="button" class="ui-btn place-bar-button" (click)="placeOrder()" [disabled]="!canPlaceOrder()">
+        {{ (placing() ? 'checkout.placing' : 'checkout.place') | transloco }}
+      </button>
+    </div>
   </div>
   }
 </main>

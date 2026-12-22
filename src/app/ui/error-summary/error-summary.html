@@ -5,7 +5,7 @@
       {{ 'ui.errorSummary' | transloco }}
     </h2>
     <ul class="error-summary-list">
-      @for (problem of problems(); track problem.fieldId) {
+      @for (problem of problems(); track $index) {
         <li>
           <a [href]="'#' + problem.fieldId" (click)="goToField($event, problem.fieldId)">{{ problem.message }}</a>
         </li>
