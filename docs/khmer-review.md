@@ -52,3 +52,17 @@ ones we are least sure about. Check each one in the app (switch to ខ្មែ�
 | `home.trust.chatText` | Home page (Part 3): Ask us in the chat on any page. | សួរយើងតាមប្រអប់ជជែកនៅគ្រប់ទំព័រ។ |
 | `product.addNamed` | Product cards, the square cart button (screen readers): Add {{ name }} to cart | ដាក់ {{ name }} ចូលកន្ត្រក |
 | `product.chooseOptionsFor` | Product cards, the cart button of a product with options (screen readers): Choose options for {{ name }} | ជ្រើសរើសជម្រើសសម្រាប់ {{ name }} |
+| `common.home` | Product list (Part 4): Home | ទំព័រដើម |
+| `catalog.resultsTitle` | Product list (Part 4): Results for “{{ term }}” | លទ្ធផលសម្រាប់ “{{ term }}” |
+| `catalog.count` | Product list (Part 4): {{ count }} product / {{ count }} products | ផលិតផល {{ count }} / ផលិតផល {{ count }} |
+| `catalog.filters` | Product list (Part 4): Filters | តម្រង |
+| `catalog.filtersOn` | Product list (Part 4): {{ count }} filter on / {{ count }} filters on | បើកតម្រង {{ count }} / បើកតម្រង {{ count }} |
+| `catalog.showResults` | Product list (Part 4): Show {{ count }} product / Show {{ count }} products | បង្ហាញផលិតផល {{ count }} / បង្ហាញផលិតផល {{ count }} |
+| `catalog.price` | Product list (Part 4): Price | តម្លៃ |
+| `catalog.activeFilters` | Product list (Part 4): Filters that are on | តម្រងដែលកំពុងប្រើ |
+| `catalog.removeFilter` | Product list (Part 4): Remove filter: | ដកតម្រងចេញ៖ |
+| `catalog.priceBetween` | Product list (Part 4): {{ min }} to {{ max }} | ពី {{ min }} ដល់ {{ max }} |
+| `catalog.priceAtLeast` | Product list (Part 4): {{ min }} or more | {{ min }} ឡើងទៅ |
+| `catalog.priceAtMost` | Product list (Part 4): Up to {{ max }} | រហូតដល់ {{ max }} |
+| `catalog.productsHeading` | Product list (Part 4): Products | ផលិតផល |
+| `catalog.backHome` | Product list (Part 4): Back to the home page | ត្រឡប់ទៅទំព័រដើម |

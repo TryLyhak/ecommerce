@@ -22,4 +22,10 @@ describe('Breadcrumbs', () => {
     expect(current?.textContent?.trim()).toBe('Linen shirt');
     expect(current?.tagName).toBe('SPAN');
   });
+
+  it('can link to a page with an address query (a parent category)', () => {
+    const element = render([{ label: 'Fashion', link: ['/product-page'], queryParams: { category: 'fashion' } }, { label: 'Shirts' }]);
+
+    expect(element.querySelector('a')?.getAttribute('href')).toBe('/product-page?category=fashion');
+  });
 });

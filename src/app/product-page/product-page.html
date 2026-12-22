@@ -1,262 +1,215 @@
-<main class="products-page container py-4 py-lg-5">
+<main class="list-page ui-container">
 
-  <!-- Page heading -->
-  <div class="products-heading">
-    <div class="heading-content">
-      <p class="eyebrow">{{ 'catalog.eyebrow' | transloco }}</p>
+  <!-- Breadcrumb, the title (category name, search results or all products) and the item count
+       (an empty line keeps its place while loading, so the bar below does not jump) -->
+  <app-page-header
+    [title]="
+      searchTerm()
+        ? ('catalog.resultsTitle' | transloco: { term: searchTerm() })
+        : currentCategory()
+          ? (currentCategory() | localized)
+          : ('catalog.title' | transloco)
+    "
+    [subtitle]="loading() ? '\u00a0' : ('catalog.count' | pluralKey: total() | transloco: { count: total() })"
+  >
+    <app-breadcrumbs crumbs [items]="crumbs('common.home' | transloco, 'titles.products' | transloco)" />
+  </app-page-header>
 
-      <h1>{{ (searchTerm() ? 'catalog.searchResults' : 'catalog.title') | transloco }}</h1>
-
-      @if (searchTerm()) {
-        <p class="results-copy">
-          {{ 'catalog.resultsFor' | transloco }} <strong>"{{ searchTerm() }}"</strong>
-        </p>
-      } @else {
-        <p class="results-copy">
-          {{ 'catalog.subtitle' | transloco }}
-        </p>
-      }
-    </div>
-
-    <div class="result-count">
-      <span>{{ total() }}</span> {{ 'catalog.productsWord' | transloco }}
-    </div>
-  </div>
-
-  <!-- Filters -->
-  <section class="filter-panel">
-
-    <div class="filter-panel-heading">
-      <div class="filter-title">
-        <i class="bi bi-sliders"></i>
-        <span>{{ 'catalog.filtersTitle' | transloco }}</span>
-      </div>
-    </div>
-
-    <div class="filters-bar">
-
-      <!-- Category -->
-      <label class="filter-control category-control">
-        <span class="filter-label">{{ 'catalog.category' | transloco }}</span>
-
-        <select (change)="onCategoryChange($event)">
-          <option value="" [selected]="selectedCategory() === ''">
-            {{ 'catalog.allCategories' | transloco }}
-          </option>
-
+  <!-- The filters. On a computer they sit in the bar; on smaller screens inside the drawer.
+       It is one template, shown in only one place at a time, so the field ids stay unique. -->
+  <ng-template #filterFields>
+    <div class="filter-fields">
+      <div class="ui-field filter-category">
+        <label for="filter-category">{{ 'catalog.category' | transloco }}</label>
+        <select id="filter-category" (change)="onCategoryChange($event)">
+          <option value="" [selected]="selectedCategory() === ''">{{ 'catalog.allCategories' | transloco }}</option>
           @for (category of categories(); track category.id) {
-            <option
-              [value]="category.slug"
-              [selected]="selectedCategory() === category.slug"
-            >
+            <option [value]="category.slug" [selected]="selectedCategory() === category.slug">
               {{ category | localized }}
             </option>
-
             @for (child of category.children ?? []; track child.id) {
-              <option
-                [value]="child.slug"
-                [selected]="selectedCategory() === child.slug"
-              >
+              <option [value]="child.slug" [selected]="selectedCategory() === child.slug">
                 — {{ child | localized }}
               </option>
             }
           }
         </select>
-      </label>
+      </div>
 
-      <!-- Price range -->
-      <div class="price-filter">
-        <label class="filter-control">
-          <span class="filter-label">{{ 'catalog.minPrice' | transloco }}</span>
-
-          <div class="price-input-wrapper">
-            <span>$</span>
+      <!-- Price: two boxes and Apply (Enter in a box also applies) -->
+      <fieldset class="filter-price">
+        <legend>{{ 'catalog.price' | transloco }}</legend>
+        <div class="price-row">
+          <div class="ui-field">
+            <label for="filter-min">{{ 'catalog.minPrice' | transloco }}</label>
             <input
               #minBox
+              id="filter-min"
               type="number"
               min="0"
+              inputmode="decimal"
               placeholder="0"
               [value]="minPrice()"
+              [attr.aria-invalid]="priceError() ? 'true' : null"
+              [attr.aria-describedby]="priceError() ? 'filter-price-error' : null"
               (keyup.enter)="applyPrice(minBox.value, maxBox.value)"
             />
           </div>
-        </label>
-
-        <label class="filter-control">
-          <span class="filter-label">{{ 'catalog.maxPrice' | transloco }}</span>
-
-          <div class="price-input-wrapper">
-            <span>$</span>
+          <div class="ui-field">
+            <label for="filter-max">{{ 'catalog.maxPrice' | transloco }}</label>
             <input
               #maxBox
+              id="filter-max"
               type="number"
               min="0"
+              inputmode="decimal"
               [placeholder]="'catalog.any' | transloco"
               [value]="maxPrice()"
+              [attr.aria-invalid]="priceError() ? 'true' : null"
+              [attr.aria-describedby]="priceError() ? 'filter-price-error' : null"
               (keyup.enter)="applyPrice(minBox.value, maxBox.value)"
             />
           </div>
-        </label>
+          <button type="button" class="ui-btn ui-btn--secondary apply-price" (click)="applyPrice(minBox.value, maxBox.value)">
+            {{ 'catalog.apply' | transloco }}
+          </button>
+        </div>
+        @if (priceError()) {
+          <p class="ui-field-error" id="filter-price-error" role="alert">
+            <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+            {{ priceError() | transloco }}
+          </p>
+        }
+      </fieldset>
+    </div>
+  </ng-template>
 
-        <button
-          type="button"
-          class="apply-price"
-          (click)="applyPrice(minBox.value, maxBox.value)"
-        >
-          {{ 'catalog.apply' | transloco }}
-        </button>
+  <ng-template #sortField>
+    <div class="ui-field filter-sort">
+      <label for="filter-sort">{{ 'catalog.sortBy' | transloco }}</label>
+      <select id="filter-sort" (change)="onSortChange($event)">
+        <option value="newest" [selected]="selectedSort() === 'newest'">{{ 'catalog.sortNewest' | transloco }}</option>
+        <option value="price_asc" [selected]="selectedSort() === 'price_asc'">{{ 'catalog.sortPriceAsc' | transloco }}</option>
+        <option value="price_desc" [selected]="selectedSort() === 'price_desc'">{{ 'catalog.sortPriceDesc' | transloco }}</option>
+      </select>
+    </div>
+  </ng-template>
+
+  @if (wide()) {
+    <section class="filter-bar" [attr.aria-label]="'catalog.filters' | transloco">
+      <ng-container [ngTemplateOutlet]="filterFields" />
+      <ng-container [ngTemplateOutlet]="sortField" />
+    </section>
+  } @else {
+    <section class="filter-bar filter-bar--phone" [attr.aria-label]="'catalog.filters' | transloco">
+      <button type="button" class="ui-btn ui-btn--secondary filters-button" (click)="filtersOpen.set(true)">
+        <i class="bi bi-sliders" aria-hidden="true"></i>
+        {{ 'catalog.filters' | transloco }}
+        @if (activeCount()) {
+          <span class="filters-count" aria-hidden="true">{{ activeCount() }}</span>
+          <span class="visually-hidden">{{ 'catalog.filtersOn' | pluralKey: activeCount() | transloco: { count: activeCount() } }}</span>
+        }
+      </button>
+      <ng-container [ngTemplateOutlet]="sortField" />
+    </section>
+
+    <app-drawer [(open)]="filtersOpen" [heading]="'catalog.filters' | transloco">
+      <div class="drawer-filters">
+        <ng-container [ngTemplateOutlet]="filterFields" />
+        <div class="drawer-actions">
+          <button type="button" class="ui-btn ui-btn--block" (click)="filtersOpen.set(false)">
+            {{ 'catalog.showResults' | pluralKey: total() | transloco: { count: total() } }}
+          </button>
+          @if (activeCount()) {
+            <button type="button" class="ui-btn ui-btn--quiet ui-btn--block" (click)="clearFilters()">
+              {{ 'catalog.clearFilters' | transloco }}
+            </button>
+          }
+        </div>
       </div>
-
-      <!-- Sort -->
-      <label class="filter-control sort-control">
-        <span class="filter-label">{{ 'catalog.sortBy' | transloco }}</span>
-
-        <select (change)="onSortChange($event)">
-          <option
-            value="newest"
-            [selected]="selectedSort() === 'newest'"
-          >
-            {{ 'catalog.sortNewest' | transloco }}
-          </option>
-
-          <option
-            value="price_asc"
-            [selected]="selectedSort() === 'price_asc'"
-          >
-            {{ 'catalog.sortPriceAsc' | transloco }}
-          </option>
-
-          <option
-            value="price_desc"
-            [selected]="selectedSort() === 'price_desc'"
-          >
-            {{ 'catalog.sortPriceDesc' | transloco }}
-          </option>
-        </select>
-      </label>
-
-      <!-- Clear -->
-      @if (
-        selectedCategory() ||
-        selectedSort() !== 'newest' ||
-        minPrice() ||
-        maxPrice()
-      ) {
-        <button
-          type="button"
-          class="clear-filters"
-          (click)="clearFilters()"
-        >
-          <i class="bi bi-arrow-counterclockwise"></i>
-          {{ 'catalog.reset' | transloco }}
-        </button>
-      }
-
-    </div>
-  </section>
-
-  <!-- Price error -->
-  @if (priceError()) {
-    <div class="filter-error">
-      <i class="bi bi-exclamation-circle"></i>
-      {{ priceError() | transloco }}
-    </div>
+    </app-drawer>
   }
 
-  <!-- Products -->
-  <section class="products-content">
-
-    @if (loading()) {
-      <div class="product-grid skeleton-grid" role="status" [attr.aria-label]="'home.loadingProducts' | transloco" aria-busy="true">
-        @for (card of skeletonCards; track $index) {
-          <div class="skeleton-card" aria-hidden="true">
-            <span class="skeleton-media"></span>
-            <div class="skeleton-content">
-              <span class="skeleton-line skeleton-line--title"></span>
-              <span class="skeleton-line skeleton-line--price"></span>
-              <span class="skeleton-line skeleton-line--copy"></span>
-              <span class="skeleton-line skeleton-line--button"></span>
-            </div>
-          </div>
-        }
-      </div>
-    }
-    @else if (errorMessage()) {
-      <div class="products-message error-message">
-        <i class="bi bi-exclamation-circle"></i>
-        <h3>{{ 'catalog.errorTitle' | transloco }}</h3>
-        <p>{{ errorMessage() | transloco }}</p>
-      </div>
-    }
-
-    @else if (products().length) {
-
-      <!-- Results toolbar -->
-      <div class="products-toolbar">
-        <span>
-          {{ 'catalog.showing' | pluralKey: products().length | transloco: { count: products().length } }}
-        </span>
-      </div>
-
-      <div class="product-grid">
-        @for (item of products(); track item.id) {
-          <app-product-card [product]="item"></app-product-card>
-        }
-      </div>
-
-      <!-- Pagination -->
-      @if (lastPage() > 1) {
-        <nav class="pagination-bar" [attr.aria-label]="'catalog.pagination' | transloco">
-
-          <button
-            (click)="goToPage(currentPage() - 1)"
-            [disabled]="currentPage() === 1"
-          >
-            <i class="bi bi-chevron-left"></i>
-            <span>{{ 'common.previous' | transloco }}</span>
+  <!-- The filters that are on, each with its own ✕, and "Clear filters" -->
+  @if (activeCount()) {
+    <ul class="active-filters" [attr.aria-label]="'catalog.activeFilters' | transloco">
+      @if (currentCategory(); as category) {
+        <li>
+          <button type="button" class="ui-tag" (click)="removeCategory()">
+            <span class="visually-hidden">{{ 'catalog.removeFilter' | transloco }}</span>
+            {{ category | localized }} <i class="bi bi-x" aria-hidden="true"></i>
           </button>
-
-          <div class="page-indicator">
-            <span class="current-page">{{ currentPage() }}</span>
-            <span class="page-divider">/</span>
-            <span>{{ lastPage() }}</span>
-          </div>
-
-          <button
-            (click)="goToPage(currentPage() + 1)"
-            [disabled]="currentPage() === lastPage()"
-          >
-            <span>{{ 'common.next' | transloco }}</span>
-            <i class="bi bi-chevron-right"></i>
+        </li>
+      } @else if (selectedCategory()) {
+        <li>
+          <button type="button" class="ui-tag" (click)="removeCategory()">
+            <span class="visually-hidden">{{ 'catalog.removeFilter' | transloco }}</span>
+            {{ selectedCategory() }} <i class="bi bi-x" aria-hidden="true"></i>
           </button>
-
-        </nav>
+        </li>
       }
-    }
-
-    @else {
-      <!-- Empty state -->
-      <section class="no-results">
-        <div class="empty-search-icon">
-          <i class="bi bi-search"></i>
-        </div>
-
-        <h2>{{ 'catalog.emptyTitle' | transloco }}</h2>
-
-        <p>
-          {{ 'catalog.emptyText' | transloco }}
-        </p>
-
-        <button
-          type="button"
-          class="clear-results"
-          (click)="clearFilters(true)"
-        >
-          <i class="bi bi-arrow-counterclockwise"></i>
+      @if (minPrice() || maxPrice()) {
+        <li>
+          <button type="button" class="ui-tag" (click)="removePrice()">
+            <span class="visually-hidden">{{ 'catalog.removeFilter' | transloco }}</span>
+            <span>
+              @if (minPrice() && maxPrice()) {
+                {{ 'catalog.priceBetween' | transloco: { min: (+minPrice() | currency), max: (+maxPrice() | currency) } }}
+              } @else if (minPrice()) {
+                {{ 'catalog.priceAtLeast' | transloco: { min: (+minPrice() | currency) } }}
+              } @else {
+                {{ 'catalog.priceAtMost' | transloco: { max: (+maxPrice() | currency) } }}
+              }
+            </span>
+            <i class="bi bi-x" aria-hidden="true"></i>
+          </button>
+        </li>
+      }
+      <li>
+        <button type="button" class="ui-btn ui-btn--quiet ui-btn--sm" (click)="clearFilters()">
           {{ 'catalog.clearFilters' | transloco }}
         </button>
-      </section>
-    }
+      </li>
+    </ul>
+  }
 
-  </section>
+  <!-- The products -->
+  @if (loading()) {
+    <div class="list-grid" role="status" [attr.aria-label]="'home.loadingProducts' | transloco" aria-busy="true">
+      @for (card of skeletonCards; track $index) {
+        <div class="skeleton-card" aria-hidden="true">
+          <span class="skeleton-media"></span>
+          <div class="skeleton-content">
+            <span class="skeleton-line skeleton-line--title"></span>
+            <span class="skeleton-line skeleton-line--price"></span>
+            <span class="skeleton-line skeleton-line--button"></span>
+          </div>
+        </div>
+      }
+    </div>
+  } @else if (errorMessage()) {
+    <section class="list-state" role="alert">
+      <app-empty-state icon="bi-cloud-slash" [title]="'home.loadErrorTitle' | transloco" [text]="errorMessage() | transloco">
+        <button type="button" class="ui-btn" (click)="loadProducts()">{{ 'common.tryAgain' | transloco }}</button>
+      </app-empty-state>
+    </section>
+  } @else if (products().length) {
+    <h2 class="visually-hidden">{{ 'catalog.productsHeading' | transloco }}</h2>
+    <div class="list-grid">
+      @for (item of products(); track item.id) {
+        <app-product-card [product]="item" />
+      }
+    </div>
+
+    @if (lastPage() > 1) {
+      <app-pagination class="list-pagination" [page]="currentPage()" [last]="lastPage()" (pageChange)="goToPage($event)" />
+    }
+  } @else {
+    <section class="list-state">
+      <app-empty-state icon="bi-search" [title]="'catalog.emptyTitle' | transloco" [text]="'catalog.emptyText' | transloco">
+        <button type="button" class="ui-btn" (click)="clearFilters(true)">{{ 'catalog.clearFilters' | transloco }}</button>
+        <a routerLink="/" class="ui-btn ui-btn--secondary">{{ 'catalog.backHome' | transloco }}</a>
+      </app-empty-state>
+    </section>
+  }
 </main>

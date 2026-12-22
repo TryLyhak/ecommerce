@@ -23,7 +23,8 @@
     "default": "Default",
     "remove": "Remove",
     "optional": "(optional)",
-    "saveChanges": "Save changes"
+    "saveChanges": "Save changes",
+    "home": "Home"
   },
   "lang": {
     "label": "Language"
@@ -302,13 +303,7 @@
     "chooseOptionsFor": "Choose options for {{ name }}"
   },
   "catalog": {
-    "eyebrow": "SCOTT. STORE / COLLECTION",
     "title": "Discover products",
-    "searchResults": "Search results",
-    "resultsFor": "Results for",
-    "subtitle": "Discover products selected for your everyday lifestyle.",
-    "productsWord": "products",
-    "filtersTitle": "Filters & sorting",
     "category": "Category",
     "allCategories": "All categories",
     "minPrice": "Min price",
@@ -319,19 +314,34 @@
     "sortNewest": "Newest",
     "sortPriceAsc": "Price: Low to high",
     "sortPriceDesc": "Price: High to low",
-    "reset": "Reset",
-    "errorTitle": "Something went wrong",
     "loadError": "Could not load products. Please try again later.",
     "priceInvalid": "Please enter a valid price (0 or more).",
     "priceOrder": "The minimum price cannot be higher than the maximum price.",
-    "showing": {
-      "one": "Showing {{ count }} product",
-      "other": "Showing {{ count }} products"
-    },
-    "pagination": "Product pagination",
     "emptyTitle": "No products found",
     "emptyText": "We couldn't find anything matching your search or filters. Try changing your search or filter criteria.",
-    "clearFilters": "Clear filters"
+    "clearFilters": "Clear filters",
+    "resultsTitle": "Results for “{{ term }}”",
+    "count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    },
+    "filters": "Filters",
+    "filtersOn": {
+      "one": "{{ count }} filter on",
+      "other": "{{ count }} filters on"
+    },
+    "showResults": {
+      "one": "Show {{ count }} product",
+      "other": "Show {{ count }} products"
+    },
+    "price": "Price",
+    "activeFilters": "Filters that are on",
+    "removeFilter": "Remove filter:",
+    "priceBetween": "{{ min }} to {{ max }}",
+    "priceAtLeast": "{{ min }} or more",
+    "priceAtMost": "Up to {{ max }}",
+    "productsHeading": "Products",
+    "backHome": "Back to the home page"
   },
   "reviews": {
     "title": "Customer reviews",

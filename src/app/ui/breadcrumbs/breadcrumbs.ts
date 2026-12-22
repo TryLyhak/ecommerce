@@ -6,6 +6,8 @@ import { TranslocoPipe } from '@jsverse/transloco';
 export interface BreadcrumbItem {
   label: string;
   link?: string | unknown[];
+  /** Optional address query, e.g. { category: 'fashion' } for /product-page?category=fashion */
+  queryParams?: Record<string, string>;
 }
 
 // "Home / Fashion / Linen shirt": shows where the page sits in the shop.

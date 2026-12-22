@@ -80,3 +80,9 @@
   display: flex;
   flex-direction: column;
 }
+
+/* Not in the Tab order, but if it ever gets focus: the well is light in both themes, so a dark ring */
+.card-photo:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: -2px;
+}

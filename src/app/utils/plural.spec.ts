@@ -23,7 +23,8 @@ describe('pluralKey (English "1 item" / "2 items")', () => {
 
     expect(text('orders.itemCount', 1)).toBe('1 item');
     expect(text('orders.itemCount', 2)).toBe('2 items');
-    expect(text('catalog.showing', 1)).toBe('Showing 1 product');
+    expect(text('catalog.count', 1)).toBe('1 product');
+    expect(text('catalog.count', 12)).toBe('12 products');
     expect(text('reviews.count', 1)).toBe('1 review');
     expect(text('wishlist.count', 0)).toBe('0 products');
     expect(text('admin.dashboard.ordersCount', 0)).toBe('0 orders');
