@@ -1,6 +1,6 @@
 <fieldset class="picker">
   <legend class="picker-legend">
-    {{ 'ui.colour' | transloco }}
+    {{ label() || ('ui.colour' | transloco) }}
     @if (chosenLabel()) {
       <span class="colour-chosen">{{ chosenLabel() }}</span>
     }
@@ -15,7 +15,8 @@
           [name]="name()"
           [value]="option.value"
           [checked]="value() === option.value"
-          [disabled]="option.soldOut"
+          [disabled]="option.soldOut && !soldOutSelectable()"
+          (click)="onClick(option)"
           (change)="value.set(option.value)"
         />
         <span

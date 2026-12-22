@@ -18,6 +18,22 @@ export class ColourPicker {
   readonly value = model<string | null>(null);
   readonly name = input('colour');
 
+  /** The group title. Empty = "Colour". */
+  readonly label = input('');
+
+  /** true: a sold-out colour can still be picked (the page then says "Out of stock") */
+  readonly soldOutSelectable = input(false);
+
+  /** true: a click (or Space) on the chosen colour takes the choice away again */
+  readonly clearable = input(false);
+
+  // A click on the colour that is already chosen (see SizePicker.onClick)
+  protected onClick(option: PickerOption): void {
+    if (this.clearable() && this.value() === option.value) {
+      this.value.set(null);
+    }
+  }
+
   /** The chosen colour's name, shown after the title */
   readonly chosenLabel = computed(() => this.options().find((option) => option.value === this.value())?.label ?? '');
 

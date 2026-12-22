@@ -66,3 +66,14 @@ ones we are least sure about. Check each one in the app (switch to ខ្មែ�
 | `catalog.priceAtMost` | Product list (Part 4): Up to {{ max }} | រហូតដល់ {{ max }} |
 | `catalog.productsHeading` | Product list (Part 4): Products | ផលិតផល |
 | `catalog.backHome` | Product list (Part 4): Back to the home page | ត្រឡប់ទៅទំព័រដើម |
+| `product.quantity` | Product page (Part 5): Quantity | ចំនួន |
+| `product.descriptionTitle` | Product page (Part 5): Description | ការពិពណ៌នា |
+| `product.noDescription` | Product page (Part 5): This product has no description yet. | ផលិតផលនេះមិនទាន់មានការពិពណ៌នានៅឡើយទេ។ |
+| `product.specsTitle` | Product page (Part 5): Specifications | លក្ខណៈបច្ចេកទេស |
+| `product.reviewsTitle` | Product page (Part 5): Reviews | ការវាយតម្លៃ |
+| `product.delivery.title` | Product page (Part 5): Delivery | ការដឹកជញ្ជូន |
+| `product.delivery.provinces` | Product page (Part 5): We deliver to {{ count }} province. / We deliver to {{ count }} provinces. | យើងដឹកជញ្ជូនទៅ {{ count }} ខេត្តក្រុង។ / យើងដឹកជញ្ជូនទៅ {{ count }} ខេត្តក្រុង។ |
+| `product.delivery.zoneFree` | Product page (Part 5): {{ zone }}: {{ fee }}, free on orders of {{ min }} or more | {{ zone }}៖ {{ fee }} ឥតគិតថ្លៃសម្រាប់ការបញ្ជាទិញចាប់ពី {{ min }} ឡើងទៅ |
+| `product.delivery.zoneFee` | Product page (Part 5): {{ zone }}: {{ fee }} | {{ zone }}៖ {{ fee }} |
+| `product.delivery.checkout` | Product page (Part 5): Your exact delivery fee is shown at checkout, after you choose your address. | ថ្លៃដឹកជញ្ជូនពិតប្រាកដនឹងបង្ហាញនៅពេលទូទាត់ប្រាក់ បន្ទាប់ពីអ្នកជ្រើសរើសអាសយដ្ឋាន។ |
+| `product.delivery.payment` | Product page (Part 5): Pay with cash on delivery or by KHQR. | បង់ប្រាក់ពេលទទួលទំនិញ ឬតាម KHQR។ |

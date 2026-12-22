@@ -118,7 +118,6 @@ const SHOWCASE = `
   <article class="ui-pcard"><div class="ui-pcard-media"><button class="ui-circle-btn" aria-label="Save"><i class="bi bi-heart"></i></button></div>
     <div class="ui-pcard-body"><h3 class="ui-pcard-name">Linen shirt</h3><p class="ui-pcard-category">Fashion</p>
     <div class="ui-price-row"><span class="ui-price">$39.00</span><span class="ui-price-old">$49.00</span></div></div></article>
-  <div class="ui-table-wrap"><table class="ui-table"><thead><tr><th>Order</th></tr></thead><tbody><tr><td>#78</td></tr></tbody></table></div>
 `;
 
 describe('Design colours (tokens-contrast)', () => {

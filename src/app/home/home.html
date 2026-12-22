@@ -2,7 +2,7 @@
   <app-slider [banners]="banners()"></app-slider>
 
   @if (loading()) {
-    <div class="home-grid home-section" role="status" [attr.aria-label]="'home.loadingProducts' | transloco" aria-busy="true">
+    <div class="ui-grid home-grid home-section" role="status" [attr.aria-label]="'home.loadingProducts' | transloco" aria-busy="true">
       @for (card of skeletonCards; track $index) {
         <div class="skeleton-card" aria-hidden="true">
           <span class="skeleton-media"></span>
@@ -100,7 +100,7 @@
               </div>
               <app-countdown [endsAt]="sale.ends_at" size="large" (ended)="onFlashSaleEnded()" />
             </div>
-            <div class="home-grid">
+            <div class="ui-grid home-grid">
               @for (item of sale.products.slice(0, 10); track item.id) {
                 <app-product-card [product]="item"></app-product-card>
               }
@@ -132,7 +132,7 @@
             {{ 'home.clearRecent' | transloco }} <i class="bi bi-x-lg" aria-hidden="true"></i>
           </button>
         </div>
-        <div class="home-grid">
+        <div class="ui-grid home-grid">
           @for (item of recentlyViewed(); track item.id) {
             <app-product-card [product]="item"></app-product-card>
           }
@@ -152,7 +152,7 @@
           {{ 'home.viewAllShort' | transloco }} <i class="bi bi-arrow-right" aria-hidden="true"></i>
         </a>
       </div>
-      <div class="home-grid">
+      <div class="ui-grid home-grid">
         @for (item of section.products; track item.id) {
           <app-product-card [product]="item"></app-product-card>
         }

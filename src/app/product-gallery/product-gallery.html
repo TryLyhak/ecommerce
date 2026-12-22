@@ -1,9 +1,5 @@
 <div class="product-visual">
-  @if (category()) {
-  <span class="category-badge">{{ category() }}</span>
-  } @if (onSale()) {
-  <span class="sale-badge">{{ 'product.onSale' | transloco }}</span>
-  } @if (currentImage(); as image) {
+  @if (currentImage(); as image) {
   <!-- Move the mouse to zoom; a click, a tap or Enter opens the full-screen viewer.
        preventDefault: the same key press must not also "click" the viewer's Close button -->
   <div
@@ -25,10 +21,13 @@
       [style.transform-origin]="zoomOrigin()"
     />
   </div>
+  @if (images().length > 1) {
+  <!-- "2 / 4": which picture this is (the thumbnails say the same to screen readers) -->
+  <span class="photo-count" aria-hidden="true">{{ selectedIndex() + 1 }} / {{ images().length }}</span>
+  }
   } @else {
   <div class="no-image">{{ 'product.noImage' | transloco }}</div>
   }
-  <div class="image-glow"></div>
 </div>
 
 <!-- Thumbnails (only when there is more than one picture) -->
@@ -39,10 +38,11 @@
     type="button"
     class="thumb"
     [class.active]="i === selectedIndex()"
+    [attr.aria-current]="i === selectedIndex() ? 'true' : null"
     (click)="selectImage(i)"
     [attr.aria-label]="'product.showPicture' | transloco: { number: i + 1 }"
   >
-    <img [src]="image.url" [alt]="image.alt" />
+    <img [src]="image.url" alt="" />
   </button>
   }
 </div>

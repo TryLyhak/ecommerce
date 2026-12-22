@@ -1,7 +1,9 @@
+/* Reviews: the average with its star bars, writing a review, and the list.
+   Buttons, fields and status chips come from ui.css. */
 .reviews-section {
-  margin-top: 3rem;
-  /* stop below the sticky shop header when scrolled to */
-  scroll-margin-top: 96px;
+  display: grid;
+  gap: var(--space-5);
+  scroll-margin-top: 96px; /* stop below the sticky shop header */
 }
 
 /* Focus comes from the rating link; only keyboard users need to see it */
@@ -10,288 +12,144 @@
 }
 
 .reviews-section:focus-visible {
-  border-radius: var(--r-md);
   outline: var(--focus-outline);
   outline-offset: 6px;
 }
 
 .reviews-section h2 {
+  margin: 0;
   font-size: var(--fs-2xl);
-  margin-bottom: 1.2rem;
+}
+
+.reviews-section p {
+  margin: 0;
 }
 
 /* Average and bars */
 .summary-box {
-  align-items: center;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
   display: flex;
   flex-wrap: wrap;
-  gap: 2rem;
-  margin-bottom: 1.2rem;
-  padding: 1.2rem 1.5rem;
+  align-items: center;
+  gap: var(--space-6);
 }
 
 .average-box {
-  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
 }
 
 .average-number {
-  display: block;
   font-size: var(--fs-4xl);
   line-height: 1;
 }
 
-.average-count {
+.average-count,
+.review-date {
   color: var(--muted);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-sm);
 }
 
 .bars {
+  display: grid;
   flex: 1;
-  min-width: 220px;
+  gap: var(--space-1);
+  min-width: 200px;
 }
 
 .bar-row {
-  align-items: center;
   display: flex;
-  font-size: var(--fs-xs);
-  gap: 0.6rem;
-  margin-bottom: 0.3rem;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
 }
 
 .bar-label {
-  color: var(--muted);
   width: 2.6rem;
 }
 
 .bar-label i {
   color: var(--star);
-  font-size: var(--fs-xs);
 }
 
 .bar-track {
-  background: var(--surface-2);
-  border-radius: var(--r-pill);
   flex: 1;
   height: 8px;
   overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
 }
 
 .bar-fill {
-  background: var(--star);
   height: 100%;
+  background: var(--ink);
 }
 
 .bar-number {
-  color: var(--muted);
-  text-align: right;
-  width: 1.8rem;
+  min-width: 1.5rem;
+  text-align: end;
 }
 
-/* The box where the customer writes a review */
-.write-box {
-  margin-bottom: 1.5rem;
-}
-
-.write-button {
-  background: var(--ink);
-  border: 0;
-  border-radius: var(--r-sm);
-  color: var(--on-ink);
-  cursor: pointer;
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  padding: 0.7rem 1.3rem;
-}
-
-.write-button:disabled {
-  cursor: wait;
-  opacity: 0.6;
-}
-
-.small-button {
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: var(--r-sm);
-  color: var(--ink);
-  cursor: pointer;
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  padding: 0.45rem 0.9rem;
-}
-
-.small-button.danger {
-  border-color: color-mix(in srgb, var(--danger-text) 45%, transparent);
-  color: var(--danger-text);
-}
-
-.hint {
-  color: var(--muted);
-  font-size: var(--fs-xs);
-  margin: 0.6rem 0 0;
+/* Writing a review */
+.write-box,
+.my-review,
+.review-form {
+  display: grid;
+  gap: var(--space-3);
 }
 
 .my-review {
-  background: var(--surface-2);
+  padding: var(--space-4);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
-  padding: 1rem 1.2rem;
 }
 
-.my-review-head {
+.review-head,
+.review-actions {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  display: flex;
-  gap: 0.8rem;
-  margin-bottom: 0.4rem;
-}
-
-.my-review-actions {
-  display: flex;
-  gap: 0.6rem;
-  margin-top: 0.8rem;
-}
-
-.status-badge {
-  border-radius: var(--r-pill);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  padding: 0.2rem 0.65rem;
-  text-transform: uppercase;
-}
-
-.status-pending {
-  background: var(--warning-bg);
-  color: var(--warning-text);
-}
-
-.status-approved {
-  background: var(--success-bg);
-  color: var(--success-text);
-}
-
-.status-hidden {
-  background: var(--danger-bg);
-  color: var(--danger-text);
-}
-
-/* The form */
-.review-form {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  margin-top: 1rem;
-  padding: 1.2rem;
-}
-
-.field {
-  display: block;
-  margin-bottom: 1rem;
+  gap: var(--space-2) var(--space-3);
 }
 
 .field-label {
-  color: var(--ink);
-  display: block;
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  margin-bottom: 0.35rem;
-}
-
-.field input,
-.field textarea {
-  border: 1px solid var(--line);
-  border-radius: var(--r-sm);
   font-size: var(--fs-sm);
-  padding: 0.6rem 0.75rem;
-  width: 100%;
-}
-
-.field-error {
-  color: var(--danger-text);
-  font-size: var(--fs-xs);
-  margin: 0.3rem 0 0;
+  font-weight: 600;
 }
 
 .star-picker {
   display: flex;
-  gap: 0.2rem;
+  gap: var(--space-1);
 }
 
 .star-picker button {
-  background: none;
+  width: 44px;
+  height: 44px;
   border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
   color: var(--star);
-  cursor: pointer;
   font-size: var(--fs-2xl);
-  padding: 0 0.1rem;
-}
-
-.form-actions {
-  align-items: center;
-  display: flex;
-  gap: 0.8rem;
+  cursor: pointer;
 }
 
 /* The list */
-.state-text {
-  color: var(--muted);
-  padding: 1.5rem 0;
-  text-align: center;
-}
-
-.state-text.error {
-  color: var(--danger-text);
+.review-list {
+  display: grid;
 }
 
 .review-item {
-  border-bottom: 1px solid var(--line);
-  padding: 1rem 0;
-}
-
-.review-head {
-  align-items: baseline;
-  display: flex;
-  gap: 0.8rem;
-  margin-bottom: 0.2rem;
-}
-
-.review-date {
-  color: var(--muted);
-  font-size: var(--fs-xs);
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--line);
 }
 
 .review-title {
-  font-weight: 700;
-  margin: 0.2rem 0;
+  font-weight: 600;
 }
 
 .review-comment {
-  color: var(--ink);
-  margin: 0;
   white-space: pre-line;
-}
-
-.pagination-bar {
-  align-items: center;
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
-  margin-top: 1.5rem;
-}
-
-.pagination-bar button {
-  background: var(--ink);
-  border: 0;
-  border-radius: var(--r-sm);
-  color: var(--on-ink);
-  cursor: pointer;
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  padding: 0.6rem 1rem;
-}
-
-.pagination-bar button:disabled {
-  background: var(--muted);
-  cursor: not-allowed;
+  overflow-wrap: anywhere;
 }

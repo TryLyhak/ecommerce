@@ -56,4 +56,23 @@ describe('ColourPicker', () => {
     expect(labels[2]).toContain('Out of stock');
     expect(radios[2].disabled).toBeTrue();
   });
+
+  it('can use its own title, let a sold-out colour be picked, and clear the chosen one on a second click', () => {
+    const { fixture, element, radios } = render('10');
+    fixture.componentRef.setInput('label', 'Color');
+    fixture.componentRef.setInput('soldOutSelectable', true);
+    fixture.componentRef.setInput('clearable', true);
+    fixture.detectChanges();
+
+    expect(element.querySelector('legend')?.textContent?.replace(/\s+/g, ' ').trim()).toBe('Color Navy');
+
+    radios[0].click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.value()).toBeNull();
+
+    expect(radios[2].disabled).toBeFalse();
+    radios[2].click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.value()).toBe('12');
+  });
 });

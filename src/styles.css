@@ -369,6 +369,26 @@ html:not(.admin-area) {
   }
 }
 
+/* Product page on a phone: the buy bar is showing. Keep room for it under the focused
+   element, and lift the chat button above it. */
+:root {
+  --buy-bar-height: 72px;
+}
+
+@media (max-width: 767px) {
+  html.has-buy-bar {
+    scroll-padding-bottom: calc(var(--buy-bar-height) + var(--space-4));
+  }
+
+  html.has-buy-bar .chat-widget:not(.is-open) {
+    bottom: calc(var(--buy-bar-height) + var(--space-3));
+  }
+
+  html.has-buy-bar body {
+    padding-bottom: var(--buy-bar-height);
+  }
+}
+
 body {
   margin: 0;
   background: var(--cream);
@@ -501,17 +521,6 @@ a:active {
   transform: scale(0.97);
 }
 
-@keyframes soft-rise {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @keyframes soft-fade {
   from {
     opacity: 0;
@@ -519,10 +528,6 @@ a:active {
   to {
     opacity: 1;
   }
-}
-
-.skeleton-grid {
-  align-items: stretch;
 }
 
 .skeleton-card,
@@ -672,13 +677,6 @@ a:active {
     transition-delay: 0s !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* ---- Dark mode for the product page (app-product-detail) ----
-   Most of the product page follows the theme through the colour tokens. Only this badge needs
-   a dark rule: the small product cards below keep their own badge colours. */
-[data-theme='dark'] app-product-detail .product-visual > .category-badge {
-  background: color-mix(in srgb, var(--surface) 90%, transparent);
 }
 
 /* ---- sweetalert2 buttons in the shop colours (light and dark) ----

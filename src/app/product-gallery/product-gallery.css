@@ -1,20 +1,31 @@
-/* The product pictures: main picture with hover zoom, thumbnails and the full-screen viewer.
-   Split out of product-detail.css to keep each component's styles small. */
+/* The product pictures: the big one on the grey well (hover zoom), thumbnails, the full-screen viewer */
+:host {
+  display: block;
+  min-width: 0;
+}
 
-/* =========================================
-   PRODUCT IMAGE
-========================================= */
 .product-visual {
-  align-self: start;
-  aspect-ratio: 1 / 1;
   position: relative;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background: var(--media-bg);
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--media-bg);
+}
+
+.zoom-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: zoom-in;
+  touch-action: manipulation; /* a quick tap opens the viewer (no double-tap page zoom wait) */
+}
+
+/* The well is light in both themes, so the ring is always dark */
+.zoom-frame:focus-visible {
+  outline: 3px solid #111111;
+  outline-offset: -3px;
 }
 
 .product-image {
@@ -22,148 +33,56 @@
   inset: 0;
   width: 100%;
   height: 100%;
-
+  padding: clamp(1.5rem, 5vw, 3rem);
   object-fit: contain;
-  padding: clamp(20px, 5vw, 48px);
-
-  display: block;
-
-  transition: transform var(--dur-slow) ease;
-}
-
-.product-visual:hover .product-image {
-  transform: scale(1.04);
-}
-
-/* Image placeholder */
-.no-image {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  inset: 0;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-
-  color: var(--on-media);
-  background: var(--media-bg);
-}
-
-.no-image i {
-  font-size: var(--fs-4xl);
-  opacity: 0.5;
-}
-
-.no-image span {
-  font-size: var(--fs-sm);
-}
-
-/* =========================================
-   BADGES
-========================================= */
-.category-badge {
-  position: absolute;
-  top: 22px;
-  left: 22px;
-  z-index: 3;
-
-  padding: 8px 14px;
-
-  background: rgb(255 255 255 / 0.9);
-  color: var(--ink);
-
-  border: 1px solid var(--line);
-  border-radius: var(--r-pill);
-
-  font-size: var(--fs-xs);
-  font-weight: 500;
-  backdrop-filter: blur(8px);
-}
-
-.sale-badge {
-  position: absolute;
-  top: 22px;
-  right: 22px;
-  z-index: 3;
-
-  padding: 7px 12px;
-
-  background: var(--accent);
-  color: var(--on-accent);
-
-  border-radius: var(--r-pill);
-
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: var(--track-caps);
-}
-
-/* Gallery: the big picture and its thumbnails stay together in one grid cell */
-/* The component itself is the grid cell next to the product info */
-:host {
-  display: block;
-  min-width: 0;
-}
-
-/* Hover zoom: the picture grows inside a frame that hides the overflow */
-.zoom-frame {
-  border-radius: inherit;
-  inset: 0; /* fill the picture box (the picture inside is absolutely placed) */
-  position: absolute;
-  touch-action: manipulation; /* a quick tap opens the viewer (no double-tap page zoom wait) */
-  cursor: zoom-in;
-  display: block;
-  overflow: hidden;
-}
-
-.zoom-frame:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: -3px;
-}
-
-.zoom-frame .product-image {
   transition: transform var(--dur-fast) ease-out;
 }
 
-.zoom-frame .product-image.zoomed {
+.product-image.zoomed {
   transform: scale(2);
+}
+
+.photo-count {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--r-pill);
+  background: #ffffff;
+  color: #111111;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.no-image {
+  color: var(--on-media);
 }
 
 /* Thumbnails */
 .thumb-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 0.8rem;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
 }
 
 .thumb {
-  background: var(--media-bg);
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  overflow: hidden;
   border: 2px solid transparent;
   border-radius: var(--r-sm);
+  background: var(--media-bg);
   cursor: pointer;
-  height: 64px;
-  overflow: hidden;
-  padding: 0;
-  width: 64px;
 }
 
 .thumb img {
-  height: 100%;
-  object-fit: cover;
   width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .thumb.active {
   border-color: var(--ink);
-}
-
-@media (max-width: 767px) {
-  .product-image {
-      padding: 25px;
-    }
 }

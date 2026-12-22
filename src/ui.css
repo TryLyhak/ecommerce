@@ -1,5 +1,5 @@
 /* ==== Shared shop pieces: every class starts with "ui-" ====
-   Plain CSS classes for the small things every page needs: buttons, fields, badges, tables...
+   Plain CSS classes for the small things every page needs: buttons, fields, badges...
    Bigger pieces with behaviour (tabs, pagination, breadcrumbs, the checkout steps...) are Angular
    components in src/app/ui/. All colours come from the tokens in styles.css, so light and dark
    mode work without extra rules. The admin does not use these classes yet. */
@@ -115,18 +115,6 @@
   }
 }
 
-/* A small arrow icon after a button or link text ("Shop now", "View all").
-   Put aria-hidden="true" on the <i>: the words already say where it goes. */
-.ui-arrow {
-  font-size: 0.9em;
-  transition: transform var(--dur-fast) var(--ease-out);
-}
-
-a:hover > .ui-arrow,
-button:hover > .ui-arrow {
-  transform: translateX(2px);
-}
-
 /* ---- Icon-only buttons: they always need an aria-label ----
    .ui-icon-btn            44px, round, no background (header icons, close buttons)
    .ui-square-btn          44px, square, black (the search button)
@@ -233,49 +221,6 @@ button:hover > .ui-arrow {
   margin: 0;
   color: var(--danger-text);
   font-size: var(--fs-sm);
-}
-
-/* ---- Checkboxes and radio buttons: the whole 44px row can be clicked ---- */
-.ui-check {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-height: 44px;
-  color: var(--ink);
-  cursor: pointer;
-}
-
-.ui-check input {
-  flex: none;
-  width: 20px;
-  height: 20px;
-  margin: 0;
-  accent-color: var(--ink);
-}
-
-/* A choice shown as a card (saved addresses, payment methods at checkout) */
-.ui-choice {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-md);
-  background: var(--surface);
-  cursor: pointer;
-}
-
-.ui-choice:has(input:checked) {
-  border-color: var(--ink);
-  box-shadow: inset 0 0 0 1px var(--ink);
-}
-
-.ui-choice input {
-  flex: none;
-  width: 20px;
-  height: 20px;
-  margin: 2px 0 0;
-  accent-color: var(--ink);
 }
 
 /* ---- Badges (on products) and status chips (orders, payments, reviews) ----
@@ -513,78 +458,29 @@ html[lang='km'] .ui-pcard-name {
   color: var(--terra);
 }
 
-/* ---- Tables (the admin moves to them later) ----
-   Add .ui-table--stack to turn every row into a small card on phones; each <td> then needs
-   data-label="Column name" for the label shown in front of its value. */
-.ui-table-wrap {
-  overflow-x: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
+/* ---- Product card grid: 2 columns on a phone, 3, 4, then 5 on a wide screen ---- */
+.ui-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  gap: var(--space-3);
 }
 
-.ui-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: var(--fs-sm);
-}
-
-.ui-table th,
-.ui-table td {
-  height: 44px;
-  padding: var(--space-2) var(--space-4);
-  border-bottom: 1px solid var(--line);
-  text-align: start;
-  vertical-align: middle;
-}
-
-.ui-table th {
-  position: sticky;
-  top: 0;
-  background: var(--surface-2);
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.ui-table tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-.ui-table tbody tr:hover {
-  background: var(--accent-soft);
-}
-
-.ui-table .ui-num {
-  font-variant-numeric: tabular-nums;
-  text-align: end;
-}
-
-@media (max-width: 767.98px) {
-  .ui-table--stack thead {
-    display: none;
-  }
-
-  .ui-table--stack tr {
-    display: grid;
-    padding: var(--space-3) var(--space-4);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .ui-table--stack td {
-    display: flex;
-    justify-content: space-between;
+@media (min-width: 768px) {
+  .ui-grid {
+    --cols: 3;
     gap: var(--space-4);
-    height: auto;
-    padding: var(--space-1) 0;
-    border: 0;
   }
+}
 
-  .ui-table--stack td::before {
-    content: attr(data-label);
-    color: var(--muted);
+@media (min-width: 992px) {
+  .ui-grid {
+    --cols: 4;
   }
+}
 
-  .ui-table--stack .ui-num {
-    text-align: end;
+@media (min-width: 1200px) {
+  .ui-grid {
+    --cols: 5;
   }
 }
 

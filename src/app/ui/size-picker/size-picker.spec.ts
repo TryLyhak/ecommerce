@@ -47,4 +47,27 @@ describe('SizePicker', () => {
     radios[2].click();
     expect(fixture.componentInstance.value()).toBeNull();
   });
+
+  it('can use its own title, let a sold-out size be picked, and clear the chosen one on a second click', () => {
+    const { fixture, radios, element } = render('2');
+    fixture.componentRef.setInput('label', 'Storage');
+    fixture.componentRef.setInput('soldOutSelectable', true);
+    fixture.componentRef.setInput('clearable', true);
+    fixture.detectChanges();
+
+    expect(element.querySelector('legend')?.textContent?.trim()).toBe('Storage');
+
+    // the chosen box again: no choice any more
+    radios[1].click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.value()).toBeNull();
+    expect(radios[1].checked).toBeFalse();
+
+    // a sold-out size can be picked, and still says so
+    expect(radios[2].disabled).toBeFalse();
+    radios[2].click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.value()).toBe('3');
+    expect(element.querySelectorAll('.size-option')[2].textContent).toContain('Out of stock');
+  });
 });

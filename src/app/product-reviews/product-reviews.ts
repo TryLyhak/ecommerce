@@ -27,6 +27,7 @@ import { apiErrorMessage } from '../utils/api-error';
 
 import { PluralKeyPipe } from '../pipes/plural-key.pipe';
 import { FORM_ERRORS } from '../directives/field-error.directive';
+import { Pagination } from '../ui/pagination/pagination';
 // What a customer sees next to their own review (translation keys)
 const STATUS_LABELS: Record<ReviewStatus, string> = {
   pending: 'reviews.status.pending',
@@ -36,13 +37,15 @@ const STATUS_LABELS: Record<ReviewStatus, string> = {
 
 @Component({
   selector: 'app-product-reviews',
-  imports: [PluralKeyPipe, LocalDatePipe, ReactiveFormsModule, FORM_ERRORS, RouterLink, StarRating, TranslocoPipe],
+  imports: [PluralKeyPipe, LocalDatePipe, ReactiveFormsModule, FORM_ERRORS, RouterLink, StarRating, TranslocoPipe, Pagination],
   templateUrl: './product-reviews.html',
   styleUrl: './product-reviews.css',
 })
 export class ProductReviews {
   // The product page passes the product in
   readonly product = input.required<Product>();
+  /** false: the page already names this part (e.g. the "Reviews" accordion title) */
+  readonly showTitle = input(true);
 
   private reviewService = inject(ReviewService);
   private fb = inject(FormBuilder);

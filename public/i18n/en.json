@@ -271,8 +271,6 @@
     "starsLabel": "{{ rating }} out of 5 stars",
     "chooseOptions": "Please choose your options on the product page first.",
     "outOfStockError": "This product is out of stock.",
-    "backToProducts": "Back to products",
-    "onSale": "On sale",
     "showPicture": "Show picture {{ number }}",
     "noReviews": "No reviews yet",
     "inStock": "In stock",
@@ -282,7 +280,6 @@
     "outOfStockNote": "This item is not available right now",
     "chooseOptionsButton": "Choose your options",
     "savedButton": "Saved to wishlist",
-    "secureNote": "Secure checkout · Easy returns",
     "related": "You may also like",
     "previousPicture": "Previous picture",
     "nextPicture": "Next picture",
@@ -300,7 +297,23 @@
       "resetZoom": "Reset zoom"
     },
     "addNamed": "Add {{ name }} to cart",
-    "chooseOptionsFor": "Choose options for {{ name }}"
+    "chooseOptionsFor": "Choose options for {{ name }}",
+    "quantity": "Quantity",
+    "descriptionTitle": "Description",
+    "noDescription": "This product has no description yet.",
+    "specsTitle": "Specifications",
+    "reviewsTitle": "Reviews",
+    "delivery": {
+      "title": "Delivery",
+      "provinces": {
+        "one": "We deliver to {{ count }} province.",
+        "other": "We deliver to {{ count }} provinces."
+      },
+      "zoneFree": "{{ zone }}: {{ fee }}, free on orders of {{ min }} or more",
+      "zoneFee": "{{ zone }}: {{ fee }}",
+      "checkout": "Your exact delivery fee is shown at checkout, after you choose your address.",
+      "payment": "Pay with cash on delivery or by KHQR."
+    }
   },
   "catalog": {
     "title": "Discover products",

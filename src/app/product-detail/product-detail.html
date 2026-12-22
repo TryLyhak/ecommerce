@@ -1,176 +1,294 @@
 @if (product(); as item) {
-<main class="detail-page container py-4 py-lg-5">
-  <a routerLink="/product-page" class="back-link">
-    <i class="bi bi-arrow-left"></i> {{ 'product.backToProducts' | transloco }}
-  </a>
+<main class="detail-page ui-container">
+  <app-breadcrumbs [items]="crumbs('common.home' | transloco, 'titles.products' | transloco)" />
 
-  <section class="detail-card">
-    <!-- Pictures, zoom, thumbnails and the full-screen viewer -->
-    <app-product-gallery
-      [images]="gallery()"
-      [category]="item.category ? (item.category | localized) : ''"
-      [onSale]="shownOnSale()"
-    />
-    <div class="product-info">
+  <div class="detail-grid">
+    <!-- Pictures on the grey well, thumbnails, and the full-screen viewer (pinch, keyboard) -->
+    <app-product-gallery [images]="gallery()" />
+
+    <div class="buy-column">
+      @if (item.category) {
+        <p class="detail-category">
+          <a routerLink="/product-page" [queryParams]="{ category: item.category.slug }">{{ item.category | localized }}</a>
+        </p>
+      }
+      <h1 class="detail-name">{{ item | localized }}</h1>
       <!-- Only a real brand: a product without one shows nothing here -->
       @if (item.brand) {
-        <p class="eyebrow">{{ item.brand }}</p>
-      }
-      <h1>{{ item | localized }}</h1>
-      @if ((item.reviews_count ?? 0) > 0) {
-      <!-- A real link (so "open in new tab" works); a click scrolls to the reviews on this page -->
-      <a [attr.href]="reviewsHref()" class="rating-link" (click)="goToReviews($event)">
-        <app-star-rating
-          [rating]="item.rating_average ?? 0"
-          [count]="item.reviews_count ?? 0"
-        />
-      </a>
-      } @else {
-      <p class="no-reviews">{{ 'product.noReviews' | transloco }}</p>
+        <p class="detail-brand">{{ item.brand }}</p>
       }
 
-      <div class="price-block">
-        <span class="price">{{ shownPrice() | currency }}</span>
-        @if (shownOnSale()) {
-        <span class="old-price">{{ shownOldPrice() | currency }}</span>
-        }
-        <span class="price-khr">{{ shownPrice() | toKHR }}</span>
+      @if ((item.reviews_count ?? 0) > 0) {
+        <!-- A real link (so "open in new tab" works); a click opens the Reviews part and moves there -->
+        <a [attr.href]="reviewsHref()" class="rating-link" (click)="goToReviews($event)">
+          <app-star-rating [rating]="item.rating_average ?? 0" [count]="item.reviews_count ?? 0" />
+        </a>
+      } @else {
+        <p class="detail-muted">{{ 'product.noReviews' | transloco }}</p>
+      }
+
+      <!-- Price: black, the old price struck through, and the small "-20%" pill -->
+      <div class="detail-price">
+        <p class="ui-price-row">
+          <span class="ui-price">{{ shownPrice() | currency }}</span>
+          @if (shownOnSale()) {
+            <s class="ui-price-old">{{ shownOldPrice() | currency }}</s>
+          }
+          @if (discountPercent() > 0) {
+            <span class="ui-badge ui-badge--sale">-{{ discountPercent() }}%</span>
+          }
+        </p>
+        <p class="detail-muted">{{ shownPrice() | toKHR }}</p>
       </div>
 
       <!-- Flash sale countdown. When it ends, the page asks the server for the normal price. -->
       @if (shownFlashSale(); as flash) {
-      <div class="mb-3">
-        <app-countdown
-          [endsAt]="flash.ends_at"
-          [label]="flash.name"
-          size="large"
-          (ended)="refreshPrices()"
-        />
-      </div>
+        <app-countdown [endsAt]="flash.ends_at" [label]="flash.name" size="large" (ended)="refreshPrices()" />
       }
 
-      <p class="description">{{ item | localized: 'description' }}</p>
-
-      <!-- Option pickers (only for products with variants) -->
-      @if (item.has_variants && optionGroups().length > 0) {
-      <div class="option-groups">
-        @for (group of optionGroups(); track group.id) {
-        <div class="option-group">
-          <p class="option-title">
-            {{ group | localized }} @if (chosenLabel(group)) { :
-            <strong>{{ chosenLabel(group) }}</strong>
-            }
-          </p>
-          <div class="option-values">
-            @for (value of group.values; track value.id) {
-            <button
-              type="button"
-              class="option-chip"
-              [class.active]="selectedOptions()[group.id] === value.id"
-              [class.sold-out]="isSoldOut(group.id, value.id)"
-              [attr.aria-pressed]="selectedOptions()[group.id] === value.id"
-              (click)="chooseOption(group.id, value.id)"
-            >
-              {{ value | localized: 'value' }}
-            </button>
-            }
-          </div>
-        </div>
-        }
-      </div>
+      @if (item | localized: 'description'; as summary) {
+        <p class="detail-summary">{{ summary }}</p>
       }
 
-      <div
-        class="purchase-note"
-        [class.in-stock]="shownStock() === 'in_stock'"
-        [class.low-stock]="shownStock() === 'low_stock'"
-        [class.out-stock]="shownStock() === 'out_of_stock'"
-      >
-        <i class="stock-icon bi bi-box-seam"></i>
-        <span>
-          @switch (shownStock()) {
-            @case ('in_stock') {
-              <strong>{{ 'product.inStock' | transloco }}</strong><br />{{ 'product.inStockNote' | transloco }}
-            }
-            @case ('low_stock') {
-              <strong>{{ 'product.lowStock' | transloco }}</strong><br />{{ 'product.lowStockNote' | transloco }}
-            }
-            @default {
-              <strong>{{ 'product.outOfStock' | transloco }}</strong><br />{{ 'product.outOfStockNote' | transloco }}
+      <!-- Options: real radio groups (Tab in, arrow keys to move). The rules are the page's own. -->
+      @if (item.has_variants && pickerGroups().length > 0) {
+        <div class="option-pickers">
+          @for (group of pickerGroups(); track group.id) {
+            @if (group.kind === 'colour') {
+              <app-colour-picker
+                [options]="group.options"
+                [value]="group.value"
+                (valueChange)="onPick(group.id, $event)"
+                [name]="group.name"
+                [label]="group.label"
+                [soldOutSelectable]="true"
+                [clearable]="true"
+              />
+            } @else {
+              <app-size-picker
+                [options]="group.options"
+                [value]="group.value"
+                (valueChange)="onPick(group.id, $event)"
+                [name]="group.name"
+                [label]="group.label"
+                [soldOutSelectable]="true"
+                [clearable]="true"
+              />
             }
           }
-        </span>
-      </div>
+        </div>
+      }
 
-      @if (item.has_variants && !selectedVariant()) {
-      <button class="add-button" disabled>{{ 'product.chooseOptionsButton' | transloco }}</button>
-      } @else if (shownStock() === 'out_of_stock') {
-      <button class="add-button" disabled>{{ 'product.outOfStock' | transloco }}</button>
-      } @else {
-      <button class="add-button" (click)="addProductToCart()">
-        {{ 'product.addToCart' | transloco }} <i class="bi bi-bag-plus"></i>
-      </button>
-      }
-      <button
-        type="button"
-        class="wishlist-detail-button"
-        [class.saved]="isSaved()"
-        [disabled]="saving()"
-        (click)="toggleWishlist()"
-        [attr.aria-pressed]="isSaved()"
-      >
-        <i
-          class="bi"
-          [class.bi-heart]="!isSaved()"
-          [class.bi-heart-fill]="isSaved()"
-        ></i>
-        {{ (isSaved() ? 'product.savedButton' : 'product.saveToWishlist') | transloco }}
-      </button>
-      <!-- Compare: the same look as the wishlist button -->
-      <button
-        type="button"
-        class="wishlist-detail-button"
-        [class.saved]="inCompare()"
-        [disabled]="comparing()"
-        (click)="toggleCompare()"
-        [attr.aria-pressed]="inCompare()"
-      >
-        <i class="bi" [class.bi-layout-three-columns]="!inCompare()" [class.bi-check2-square]="inCompare()"></i>
-        {{ (inCompare() ? 'product.inCompare' : 'product.addToCompare') | transloco }}
-      </button>
-      @if (inCompare()) {
-        <a routerLink="/compare" class="secure-note">{{ 'compare.open' | transloco }} <i class="bi bi-arrow-right"></i></a>
-      }
-      <p class="secure-note">
-        <i class="bi bi-shield-check"></i> {{ 'product.secureNote' | transloco }}
+      <!-- Stock: an icon and words, never colour alone -->
+      <p class="detail-stock" [class.is-low]="shownStock() === 'low_stock'" [class.is-out]="shownStock() === 'out_of_stock'">
+        @switch (shownStock()) {
+          @case ('in_stock') {
+            <i class="bi bi-check-circle" aria-hidden="true"></i>
+            <span><strong>{{ 'product.inStock' | transloco }}</strong> {{ 'product.inStockNote' | transloco }}</span>
+          }
+          @case ('low_stock') {
+            <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+            <span><strong>{{ 'product.lowStock' | transloco }}</strong> {{ 'product.lowStockNote' | transloco }}</span>
+          }
+          @default {
+            <i class="bi bi-x-circle" aria-hidden="true"></i>
+            <span><strong>{{ 'product.outOfStock' | transloco }}</strong> {{ 'product.outOfStockNote' | transloco }}</span>
+          }
+        }
       </p>
-    </div>
-  </section>
 
-  <app-product-reviews [product]="item" />
+      <!-- Quantity, Add to cart, wishlist and compare -->
+      <div class="buy-row" #buyBox>
+        <div class="qty" role="group" [attr.aria-label]="'product.quantity' | transloco">
+          <button type="button" class="qty-btn" [attr.aria-label]="'cart.decrease' | transloco" [disabled]="quantity() <= 1" (click)="setQuantity(quantity() - 1)">
+            <i class="bi bi-dash" aria-hidden="true"></i>
+          </button>
+          <output class="qty-value" aria-live="polite">{{ quantity() }}</output>
+          <button type="button" class="qty-btn" [attr.aria-label]="'cart.increase' | transloco" [disabled]="quantity() >= maxQuantity" (click)="setQuantity(quantity() + 1)">
+            <i class="bi bi-plus" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        @if (item.has_variants && !selectedVariant()) {
+          <button type="button" class="ui-btn add-btn" disabled>{{ 'product.chooseOptionsButton' | transloco }}</button>
+        } @else if (shownStock() === 'out_of_stock') {
+          <button type="button" class="ui-btn add-btn" disabled>{{ 'product.outOfStock' | transloco }}</button>
+        } @else {
+          <button type="button" class="ui-btn add-btn" (click)="addProductToCart()">
+            <i class="bi bi-bag-plus" aria-hidden="true"></i> {{ 'product.addToCart' | transloco }}
+          </button>
+        }
+
+        <button
+          type="button"
+          class="ui-square-btn ui-square-btn--outline side-btn"
+          [class.is-on]="isSaved()"
+          [disabled]="saving()"
+          [attr.aria-pressed]="isSaved()"
+          [attr.aria-label]="'product.saveToWishlist' | transloco"
+          [title]="(isSaved() ? 'product.savedButton' : 'product.saveToWishlist') | transloco"
+          (click)="toggleWishlist()"
+        >
+          <i class="bi" [class.bi-heart]="!isSaved()" [class.bi-heart-fill]="isSaved()" aria-hidden="true"></i>
+        </button>
+        <button
+          type="button"
+          class="ui-square-btn ui-square-btn--outline side-btn"
+          [class.is-on]="inCompare()"
+          [disabled]="comparing()"
+          [attr.aria-pressed]="inCompare()"
+          [attr.aria-label]="'product.addToCompare' | transloco"
+          [title]="(inCompare() ? 'product.inCompare' : 'product.addToCompare') | transloco"
+          (click)="toggleCompare()"
+        >
+          <i class="bi" [class.bi-layout-three-columns]="!inCompare()" [class.bi-check2-square]="inCompare()" aria-hidden="true"></i>
+        </button>
+      </div>
+      @if (inCompare()) {
+        <a routerLink="/compare" class="compare-link">{{ 'compare.open' | transloco }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      }
+
+      <!-- True only: both ways to pay exist at checkout -->
+      <ul class="pay-notes">
+        <li><i class="bi bi-cash-coin" aria-hidden="true"></i> {{ 'home.trust.cod' | transloco }}</li>
+        <li><i class="bi bi-qr-code" aria-hidden="true"></i> {{ 'home.trust.khqr' | transloco }}</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Description, Specifications, Delivery, Reviews: accordions (the browser's own <details>) -->
+  <div class="detail-sections">
+    <details class="ui-accordion" open>
+      <summary><h2 class="section-title">{{ 'product.descriptionTitle' | transloco }}</h2></summary>
+      <div class="ui-accordion-body">
+        @if (item | localized: 'description'; as text) {
+          <p class="detail-text">{{ text }}</p>
+        } @else {
+          <p class="detail-muted">{{ 'product.noDescription' | transloco }}</p>
+        }
+      </div>
+    </details>
+
+    @if (specs().length) {
+      <details class="ui-accordion">
+        <summary><h2 class="section-title">{{ 'product.specsTitle' | transloco }}</h2></summary>
+        <div class="ui-accordion-body">
+          <dl class="spec-list">
+            @for (spec of specs(); track $index) {
+              <div class="spec-row">
+                <dt>{{ spec | localized }}</dt>
+                <dd>{{ spec | localized: 'value' }}</dd>
+              </div>
+            }
+          </dl>
+        </div>
+      </details>
+    }
+
+    <details class="ui-accordion">
+      <summary><h2 class="section-title">{{ 'product.delivery.title' | transloco }}</h2></summary>
+      <div class="ui-accordion-body delivery-body">
+        @if (zones(); as zoneList) {
+          @if (provinceCount() > 0) {
+            <p>{{ 'product.delivery.provinces' | pluralKey: provinceCount() | transloco: { count: provinceCount() } }}</p>
+          }
+          <ul class="zone-list">
+            @for (zone of zoneList; track zone.id) {
+              <li>
+                @if (zone.free_delivery_min !== null) {
+                  {{ 'product.delivery.zoneFree' | transloco: { zone: (zone | localized), fee: (zone.fee | currency), min: (zone.free_delivery_min | currency) } }}
+                } @else {
+                  {{ 'product.delivery.zoneFee' | transloco: { zone: (zone | localized), fee: (zone.fee | currency) } }}
+                }
+              </li>
+            }
+          </ul>
+        }
+        <p>{{ 'product.delivery.checkout' | transloco }}</p>
+        <p>{{ 'product.delivery.payment' | transloco }}</p>
+      </div>
+    </details>
+
+    <details class="ui-accordion">
+      <summary>
+        <h2 class="section-title">
+          {{ 'product.reviewsTitle' | transloco }}
+          @if ((item.reviews_count ?? 0) > 0) {
+            <span class="section-count">({{ item.reviews_count }})</span>
+          }
+        </h2>
+      </summary>
+      <div class="ui-accordion-body">
+        <app-product-reviews [product]="item" [showTitle]="false" />
+      </div>
+    </details>
+  </div>
 
   @if (related().length) {
-  <section class="related-section">
-    <h2>{{ 'product.related' | transloco }}</h2>
-    <div class="related-grid">
-      @for (relatedItem of related(); track relatedItem.id) {
-      <app-product-card [product]="relatedItem"></app-product-card>
+    <section class="detail-row" aria-labelledby="related-title">
+      <div class="ui-section-head">
+        <h2 id="related-title">{{ 'product.related' | transloco }}</h2>
+        @if (item.category) {
+          <a class="view-all" routerLink="/product-page" [queryParams]="{ category: item.category.slug }">
+            {{ 'home.viewAllShort' | transloco }} <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+        }
+      </div>
+      <div class="ui-grid">
+        @for (relatedItem of related(); track relatedItem.id) {
+          <app-product-card [product]="relatedItem" />
+        }
+      </div>
+    </section>
+  }
+
+  @if (recentlyViewed().length) {
+    <section class="detail-row" aria-labelledby="recent-title">
+      <div class="ui-section-head">
+        <h2 id="recent-title">{{ 'home.sections.recentlyViewed' | transloco }}</h2>
+      </div>
+      <div class="ui-grid">
+        @for (viewed of recentlyViewed(); track viewed.id) {
+          <app-product-card [product]="viewed" />
+        }
+      </div>
+    </section>
+  }
+
+  <!-- Phones: price + the same button, while the real one is out of sight -->
+  @if (buyBarVisible()) {
+    <div class="buy-bar">
+      <div class="buy-bar-price">
+        <span class="ui-price">{{ shownPrice() | currency }}</span>
+        @if (shownOnSale()) {
+          <s class="ui-price-old">{{ shownOldPrice() | currency }}</s>
+        }
+      </div>
+      @if (item.has_variants && !selectedVariant()) {
+        <button type="button" class="ui-btn" (click)="goToOptions()">{{ 'product.chooseOptionsButton' | transloco }}</button>
+      } @else if (shownStock() === 'out_of_stock') {
+        <button type="button" class="ui-btn" disabled>{{ 'product.outOfStock' | transloco }}</button>
+      } @else {
+        <button type="button" class="ui-btn" (click)="addProductToCart()">{{ 'product.addToCart' | transloco }}</button>
       }
     </div>
-  </section>
   }
 </main>
 } @else if (notFound()) {
-<main class="detail-page container py-5 text-center">
-  <h2>{{ 'product.notFoundTitle' | transloco }}</h2>
-  <p>{{ 'product.notFoundText' | transloco }}</p>
-  <a routerLink="/product-page" class="back-link">{{ 'home.viewAll' | transloco }}</a>
+<main class="detail-page ui-container">
+  <app-empty-state icon="bi-search" [title]="'product.notFoundTitle' | transloco" [text]="'product.notFoundText' | transloco">
+    <a routerLink="/product-page" class="ui-btn">{{ 'home.viewAll' | transloco }}</a>
+  </app-empty-state>
 </main>
 } @else {
-<main class="detail-page container py-5">
-  <div class="loading-card">
-    <div class="loading-image"></div>
-    <div class="loading-lines"><span></span><span></span><span></span></div>
+<main class="detail-page ui-container" role="status" aria-busy="true" [attr.aria-label]="'common.loading' | transloco">
+  <div class="detail-grid" aria-hidden="true">
+    <span class="detail-skeleton-photo skeleton-media"></span>
+    <div class="skeleton-content">
+      <span class="skeleton-line skeleton-line--title"></span>
+      <span class="skeleton-line skeleton-line--price"></span>
+      <span class="skeleton-line skeleton-line--button"></span>
+    </div>
   </div>
 </main>
 }

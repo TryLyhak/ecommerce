@@ -15,13 +15,6 @@
   font-weight: 600;
 }
 
-/* Product rows: 2 columns on a phone, up to 5 on a computer */
-.home-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
-}
-
 /* ---- Shop by category: round pictures; on phones one row that scrolls, with ‹ › buttons ---- */
 .category-scroller {
   display: flex;
@@ -208,11 +201,6 @@
     margin-top: var(--space-8);
   }
 
-  .home-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-4);
-  }
-
   /* Enough room: the categories wrap and the ‹ › buttons go away */
   .scroll-button {
     display: none;
@@ -242,17 +230,7 @@
   }
 }
 
-@media (min-width: 992px) {
-  .home-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
 @media (min-width: 1200px) {
-  .home-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-
   .trust-strip {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     padding: var(--space-5) var(--space-6);

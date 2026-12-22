@@ -20,8 +20,6 @@ export interface GalleryImage {
 export class ProductGallery {
   // The pictures, main one first (the product page decides the order and the alt texts)
   readonly images = input.required<GalleryImage[]>();
-  readonly category = input(''); // shown as a badge on the picture
-  readonly onSale = input(false); // shows the "On sale" badge
 
   readonly selectedIndex = signal(0); // which picture is shown
   readonly zoomOrigin = signal('50% 50%'); // where the zoom is centered (follows the mouse)

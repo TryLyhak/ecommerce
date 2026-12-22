@@ -64,6 +64,9 @@
 /* Sold out: faded with a line through it (the hidden text says "Out of stock") */
 .colour-option.is-sold-out {
   position: relative;
+}
+
+.colour-option:has(input:disabled) {
   cursor: not-allowed;
 }
 

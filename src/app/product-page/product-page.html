@@ -175,7 +175,7 @@
 
   <!-- The products -->
   @if (loading()) {
-    <div class="list-grid" role="status" [attr.aria-label]="'home.loadingProducts' | transloco" aria-busy="true">
+    <div class="ui-grid list-grid" role="status" [attr.aria-label]="'home.loadingProducts' | transloco" aria-busy="true">
       @for (card of skeletonCards; track $index) {
         <div class="skeleton-card" aria-hidden="true">
           <span class="skeleton-media"></span>
@@ -195,7 +195,7 @@
     </section>
   } @else if (products().length) {
     <h2 class="visually-hidden">{{ 'catalog.productsHeading' | transloco }}</h2>
-    <div class="list-grid">
+    <div class="ui-grid list-grid">
       @for (item of products(); track item.id) {
         <app-product-card [product]="item" />
       }

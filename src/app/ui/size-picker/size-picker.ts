@@ -20,4 +20,22 @@ export class SizePicker {
 
   /** The radio group name: give each picker on the same page its own */
   readonly name = input('size');
+
+  /** The group title. Empty = "Size". Other options (e.g. "Storage") use the same boxes with their own title. */
+  readonly label = input('');
+
+  /** true: a sold-out choice can still be picked (the page then says "Out of stock").
+   *  The product page works like this, so its rules stay the same. */
+  readonly soldOutSelectable = input(false);
+
+  /** true: a click (or Space) on the chosen box takes the choice away again */
+  readonly clearable = input(false);
+
+  // A click on the box that is already chosen. (A click on another box changes the radio,
+  // and (change) handles that: at this moment value() is still the old choice.)
+  protected onClick(option: PickerOption): void {
+    if (this.clearable() && this.value() === option.value) {
+      this.value.set(null);
+    }
+  }
 }

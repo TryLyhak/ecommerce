@@ -58,7 +58,7 @@
 }
 
 /* Sold out: a diagonal line through the box. The hidden text also says "Out of stock". */
-.size-option.is-sold-out {
+.size-option:has(input:disabled) {
   cursor: not-allowed;
 }
 
