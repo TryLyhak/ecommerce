@@ -12,17 +12,22 @@ import { apiErrorMessage } from '../../utils/api-error';
 import { showToast } from '../../utils/toast';
 import { moneyIn, openFlagDialog } from '../flag-dialogs';
 import { TranslatedTitleStrategy } from '../../i18n/translated-title.strategy';
+import { paymentStatusTone } from '../../utils/status-tone';
 
 // One payment: its facts, its refund and the diary of what the payment provider said.
 // A FLAGGED payment (paid at the provider, not accepted) is decided here: review, confirm or refund.
 // Other refunds are done from the order page.
 @Component({
   selector: 'app-admin-payment-detail',
+  host: { class: 'admin-new admin-list admin-detail' },
   imports: [CurrencyPipe, LocalDatePipe, PluralKeyPipe, RouterLink, TranslocoPipe],
   templateUrl: './admin-payment-detail.html',
   styleUrl: './admin-payment-detail.css',
 })
 export class AdminPaymentDetail {
+  // Colour of the status chip (the text always says the status too)
+  readonly payTone = paymentStatusTone;
+
   private paymentService = inject(AdminPaymentService);
   private route = inject(ActivatedRoute);
   private auth = inject(AuthService);

@@ -1,39 +1,41 @@
-<section class="loyalty-card">
+<section class="card loyalty-card">
   <div class="loyalty-head">
     <h2>{{ 'admin.loyalty.title' | transloco }}</h2>
-    <span class="balance" [class.negative]="balance() < 0">{{ 'admin.loyalty.pts' | transloco: { points: balance() } }}</span>
+    <span class="ui-status" [class.ui-status--warning]="balance() >= 0" [class.ui-status--danger]="balance() < 0">{{ 'admin.loyalty.pts' | transloco: { points: balance() } }}</span>
     @if (canAdjust() && !formOpen()) {
-      <button type="button" class="action-button" (click)="openForm()">
-        <i class="bi bi-plus-slash-minus"></i> {{ 'admin.loyalty.adjust' | transloco }}
+      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm heading-action" (click)="openForm()">
+        <i class="bi bi-plus-slash-minus" aria-hidden="true"></i> {{ 'admin.loyalty.adjust' | transloco }}
       </button>
     }
   </div>
 
   <!-- Manual adjustment (loyalty.adjust only) -->
   @if (formOpen()) {
-    <form class="adjust-form" [formGroup]="form" (ngSubmit)="save()">
+    <form class="adjust-form admin-form" [formGroup]="form" (ngSubmit)="save()">
+      <app-form-problems />
       @if (formError()) {
-        <p class="form-error" role="alert">{{ formError() }}</p>
+        <p class="form-alert" role="alert">{{ formError() }}</p>
       }
-      <label class="field">
-        <span>{{ 'admin.loyalty.pointsLabel' | transloco }}</span>
+      <label class="ui-field">
+        <span>{{ 'admin.loyalty.pointsLabel' | transloco }} <span class="field-req">{{ 'admin.common.requiredMark' | transloco }}</span></span>
         <input type="number" step="1" formControlName="points" [placeholder]="'admin.loyalty.pointsPlaceholder' | transloco" />
         @if (errorFor('points')) {
-          <small class="field-error">{{ errorFor('points') }}</small>
+          <small class="field-error ui-field-error">{{ errorFor('points') }}</small>
         }
       </label>
-      <label class="field">
+      <label class="ui-field">
+        <!-- The label itself already says "(required, ...)" -->
         <span>{{ 'admin.loyalty.reasonLabel' | transloco }}</span>
         <input type="text" formControlName="note" maxlength="255" [placeholder]="'admin.loyalty.reasonPlaceholder' | transloco" />
         @if (errorFor('note')) {
-          <small class="field-error">{{ errorFor('note') }}</small>
+          <small class="field-error ui-field-error">{{ errorFor('note') }}</small>
         }
       </label>
       <div class="form-actions">
-        <button type="submit" class="action-button" [disabled]="saving()">
+        <button type="submit" class="ui-btn" [disabled]="saving()">
           {{ (saving() ? 'common.saving' : 'common.save') | transloco }}
         </button>
-        <button type="button" class="plain-button" (click)="cancelForm()" [disabled]="saving()">{{ 'common.cancel' | transloco }}</button>
+        <button type="button" class="ui-btn ui-btn--secondary" (click)="cancelForm()" [disabled]="saving()">{{ 'common.cancel' | transloco }}</button>
       </div>
     </form>
   }
@@ -49,7 +51,7 @@
     @for (row of transactions(); track row.id) {
       <div class="history-row">
         <div>
-          <span class="type-badge type-{{ row.type }}">{{ ('loyalty.type.' + row.type) | transloco }}</span>
+          <span class="ui-status ui-status--{{ typeTone(row.type) }} type-badge">{{ ('loyalty.type.' + row.type) | transloco }}</span>
           @if (row.order) {
             @if (canOpenOrders()) {
               <a [routerLink]="['/admin/orders', row.order.id]">{{ row.order.order_number }}</a>
@@ -73,11 +75,7 @@
     }
 
     @if (lastPage() > 1) {
-      <nav class="pager" [attr.aria-label]="'loyalty.pages' | transloco">
-        <button type="button" (click)="goToPage(page() - 1)" [disabled]="page() === 1">{{ 'common.previous' | transloco }}</button>
-        <span>{{ page() }} / {{ lastPage() }}</span>
-        <button type="button" (click)="goToPage(page() + 1)" [disabled]="page() === lastPage()">{{ 'common.next' | transloco }}</button>
-      </nav>
+      <app-pagination [page]="page()" [last]="lastPage()" (pageChange)="goToPage($event)" />
     }
   }
 </section>

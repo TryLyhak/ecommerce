@@ -2,6 +2,8 @@ import {
   Component,
   DestroyRef,
   ElementRef,
+  Injector,
+  afterNextRender,
   computed,
   effect,
   inject,
@@ -40,6 +42,7 @@ const STICK_PX = 80;
 // the phone's back button returns to the list.
 @Component({
   selector: 'app-admin-chat',
+  host: { class: 'admin-new admin-list' },
   imports: [TranslocoPipe, LocalDatePipe],
   templateUrl: './admin-chat.html',
   styleUrl: './admin-chat.css',
@@ -51,7 +54,9 @@ export class AdminChat {
   private route = inject(ActivatedRoute);
   readonly realtime = inject(RealtimeService);
 
+  private injector = inject(Injector);
   private scroller = viewChild<ElementRef<HTMLElement>>('scroller');
+  private paneHeading = viewChild<ElementRef<HTMLElement>>('paneHeading');
 
   readonly maxLength = 2000;
   readonly canReply = this.auth.hasPermission('chat.reply');
@@ -77,6 +82,7 @@ export class AdminChat {
   busy = signal(false); // assign / close / reopen in progress
   panelError = signal('');
   showNewPill = signal(false);
+  liveText = signal(''); // read aloud by the hidden live region
   agents = signal<ChatAgent[]>([]);
 
   readonly offline = computed(() => this.realtime.enabled && !this.realtime.live());
@@ -160,10 +166,27 @@ export class AdminChat {
   }
 
   // Opening a chat changes the address; the queryParamMap subscription does the rest
-  select(id: number | null): void {
-    this.router.navigate([], {
+  select(id: number | null): Promise<boolean> {
+    return this.router.navigate([], {
       relativeTo: this.route,
       queryParams: { conversation: id },
+    });
+  }
+
+  // A row in the list. On a phone the list hides, so the keyboard moves to the chat's heading.
+  openFromList(id: number): void {
+    this.select(id).then(() => {
+      if (this.isPhoneLayout()) {
+        afterNextRender(() => this.paneHeading()?.nativeElement.focus(), { injector: this.injector });
+      }
+    });
+  }
+
+  // The phone's Back button: back on the list, the keyboard lands on the chat that was open
+  backToList(): void {
+    const id = this.selectedId();
+    this.select(null).then(() => {
+      afterNextRender(() => document.getElementById(`chat-row-${id}`)?.focus(), { injector: this.injector });
     });
   }
 
@@ -299,6 +322,7 @@ export class AdminChat {
     this.draft.set('');
     this.panelError.set('');
     this.showNewPill.set(false);
+    this.liveText.set('');
     this.stopListening();
 
     if (!id) {
@@ -450,6 +474,13 @@ export class AdminChat {
     const wasNearBottom = this.isNearBottom();
     const byId = new Map(this.messages().map((message) => [message.id, message]));
     const hasNew = incoming.some((message) => !byId.has(message.id));
+    // The newest customer message we had not seen yet: told to screen readers
+    const heard = incoming.filter((message) => !byId.has(message.id) && message.sender_role === 'customer').at(-1);
+    if (heard) {
+      this.liveText.set(
+        translate('admin.chat.liveMessage', { name: this.selected()?.customer?.name ?? '', text: heard.body }),
+      );
+    }
 
     for (const message of incoming) {
       byId.set(message.id, message);
@@ -525,6 +556,11 @@ export class AdminChat {
       this.realtime.stopListening(this.listeningTo);
       this.listeningTo = null;
     }
+  }
+
+  // The same width as the CSS that shows one pane at a time
+  private isPhoneLayout(): boolean {
+    return window.matchMedia('(max-width: 767.98px)').matches;
   }
 
   private isNearBottom(): boolean {

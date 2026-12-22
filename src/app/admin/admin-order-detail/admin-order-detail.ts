@@ -16,14 +16,20 @@ import { TranslatedTitleStrategy } from '../../i18n/translated-title.strategy';
 import { openCompleteRefundDialog, openRefundDialog } from '../refund-dialog';
 import { ProvinceNamePipe } from '../../pipes/province-name.pipe';
 import { LocalizedPipe } from '../../pipes/localized.pipe';
+import { orderStatusTone, paymentStatusTone } from '../../utils/status-tone';
 
 @Component({
   selector: 'app-admin-order-detail',
+  host: { class: 'admin-new admin-list admin-detail' },
   imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, ProvinceNamePipe, LocalizedPipe],
   templateUrl: './admin-order-detail.html',
   styleUrl: './admin-order-detail.css',
 })
 export class AdminOrderDetail {
+  // Colour of the status chips (text always says the status too)
+  readonly statusTone = orderStatusTone;
+  readonly payTone = paymentStatusTone;
+
   private route = inject(ActivatedRoute);
   private orderService = inject(AdminOrderService);
   private auth = inject(AuthService);

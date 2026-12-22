@@ -3,22 +3,22 @@
 @if (loading()) {
   <p class="state-text">{{ 'admin.payments.loadingOne' | transloco }}</p>
 } @else if (notFound()) {
-  <section class="card text-center">
+  <section class="card state-card">
     <h2>{{ 'admin.payments.notFound' | transloco }}</h2>
   </section>
 } @else if (errorMessage()) {
   <p class="state-text error">{{ errorMessage() }}</p>
 } @else {
   @if (payment(); as p) {
-    <div class="payment-heading">
+    <div class="detail-heading">
       <div>
         <h1>{{ p.amount | currency }} <span class="currency">{{ p.currency }}</span></h1>
         <p class="sub-text">{{ p.created_at | localDate: 'medium' }}</p>
       </div>
       <div class="badges">
-        <span class="pay-status pay-{{ p.status }}">{{ ('orders.payment.' + p.status) | transloco }}</span>
+        <span class="ui-status ui-status--{{ payTone(p.status) }}">{{ ('orders.payment.' + p.status) | transloco }}</span>
         @if (p.is_sandbox) {
-          <span class="sandbox-badge">{{ 'admin.payments.sandbox' | transloco }}</span>
+          <span class="ui-status ui-status--info">{{ 'admin.payments.sandbox' | transloco }}</span>
         }
       </div>
     </div>
@@ -49,9 +49,10 @@
             @if (actions.length > 0) {
               <div class="flag-actions">
                 @for (action of actions; track action) {
+                  <!-- Money moves on "confirm" (black) and "refund" (red); "review" is a plain button -->
                   <button
                     type="button"
-                    [class]="'flag-' + action"
+                    [class]="action === 'refund' ? 'ui-btn ui-btn--danger' : action === 'confirm' ? 'ui-btn' : 'ui-btn ui-btn--secondary'"
                     (click)="decide(action)"
                     [disabled]="busy()"
                   >
@@ -127,13 +128,13 @@
           @if ((p.events ?? []).length === 0) {
             <p class="muted">{{ 'admin.payments.noEvents' | transloco }}</p>
           } @else {
-            <ol class="diary">
+            <ol class="timeline diary">
               @for (event of p.events; track event.id) {
                 <li>
                   <div class="diary-head">
                     <strong>{{ eventName(event.type) }}</strong>
                     @if (event.result) {
-                      <span class="result">{{ event.result }}</span>
+                      <span class="ui-status">{{ event.result }}</span>
                     }
                     @if (event.http_status) {
                       <span class="muted">HTTP {{ event.http_status }}</span>
@@ -163,7 +164,7 @@
         <section class="card">
           <h2>{{ 'admin.orders.order' | transloco }}</h2>
           @if (p.order) {
-            <a [routerLink]="['/admin/orders', p.order.id]" class="order-link">{{ p.order.order_number }}</a>
+            <a [routerLink]="['/admin/orders', p.order.id]" class="row-link">{{ p.order.order_number }}</a>
             <p class="sub-text">
               {{ ('orders.status.' + p.order.status) | transloco }} · {{ ('orders.payment.' + p.order.payment_status) | transloco }}
             </p>

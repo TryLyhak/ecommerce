@@ -13,14 +13,19 @@ import { apiErrorMessage } from '../../utils/api-error';
 import { showToast } from '../../utils/toast';
 import { AdminCustomerLoyalty } from '../admin-customer-loyalty/admin-customer-loyalty';
 import { ProvinceNamePipe } from '../../pipes/province-name.pipe';
+import { orderStatusTone } from '../../utils/status-tone';
 
 @Component({
   selector: 'app-admin-customer-detail',
+  host: { class: 'admin-new admin-list admin-detail' },
   imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, AdminCustomerLoyalty, ProvinceNamePipe],
   templateUrl: './admin-customer-detail.html',
   styleUrl: './admin-customer-detail.css',
 })
 export class AdminCustomerDetail {
+  // Colour of the order status chips
+  readonly statusTone = orderStatusTone;
+
   private route = inject(ActivatedRoute);
   private customerService = inject(AdminCustomerService);
   private auth = inject(AuthService);

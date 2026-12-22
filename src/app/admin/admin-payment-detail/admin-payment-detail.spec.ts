@@ -59,7 +59,7 @@ describe('AdminPaymentDetail page', () => {
     // An unknown kind of message is shown by its raw name, not a missing translation key
     expect(page).toContain('something_new');
     expect(page).not.toContain('admin.payments.event');
-    expect(fixture.nativeElement.querySelector('.order-link').getAttribute('href')).toBe('/admin/orders/12');
+    expect(fixture.nativeElement.querySelector('.row-link').getAttribute('href')).toBe('/admin/orders/12');
     expect(page).toContain('To refund this payment, open its order.');
   });
 

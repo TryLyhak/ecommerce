@@ -121,7 +121,7 @@ describe('AdminOrderDetail refunds', () => {
     expect(box.classList).toContain('waiting');
     expect(box.textContent).toContain('Refund of $21.50 approved: not sent yet');
     expect(box.textContent).toContain('Reason: Damaged item');
-    expect(box.querySelector('.small-action')?.textContent).toContain('Mark as sent');
+    expect(box.querySelector('button')?.textContent).toContain('Mark as sent');
     expect(refundButton(fixture)).toBeNull();
   });
 

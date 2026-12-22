@@ -1,27 +1,27 @@
-<a routerLink="/admin/orders" class="back-link"><i class="bi bi-arrow-left"></i> {{ 'orders.allOrders' | transloco }}</a>
+<a routerLink="/admin/orders" class="back-link"><i class="bi bi-arrow-left" aria-hidden="true"></i> {{ 'orders.allOrders' | transloco }}</a>
 
 @if (loading()) {
   <p class="state-text">{{ 'admin.order.loading' | transloco }}</p>
 } @else if (notFound()) {
-  <section class="card text-center">
+  <section class="card state-card">
     <h2>{{ 'orders.notFoundTitle' | transloco }}</h2>
   </section>
 } @else if (errorMessage()) {
   <p class="state-text error">{{ errorMessage() }}</p>
 } @else {
   @if (order(); as o) {
-    <div class="order-heading">
+    <div class="detail-heading">
       <div>
         <h1>{{ o.order_number }}</h1>
-        <p class="order-date">{{ 'orders.placedOn' | transloco: { date: (o.created_at | localDate: 'medium') } }}</p>
+        <p class="sub-text">{{ 'orders.placedOn' | transloco: { date: (o.created_at | localDate: 'medium') } }}</p>
       </div>
       <div class="badges">
-        <span class="status-badge status-{{ o.status }}">{{ ('orders.status.' + o.status) | transloco }}</span>
-        <span class="pay-badge">{{ ('orders.method.' + o.payment_method) | transloco }} · {{ ('orders.payment.' + o.payment_status) | transloco }}</span>
+        <span class="ui-status ui-status--{{ statusTone(o.status) }}">{{ ('orders.status.' + o.status) | transloco }}</span>
+        <span class="ui-status ui-status--{{ payTone(o.payment_status) }}">{{ ('orders.method.' + o.payment_method) | transloco }} · {{ ('orders.payment.' + o.payment_status) | transloco }}</span>
       </div>
     </div>
 
-    <div class="order-layout">
+    <div class="detail-layout">
       <div class="column">
         <section class="card">
           <h2>{{ 'admin.orders.items' | transloco }}</h2>
@@ -70,7 +70,7 @@
               <div>
                 <strong>{{ ('orders.method.' + payment.method) | transloco }}</strong>
                 @if (payment.is_sandbox) {
-                  <em class="sandbox-tag">{{ 'admin.payments.sandbox' | transloco }}</em>
+                  <em class="ui-status ui-status--info">{{ 'admin.payments.sandbox' | transloco }}</em>
                 }
                 <small>
                   {{ ('orders.payment.' + payment.status) | transloco }}
@@ -114,7 +114,7 @@
                     @if (refund.status === 'awaiting_manual') {
                       <small class="refund-warning">{{ 'admin.refund.awaitingHint' | transloco }}</small>
                       @if (canRefund()) {
-                        <button type="button" class="small-action" (click)="completeRefund(payment)" [disabled]="busy()">
+                        <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" (click)="completeRefund(payment)" [disabled]="busy()">
                           {{ 'admin.refund.markSent' | transloco }}
                         </button>
                       }
@@ -140,7 +140,8 @@
       </div>
 
       <div class="column">
-        <section class="card">
+        <!-- "admin-form" gives the note and cash boxes the shared field look -->
+        <section class="card admin-form actions-card">
           <h2>{{ 'admin.common.actions' | transloco }}</h2>
 
           <!-- Money arrived but was not accepted: decided on the payment's own page -->
@@ -153,14 +154,14 @@
 
           @if (canChangeStatus() || canRecordCash() || canRefundNow()) {
             @if (canChangeStatus() && (forwardStatuses().length > 0 || canCancel())) {
-              <label class="note-box">
+              <label class="note-box ui-field">
                 <span>{{ 'admin.order.noteLabel' | transloco }}</span>
                 <textarea rows="2" maxlength="500" [value]="note()" (input)="onNoteInput($event)"></textarea>
               </label>
             }
 
             @for (status of forwardStatuses(); track status) {
-              <button type="button" class="action-button" (click)="changeStatus(status)" [disabled]="busy()">
+              <button type="button" class="ui-btn ui-btn--block" (click)="changeStatus(status)" [disabled]="busy()">
                 {{ 'admin.order.markAs' | transloco: { status: (('orders.status.' + status) | transloco) } }}
               </button>
             }
@@ -171,24 +172,24 @@
 
             @if (canRecordCash()) {
               <div class="cash-box">
-                <label>
+                <label class="ui-field">
                   <span>{{ 'admin.order.cashCollected' | transloco }}</span>
                   <input type="number" min="0" step="0.01" [value]="cashAmount()" (input)="onCashInput($event)" />
                 </label>
-                <button type="button" class="action-button" (click)="recordCash()" [disabled]="busy()">
+                <button type="button" class="ui-btn ui-btn--block" (click)="recordCash()" [disabled]="busy()">
                   {{ 'admin.order.recordCash' | transloco }}
                 </button>
               </div>
             }
 
             @if (canCancel()) {
-              <button type="button" class="cancel-button" (click)="cancelOrder()" [disabled]="busy()">
+              <button type="button" class="ui-btn ui-btn--danger ui-btn--block" (click)="cancelOrder()" [disabled]="busy()">
                 {{ 'orders.cancel' | transloco }}
               </button>
             }
 
             @if (canRefundNow()) {
-              <button type="button" class="refund-button" (click)="refund()" [disabled]="busy()">
+              <button type="button" class="ui-btn ui-btn--danger ui-btn--block refund-button" (click)="refund()" [disabled]="busy()">
                 <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
                 {{ 'admin.refund.button' | transloco: { money: (refundablePayment()!.amount | currency) } }}
               </button>
