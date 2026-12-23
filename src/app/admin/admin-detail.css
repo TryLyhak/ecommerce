@@ -90,10 +90,6 @@
   }
 }
 
-.admin-detail .state-text.error {
-  color: var(--danger-text);
-}
-
 /* Small grey help text and empty states inside a card */
 .admin-detail .hint,
 .admin-detail .muted,

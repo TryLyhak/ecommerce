@@ -23,7 +23,7 @@ import { Pagination } from '../../ui/pagination/pagination';
 import { recordStatusTone } from '../../utils/status-tone';
 @Component({
   selector: 'app-admin-products',
-  // The new admin look and the shared list styles (admin-shared.css)
+  // The shared admin page styles (admin-shared.css, admin-list.css...: see AdminSharedStyles)
   host: { class: 'admin-new admin-list' },
   imports: [PluralKeyPipe, CurrencyPipe, RouterLink, TranslocoPipe, LocalizedPipe, AdminFilters, Pagination],
   templateUrl: './admin-products.html',

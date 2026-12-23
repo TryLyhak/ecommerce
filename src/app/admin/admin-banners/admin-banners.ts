@@ -25,7 +25,7 @@ export const SHOP_LINK = /^\/(?![/\\])[\x21-\x7E]*$/;
 // Admin page: the banners of the home page carousel (needs promotions.manage)
 @Component({
   selector: 'app-admin-banners',
-  // The new admin look and the shared list styles (admin-shared.css)
+  // The shared admin page styles (admin-shared.css, admin-list.css...: see AdminSharedStyles)
   host: { class: 'admin-new admin-list' },
   imports: [FormProblems, ReactiveFormsModule, FORM_ERRORS, LocalDatePipe, TranslocoPipe],
   templateUrl: './admin-banners.html',

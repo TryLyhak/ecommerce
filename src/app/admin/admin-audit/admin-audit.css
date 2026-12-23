@@ -1,4 +1,4 @@
-/* Audit log: the shared list rules are in admin-shared.css ("admin-list") */
+/* Audit log: the shared list rules are in admin-list.css */
 .date-error {
   margin: 0 0 var(--space-4);
   color: var(--danger-text);

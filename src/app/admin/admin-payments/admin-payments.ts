@@ -22,7 +22,7 @@ import { paymentStatusTone } from '../../utils/status-tone';
 // Every payment, newest first, with its order, customer and refund (needs payments.view)
 @Component({
   selector: 'app-admin-payments',
-  // The new admin look and the shared list styles (admin-shared.css)
+  // The shared admin page styles (admin-shared.css, admin-list.css...: see AdminSharedStyles)
   host: { class: 'admin-new admin-list' },
   imports: [CurrencyPipe, LocalDatePipe, PluralKeyPipe, RouterLink, TranslocoPipe, AdminFilters, Pagination],
   templateUrl: './admin-payments.html',

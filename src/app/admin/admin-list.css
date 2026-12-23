@@ -1,5 +1,5 @@
 /* ==== Admin list pages (Part 10 of the redesign) ====
-   A list page's host has the classes "admin-new admin-list": the new colours (above) plus
+   A list page's host has the classes "admin-new admin-list", which turns on
    these shared rules, so the pages no longer copy them. Pages without "admin-list" are not touched. */
 
 /* Heading: page name, then the count */
@@ -197,7 +197,7 @@
 
 .admin-list .ui-table .actions-col {
   text-align: end;
-  white-space: normal; /* undoes the older .admin-main .actions-col rule */
+  white-space: normal; /* the buttons may wrap on narrow screens */
 }
 
 /* On a computer the action buttons may go onto a second line when space is short, so the table
@@ -246,59 +246,6 @@
   white-space: nowrap;
 }
 
-/* Read by screen readers only */
-.admin-list .visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-/* A tag with small buttons inside (an option value, "Product: ... x") */
-.admin-list .value-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  min-height: 36px;
-  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-pill);
-  background: var(--surface);
-  color: var(--ink);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-}
-
-.admin-list .value-tag small {
-  color: var(--muted);
-  font-weight: 400;
-}
-
-.admin-list .value-tag button {
-  display: inline-grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--r-pill);
-  background: transparent;
-  color: var(--ink);
-  font-size: var(--fs-xs);
-  cursor: pointer;
-}
-
-.admin-list .value-tag button:hover:not(:disabled) {
-  background: var(--surface-2);
-}
-
-.admin-list .value-tag button:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
-
 .admin-list app-pagination {
   display: block;
   margin-top: var(--space-5);
@@ -328,12 +275,7 @@
   opacity: 0.5;
 }
 
-.admin-list .link-button.danger {
-  color: var(--danger-text);
-}
-
-/* Rules the list pages with a form (categories, staff, delivery, coupons, flash sales, banners)
-   repeated word for word; their forms get the new look in a later part */
+/* A plain card on a list page (the detail pages restyle it in admin-detail.css) */
 
 .admin-list .card {
   background: var(--surface);

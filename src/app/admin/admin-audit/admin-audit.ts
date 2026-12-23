@@ -101,7 +101,7 @@ function translateOr(key: string, fallback: string): string {
 
 @Component({
   selector: 'app-admin-audit',
-  // The new admin look and the shared list styles (admin-shared.css)
+  // The shared admin page styles (admin-shared.css, admin-list.css...: see AdminSharedStyles)
   host: { class: 'admin-new admin-list' },
   imports: [LocalDatePipe, RouterLink, TranslocoPipe, AdminFilters, Pagination],
   templateUrl: './admin-audit.html',

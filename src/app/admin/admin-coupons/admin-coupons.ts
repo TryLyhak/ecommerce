@@ -27,7 +27,7 @@ import { recordStatusTone } from '../../utils/status-tone';
 import { FormProblems } from '../../ui/form-problems/form-problems';
 @Component({
   selector: 'app-admin-coupons',
-  // The new admin look and the shared list styles (admin-shared.css)
+  // The shared admin page styles (admin-shared.css, admin-list.css...: see AdminSharedStyles)
   host: { class: 'admin-new admin-list' },
   imports: [FormProblems, PluralKeyPipe, ReactiveFormsModule, FORM_ERRORS, CurrencyPipe, LocalDatePipe, TranslocoPipe, Pagination],
   templateUrl: './admin-coupons.html',

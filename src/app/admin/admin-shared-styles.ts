@@ -1,8 +1,8 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 
 // Loads the admin's shared CSS:
-// - admin-shared.css: the new admin colours (.admin-new) and rules that many admin pages had
-//   copied word for word (badges, error text, form grids...);
+// - admin-shared.css: rules that many admin pages had copied word for word (error text, busy
+//   rows, value tags...). The colours, fonts and corners are the shop's tokens (styles.css);
 // - admin-list.css: the shared rules of the list pages (.admin-list: heading, filters, table,
 //   pagination). It comes second, so it wins when two rules are equally specific.
 // - admin-form.css: the admin forms and pop-ups (.admin-form: fields, errors, save bar).

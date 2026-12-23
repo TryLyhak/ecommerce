@@ -13,7 +13,7 @@ import { AdminFilters } from '../admin-filters/admin-filters';
 import { Pagination } from '../../ui/pagination/pagination';
 @Component({
   selector: 'app-admin-customers',
-  // The new admin look and the shared list styles (admin-shared.css)
+  // The shared admin page styles (admin-shared.css, admin-list.css...: see AdminSharedStyles)
   host: { class: 'admin-new admin-list' },
   imports: [PluralKeyPipe, CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, AdminFilters, Pagination],
   templateUrl: './admin-customers.html',

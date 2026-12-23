@@ -13,7 +13,6 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
 import {
-  ActivatedRouteSnapshot,
   NavigationEnd,
   Router,
   RouterLink,
@@ -78,9 +77,6 @@ export class AdminLayout {
   // Unread customer chat messages: the badge on the "Support chat" menu item
   readonly chatUnread = this.adminChat.unreadTotal;
 
-  // The title key of the page on screen (the route's "title"), shown in the top bar
-  readonly pageTitleKey = signal(this.readTitleKey());
-
   // Phones: is the menu drawer open? (On wider screens the menu is always shown.)
   readonly menuOpen = signal(false);
   private sidebar = viewChild.required<ElementRef<HTMLElement>>('sidebar');
@@ -96,7 +92,6 @@ export class AdminLayout {
       )
       .subscribe(() => {
         this.closeMenu(false);
-        this.pageTitleKey.set(this.readTitleKey());
       });
 
     // While the drawer is open, the page behind it does not scroll
@@ -330,17 +325,6 @@ export class AdminLayout {
     return Array.from(
       this.sidebar().nativeElement.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
     ).filter((element) => element.offsetParent !== null);
-  }
-
-  // The deepest route's title key, e.g. 'admin.titles.orders' (the dashboard when there is none)
-  private readTitleKey(): string {
-    let route: ActivatedRouteSnapshot | null = this.router.routerState.snapshot.root;
-    let key: string | undefined;
-    while (route) {
-      key = route.title ?? key;
-      route = route.firstChild;
-    }
-    return key ?? 'admin.titles.dashboard';
   }
 
   logout(): void {

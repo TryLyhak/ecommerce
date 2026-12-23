@@ -12,11 +12,6 @@
   margin: 0;
 }
 
-.count-text {
-  color: var(--muted);
-  font-size: var(--fs-sm);
-}
-
 .spec-list {
   display: grid;
   gap: var(--space-4);

@@ -21,7 +21,7 @@ import { AdminFilters } from '../admin-filters/admin-filters';
 @Component({
   selector: 'app-admin-orders',
   imports: [PluralKeyPipe, CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, AdminFilters, Pagination],
-  // The new admin look and the shared list styles (admin-shared.css)
+  // The shared admin page styles (admin-shared.css, admin-list.css...: see AdminSharedStyles)
   host: { class: 'admin-new admin-list' },
   templateUrl: './admin-orders.html',
 })

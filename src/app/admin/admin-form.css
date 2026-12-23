@@ -235,8 +235,8 @@ html:has(.admin-form .form-actions--sticky) {
 }
 
 /* ==== Pop-ups (sweetalert2) in the admin ====
-   They sit outside the admin page box, so admin-shared.css gives their container the new
-   admin colours too. These rules give their fields the same look as the page fields. */
+   They sit outside the admin page box and use the shop's tokens from <html>.
+   These rules give their fields the same look as the page fields. */
 html.admin-area .swal2-popup {
   border-radius: var(--r-lg);
 }
@@ -291,6 +291,10 @@ html.admin-area .swal2-popup :is(.stock-dialog-label, .dialog-label, .swal2-inpu
   text-align: start;
 }
 
-html[lang='km'].admin-area .swal2-popup {
+/* Khmer letters stack above and below the line: room in the box, the title and the text
+   (sweetalert2's own CSS sets the title and the text to a tight line height) */
+html[lang='km'].admin-area .swal2-popup,
+html[lang='km'].admin-area .swal2-popup .swal2-title,
+html[lang='km'].admin-area .swal2-popup .swal2-html-container {
   line-height: 1.7;
 }

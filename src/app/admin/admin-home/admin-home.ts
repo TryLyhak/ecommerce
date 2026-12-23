@@ -18,7 +18,7 @@ import { LocalizedPipe } from '../../pipes/localized.pipe';
   imports: [PluralKeyPipe, CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, LocalizedPipe],
   templateUrl: './admin-home.html',
   styleUrl: './admin-home.css',
-  // "admin-new": the dashboard already uses the new admin look (see admin-shared.css)
+  // "admin-new": the class every admin page has (the shared admin CSS starts its rules with it)
   host: { class: 'admin-new' },
 })
 export class AdminHome {

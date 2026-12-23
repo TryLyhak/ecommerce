@@ -44,7 +44,7 @@ type ProductLine = FormGroup<{
 
 @Component({
   selector: 'app-admin-flash-sales',
-  // The new admin look and the shared list styles (admin-shared.css)
+  // The shared admin page styles (admin-shared.css, admin-list.css...: see AdminSharedStyles)
   host: { class: 'admin-new admin-list' },
   imports: [FormProblems, PluralKeyPipe, ReactiveFormsModule, FORM_ERRORS, CurrencyPipe, LocalDatePipe, TranslocoPipe, LocalizedPipe, Pagination],
   templateUrl: './admin-flash-sales.html',

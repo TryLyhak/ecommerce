@@ -29,7 +29,7 @@
         document.documentElement.setAttribute('data-theme', theme);
         document.documentElement.setAttribute('data-bs-theme', theme);
 
-        // The admin area keeps its own colours and fonts (styles.css "html.admin-area"; App takes over later)
+        // The admin area: the shop's tokens with a soft grey page (styles.css "html.admin-area"; App takes over later)
         if (location.pathname.indexOf('/admin') === 0) {
           document.documentElement.classList.add('admin-area');
         }

@@ -1,120 +1,10 @@
-/* Shared by the admin pages (the new admin colours, badges, error text, form grids).
-   Loaded only inside the admin area (see AdminSharedStyles). A page can still
-   override a rule in its own CSS: page styles are more specific. */
-
-/* ==== The new admin look (Part 9 of the redesign) ====
-   <html class="admin-area"> still pins the OLD admin colours for every admin page (styles.css),
-   because the other admin pages get their new look in later parts. Only the parts with the class
-   "admin-new" (the sidebar, the top bar and the dashboard) use the new design values below:
-   the shop's colours, fonts and corners, calmer and denser. Motion values are not changed here,
-   so "reduce motion" keeps working. When every admin page is done, the pin and this block go.
-   The admin pop-ups (sweetalert2) sit outside the page box, so their container gets them too. */
-.admin-new,
-html.admin-area .swal2-container {
-  --color-text: #111111;
-  --color-muted: #5c5c5c;
-  --color-page: #faf7f2; /* the admin page colour: a faint cream */
-  --color-surface: #ffffff;
-  --color-surface-subtle: #f5f4f1;
-  --color-accent: #111111;
-  --color-accent-hover: #333333;
-  --color-border: #e6e6e6;
-  --color-success: #256b40;
-  --color-warning: #8f5300;
-  --color-danger: #b3261e;
-  --font-display: 'DM Sans', sans-serif;
-  --r-sm: 0.375rem;
-  --r-md: 0.625rem;
-  --r-lg: 0.75rem;
-  --shadow-sm: 0 1px 2px rgb(17 17 17 / 0.08);
-  --shadow-md: 0 1px 2px rgb(17 17 17 / 0.04);
-  --shadow-lg: 0 8px 24px rgb(17 17 17 / 0.1);
-  --line-strong: #8a8a8a;
-  --skeleton: #f0f0ee;
-  --skeleton-shine: #e6e6e3;
-  --input-bg: #ffffff;
-  --on-ink: #ffffff;
-  --on-accent: #ffffff;
-  --inverse-bg: #19191b;
-  --success-bg: #e5f2e8;
-  --success-text: #256b40;
-  --warning-bg: #fbf0dc;
-  --warning-text: #8f5300;
-  --danger-bg: #fce9e7;
-  --danger-text: #b3261e;
-  --on-danger: #ffffff;
-  --info-bg: #e7eef8;
-  --info-text: #2e5a8f;
-  --neutral-bg: #efefef;
-  --neutral-text: #3d3d3d;
-
-  /* The short names are worked out on <html>, so they must be set again here to follow */
-  --ink: var(--color-text);
-  --muted: var(--color-muted);
-  --cream: var(--color-page);
-  --surface: var(--color-surface);
-  --accent: var(--color-accent);
-  --accent-dark: var(--color-accent-hover);
-  --line: var(--color-border);
-  --surface-2: var(--color-surface-subtle);
-  --accent-soft: color-mix(in srgb, var(--accent) 5%, var(--surface));
-  --focus-outline: 2px solid var(--ink);
-  --focus-ring: 0 0 0 2px var(--ink);
-}
-
-html[data-theme='dark'] .admin-new,
-html[data-theme='dark'].admin-area .swal2-container {
-  --color-text: #f2f2f2;
-  --color-muted: #ababab;
-  --color-page: #171411;
-  --color-surface: #1a1a1a;
-  --color-surface-subtle: #1f1f1f;
-  --color-accent: #f2f2f2;
-  --color-accent-hover: #ffffff;
-  --color-border: #2e2e2e;
-  --color-success: #86d3a0;
-  --color-warning: #f2c36b;
-  --color-danger: #ff9c91;
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-  --shadow-md: none;
-  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.5);
-  --line-strong: #7d7d7d;
-  --skeleton: #1f1f1f;
-  --skeleton-shine: #2a2a2a;
-  --input-bg: #141414;
-  --on-ink: #141414;
-  --on-accent: #141414;
-  --inverse-bg: #0e0e0f;
-  --success-bg: #16301f;
-  --success-text: #86d3a0;
-  --warning-bg: #33270f;
-  --warning-text: #f2c36b;
-  --danger-bg: #3b1a18;
-  --danger-text: #ff9c91;
-  --on-danger: #141414;
-  --info-bg: #18263c;
-  --info-text: #9dc0f0;
-  --neutral-bg: #262626;
-  --neutral-text: #d0d0d0;
-  --accent-soft: color-mix(in srgb, var(--accent) 8%, var(--surface));
-}
-
-/* Khmer: Noto Sans Khmer for the Khmer letters, and more room between lines */
-html[lang='km'] .admin-new,
-html[lang='km'].admin-area .swal2-container {
-  --font-display: 'DM Sans', 'Noto Sans Khmer', sans-serif;
-  line-height: 1.7;
-}
+/* Shared by the admin pages (error text, busy rows, the value tags...).
+   Loaded only inside the admin area (see AdminSharedStyles). The admin uses the shop's
+   tokens from styles.css; a page can still override a rule in its own CSS. */
 
 /* used by 16 pages */
 .admin-main .state-text.error {
   color: var(--danger-text);
-}
-
-/* used by 7 pages */
-.admin-main .actions-col {
-  text-align: right;
-  white-space: nowrap;
 }
 
 /* used by 7 pages */
@@ -124,5 +14,59 @@ html[lang='km'].admin-area .swal2-container {
 
 /* used by 3 pages */
 .admin-main .busy-row {
+  opacity: 0.5;
+}
+
+/* For screen readers only (not shown on screen): the dashboard chart table, the chat's live line */
+.admin-main .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A tag with small buttons inside (an option value, "Product: ... x") */
+.admin-list .value-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 36px;
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.admin-list .value-tag small {
+  color: var(--muted);
+  font-size: var(--fs-xs); /* 12px: the browser's "smaller" would be under 12px */
+  font-weight: 400;
+}
+
+.admin-list .value-tag button {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--fs-xs);
+  cursor: pointer;
+}
+
+.admin-list .value-tag button:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.admin-list .value-tag button:disabled {
+  cursor: not-allowed;
   opacity: 0.5;
 }

@@ -1,8 +1,7 @@
 <!-- Styles shared by the admin pages (see admin-shared.css) -->
 <app-admin-shared-styles />
 <div class="admin-shell">
-  <!-- The white side menu. Phones: a drawer that slides in over the page.
-       "admin-new": this part already uses the new admin look (see admin-shared.css) -->
+  <!-- The white side menu. Phones: a drawer that slides in over the page. -->
   <aside
     #sidebar
     id="admin-sidebar"
@@ -86,8 +85,7 @@
       >
         <i class="bi bi-list" aria-hidden="true"></i>
       </button>
-      <!-- The name of the page on screen (the page's own h1 stays the main heading) -->
-      <p class="topbar-title">{{ pageTitleKey() | transloco }}</p>
+      <!-- No page name here: each page shows its title once, in its own h1 -->
       <div class="topbar-tools">
         <!-- Language and light / dark mode (the same choices as in the shop) -->
         <app-language-switcher />

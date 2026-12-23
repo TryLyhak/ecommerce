@@ -6,6 +6,13 @@
   align-items: center;
 }
 
+/* The "live updates are off" chip has a long text: on a phone it wraps instead of sticking out */
+.offline {
+  max-width: 100%;
+  padding-block: var(--space-1);
+  white-space: normal;
+}
+
 /* ---- The two panes ---- */
 .chat-layout {
   display: grid;
@@ -328,7 +335,8 @@
   color: var(--on-ink);
 }
 
-html[lang='km'] .bubble {
+/* :host-context reads <html lang>: a plain "html[lang='km']" never matches inside a component */
+:host-context(html[lang='km']) .bubble {
   line-height: 1.7;
 }
 

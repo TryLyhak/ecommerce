@@ -28,7 +28,7 @@ type ZoneForm = FormGroup<{
 
 @Component({
   selector: 'app-admin-delivery',
-  // The new admin look and the shared list styles (admin-shared.css)
+  // The shared admin page styles (admin-shared.css, admin-list.css...: see AdminSharedStyles)
   host: { class: 'admin-new admin-list' },
   imports: [FormProblems, ReactiveFormsModule, FORM_ERRORS, TranslocoPipe, ProvinceNamePipe, LocalizedPipe],
   templateUrl: './admin-delivery.html',

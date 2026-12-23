@@ -241,110 +241,12 @@ html[lang='km']:not(.admin-area) :is(h1, h2, h3, h4) {
   color-scheme: dark;
 }
 
-/* ==== The admin area keeps its earlier look (the admin parts of the redesign come later) ====
-   <html class="admin-area"> is set by index.html on load and by App when the address
-   starts with /admin. These blocks put back the values the admin was built with,
-   for every token whose value the new shop design changes. */
-html.admin-area {
-  --color-text: #172033;
-  --color-muted: #5f6a7c;
-  --color-page: #f7f5f0;
-  --color-surface: #ffffff;
-  --color-surface-subtle: #f6f4ef;
-  --color-accent: #b84a2a;
-  --color-accent-hover: #a8432a;
-  --color-border: #e8e5de;
-  --color-success: #27834a;
-  --color-warning: #b77919;
-  --color-danger: #a44c4c;
-  --font-display: 'Playfair Display', serif;
-  --fs-4xl: 2.25rem;
-  --fs-5xl: 3rem;
-  --r-sm: 0.5rem;
-  --r-md: 0.75rem;
-  --r-lg: 1rem;
-  --shadow-sm: 0 1px 3px rgb(23 32 51 / 0.12);
-  --shadow-md: 0 8px 24px rgb(23 32 51 / 0.05);
-  --shadow-lg: 0 14px 32px rgb(23 32 51 / 0.12);
-  --shadow-accent: 0 8px 18px rgb(231 111 81 / 0.25);
-  --dur: 200ms;
-  --dur-slow: 320ms;
-  --ease-out: cubic-bezier(0.2, 0.65, 0.3, 1);
-  --page-wide: 1240px;
-  --media-bg: var(--color-surface-subtle);
-  --on-media: var(--color-muted);
-  --heart: #e11d48;
-  --star: #f59e0b;
-  --inverse-muted: #c1c8d3;
-  --inverse-accent: #ffc6b8;
-  --inverse-surface: #2a354a;
-  --inverse-line: #344057;
-  --line-strong: #d1d5db;
-  --skeleton: #f1efea;
-  --skeleton-shine: #e8e5de;
-  --focus-outline: 3px solid var(--accent);
-  --focus-ring: 0 0 0 2px var(--accent);
-  --input-bg: #ffffff;
-  --on-ink: #ffffff;
-  --on-accent: #ffffff;
-  --inverse-bg: #172033;
-  --accent-soft: color-mix(in srgb, var(--accent) 9%, var(--surface));
-  --success-bg: #dcfce7;
-  --success-text: #166534;
-  --warning-bg: #fef3c7;
-  --warning-text: #92400e;
-  --danger-bg: #fdecea;
-  --danger-text: #b42318;
-  --on-danger: #ffffff;
-  --info-bg: #dbeafe;
-  --info-text: #1e40af;
-  --neutral-bg: #eef1f5;
-  --neutral-text: #3d4a5c;
-  color-scheme: light;
-}
-
-html.admin-area[lang='km'] {
-  --font-body: 'DM Sans', 'Noto Sans Khmer', sans-serif;
-  --font-display: 'Playfair Display', 'Noto Sans Khmer', serif;
-}
-
-html.admin-area[data-theme='dark'] {
-  --color-text: #ecebe7;
-  --color-muted: #a3abb9;
-  --color-page: #14161a;
-  --color-surface: #1d2027;
-  --color-surface-subtle: #252932;
-  --color-accent: #f08a6c;
-  --color-accent-hover: #f4a287;
-  --color-border: #343944;
-  --color-success: #5cc98a;
-  --color-warning: #e0a84a;
-  --color-danger: #e07a7a;
-  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.4);
-  --shadow-md: 0 10px 28px rgb(0 0 0 / 0.3);
-  --shadow-lg: 0 18px 40px rgb(0 0 0 / 0.45);
-  --media-bg: #e9e6df;
-  --on-media: #545e6f;
-  --line-strong: var(--color-border);
-  --skeleton: var(--color-surface-subtle);
-  --skeleton-shine: var(--color-border);
-  --input-bg: #161a20;
-  --on-ink: #14161a;
-  --on-accent: #14161a;
-  --inverse-bg: #0d0f13;
-  --accent-soft: color-mix(in srgb, var(--accent) 11%, var(--surface));
-  --success-bg: #163a26;
-  --success-text: #86efac;
-  --warning-bg: #3d2e12;
-  --warning-text: #fcd34d;
-  --danger-bg: #3f1d1d;
-  --danger-text: #fca5a5;
-  --on-danger: #14161a;
-  --info-bg: #1b2a4a;
-  --info-text: #93c5fd;
-  --neutral-bg: #2a2f38;
-  --neutral-text: #cbd2dc;
-  color-scheme: dark;
+/* ==== The admin area: the shop's tokens, with one difference ====
+   <html class="admin-area"> is set by index.html on load and by App when the address starts
+   with /admin. In light mode the admin page behind the white cards is the shop's soft grey
+   surface instead of white, so cards and tables stand out. Dark mode uses the shop's page colour. */
+html.admin-area:not([data-theme='dark']) {
+  --color-page: var(--color-surface-subtle);
 }
 
 * {

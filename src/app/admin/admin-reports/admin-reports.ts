@@ -25,7 +25,7 @@ import { Tabs } from '../../ui/tabs/tabs';
 // Staff with reports.export can also download the whole report as a CSV file (audited).
 @Component({
   selector: 'app-admin-reports',
-  // The new admin look and the shared list styles (admin-shared.css)
+  // The shared admin page styles (admin-shared.css, admin-list.css...: see AdminSharedStyles)
   host: { class: 'admin-new admin-list' },
   imports: [CurrencyPipe, DecimalPipe, LocalDatePipe, TranslocoPipe, Tabs],
   templateUrl: './admin-reports.html',

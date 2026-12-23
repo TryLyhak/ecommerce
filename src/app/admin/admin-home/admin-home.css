@@ -1,5 +1,5 @@
-/* The dashboard: the new admin look (calm and dense). Its colours come from "admin-new"
-   on this component (admin-shared.css); cards, tables, buttons and chips are the shared ui- pieces. */
+/* The dashboard (calm and dense). Its colours are the shop's tokens (styles.css);
+   cards, tables, buttons and chips are the shared ui- pieces. */
 :host {
   color: var(--ink);
   display: block;
@@ -146,16 +146,6 @@ h2 {
   color: var(--muted);
   font-size: var(--fs-xs);
   margin: var(--space-3) 0 0;
-}
-
-/* The chart's numbers as a table, for screen readers (not shown on screen) */
-.visually-hidden {
-  clip-path: inset(50%);
-  height: 1px;
-  overflow: hidden;
-  position: absolute;
-  white-space: nowrap;
-  width: 1px;
 }
 
 /* ---- Recent orders + best sellers: side by side from 992px ---- */

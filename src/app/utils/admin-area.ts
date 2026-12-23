@@ -1,5 +1,5 @@
-// The admin area keeps its own colours and fonts while the shop gets the new design.
-// styles.css gives <html class="admin-area"> the admin values. index.html sets the class
+// The admin area uses the shop's tokens; styles.css only gives <html class="admin-area"> a soft
+// grey page in light mode (and keeps some shop-only rules out of the admin). index.html sets the class
 // on the first load; App calls markAdminArea() after every navigation.
 
 /** True for /admin and every address inside it (the same rule as App.isAdminArea) */

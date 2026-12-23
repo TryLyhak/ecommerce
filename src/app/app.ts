@@ -34,7 +34,7 @@ export class App {
   );
 
   constructor() {
-    // The admin keeps its own colours and fonts: <html class="admin-area"> (see styles.css).
+    // The admin area: <html class="admin-area"> (the shop's tokens with a soft grey page, see styles.css).
     // index.html sets it on the first load; this keeps it right when you move between shop and admin.
     const root = inject(DOCUMENT).documentElement;
     this.router.events

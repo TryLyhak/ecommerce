@@ -1,6 +1,5 @@
-/* The admin frame: a white side menu and a top bar (both "admin-new": the new admin look).
-   The pages themselves sit in .admin-main and keep their own look until their part of the redesign,
-   so nothing here sets colours or fonts that the pages would inherit. */
+/* The admin frame: a white side menu and a top bar. The pages sit in .admin-main.
+   Colours and fonts come from the shop's tokens (styles.css), so nothing here sets them for the pages. */
 .admin-shell {
   background: var(--cream);
   display: grid;
@@ -126,10 +125,6 @@
   font-weight: 700;
 }
 
-[dir='rtl'] .menu-link.active {
-  box-shadow: inset -3px 0 0 var(--terra);
-}
-
 /* Unread chat messages: an alert, so it is terracotta (white text on it: 5.4:1) */
 .menu-badge {
   background: var(--sale);
@@ -182,22 +177,13 @@
   z-index: 1;
 }
 
-.topbar-title {
-  flex: 1;
-  font-family: var(--font-display);
-  font-size: var(--fs-md);
-  font-weight: 700;
-  margin: 0;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
 .topbar-tools {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
   justify-content: flex-end;
+  margin-inline-start: auto; /* the tools sit on the right */
 }
 
 .topbar-user {
@@ -216,6 +202,11 @@
 .topbar-role {
   color: var(--muted);
   font-size: var(--fs-xs);
+}
+
+/* Khmer letters stack above and below the line: more room for the name and the role */
+:host-context(html[lang='km']) .topbar-user {
+  line-height: 1.7;
 }
 
 .admin-main {
@@ -281,11 +272,6 @@
     flex-wrap: wrap;
     min-height: 60px;
     padding: 0 var(--space-4);
-  }
-
-  /* Less room on a phone: a smaller page name (long Khmer names may still use two lines) */
-  .topbar-title {
-    font-size: var(--fs-sm);
   }
 
   /* Not enough room for the name and role next to the tools */

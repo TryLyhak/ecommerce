@@ -1,5 +1,10 @@
 <a routerLink="/admin/orders" class="back-link"><i class="bi bi-arrow-left" aria-hidden="true"></i> {{ 'orders.allOrders' | transloco }}</a>
 
+<!-- Loading, not found or an error: the page still names itself once (the real heading comes with the data) -->
+@if (loading() || notFound() || errorMessage()) {
+  <div class="page-heading"><h1>{{ 'admin.titles.order' | transloco }}</h1></div>
+}
+
 @if (loading()) {
   <p class="state-text">{{ 'admin.order.loading' | transloco }}</p>
 } @else if (notFound()) {

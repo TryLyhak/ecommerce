@@ -210,7 +210,7 @@ describe('AdminLayout menu per role', () => {
     expect(groups).toEqual(['sales', 'catalog', 'people', 'support']);
   });
 
-  it('each group list is named by its group, and the top bar shows the page title', async () => {
+  it('each group list is named by its group, and the page title is not repeated in the top bar', async () => {
     const fixture = setup('order_staff', ROLE_PERMISSIONS['order_staff']);
     const page: HTMLElement = fixture.nativeElement;
     const list = page.querySelector('#menu-group-sales + .menu-list');
@@ -218,7 +218,8 @@ describe('AdminLayout menu per role', () => {
 
     await TestBed.inject(Router).navigateByUrl('/admin/orders');
     fixture.detectChanges();
-    expect(page.querySelector('.topbar-title')?.textContent?.trim()).toBe('Orders');
+    // Each page shows its title once, in its own h1
+    expect(page.querySelector('.admin-topbar .topbar-title')).toBeNull();
     expect(page.querySelector('a.menu-link[href="/admin/orders"]')?.getAttribute('aria-current')).toBe('page');
   });
 });

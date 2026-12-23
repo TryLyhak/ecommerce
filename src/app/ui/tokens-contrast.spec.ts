@@ -179,12 +179,21 @@ describe('Design colours (tokens-contrast)', () => {
     });
   }
 
-  it('keeps the admin colours while the admin parts are not redesigned yet', () => {
-    root.classList.add('admin-area');
+  it('the admin area uses the shop tokens (only the light page colour is the soft grey surface)', () => {
     root.setAttribute('data-theme', 'light');
-    expect(tokenColour('--accent')).toEqual(jasmine.arrayContaining([184, 74, 42]) as unknown as Rgb);
-    expect(getComputedStyle(root).getPropertyValue('--font-display')).toContain('Playfair Display');
+    const shopAccent = tokenColour('--accent');
+    const shopFont = getComputedStyle(root).getPropertyValue('--font-display');
+    const surfaceSubtle = tokenColour('--color-surface-subtle');
+    root.classList.add('admin-area');
+    expect(tokenColour('--accent')).toEqual(shopAccent);
+    expect(getComputedStyle(root).getPropertyValue('--font-display')).toBe(shopFont);
+    expect(tokenColour('--color-page')).toEqual(surfaceSubtle);
     root.setAttribute('data-theme', 'dark');
-    expect(tokenColour('--accent')).toEqual(jasmine.arrayContaining([240, 138, 108]) as unknown as Rgb);
+    root.classList.remove('admin-area');
+    const darkAccent = tokenColour('--accent');
+    const darkPage = tokenColour('--color-page');
+    root.classList.add('admin-area');
+    expect(tokenColour('--accent')).toEqual(darkAccent);
+    expect(tokenColour('--color-page')).toEqual(darkPage);
   });
 });

@@ -1,3 +1,8 @@
+<!-- Loading, not found or an error: the page still names itself once (the real heading comes with the data) -->
+@if (loading() || notFound() || loadError()) {
+  <div class="page-heading"><h1>{{ 'admin.titles.variants' | transloco }}</h1></div>
+}
+
 @if (loading()) {
   <p class="state-text">{{ 'common.loading' | transloco }}</p>
 } @else if (notFound()) {
