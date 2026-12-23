@@ -1,118 +1,123 @@
-# Scott.
+# Scott Shop 2.0: web app (Angular)
 
-Scott. is a modern Angular storefront for discovering and purchasing curated
-everyday products. The application includes product browsing, search,
-individual product pages, a persistent shopping cart, a simulated checkout
-flow, and a contact page.
+Scott Shop is an online store for Cambodia, in English and Khmer, with a light and a dark theme.
+This repository is the **web app**: the customer shop and the staff admin area.
+All data comes from the Laravel API in the sibling repository `scott-shop-api`.
 
-## Features
+The browser never decides prices, discounts, delivery fees or points: the API calculates them.
 
-- Responsive storefront home page with featured products
-- Product catalogue powered by the [Fake Store API](https://fakestoreapi.com/)
-- Search products by title, category, or description
-- Product detail pages with add-to-cart actions
-- Shopping cart with quantity controls, item removal, selection, and clearing
-- Cart and product caching with `localStorage`
-- Simulated payment confirmation using SweetAlert2
-- Contact page with contact details, message form, and map
-- Bootstrap 5 and Bootstrap Icons for layout and interface elements
+## Stack
 
-## Tech stack
+| Part | What we use |
+|---|---|
+| Framework | Angular 20 (standalone components, Signals, Reactive Forms) |
+| Styles | Our own design tokens (`src/styles.css`, `src/ui.css`), Bootstrap 5 grid, Bootstrap Icons (a trimmed icon font) |
+| Languages | Transloco, files in `public/i18n/` (shop) and `public/i18n/admin/` (admin), English and Khmer |
+| Dialogs | sweetalert2 |
+| Live updates | Laravel Echo + pusher-js, talking to Laravel Reverb |
+| QR codes | qrcode (KHQR / ABA payment screens) |
+| Tests | Karma + Jasmine (Chrome headless) |
 
-- [Angular](https://angular.dev/) 20
-- TypeScript 5.8
-- RxJS
-- Bootstrap 5
-- Bootstrap Icons
-- SweetAlert2
-- Fake Store API
+## Setup on Windows
 
-## Getting started
+You need **Node.js 20.19+, 22.12+ or 24** (tested with Node 24), **npm**, and **Google Chrome** (for the tests).
+The API must be running first (see the API README).
 
-### Prerequisites
-
-- Node.js 20.19 or newer
-- npm
-
-### Installation
-
-Clone the repository and install its dependencies:
-
-```bash
-git clone https://github.com/TryLyhak/SV11-12.git
-cd SV11-12
+```powershell
+git clone <this repository> ng_web
+cd ng_web
 npm install
 ```
 
-### Development server
+The API address is in `src/environments/environment.development.ts` (`apiUrl`, default `http://127.0.0.1:8000/api/v1`).
+For a deployed build, set `apiUrl` and the `realtime` block (Reverb key, host, port) in `src/environments/environment.ts`.
 
-Start the local development server:
+## Run it
 
-```bash
-npm start
+```powershell
+npx ng serve          # http://localhost:4500 (the port is set in angular.json)
 ```
 
-Open [http://localhost:4200](http://localhost:4200) in a browser. The
-application reloads automatically when source files change.
+The page reloads by itself when you save a file.
+Live chat and live notifications need Reverb running on the API side. Without it the app still works:
+it refreshes every few seconds (the admin chat shows "Live updates paused", the customer chat "Reconnecting...").
 
-## Available scripts
+## Tests and checks
 
-| Command | Description |
-| --- | --- |
-| `npm start` | Start the development server |
-| `npm run build` | Create a production build in `dist/` |
-| `npm run watch` | Build continuously using the development configuration |
-| `npm test` | Run unit tests with Karma |
-| `npm run ng -- generate component <name>` | Run an Angular CLI command |
+```powershell
+npm test -- --watch=false --browsers=ChromeHeadless
+```
 
-## Application routes
+`npm test` first runs two checks, then the Karma tests:
 
-| Route | Description |
-| --- | --- |
-| `/` | Home page with featured products |
-| `/product-page` | Full product catalogue and search results |
-| `/product/:id` | Product details |
-| `/cart` | Shopping cart and checkout flow |
-| `/contact` | Contact information and message form |
+- `npm run check:i18n`: every translation key exists in English and Khmer.
+- `npm run check:icons`: every icon used in the app is in the trimmed icon font (`npm run icons` rebuilds it).
 
-## Project structure
+Production build: `npx ng build` (output in `dist/`, which git ignores).
+To only check that the app compiles, build into a temporary folder:
+`npx ng build --configuration development --output-path <temp folder>`.
 
-```text
+## Folder structure
+
+```
 src/
-├── app/
-│   ├── cart/             # Cart view and checkout interactions
-│   ├── contact/          # Contact page
-│   ├── home/             # Storefront home page
-│   ├── product-detail/   # Single product view
-│   ├── product-page/     # Catalogue and search
-│   ├── services/         # Product and cart state management
-│   ├── navbar/           # Site navigation
-│   └── footer/           # Site footer
-├── public/               # Static application assets
-├── app.routes.ts         # Route definitions
-└── styles.css            # Global styles
+  styles.css, ui.css     design tokens and shared pieces (ui-btn, ui-field, ui-status, ui-table...)
+  app/
+    app.routes.ts        all routes (the admin routes are in admin/admin.routes.ts)
+    home/ product-page/ product-detail/ cart/ checkout/ orders/ order-detail/
+    wishlist/ compare/ account/ addresses/ loyalty/ notifications-page/   customer pages
+    login/ register/ forgot-password/ reset-password/                     sign-in pages
+    admin/               the staff area (one folder per page, shared CSS in admin-*.css)
+    services/            one service per API area (catalog, cart, order, payment, admin-...)
+    guards/ interceptors/ directives/ pipes/ utils/ ui/   shared code
+public/i18n/             translations (en.json, km.json; admin/en.json, admin/km.json)
+scripts/                 check-i18n.mjs, icons.mjs
+docs/khmer-review.md     Khmer texts waiting for a native speaker's review
 ```
 
-## Data and persistence
+## Features
 
-Products are loaded from `https://fakestoreapi.com/products` and cached in
-browser storage under the `products` key. Cart items are stored under the
-`myCart` key, so the cart remains available after refreshing the page in the
-same browser.
+**Shop:** home page with banners and flash sales, product list with category, price and sort filters,
+product page with variants (size, colour...), gallery, specs and reviews, cart, wishlist, compare (up to 4),
+recently viewed, coupons, loyalty points, checkout with saved addresses and delivery fee by province,
+payment by Cash on Delivery or online (KHQR and ABA through PayWay; ACLEDA in simulated mode only), order tracking,
+notifications, support chat, English/Khmer, light/dark.
 
-The checkout and contact forms are currently demonstration flows. They do not
-send payments, persist orders, or submit messages to a backend service.
+**Admin:** dashboard, orders (status steps, cancel, COD payment), payments (flagged payments, refunds),
+customers and loyalty, staff and roles, products, variants, product options, categories, stock history,
+reviews, coupons, flash sales, home banners, delivery fees, reports with CSV export, audit trail,
+support chat, notifications. Each menu item and page needs its own permission.
 
-## Building for production
+## Roles
 
-Create an optimized production build with:
+A staff member has one or more roles. The admin menu shows only the pages their permissions allow.
 
-```bash
-npm run build
-```
+| Role | Can use |
+|---|---|
+| super_admin | everything |
+| store_manager | everything except staff and roles, delivery fees, the audit trail, changing a customer's status and confirming a flagged payment by hand |
+| product_manager | products, options, categories, stock |
+| order_staff | orders, payments (view) |
+| customer_support | orders (view), customers (view), reviews, support chat |
+| customer | the shop only |
 
-The compiled output is written to the `dist/` directory.
+Test accounts (development database only, names only; the passwords are not in git):
+QA Store Manager, QA Product Manager, QA Order Staff, QA Customer Support, QA Tester One, QA Tester Two,
+Test Customer. The super admin is created by the API seeder from `SHOP_ADMIN_*` in the API's `.env`.
 
-## License
+## Payment modes
 
-This project is intended for educational and demonstration purposes.
+Set on the API (`PAYMENT_MODE` in its `.env`): `simulated` (a pretend bank, for development),
+`sandbox` (PayWay test system, no real money) or `production`. Cash on Delivery works in every mode.
+
+## Known issues
+
+- The initial bundle is about 684 kB, over the 500 kB budget (build warning). A plan to reduce it is in the Part 14 report.
+- `admin-chat.css` (6.0 kB) and `navbar.css` (6.0 kB) are over the 5 kB component style budget (warnings).
+- `product-detail.css` is close to its budget and has failed the production build before.
+- The brand and "in stock" filters on the product list are not built yet.
+- The flag dialog (Payments) only appears when a payment is flagged; normally there are none.
+- Without Reverb running, chat and notifications refresh every few seconds instead of live.
+- The language switcher's "|" divider has low contrast on purpose (decorative, hidden from screen readers).
+- Some Khmer texts still need a native speaker's review (`docs/khmer-review.md`).
+- A stray file named `h origin main` (an old saved `git log` output) is in the repository and can be removed.
