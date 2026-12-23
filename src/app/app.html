@@ -8,6 +8,21 @@
 <router-outlet />
 @if (!isAdminArea()) {
   <app-footer></app-footer>
-  <!-- "Chat with us": the floating button in every shop page -->
-  <app-chat-widget />
+  <!-- "Chat with us": the floating button in every shop page. Its code downloads after the page has
+       loaded (when the browser is idle), or at once if a page asks to open the chat. -->
+  @defer (on idle; when chatLauncher.request() !== null) {
+    <app-chat-widget />
+  } @error {
+    <!-- The chat's code could not be downloaded (offline, or the shop was just updated):
+         say so in the button's corner, only to the people who would have seen the button -->
+    @if (chatLauncher.available() && !chatNoteClosed()) {
+      <div class="chat-load-error">
+        <p role="status">{{ 'chat.loadError' | transloco }}</p>
+        <!-- It can cover the bottom of the page, so it can be closed -->
+        <button type="button" class="ui-icon-btn" [attr.aria-label]="'common.close' | transloco" (click)="closeChatNote()">
+          <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+      </div>
+    }
+  }
 }

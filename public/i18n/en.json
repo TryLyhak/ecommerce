@@ -251,6 +251,7 @@
     "prev": "Previous promotion",
     "next": "Next promotion",
     "showSlide": "Show slide {{ number }}",
+    "position": "Slide {{ current }} of {{ total }}",
     "bannerCta": "Shop now"
   },
   "product": {
@@ -747,7 +748,8 @@
     "read": "Read",
     "newMessages": "New messages",
     "closedNotice": "This chat was closed. Send a message to start a new one.",
-    "reconnecting": "Reconnecting... new messages may arrive a little late."
+    "reconnecting": "Reconnecting... new messages may arrive a little late.",
+    "loadError": "The chat could not load. Please refresh the page."
   },
   "titles": {
     "pattern": "{{ page }} | Scott Shop",

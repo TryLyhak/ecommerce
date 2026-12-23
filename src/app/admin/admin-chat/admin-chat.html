@@ -39,7 +39,7 @@
         }
         @for (row of conversations(); track row.id) {
           <li>
-            <button type="button" class="row" [id]="'chat-row-' + row.id" [class.active]="row.id === selectedId()" [attr.aria-current]="row.id === selectedId() ? 'true' : null" [class.unread]="row.unread_count > 0" (click)="openFromList(row.id)">
+            <button type="button" class="chat-row" [id]="'chat-row-' + row.id" [class.active]="row.id === selectedId()" [attr.aria-current]="row.id === selectedId() ? 'true' : null" [class.unread]="row.unread_count > 0" (click)="openFromList(row.id)">
               <span class="row-top">
                 <strong>{{ row.customer.name }}</strong>
                 <small>{{ row.last_message_at | localDate: 'MMM d, h:mm a' }}</small>

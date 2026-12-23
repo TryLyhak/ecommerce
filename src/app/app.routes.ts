@@ -1,5 +1,4 @@
 import { InMemoryScrollingOptions, Routes } from '@angular/router';
-import { Home } from './home/home';
 import { NotFound } from './not-found/not-found';
 import { authGuard } from './guards/auth.guard';
 import { guestGuard } from './guards/guest.guard';
@@ -12,12 +11,12 @@ export const SHOP_SCROLLING: InMemoryScrollingOptions = {
 };
 
 // "title" is a translation key: TranslatedTitleStrategy turns it into the tab title.
-// Home and the 404 page come with the first download. Every other page is "lazy": its code
-// downloads the first time someone opens it (loadComponent), which keeps the first download small.
+// Only the 404 page comes with the first download. Every other page, the home page too, is "lazy":
+// its code downloads the first time someone opens it (loadComponent), which keeps the first download small.
 // The addresses, titles and guards are exactly the same as before.
 export const routes: Routes = [
   { path: 'cart', loadComponent: () => import('./cart/cart').then((m) => m.cart), title: 'titles.cart' },
-  { path: '', component: Home, title: 'titles.home' },
+  { path: '', loadComponent: () => import('./home/home').then((m) => m.Home), title: 'titles.home' },
   { path: 'contact', loadComponent: () => import('./contact/contact').then((m) => m.Contact), title: 'titles.contact' },
   {
     path: 'product-page',

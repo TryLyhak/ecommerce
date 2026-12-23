@@ -146,6 +146,7 @@ export class ChatWidget {
           this.toggle();
         }
         this.returnFocusTo = request.opener;
+        this.launcher.clear(); // done: a new chat widget must not open again from this request
       });
     });
 

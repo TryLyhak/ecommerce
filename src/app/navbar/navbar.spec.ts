@@ -1,4 +1,4 @@
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { computed, signal } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
@@ -22,6 +22,7 @@ function fakeAuth(options: { loggedIn: boolean; staff?: boolean; name?: string }
 }
 
 describe('Navbar', () => {
+  let fixture: ComponentFixture<Navbar>;
   const render = (auth: ReturnType<typeof fakeAuth>): HTMLElement => {
     TestBed.configureTestingModule({
       imports: [Navbar, translocoTesting()],
@@ -32,7 +33,7 @@ describe('Navbar', () => {
         { provide: AuthService, useValue: auth },
       ],
     });
-    const fixture = TestBed.createComponent(Navbar);
+    fixture = TestBed.createComponent(Navbar);
     fixture.detectChanges();
     return fixture.nativeElement;
   };
@@ -63,9 +64,52 @@ describe('Navbar', () => {
     const button = page.querySelector('.account-button')!;
     expect(button.textContent).toContain('Account');
     expect(page.querySelector('.account-menu .dropdown-header')!.textContent).toContain('QA Tester One (edited)');
-    expect(button.getAttribute('data-bs-toggle')).toBe('dropdown');
+    expect(button.getAttribute('aria-expanded')).toBe('false');
     expect(button.getAttribute('aria-label')).toBe('Account menu: QA Tester One (edited)');
     expect(menuTexts(page)).toEqual(['My account', 'Logout']);
+  });
+
+  it('opens the account menu with a click or the arrow keys, and Escape closes it on the button', async () => {
+    const page = render(fakeAuth({ loggedIn: true, staff: true, name: 'Scott' }));
+    document.body.appendChild(page); // focus() needs the page in the document
+    // The menu is for computers (.wide-only hides it on the narrow test window): show it here
+    page.querySelector<HTMLElement>('.account-menu')!.style.display = 'block';
+    const button = page.querySelector<HTMLButtonElement>('.account-button')!;
+    const menu = page.querySelector('.account-menu .dropdown-menu')!;
+    const focused = () => document.activeElement?.textContent?.trim();
+    // Press a key on the focused element, then let Angular draw and the focus move
+    const press = async (key: string) => {
+      document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+      fixture.detectChanges();
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    };
+
+    button.click();
+    fixture.detectChanges();
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    expect(menu.classList).toContain('show');
+    button.click();
+    fixture.detectChanges();
+    expect(menu.classList).not.toContain('show');
+
+    button.focus();
+    await press('ArrowDown'); // opens on the first item
+    expect(menu.classList).toContain('show');
+    expect(focused()).toBe('My account');
+    await press('ArrowDown');
+    await press('ArrowDown');
+    await press('ArrowDown'); // the last item stays (no wrap-around)
+    expect(focused()).toBe('Logout');
+    await press('ArrowUp');
+    expect(focused()).toBe('Admin');
+
+    await press('Escape');
+    expect(menu.classList).not.toContain('show');
+    expect(document.activeElement).toBe(button);
+
+    await press('ArrowUp'); // from the button, Arrow Up opens on the last item
+    expect(focused()).toBe('Logout');
+    page.remove();
   });
 
   it('adds the Admin link for staff only', () => {
@@ -74,16 +118,23 @@ describe('Navbar', () => {
     expect(menuTexts(page)).toEqual(['My account', 'Admin', 'Logout']);
   });
 
-  it('logs out from the menu', () => {
+  it('logs out from the menu, then puts the focus on the home page heading', async () => {
     const auth = fakeAuth({ loggedIn: true });
     const page = render(auth);
+    // A stand-in for the home page the shop goes to
+    const home = document.createElement('main');
+    home.innerHTML = '<h1>Home</h1>';
+    document.body.appendChild(home);
 
     const logout = [...page.querySelectorAll<HTMLButtonElement>('.account-menu button.dropdown-item')].find(
       (item) => item.textContent!.includes('Logout'),
     )!;
     logout.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
 
     expect(auth.logout).toHaveBeenCalled();
+    expect(document.activeElement).toBe(home.querySelector('h1'));
+    home.remove();
   });
 
   it('shows "Clear search" only when there is a search to clear', () => {

@@ -1,4 +1,4 @@
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
@@ -20,12 +20,13 @@ const banner = (id: number, extra: Partial<Banner> = {}): Banner => ({
 });
 
 describe('Slider (home carousel)', () => {
+  let fixture: ComponentFixture<Slider>;
   const render = (banners: Banner[] | null) => {
     TestBed.configureTestingModule({
       imports: [Slider, translocoTesting()],
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     });
-    const fixture = TestBed.createComponent(Slider);
+    fixture = TestBed.createComponent(Slider);
     fixture.componentRef.setInput('banners', banners);
     fixture.detectChanges();
     return fixture.nativeElement as HTMLElement;
@@ -45,16 +46,92 @@ describe('Slider (home carousel)', () => {
     expect(page.querySelector('.hero-controls')).toBeNull();
   });
 
-  it('never plays by itself, and shows three true trust badges', () => {
+  // Which slide and which dot are active, e.g. "1/1" = the second slide and the second dot
+  const shown = (page: HTMLElement) => {
+    fixture.detectChanges();
+    const slide = [...page.querySelectorAll('.carousel-item')].findIndex((item) => item.classList.contains('active'));
+    const dots = [...page.querySelectorAll('.carousel-indicators button')];
+    const dot = dots.findIndex((button) => button.classList.contains('active') && button.getAttribute('aria-current') === 'true');
+    return `${slide}/${dot}`;
+  };
+
+  it('never plays by itself, and shows three true trust badges', async () => {
     const page = render([banner(1), banner(2)]);
-    const carousel = page.querySelector('.carousel')!;
-    expect(carousel.hasAttribute('data-bs-ride')).toBeFalse();
-    expect(carousel.getAttribute('data-bs-interval')).toBe('false');
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(shown(page)).toBe('0/0'); // still the first banner: no timer moves it
+    expect(page.querySelector('.carousel')!.hasAttribute('data-bs-ride')).toBeFalse();
     expect([...page.querySelectorAll('.hero-trust li')].map((li) => li.textContent!.trim())).toEqual([
       'Cash on delivery',
       'KHQR payments',
       'Delivery to your province',
     ]);
+  });
+
+  it('moves with the arrows, the dots and the Left / Right keys, and wraps around', async () => {
+    const page = render([banner(1), banner(2), banner(3)]);
+    const [prev, next] = [...page.querySelectorAll<HTMLButtonElement>('.hero-controls > .ui-icon-btn')];
+    const wait = () => new Promise((resolve) => setTimeout(resolve, 20)); // no CSS animation in the tests
+
+    next.click();
+    await wait();
+    expect(shown(page)).toBe('1/1');
+    prev.click();
+    await wait();
+    prev.click(); // from the first banner back to the last
+    await wait();
+    expect(shown(page)).toBe('2/2');
+    page.querySelectorAll<HTMLButtonElement>('.carousel-indicators button')[0].click();
+    await wait();
+    expect(shown(page)).toBe('0/0');
+
+    const hero = page.querySelector('.carousel')!;
+    hero.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    await wait();
+    expect(shown(page)).toBe('1/1');
+    hero.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+    await wait();
+    expect(shown(page)).toBe('0/0');
+  });
+
+  it('tells screen readers the new slide after a change, and says nothing on first load', async () => {
+    const page = render([banner(1), banner(2), banner(3)]);
+    const live = page.querySelector('[aria-live="polite"]')!;
+    expect(live.getAttribute('aria-atomic')).toBe('true');
+    expect(live.textContent!.trim()).toBe(''); // first load: silent
+
+    page.querySelector<HTMLButtonElement>('.hero-controls > .ui-icon-btn:last-child')!.click();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    fixture.detectChanges();
+    expect(live.textContent!.trim()).toBe('Slide 2 of 3');
+
+    // The banners reload (not the visitor's doing): nothing new is read out
+    fixture.componentRef.setInput('banners', [banner(1), banner(2)]);
+    fixture.detectChanges();
+    expect(page.querySelector('[aria-live="polite"]')!.textContent!.trim()).toBe('');
+  });
+
+  it('keeps the keyboard focus when the arrow keys are pressed on a slide link', async () => {
+    // The first banner has a link, the second has none: the focus goes to the second dot
+    const page = render([banner(1, { button_text: 'Shop', link_url: '/product-page' }), banner(2)]);
+    document.body.appendChild(page);
+    const link = page.querySelector<HTMLElement>('.carousel-item.active a')!;
+    link.focus();
+    link.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    await new Promise((resolve) => setTimeout(resolve, 20));
+
+    expect(shown(page)).toBe('1/1');
+    expect(document.activeElement).toBe(page.querySelectorAll('.carousel-indicators button')[1]);
+    page.remove();
+  });
+
+  it('goes back to the first banner when the list reloads shorter', async () => {
+    const page = render([banner(1), banner(2), banner(3)]);
+    page.querySelectorAll<HTMLButtonElement>('.carousel-indicators button')[2].click();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(shown(page)).toBe('2/2');
+
+    fixture.componentRef.setInput('banners', [banner(1), banner(2)]);
+    expect(shown(page)).toBe('0/0'); // never an empty hero
   });
 
   it('shows the banners in order, with shop links only', () => {

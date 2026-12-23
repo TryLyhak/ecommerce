@@ -173,3 +173,10 @@
     background: var(--surface);
   }
 }
+
+/* After Logout the focus goes to the page heading. With banners it is only for screen readers
+   (too small to show a ring), so keyboard users see the ring around the hero instead. */
+.hero:has(> h1.visually-hidden:focus-visible) {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}

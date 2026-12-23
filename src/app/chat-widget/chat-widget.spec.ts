@@ -5,10 +5,12 @@ import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { translocoTesting } from '../../testing/transloco-testing';
 import { AuthService } from '../services/auth.service';
+import { ChatLauncher } from '../services/chat-launcher.service';
 import { ChatWidget } from './chat-widget';
 
 describe('ChatWidget (visitor)', () => {
-  const setup = () => {
+  // beforeDraw: runs after the test module is ready, just before the widget is drawn
+  const setup = (beforeDraw?: () => void) => {
     TestBed.configureTestingModule({
       imports: [ChatWidget, translocoTesting()],
       providers: [
@@ -26,6 +28,7 @@ describe('ChatWidget (visitor)', () => {
         },
       ],
     });
+    beforeDraw?.();
     const fixture = TestBed.createComponent(ChatWidget);
     fixture.detectChanges();
     const page: HTMLElement = fixture.nativeElement;
@@ -69,5 +72,31 @@ describe('ChatWidget (visitor)', () => {
     expect(page.querySelector('.chat-panel')).toBeNull();
     expect(document.activeElement).toBe(page.querySelector('.chat-fab'));
     page.remove();
+  });
+
+  it('opens once for a page that asks (contact page), and not again when it is drawn again', async () => {
+    // The contact page asks before the widget exists (its code is still downloading)
+    const opener = document.createElement('button');
+    document.body.appendChild(opener);
+    let launcher!: ChatLauncher;
+    const first = setup(() => {
+      launcher = TestBed.inject(ChatLauncher);
+      launcher.open(opener);
+    });
+    expect(first.page.querySelector('.chat-panel')).withContext('opened for the request').not.toBeNull();
+    expect(launcher.request()).withContext('the request is used up').toBeNull();
+
+    // Shop -> admin -> shop: the app removes the widget and draws a new one
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(document.activeElement).withContext('focus back on the page button').toBe(opener);
+    first.fixture.destroy();
+    first.page.remove();
+
+    const again = TestBed.createComponent(ChatWidget);
+    again.detectChanges();
+    expect(again.nativeElement.querySelector('.chat-panel')).withContext('stays closed').toBeNull();
+    expect(again.nativeElement.querySelector('.chat-fab')).not.toBeNull();
+    opener.remove();
   });
 });

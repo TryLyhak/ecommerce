@@ -69,13 +69,21 @@
       }
 
       @if (auth.isLoggedIn()) {
-        <!-- The account menu (Bootstrap dropdown). The name is inside, so a long name never breaks the row. -->
-        <div class="dropdown account-menu wide-only">
+        <!-- The account menu (Bootstrap's dropdown look, opened by navbar.ts). The name is inside, so a long
+             name never breaks the row. data-bs-popper="static": Bootstrap's CSS places it under the button. -->
+        <div
+          class="dropdown account-menu wide-only"
+          #accountBox
+          (keydown)="onAccountKeydown($event)"
+          (focusout)="onAccountFocusOut($event)"
+        >
           <button
+            #accountToggle
             type="button"
             class="header-icon account-button"
-            data-bs-toggle="dropdown"
-            aria-expanded="false"
+            [class.show]="accountOpen()"
+            [attr.aria-expanded]="accountOpen()"
+            (click)="toggleAccount()"
             [attr.aria-label]="('nav.accountMenu' | transloco) + ': ' + (auth.user()?.name ?? '')"
           >
             @if (auth.user()?.avatar; as avatar) {
@@ -85,7 +93,7 @@
             }
             <span class="header-icon-label">{{ 'nav.account' | transloco }}</span>
           </button>
-          <ul class="dropdown-menu dropdown-menu-end">
+          <ul class="dropdown-menu dropdown-menu-end" data-bs-popper="static" [class.show]="accountOpen()">
             <li><p class="dropdown-header">{{ auth.user()?.name }}</p></li>
             <li>
               <a class="dropdown-item" routerLink="/account" routerLinkActive="active">

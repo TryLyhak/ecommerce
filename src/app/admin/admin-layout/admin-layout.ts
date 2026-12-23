@@ -28,6 +28,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { LanguageSwitcher } from '../../language-switcher/language-switcher';
 import { ThemeToggle } from '../../theme-toggle/theme-toggle';
 import { NotificationBell } from '../../notification-bell/notification-bell';
+import { focusMainHeading } from '../../utils/focus-main-heading';
 
 // The menu groups, in the order they appear. main = the Dashboard alone, with no group name.
 // Grouping is only for the eye: which items show still depends on the permissions alone.
@@ -330,7 +331,8 @@ export class AdminLayout {
   logout(): void {
     const finish = () => {
       this.cartStore.reset();
-      this.router.navigateByUrl('/');
+      // The Logout button is gone now: start the keyboard focus at the home page's heading
+      this.router.navigateByUrl('/').then(() => focusMainHeading());
     };
     // The session is cleared even if the request fails, so we leave the page either way
     this.auth.logout().subscribe({ next: finish, error: finish });

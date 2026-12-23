@@ -2,17 +2,23 @@
   <!-- Loading: keeps the space so the page does not jump -->
   <div class="hero hero-placeholder" aria-hidden="true"></div>
 } @else {
-  <!-- One wide cream panel. No auto-play (no data-bs-ride); arrows and dots only with 2+ banners. -->
-  <div id="shopHero" class="carousel slide hero" data-bs-interval="false">
+  <!-- One wide cream panel. No auto-play; arrows and dots only with 2+ banners (slider.ts moves it). -->
+  <div
+    id="shopHero"
+    class="carousel slide hero pointer-event"
+    (keydown)="onKeydown($event)"
+    (touchstart)="onTouchStart($event)"
+    (touchend)="onTouchEnd($event)"
+  >
     @if (banners()!.length > 0) {
       <!-- The page title for screen readers; the banner titles are below it -->
       <h1 class="visually-hidden">{{ 'home.titleStart' | transloco }} {{ 'home.titleEm' | transloco }}</h1>
     }
 
-    <div class="carousel-inner">
-      @for (banner of banners(); track banner.id; let first = $first) {
+    <div class="carousel-inner" #track>
+      @for (banner of banners(); track banner.id; let i = $index, first = $first) {
         <!-- A banner from the admin area: its title stays one colour (decision D4) -->
-        <div class="carousel-item" [class.active]="first">
+        <div class="carousel-item" [class.active]="i === current()">
           <div class="hero-slide">
             <div class="hero-text">
               <h2 class="hero-title">{{ banner | localized: 'title' }}</h2>
@@ -62,25 +68,30 @@
     </ul>
 
     @if (banners()!.length > 1) {
+      <!-- Read out (politely) after a slide change; empty on first load, so nothing is said then -->
+      <p class="visually-hidden" aria-live="polite" aria-atomic="true">
+        @if (announce()) {
+          {{ 'slider.position' | transloco: { current: current() + 1, total: count() } }}
+        }
+      </p>
       <div class="hero-controls">
         <button
           type="button"
           class="ui-icon-btn"
-          data-bs-target="#shopHero"
-          data-bs-slide="prev"
+          (click)="prev()"
           [attr.aria-label]="'slider.prev' | transloco"
         >
           <i class="bi bi-chevron-left" aria-hidden="true"></i>
         </button>
-        <!-- Bootstrap moves the "active" dot (it looks for .carousel-indicators inside the carousel) -->
+        <!-- The dots. data-bs-target stays only for Bootstrap's dot CSS (and ours in slider.css). -->
         <div class="carousel-indicators">
-          @for (banner of banners(); track banner.id; let i = $index, first = $first) {
+          @for (banner of banners(); track banner.id; let i = $index) {
             <button
               type="button"
               data-bs-target="#shopHero"
-              [attr.data-bs-slide-to]="i"
-              [class.active]="first"
-              [attr.aria-current]="first ? 'true' : null"
+              (click)="show(i)"
+              [class.active]="i === current()"
+              [attr.aria-current]="i === current() ? 'true' : null"
               [attr.aria-label]="'slider.showSlide' | transloco: { number: i + 1 }"
             ></button>
           }
@@ -88,8 +99,7 @@
         <button
           type="button"
           class="ui-icon-btn"
-          data-bs-target="#shopHero"
-          data-bs-slide="next"
+          (click)="next()"
           [attr.aria-label]="'slider.next' | transloco"
         >
           <i class="bi bi-chevron-right" aria-hidden="true"></i>

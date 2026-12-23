@@ -1,4 +1,3 @@
-import Swal from 'sweetalert2';
 import { translate } from '@jsverse/transloco';
 
 /** How long a normal toast stays (an error stays until it is closed) */
@@ -14,26 +13,32 @@ export function showToast(
   title: string,
 ): void {
   const staysOpen = icon === 'error';
+  // Read the text now (the language could change while sweetalert2 downloads)
+  const closeLabel = translate('common.close');
 
-  Swal.fire({
-    toast: true,
-    position: 'top-end',
-    icon,
-    title,
-    showConfirmButton: false,
-    showCloseButton: true,
-    closeButtonAriaLabel: translate('common.close'),
-    timer: staysOpen ? undefined : TOAST_TIME_MS,
-    timerProgressBar: !staysOpen,
-    didOpen: (toast) => {
-      if (staysOpen) {
-        return;
-      }
-      // Pause the countdown while it is being read
-      toast.addEventListener('mouseenter', Swal.stopTimer);
-      toast.addEventListener('mouseleave', Swal.resumeTimer);
-      toast.addEventListener('focusin', Swal.stopTimer);
-      toast.addEventListener('focusout', Swal.resumeTimer);
-    },
-  });
+  // sweetalert2 (about 76 kB) is downloaded the first time a toast opens, not when the shop starts.
+  // The browser keeps it after that, so later toasts open at once.
+  void import('sweetalert2').then(({ default: Swal }) =>
+    Swal.fire({
+      toast: true,
+      position: 'top-end',
+      icon,
+      title,
+      showConfirmButton: false,
+      showCloseButton: true,
+      closeButtonAriaLabel: closeLabel,
+      timer: staysOpen ? undefined : TOAST_TIME_MS,
+      timerProgressBar: !staysOpen,
+      didOpen: (toast) => {
+        if (staysOpen) {
+          return;
+        }
+        // Pause the countdown while it is being read
+        toast.addEventListener('mouseenter', Swal.stopTimer);
+        toast.addEventListener('mouseleave', Swal.resumeTimer);
+        toast.addEventListener('focusin', Swal.stopTimer);
+        toast.addEventListener('focusout', Swal.resumeTimer);
+      },
+    }),
+  ).catch((error: unknown) => console.error('The message box could not be loaded', error));
 }

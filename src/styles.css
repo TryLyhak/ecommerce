@@ -283,7 +283,8 @@ html:not(.admin-area) {
     scroll-padding-bottom: calc(var(--buy-bar-height) + var(--space-4));
   }
 
-  html:has(.ui-sticky-bar) .chat-widget:not(.is-open) {
+  html:has(.ui-sticky-bar) .chat-widget:not(.is-open),
+  html:has(.ui-sticky-bar) .chat-load-error {
     bottom: calc(var(--buy-bar-height) + var(--space-3));
   }
 }
@@ -293,7 +294,8 @@ html:not(.admin-area) {
     scroll-padding-bottom: calc(var(--buy-bar-height) + var(--space-4));
   }
 
-  html.has-buy-bar .chat-widget:not(.is-open) {
+  html.has-buy-bar .chat-widget:not(.is-open),
+  html.has-buy-bar .chat-load-error {
     bottom: calc(var(--buy-bar-height) + var(--space-3));
   }
 
@@ -416,6 +418,16 @@ a {
 main[tabindex='-1']:focus,
 router-outlet + [tabindex='-1']:focus {
   outline: none;
+}
+
+/* A page heading focused by the app (after Logout): a ring only for keyboard users */
+main h1[tabindex='-1']:focus:not(:focus-visible) {
+  outline: none;
+}
+
+main h1[tabindex='-1']:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
 }
 
 button,

@@ -7,3 +7,35 @@ app-root {
 router-outlet {
   display: block;
 }
+
+/* Shown in place of the chat button when the chat's code could not be downloaded */
+.chat-load-error {
+  position: fixed;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: 1040;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  max-width: min(320px, calc(100vw - 2 * var(--space-5)));
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  box-shadow: var(--shadow-lg);
+}
+
+.chat-load-error p {
+  margin: 0;
+  align-self: center;
+}
+
+/* Phones: the same corner as the round chat button */
+@media (max-width: 575.98px) {
+  .chat-load-error {
+    right: var(--space-4);
+    bottom: var(--space-4);
+  }
+}

@@ -1,4 +1,4 @@
-import { Component, DOCUMENT, inject } from '@angular/core';
+import { Component, DOCUMENT, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -7,6 +7,7 @@ import { ChatWidget } from './chat-widget/chat-widget';
 import { Footer } from './footer/footer';
 import { Navbar } from './navbar/navbar';
 import { AuthService } from './services/auth.service';
+import { ChatLauncher } from './services/chat-launcher.service';
 import { CartStore } from './services/cart-store.service';
 import { ThemeService } from './services/theme.service';
 import { markAdminArea } from './utils/admin-area';
@@ -23,6 +24,10 @@ export class App {
   private router = inject(Router);
   // Started with the app, so it follows the device setting even before a toggle is shown
   private theme = inject(ThemeService);
+  // A page asked to open the chat (e.g. the contact page): load the chat widget at once if it is not here yet
+  protected readonly chatLauncher = inject(ChatLauncher);
+  // The "chat could not load" note was closed with its × button
+  protected readonly chatNoteClosed = signal(false);
 
   // True while the address starts with /admin: the admin area has its own layout
   readonly isAdminArea = toSignal(
@@ -42,7 +47,14 @@ export class App {
         filter((event): event is NavigationEnd => event instanceof NavigationEnd),
         takeUntilDestroyed(),
       )
-      .subscribe((event) => markAdminArea(root, event.urlAfterRedirects));
+      .subscribe((event) => {
+        markAdminArea(root, event.urlAfterRedirects);
+        // The admin area has no chat: forget a request that no chat widget took
+        // (otherwise the chat would open by itself back in the shop)
+        if (event.urlAfterRedirects.startsWith('/admin')) {
+          this.chatLauncher.clear();
+        }
+      });
   }
 
   ngOnInit(): void {
@@ -54,6 +66,14 @@ export class App {
 
     // The cart loads from the API when signed in, or from the browser for visitors
     this.cartStore.refresh().subscribe();
+  }
+
+  // The × on the "chat could not load" note: hide it and keep the keyboard focus on the page
+  closeChatNote(): void {
+    this.chatNoteClosed.set(true);
+    const main = document.querySelector<HTMLElement>('main');
+    main?.setAttribute('tabindex', '-1');
+    main?.focus();
   }
 
   // The "Skip to main content" link: moves the keyboard focus past the navigation.

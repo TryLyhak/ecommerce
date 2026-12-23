@@ -116,4 +116,17 @@ describe('AdminChat page', () => {
     // The filter buttons say which one is chosen
     expect(fixture.nativeElement.querySelector('.seg button[aria-pressed="true"]').textContent).toContain('Open');
   });
+
+  it('draws each chat in the list as our own .chat-row, lined up with the list (no Bootstrap grid margins)', () => {
+    const fixture = render([]);
+    document.body.appendChild(fixture.nativeElement);
+    const row = fixture.nativeElement.querySelector('.rows button') as HTMLButtonElement;
+
+    expect(row.classList).toContain('chat-row');
+    expect(row.classList).not.toContain('row');
+    const style = getComputedStyle(row);
+    expect([style.marginLeft, style.marginRight]).toEqual(['0px', '0px']);
+    expect(row.getBoundingClientRect().left).toBe(row.parentElement!.getBoundingClientRect().left);
+    fixture.nativeElement.remove();
+  });
 });

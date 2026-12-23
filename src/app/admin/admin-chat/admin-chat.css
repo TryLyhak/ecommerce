@@ -85,7 +85,8 @@
   list-style: none;
 }
 
-.row {
+/* One chat in the list (not Bootstrap's .row: a grid row with -12px side margins) */
+.chat-row {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
@@ -99,12 +100,12 @@
   cursor: pointer;
 }
 
-.row:hover {
+.chat-row:hover {
   background: var(--surface-2);
 }
 
 /* The open chat: a bar on the left, not only a colour */
-.row.active {
+.chat-row.active {
   background: var(--surface-2);
   box-shadow: inset 3px 0 0 var(--ink);
 }
@@ -129,7 +130,7 @@
   text-overflow: ellipsis;
 }
 
-.row.unread .preview {
+.chat-row.unread .preview {
   color: var(--ink);
   font-weight: 600;
 }
@@ -406,14 +407,14 @@
 }
 
 .seg button:focus-visible,
-.row:focus-visible,
+.chat-row:focus-visible,
 .assign select:focus-visible,
 .search:focus-visible {
   outline: var(--focus-outline);
   outline-offset: 2px;
 }
 
-.row:focus-visible {
+.chat-row:focus-visible {
   outline-offset: -2px;
 }
 

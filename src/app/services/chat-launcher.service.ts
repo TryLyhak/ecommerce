@@ -23,4 +23,10 @@ export class ChatLauncher {
   open(opener: HTMLElement | null = null): void {
     this.request.set({ opener });
   }
+
+  // The widget calls this once it has opened the panel, so an old request is never used twice
+  // (for example when the widget is drawn again after a visit to the admin area)
+  clear(): void {
+    this.request.set(null);
+  }
 }

@@ -19,6 +19,7 @@ import { PluralKeyPipe } from '../pipes/plural-key.pipe';
 import { LocalizedPipe } from '../pipes/localized.pipe';
 import { Drawer } from '../ui/drawer/drawer';
 import { MiniCart } from '../mini-cart/mini-cart';
+import { focusMainHeading } from '../utils/focus-main-heading';
 
 // The shop header: a thin top bar, the main row (name, search, account, wishlist, cart)
 // and the category row with the "Categories" menu. On phones the links move into a menu drawer.
@@ -42,6 +43,7 @@ import { MiniCart } from '../mini-cart/mini-cart';
   styleUrl: './navbar.css',
   host: {
     '(document:click)': 'onDocumentClick($event)',
+    '(document:keydown.escape)': 'onDocumentEscape()',
   },
 })
 export class Navbar {
@@ -69,6 +71,7 @@ export class Navbar {
   readonly megaOpen = signal(false); // the "Categories" menu (computers)
   readonly menuOpen = signal(false); // the menu drawer (phones)
   readonly cartOpen = signal(false); // the mini cart drawer
+  readonly accountOpen = signal(false); // the account menu (computers)
 
   // The real category tree from the API (active categories only, in the admin's order)
   readonly categories = signal<Category[]>([]);
@@ -88,6 +91,8 @@ export class Navbar {
 
   private readonly megaBox = viewChild<ElementRef<HTMLElement>>('megaBox');
   private readonly megaToggle = viewChild<ElementRef<HTMLButtonElement>>('megaToggle');
+  private readonly accountBox = viewChild<ElementRef<HTMLElement>>('accountBox');
+  private readonly accountToggle = viewChild<ElementRef<HTMLButtonElement>>('accountToggle');
 
   // Read out by screen readers when the cart count changes (an empty text says nothing)
   cartAnnouncement = signal<number | null>(null);
@@ -122,6 +127,7 @@ export class Navbar {
         this.megaOpen.set(false);
         this.menuOpen.set(false);
         this.cartOpen.set(false);
+        this.accountOpen.set(false);
       });
 
     this.loadMenuData();
@@ -187,6 +193,71 @@ export class Navbar {
     if (this.megaOpen() && !this.megaBox()?.nativeElement.contains(event.target as Node)) {
       this.megaOpen.set(false);
     }
+    // The account menu closes on any click except on its own button (that one toggles it),
+    // so choosing an item closes it too
+    if (this.accountOpen() && !this.accountToggle()?.nativeElement.contains(event.target as Node)) {
+      this.accountOpen.set(false);
+    }
+  }
+
+  // ---- The account menu (it used Bootstrap's dropdown script; now a few lines here) ----
+  toggleAccount(): void {
+    this.accountOpen.update((open) => !open);
+  }
+
+  // The links and the logout button inside the open menu
+  private accountItems(): HTMLElement[] {
+    const box = this.accountBox()?.nativeElement;
+    return box ? Array.from(box.querySelectorAll<HTMLElement>('.dropdown-menu .dropdown-item')) : [];
+  }
+
+  // Keyboard, as before: Arrow Down / Up on the button open the menu on its first / last item;
+  // inside the menu they move one item (no wrap-around); Escape closes it and returns to the button
+  onAccountKeydown(event: KeyboardEvent): void {
+    if (event.key === 'Escape') {
+      if (this.accountOpen()) {
+        event.preventDefault();
+        event.stopPropagation(); // only the menu closes, not the chat panel too
+        this.accountOpen.set(false);
+        this.accountToggle()?.nativeElement.focus();
+      }
+      return;
+    }
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') {
+      return;
+    }
+    event.preventDefault();
+
+    this.accountOpen.set(true);
+    // Wait one tick: a menu that was closed is hidden (display: none) until Angular shows it
+    setTimeout(() => {
+      const items = this.accountItems();
+      const index = items.indexOf(document.activeElement as HTMLElement);
+      if (index === -1) {
+        // From the button: Arrow Down goes to the first item, Arrow Up to the last (as Bootstrap did)
+        (event.key === 'ArrowDown' ? items[0] : items.at(-1))?.focus();
+        return;
+      }
+      const next = event.key === 'ArrowDown' ? index + 1 : index - 1;
+      items[Math.min(Math.max(next, 0), items.length - 1)]?.focus();
+    });
+  }
+
+  // Escape pressed somewhere else on the page (e.g. Safari leaves the focus on the page after a click):
+  // the open account menu still closes, as it did with Bootstrap
+  onDocumentEscape(): void {
+    if (this.accountOpen()) {
+      this.accountOpen.set(false);
+      this.accountToggle()?.nativeElement.focus();
+    }
+  }
+
+  // Leaving the menu with Tab closes it
+  onAccountFocusOut(event: FocusEvent): void {
+    const next = event.relatedTarget as Node | null;
+    if (next && !this.accountBox()?.nativeElement.contains(next)) {
+      this.accountOpen.set(false);
+    }
   }
 
   // A link inside the phone menu closes the drawer, even when it points to the page we are on
@@ -201,7 +272,8 @@ export class Navbar {
     this.menuOpen.set(false);
     const finish = () => {
       this.cartStore.reset();
-      this.router.navigateByUrl('/');
+      // The Logout button is gone now: start the keyboard focus at the home page's heading
+      this.router.navigateByUrl('/').then(() => focusMainHeading());
     };
     // The session is cleared even if the request fails, so we leave the page either way
     this.auth.logout().subscribe({ next: finish, error: finish });
