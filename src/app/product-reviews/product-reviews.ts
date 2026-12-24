@@ -209,7 +209,7 @@ export class ProductReviews {
     }
 
     Swal.fire({
-      title: translate('reviews.deleteTitle'),
+      titleText: translate('reviews.deleteTitle'),
       text: translate('common.cannotUndo'),
       icon: 'warning',
       showCancelButton: true,

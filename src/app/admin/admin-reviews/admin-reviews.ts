@@ -138,7 +138,7 @@ export class AdminReviews {
     }
 
     Swal.fire({
-      title: translate('admin.reviews.deleteTitle'),
+      titleText: translate('admin.reviews.deleteTitle'),
       text: translate('admin.reviews.deleteText'),
       icon: 'warning',
       showCancelButton: true,

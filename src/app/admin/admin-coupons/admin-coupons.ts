@@ -304,7 +304,7 @@ export class AdminCoupons {
     }
 
     Swal.fire({
-      title: translate('admin.coupons.deleteTitle', { code: coupon.code }),
+      titleText: translate('admin.coupons.deleteTitle', { code: coupon.code }),
       text: translate('admin.coupons.deleteText'),
       icon: 'warning',
       showCancelButton: true,

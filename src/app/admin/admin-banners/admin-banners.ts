@@ -248,7 +248,7 @@ export class AdminBanners implements OnInit, OnDestroy {
 
   deleteBanner(banner: AdminBanner): void {
     Swal.fire({
-      title: translate('admin.banners.deleteTitle', { name: banner.title }),
+      titleText: translate('admin.banners.deleteTitle', { name: banner.title }),
       text: translate('admin.banners.deleteText'),
       icon: 'warning',
       showCancelButton: true,

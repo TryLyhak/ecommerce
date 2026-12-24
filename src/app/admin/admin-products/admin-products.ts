@@ -199,7 +199,7 @@ export class AdminProducts {
     const done = translate(`${group}.done`);
 
     Swal.fire({
-      title: translate(`${group}.title`),
+      titleText: translate(`${group}.title`),
       text: translate(`${group}.text`, { name: product.name }),
       icon: 'question',
       showCancelButton: true,
@@ -233,7 +233,7 @@ export class AdminProducts {
     }
 
     Swal.fire({
-      title: translate('admin.products.deleteTitle'),
+      titleText: translate('admin.products.deleteTitle'),
       text: translate('admin.products.deleteText', { name: product.name }),
       icon: 'warning',
       showCancelButton: true,
@@ -260,7 +260,7 @@ export class AdminProducts {
           error: (err) =>
             Swal.fire({
               icon: 'info',
-              title: translate('admin.products.couldNotDelete'),
+              titleText: translate('admin.products.couldNotDelete'),
               text: apiErrorMessage(err),
               confirmButtonText: translate('common.ok'),
             }),

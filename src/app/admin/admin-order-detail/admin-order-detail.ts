@@ -188,7 +188,7 @@ export class AdminOrderDetail {
     const statusName = translate(`orders.status.${status}`);
 
     Swal.fire({
-      title: translate('admin.order.statusTitle', { status: statusName }),
+      titleText: translate('admin.order.statusTitle', { status: statusName }),
       text: translate('admin.order.statusText', { number: order.order_number, status: statusName }),
       icon: 'question',
       showCancelButton: true,
@@ -209,7 +209,7 @@ export class AdminOrderDetail {
     }
 
     Swal.fire({
-      title: translate('orders.cancelTitle'),
+      titleText: translate('orders.cancelTitle'),
       text: translate('admin.order.cancelText'),
       icon: 'warning',
       showCancelButton: true,
@@ -268,7 +268,7 @@ export class AdminOrderDetail {
     }).format(amount);
 
     Swal.fire({
-      title: translate('admin.order.cashTitle', { money }),
+      titleText: translate('admin.order.cashTitle', { money }),
       text: translate('admin.order.cashText', { number: order.order_number }),
       icon: 'question',
       showCancelButton: true,
@@ -303,7 +303,7 @@ export class AdminOrderDetail {
   // "Returned" on a paid order: refund and return together, or only mark it returned
   private returnPaidOrder(order: AdminOrder): void {
     Swal.fire({
-      title: translate('admin.refund.returnTitle'),
+      titleText: translate('admin.refund.returnTitle'),
       text: translate('admin.refund.returnText', { number: order.order_number }),
       icon: 'question',
       showCancelButton: true,

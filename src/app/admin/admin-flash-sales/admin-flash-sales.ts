@@ -425,7 +425,7 @@ export class AdminFlashSales implements OnInit {
     }
 
     Swal.fire({
-      title: translate('admin.flash.deleteTitle', { name: localizedField(sale, 'name', this.language.lang()) }),
+      titleText: translate('admin.flash.deleteTitle', { name: localizedField(sale, 'name', this.language.lang()) }),
       text: translate('admin.flash.deleteText'),
       icon: 'warning',
       showCancelButton: true,

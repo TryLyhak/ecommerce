@@ -210,7 +210,7 @@ export class Addresses {
 
   remove(address: Address): void {
     Swal.fire({
-      title: translate('addresses.deleteTitle'),
+      titleText: translate('addresses.deleteTitle'),
       text: `${address.label}: ${address.address_line}`,
       icon: 'warning',
       showCancelButton: true,

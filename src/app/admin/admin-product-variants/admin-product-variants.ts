@@ -342,7 +342,7 @@ export class AdminProductVariants {
     }
 
     Swal.fire({
-      title: translate('admin.variants.deleteTitle'),
+      titleText: translate('admin.variants.deleteTitle'),
       text: translate('admin.variants.deleteText', { options: this.optionsText(variant), sku: variant.sku }),
       icon: 'warning',
       showCancelButton: true,

@@ -135,7 +135,7 @@ export class AdminDelivery {
     // Switching a zone off stops checkout for its provinces, so ask first
     if (zone.is_active && !value.is_active) {
       Swal.fire({
-        title: translate('admin.categories.switchOffTitle', { name: zone.name }),
+        titleText: translate('admin.categories.switchOffTitle', { name: zone.name }),
         text: translate('admin.delivery.switchOffText'),
         icon: 'warning',
         showCancelButton: true,

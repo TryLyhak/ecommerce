@@ -324,7 +324,7 @@ export class OrderDetail {
     }
 
     Swal.fire({
-      title: translate('orders.cancelTitle'),
+      titleText: translate('orders.cancelTitle'),
       text: translate('orders.cancelText', { number: order.order_number }),
       icon: 'warning',
       showCancelButton: true,

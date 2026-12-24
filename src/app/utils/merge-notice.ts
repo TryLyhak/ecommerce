@@ -29,7 +29,7 @@ export function showMergeNotice(result: MergeResponse | null): void {
   // Something changed: use a message the customer has to read and close
   Swal.fire({
     icon: 'info',
-    title: translate('cart.merge.updatedTitle'),
+    titleText: translate('cart.merge.updatedTitle'),
     text: problems.join(' · '),
     confirmButtonText: translate('common.ok'),
   });

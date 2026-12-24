@@ -17,6 +17,11 @@ export function apiErrorMessages(error: unknown): string[] {
       const message = error.error?.message;
       return [message && message !== 'Too Many Attempts.' ? message : translate('common.errors.tooMany')];
     }
+    // A server error (500, 502, 503...): its text is for developers, not customers, and with
+    // debug mode on it can contain SQL or file paths. Show only our general message.
+    if (error.status >= 500) {
+      return [translate('common.errors.generic')];
+    }
     // Laravel validation errors: { errors: { cart: ["Only 3 of Pixel Lite in stock."] } }
     const errors = error.error?.errors;
     if (errors && typeof errors === 'object') {

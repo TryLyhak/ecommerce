@@ -464,7 +464,7 @@ export class AdminProductForm {
     }
 
     Swal.fire({
-      title: translate('admin.productForm.deletePictureTitle'),
+      titleText: translate('admin.productForm.deletePictureTitle'),
       text: translate('admin.productForm.deletePictureText'),
       icon: 'warning',
       showCancelButton: true,

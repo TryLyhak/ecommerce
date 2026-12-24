@@ -18,6 +18,7 @@ import {
 import { LocalDatePipe } from '../../pipes/local-date.pipe';
 import { AdminStaffService } from '../../services/admin-staff.service';
 import { apiErrorMessage } from '../../utils/api-error';
+import { showDialogError } from '../../utils/dialog-error';
 import { showToast } from '../../utils/toast';
 
 import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
@@ -282,7 +283,7 @@ export class AdminStaff {
     const activate = !member.is_active;
 
     Swal.fire({
-      title: translate(activate ? 'admin.staff.activateTitle' : 'admin.staff.deactivateTitle', {
+      titleText: translate(activate ? 'admin.staff.activateTitle' : 'admin.staff.deactivateTitle', {
         name: member.name,
       }),
       text: translate(activate ? 'admin.staff.activateText' : 'admin.staff.deactivateText'),
@@ -314,7 +315,7 @@ export class AdminStaff {
           error: (err) =>
             Swal.fire({
               icon: 'info',
-              title: translate('admin.staff.couldNotChange'),
+              titleText: translate('admin.staff.couldNotChange'),
               text: apiErrorMessage(err),
               confirmButtonText: translate('common.ok'),
             }),
@@ -328,7 +329,7 @@ export class AdminStaff {
     }
 
     Swal.fire({
-      title: translate('admin.staff.resetTitle', { name: member.name }),
+      titleText: translate('admin.staff.resetTitle', { name: member.name }),
       text: translate('admin.staff.resetText'),
       input: 'password',
       inputLabel: `${translate('admin.staff.newPasswordLabel')} ${translate('admin.common.requiredMark')}`,
@@ -341,7 +342,7 @@ export class AdminStaff {
       // The request runs inside the prompt, so the server's answer is shown there
       preConfirm: async (password: string) => {
         if (!isStrongPassword(password)) {
-          Swal.showValidationMessage(translate('admin.staff.weakPassword'));
+          showDialogError(translate('admin.staff.weakPassword'));
           return false;
         }
 
@@ -351,7 +352,7 @@ export class AdminStaff {
           );
           return true;
         } catch (err) {
-          Swal.showValidationMessage(apiErrorMessage(err));
+          showDialogError(apiErrorMessage(err));
           return false;
         }
       },

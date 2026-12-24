@@ -65,7 +65,7 @@ export class cart {
 
   removeItem(line: CartLine): void {
     Swal.fire({
-      title: translate('cart.removeTitle'),
+      titleText: translate('cart.removeTitle'),
       text: localizedField(line.product, 'name', this.language.lang()),
       icon: 'warning',
       showCancelButton: true,
@@ -82,7 +82,7 @@ export class cart {
 
   clearCart(): void {
     Swal.fire({
-      title: translate('cart.clearTitle'),
+      titleText: translate('cart.clearTitle'),
       text: translate('cart.clearText'),
       icon: 'warning',
       showCancelButton: true,
@@ -105,7 +105,7 @@ export class cart {
     if (this.store.hasIssues()) {
       Swal.fire({
         icon: 'warning',
-        title: translate('cart.fixTitle'),
+        titleText: translate('cart.fixTitle'),
         text: translate('cart.fixText'),
         confirmButtonText: translate('common.ok'),
       });

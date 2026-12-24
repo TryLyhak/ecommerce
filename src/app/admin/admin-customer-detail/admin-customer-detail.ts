@@ -97,7 +97,7 @@ export class AdminCustomerDetail {
     }
 
     Swal.fire({
-      title: translate(active ? 'admin.customers.activateTitle' : 'admin.customers.deactivateTitle', {
+      titleText: translate(active ? 'admin.customers.activateTitle' : 'admin.customers.deactivateTitle', {
         name: customer.name,
       }),
       text: translate(active ? 'admin.customers.activateText' : 'admin.customers.deactivateText'),

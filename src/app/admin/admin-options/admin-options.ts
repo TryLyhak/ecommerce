@@ -97,7 +97,7 @@ export class AdminOptions {
 
   deleteAttribute(attribute: ProductAttribute): void {
     Swal.fire({
-      title: translate('admin.flash.deleteTitle', { name: attribute.name }),
+      titleText: translate('admin.flash.deleteTitle', { name: attribute.name }),
       text: translate('admin.options.deleteTypeText'),
       icon: 'warning',
       showCancelButton: true,
@@ -162,7 +162,7 @@ export class AdminOptions {
 
   deleteValue(attribute: ProductAttribute, value: AttributeValueItem): void {
     Swal.fire({
-      title: translate('admin.flash.deleteTitle', { name: value.value }),
+      titleText: translate('admin.flash.deleteTitle', { name: value.value }),
       text: translate('admin.options.deleteValueText'),
       icon: 'warning',
       showCancelButton: true,
@@ -215,7 +215,7 @@ export class AdminOptions {
     second = '',
   ): Promise<TwoTexts | null> {
     const result = await Swal.fire({
-      title,
+      titleText: title,
       // Visible labels above the boxes (not only placeholders); the texts are put in by code
       html:
         `<label class="dialog-label" for="opt-first"><span id="opt-first-label"></span> <span class="field-req" data-required-mark></span></label>` +

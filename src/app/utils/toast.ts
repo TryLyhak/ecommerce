@@ -23,7 +23,7 @@ export function showToast(
       toast: true,
       position: 'top-end',
       icon,
-      title,
+      titleText: title,
       showConfirmButton: false,
       showCloseButton: true,
       closeButtonAriaLabel: closeLabel,

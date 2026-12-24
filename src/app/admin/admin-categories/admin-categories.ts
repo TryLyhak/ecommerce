@@ -236,7 +236,7 @@ export class AdminCategories {
 
     // Switching off changes the shop menu, so explain what happens first
     Swal.fire({
-      title: translate('admin.categories.switchOffTitle', { name: category.name }),
+      titleText: translate('admin.categories.switchOffTitle', { name: category.name }),
       text: translate(
         (category.children?.length ?? 0) > 0
           ? 'admin.categories.switchOffTextChildren'
@@ -279,7 +279,7 @@ export class AdminCategories {
     }
 
     Swal.fire({
-      title: translate('admin.categories.deleteTitle'),
+      titleText: translate('admin.categories.deleteTitle'),
       text: translate('admin.categories.deleteText', { name: category.name }),
       icon: 'warning',
       showCancelButton: true,
@@ -306,7 +306,7 @@ export class AdminCategories {
           error: (err) =>
             Swal.fire({
               icon: 'info',
-              title: translate('admin.products.couldNotDelete'),
+              titleText: translate('admin.products.couldNotDelete'),
               text: apiErrorMessage(err),
               confirmButtonText: translate('common.ok'),
             }),

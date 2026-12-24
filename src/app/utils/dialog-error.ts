@@ -1,5 +1,6 @@
 import { translate } from '@jsverse/transloco';
 import Swal from 'sweetalert2';
+import { escapeHtml } from './safe-text';
 
 /**
  * Shows an error inside an open SweetAlert dialog that has its own fields (html: '...').
@@ -7,13 +8,16 @@ import Swal from 'sweetalert2';
  *  - mark the wrong field with aria-invalid and link the message with aria-describedby,
  *  - put the keyboard focus on it, so a screen reader reads its label and the error.
  * Without a fieldId (e.g. an error from the server) only the message is shown.
+ * sweetalert2 reads the message as HTML, so it is escaped first: a server message that repeats
+ * something a person typed can never become HTML or run code. Use this, not Swal.showValidationMessage.
  */
 export function showDialogError(message: string, fieldId?: string): void {
-  Swal.showValidationMessage(message);
+  Swal.showValidationMessage(escapeHtml(message));
 
   const popup = Swal.getPopup();
-  // A field marked by an earlier try is not wrong any more
-  popup?.querySelectorAll('[aria-invalid="true"]').forEach((old) => {
+  // A field marked by an earlier try is not wrong any more. sweetalert2's own input (#swal2-input)
+  // was just marked by showValidationMessage itself, so it keeps its mark.
+  popup?.querySelectorAll('[aria-invalid="true"]:not(#swal2-input)').forEach((old) => {
     old.removeAttribute('aria-invalid');
     old.removeAttribute('aria-describedby');
   });
