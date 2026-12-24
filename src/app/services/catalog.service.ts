@@ -5,6 +5,7 @@ import { map, tap } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 import {
   ActiveFlashSalesResponse,
+  Brand,
   Category,
   FlashSale,
   HomeSections,
@@ -34,7 +35,19 @@ export class CatalogService {
 
     // Only send filters that actually have a value
     for (const [key, value] of Object.entries(filters)) {
-      if (value !== undefined && value !== null && value !== '') {
+      if (key === 'brand' && Array.isArray(value)) {
+        // Each brand is its own brand[]= (an empty one would be refused by the API)
+        for (const brand of value) {
+          if (brand.trim() !== '') {
+            params = params.append('brand[]', brand);
+          }
+        }
+      } else if (key === 'in_stock') {
+        // The API reads 1 as "yes"; "no" is simply left out
+        if (value === true) {
+          params = params.set('in_stock', '1');
+        }
+      } else if (value !== undefined && value !== null && value !== '') {
         params = params.set(key, String(value));
       }
     }
@@ -84,6 +97,13 @@ export class CatalogService {
         tap((response) => this.clock.syncWithServer(response.meta.server_time)),
         map((response) => response.data),
       );
+  }
+
+  // GET /brands: the brands of the products the shop shows, with counts, sorted by name
+  getBrands(): Observable<Brand[]> {
+    return this.http
+      .get<{ data: Brand[] }>(`${this.apiUrl}/brands`)
+      .pipe(map((response) => response.data));
   }
 
   // GET /categories (top-level categories with their children)

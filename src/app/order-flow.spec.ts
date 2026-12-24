@@ -160,6 +160,7 @@ describe('checkout order navigation', () => {
           provide: CatalogService,
           useValue: {
             getCategories: () => of([]),
+            getBrands: () => of([]),
             getProducts: () =>
               of({
                 data: [],

@@ -44,7 +44,15 @@
     <h3 class="ui-pcard-name">
       <a [routerLink]="['/product', product().slug]">{{ product() | localized }}</a>
     </h3>
-    @if (product().category) {
+    <!-- "Nova · Phones": the brand only when there is one. That line never wraps, so cards keep their height -->
+    @if (product().brand) {
+      <p
+        class="ui-pcard-category ui-pcard-category--brand"
+        [attr.title]="product().brand + (product().category ? ' · ' + (product().category | localized) : '')"
+      >
+        {{ product().brand }}@if (product().category) {<span aria-hidden="true"> · </span><span class="visually-hidden">, </span>{{ product().category | localized }}}
+      </p>
+    } @else if (product().category) {
       <p class="ui-pcard-category">{{ product().category | localized }}</p>
     }
     <!-- Stars only when the product has reviews -->

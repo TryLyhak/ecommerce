@@ -116,12 +116,19 @@ export interface ProductDetailResponse {
 export interface ProductFilters {
   search?: string;
   category?: string; // category slug
-  brand?: string;
+  brand?: string[]; // sent as brand[]=Nova&brand[]=Lite
+  in_stock?: boolean; // true is sent as in_stock=1
   min_price?: number;
   max_price?: number;
   sort?: 'newest' | 'price_asc' | 'price_desc';
   page?: number;
   per_page?: number;
+}
+
+// GET /brands: a brand of the products the shop shows, and how many products have it
+export interface Brand {
+  name: string;
+  count: number;
 }
 
 // GET /flash-sales/active: one live flash sale with its products

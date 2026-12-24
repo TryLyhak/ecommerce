@@ -349,6 +349,14 @@
     "priceBetween": "{{ min }} to {{ max }}",
     "priceAtLeast": "{{ min }} or more",
     "priceAtMost": "Up to {{ max }}",
+    "brand": "Brand",
+    "allBrands": "All brands",
+    "brandsChosen": {
+      "one": "{{ count }} brand",
+      "other": "{{ count }} brands"
+    },
+    "availability": "Availability",
+    "inStockOnly": "In stock only",
     "productsHeading": "Products",
     "backHome": "Back to the home page"
   },

@@ -3,9 +3,11 @@ import {
   DestroyRef,
   Injector,
   afterNextRender,
+  ElementRef,
   computed,
   inject,
   signal,
+  viewChild,
 } from '@angular/core';
 import { CurrencyPipe, NgTemplateOutlet, ViewportScroller } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink, Scroll } from '@angular/router';
@@ -15,7 +17,7 @@ import { LanguageService } from '../services/language.service';
 import { PluralKeyPipe } from '../pipes/plural-key.pipe';
 import { ProductCard } from '../product-card/product-card';
 import { CatalogService } from '../services/catalog.service';
-import { Category, Product, ProductFilters } from '../models/product.model';
+import { Brand, Category, Product, ProductFilters } from '../models/product.model';
 import { BreadcrumbItem, Breadcrumbs } from '../ui/breadcrumbs/breadcrumbs';
 import { PageHeader } from '../ui/page-header/page-header';
 import { Pagination } from '../ui/pagination/pagination';
@@ -43,6 +45,10 @@ const WIDE_SCREEN = '(min-width: 992px)';
   ],
   templateUrl: './product-page.html',
   styleUrl: './product-page.css',
+  host: {
+    // A click anywhere outside the brand dropdown closes it
+    '(document:click)': 'onDocumentClick($event)',
+  },
 })
 export class ProductPage {
   private catalog = inject(CatalogService);
@@ -64,6 +70,10 @@ export class ProductPage {
   selectedSort = signal<NonNullable<ProductFilters['sort']>>('newest');
   minPrice = signal('');
   maxPrice = signal('');
+  brands = signal<Brand[]>([]); // every brand the shop has (loaded once)
+  selectedBrands = signal<string[]>([]); // from ?brand=Nova&brand=Lite
+  inStockOnly = signal(false); // from ?in_stock=1
+  brandOpen = signal(false); // the brand dropdown on a computer
   priceError = signal('');
   total = signal(0);
   currentPage = signal(1);
@@ -71,9 +81,15 @@ export class ProductPage {
   loading = signal(true);
   errorMessage = signal('');
 
+  private readonly brandBox = viewChild<ElementRef<HTMLElement>>('brandBox');
+  private readonly brandButton = viewChild<ElementRef<HTMLButtonElement>>('brandButton');
+
   /** true on a computer screen: the filters sit in the bar, not in the drawer */
   wide = signal(false);
   filtersOpen = signal(false);
+
+  /** After a tag's ✕: which tag should get the focus once the list is drawn again */
+  private tagFocusIndex: number | null = null;
 
   /** Where Back should scroll to, once the products of that page are on screen again */
   private restorePosition: [number, number] | null = null;
@@ -125,7 +141,11 @@ export class ProductPage {
 
   /** How many filters are on (shown on the phone "Filters" button). Sort is not a filter. */
   readonly activeCount = computed(
-    () => (this.selectedCategory() ? 1 : 0) + (this.minPrice() || this.maxPrice() ? 1 : 0),
+    () =>
+      (this.selectedCategory() ? 1 : 0) +
+      (this.minPrice() || this.maxPrice() ? 1 : 0) +
+      this.selectedBrands().length + // each brand has its own tag
+      (this.inStockOnly() ? 1 : 0),
   );
 
   constructor() {
@@ -158,14 +178,23 @@ export class ProductPage {
       error: (err) => console.error('Error loading categories:', err),
     });
 
+    // Load the brands once. With no brands the brand control is not shown at all.
+    this.catalog.getBrands().subscribe({
+      next: (brands) => this.brands.set(brands),
+      error: (err) => console.error('Error loading brands:', err),
+    });
+
     // Runs on first load and whenever the address query changes
-    // (?search=, ?category=, ?sort=, ?min_price=, ?max_price=, ?page=), so Back, refresh
+    // (?search=, ?category=, ?brand=, ?in_stock=, ?sort=, ?min_price=, ?max_price=, ?page=), so Back, refresh
     // and a shared link show the same list
     this.route.queryParamMap.subscribe((params) => {
       this.searchTerm.set(params.get('search')?.trim() ?? '');
       this.selectedCategory.set(params.get('category') ?? '');
       this.minPrice.set(params.get('min_price') ?? '');
       this.maxPrice.set(params.get('max_price') ?? '');
+      // ?brand=Nova&brand=Lite (empty ones and repeats are dropped)
+      this.selectedBrands.set([...new Set(params.getAll('brand').map((b) => b.trim()).filter((b) => b !== ''))]);
+      this.inStockOnly.set(params.get('in_stock') === '1');
 
       const sort = params.get('sort');
       this.selectedSort.set(sort === 'price_asc' || sort === 'price_desc' ? sort : 'newest');
@@ -174,6 +203,7 @@ export class ProductPage {
       const page = Number(params.get('page'));
       this.currentPage.set(Number.isInteger(page) && page > 1 ? page : 1);
       this.loadProducts();
+      this.restoreTagFocus();
     });
   }
 
@@ -185,6 +215,9 @@ export class ProductPage {
       .getProducts({
         search: this.searchTerm(),
         category: this.selectedCategory(),
+        // Brands and "in stock" are only sent when they are on
+        ...(this.selectedBrands().length ? { brand: this.selectedBrands() } : {}),
+        ...(this.inStockOnly() ? { in_stock: true } : {}),
         sort: this.selectedSort(),
         min_price: this.minPrice() ? Number(this.minPrice()) : undefined,
         max_price: this.maxPrice() ? Number(this.maxPrice()) : undefined,
@@ -234,17 +267,94 @@ export class ProductPage {
     this.updateFilters({ category: null });
   }
 
+  // A brand checkbox: add or remove that brand
+  toggleBrand(name: string, checked: boolean): void {
+    const others = this.selectedBrands().filter((b) => b !== name);
+    const brands = checked ? [...others, name] : others;
+    this.updateFilters({ brand: brands.length ? brands : null });
+  }
+
+  removeBrand(name: string): void {
+    this.toggleBrand(name, false);
+  }
+
+  // The "In stock only" checkbox
+  setInStock(checked: boolean): void {
+    this.updateFilters({ in_stock: checked ? '1' : null });
+  }
+
+  // ---- The brand dropdown on a computer (same keyboard rules as the account menu) ----
+  toggleBrandMenu(): void {
+    this.brandOpen.update((open) => !open);
+  }
+
+  // Escape closes the list and puts the focus back on its button
+  onBrandKeydown(event: KeyboardEvent): void {
+    if (event.key === 'Escape' && this.brandOpen()) {
+      event.preventDefault();
+      event.stopPropagation();
+      this.brandOpen.set(false);
+      this.brandButton()?.nativeElement.focus();
+    }
+  }
+
+  // Tab out of the dropdown closes it
+  onBrandFocusOut(event: FocusEvent): void {
+    const next = event.relatedTarget as Node | null;
+    if (next && !this.brandBox()?.nativeElement.contains(next)) {
+      this.brandOpen.set(false);
+    }
+  }
+
+  onDocumentClick(event: MouseEvent): void {
+    const box = this.brandBox()?.nativeElement;
+    if (this.brandOpen() && box && !box.contains(event.target as Node)) {
+      this.brandOpen.set(false);
+    }
+  }
+
+  // A tag's ✕ was pressed: remember its place first (before the filter is removed),
+  // so the focus can go to the tag that takes its place
+  rememberTag(event: Event): void {
+    const tag = (event.currentTarget as HTMLElement).closest('.ui-tag');
+    if (tag) {
+      this.tagFocusIndex = [...(tag.parentElement?.parentElement?.querySelectorAll('.ui-tag') ?? [])].indexOf(tag);
+    }
+  }
+
+  // Focus the next tag (or the one before it); with no tags left, the first filter control
+  private restoreTagFocus(): void {
+    const index = this.tagFocusIndex;
+    if (index === null) {
+      return;
+    }
+    this.tagFocusIndex = null;
+    afterNextRender(
+      () => {
+        const tags = [...document.querySelectorAll<HTMLElement>('.active-filters .ui-tag')];
+        const target =
+          tags[index] ??
+          tags[index - 1] ??
+          document.querySelector<HTMLElement>('.filters-button, #filter-category');
+        target?.focus();
+      },
+      { injector: this.injector },
+    );
+  }
+
   removePrice(): void {
     this.priceError.set('');
     this.updateFilters({ min_price: null, max_price: null });
   }
 
-  // "Clear filters" keeps the search word but removes category, sort and price.
+  // "Clear filters" keeps the search word but removes category, brands, in stock, sort and price.
   // On the "nothing found" screen it also clears the search word (includeSearch = true).
   clearFilters(includeSearch = false): void {
     this.priceError.set('');
     this.updateFilters({
       category: null,
+      brand: null,
+      in_stock: null,
       sort: null,
       min_price: null,
       max_price: null,
@@ -276,7 +386,7 @@ export class ProductPage {
 
   // Changes only the given parts of the address. A null value removes that part.
   // Any filter change starts again on page 1 (so ?page= is removed).
-  private updateFilters(changes: Record<string, string | null>): void {
+  private updateFilters(changes: Record<string, string | string[] | null>): void {
     this.router.navigate([], {
       relativeTo: this.route,
       queryParams: { page: null, ...changes },

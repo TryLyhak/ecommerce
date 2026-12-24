@@ -91,6 +91,21 @@ describe('ProductCard', () => {
     expect(card.querySelector('.ui-price')?.textContent?.trim()).toBe('$9.50');
   });
 
+  it('puts the brand on the category line ("Nova · Phones") only when there is one', () => {
+    const phones = { id: 4, name: 'Phones', name_km: null, slug: 'phones' } as Product['category'];
+    const line = (card: HTMLElement) => card.querySelector<HTMLElement>('.ui-pcard-category');
+
+    const branded = line(render(product({ brand: 'Nova', category: phones })))!;
+    expect(branded.textContent!.replace(/\s+/g, ' ').trim()).toBe('Nova · , Phones'); // "·" hidden from screen readers, ", " only for them
+    expect(branded.querySelector('[aria-hidden="true"]')!.textContent).toBe(' · ');
+    expect(branded.classList).toContain('ui-pcard-category--brand'); // one line, never wraps
+    expect(branded.getAttribute('title')).toBe('Nova · Phones'); // the whole text when it is cut off
+
+    const plain = line(render(product({ category: phones })))!;
+    expect(plain.textContent!.trim()).toBe('Phones');
+    expect(plain.classList).not.toContain('ui-pcard-category--brand');
+  });
+
   it('shows stars only when the product has reviews', () => {
     expect(render(product()).querySelector('app-star-rating')).toBeNull();
     expect(render(product({ reviews_count: 3, rating_average: 4.5 })).querySelector('app-star-rating')).not.toBeNull();

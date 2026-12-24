@@ -431,6 +431,13 @@ html[lang='km'] .ui-pcard-name {
   font-size: var(--fs-sm);
 }
 
+/* "Brand · Category" stays on one line (… at the end when it is too long) */
+.ui-pcard-category--brand {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* ---- Prices: tabular figures, so columns of prices line up ---- */
 .ui-price-row {
   display: flex;

@@ -349,6 +349,14 @@
     "priceBetween": "ពី {{ min }} ដល់ {{ max }}",
     "priceAtLeast": "{{ min }} ឡើងទៅ",
     "priceAtMost": "រហូតដល់ {{ max }}",
+    "brand": "ម៉ាក",
+    "allBrands": "គ្រប់ម៉ាក",
+    "brandsChosen": {
+      "one": "{{ count }} ម៉ាក",
+      "other": "{{ count }} ម៉ាក"
+    },
+    "availability": "ស្ថានភាពស្តុក",
+    "inStockOnly": "មានក្នុងស្តុកតែប៉ុណ្ណោះ",
     "productsHeading": "ផលិតផល",
     "backHome": "ត្រឡប់ទៅទំព័រដើម"
   },

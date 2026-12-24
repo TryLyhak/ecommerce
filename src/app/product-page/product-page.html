@@ -36,6 +36,62 @@
         </select>
       </div>
 
+      <!-- Brand: on a computer a small dropdown with checkboxes (so the bar does not grow);
+           in the phone drawer a plain list. Not shown at all when the shop has no brands. -->
+      @if (brands().length) {
+        @if (wide()) {
+          <div
+            #brandBox
+            class="filter-brand"
+            (keydown)="onBrandKeydown($event)"
+            (focusout)="onBrandFocusOut($event)"
+          >
+            <label for="filter-brand" id="filter-brand-label">{{ 'catalog.brand' | transloco }}</label>
+            <button
+              #brandButton
+              type="button"
+              id="filter-brand"
+              class="brand-button"
+              aria-controls="filter-brand-list"
+              aria-labelledby="filter-brand-label filter-brand-value"
+              [attr.aria-expanded]="brandOpen()"
+              (click)="toggleBrandMenu()"
+            >
+              <!-- Its name is "Brand" + the choice, e.g. "Brand, 2 brands" -->
+              <span class="brand-button-text" id="filter-brand-value">
+                @switch (selectedBrands().length) {
+                  @case (0) { {{ 'catalog.allBrands' | transloco }} }
+                  @case (1) { {{ selectedBrands()[0] }} }
+                  @default { {{ 'catalog.brandsChosen' | pluralKey: selectedBrands().length | transloco: { count: selectedBrands().length } }} }
+                }
+              </span>
+              <i class="bi bi-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div id="filter-brand-list" class="brand-menu" role="group" aria-labelledby="filter-brand-label" [hidden]="!brandOpen()">
+              <ng-container [ngTemplateOutlet]="brandChecks" />
+            </div>
+          </div>
+        } @else {
+          <fieldset class="filter-group">
+            <legend>{{ 'catalog.brand' | transloco }}</legend>
+            <ng-container [ngTemplateOutlet]="brandChecks" />
+          </fieldset>
+        }
+      }
+
+      <!-- In stock only (?in_stock=1) -->
+      <fieldset class="filter-group filter-stock">
+        <legend>{{ 'catalog.availability' | transloco }}</legend>
+        <label class="check-row">
+          <input
+            type="checkbox"
+            [checked]="inStockOnly()"
+            (change)="setInStock($any($event.target).checked)"
+          />
+          <span>{{ 'catalog.inStockOnly' | transloco }}</span>
+        </label>
+      </fieldset>
+
       <!-- Price: two boxes and Apply (Enter in a box also applies) -->
       <fieldset class="filter-price">
         <legend>{{ 'catalog.price' | transloco }}</legend>
@@ -82,6 +138,28 @@
         }
       </fieldset>
     </div>
+  </ng-template>
+
+  <!-- One checkbox per brand, with how many products have it -->
+  <ng-template #brandChecks>
+    <ul class="brand-list">
+      @for (brand of brands(); track brand.name) {
+        <li>
+          <label class="check-row">
+            <input
+              type="checkbox"
+              [checked]="selectedBrands().includes(brand.name)"
+              (change)="toggleBrand(brand.name, $any($event.target).checked)"
+            />
+            <span>
+              {{ brand.name }}
+              <span class="brand-count" aria-hidden="true">({{ brand.count }})</span>
+              <span class="visually-hidden">, {{ 'catalog.count' | pluralKey: brand.count | transloco: { count: brand.count } }}</span>
+            </span>
+          </label>
+        </li>
+      }
+    </ul>
   </ng-template>
 
   <ng-template #sortField>
@@ -135,22 +213,38 @@
     <ul class="active-filters" [attr.aria-label]="'catalog.activeFilters' | transloco">
       @if (currentCategory(); as category) {
         <li>
-          <button type="button" class="ui-tag" (click)="removeCategory()">
+          <button type="button" class="ui-tag" (click)="rememberTag($event); removeCategory()">
             <span class="visually-hidden">{{ 'catalog.removeFilter' | transloco }}</span>
             {{ category | localized }} <i class="bi bi-x" aria-hidden="true"></i>
           </button>
         </li>
       } @else if (selectedCategory()) {
         <li>
-          <button type="button" class="ui-tag" (click)="removeCategory()">
+          <button type="button" class="ui-tag" (click)="rememberTag($event); removeCategory()">
             <span class="visually-hidden">{{ 'catalog.removeFilter' | transloco }}</span>
             {{ selectedCategory() }} <i class="bi bi-x" aria-hidden="true"></i>
           </button>
         </li>
       }
+      @for (brand of selectedBrands(); track brand) {
+        <li>
+          <button type="button" class="ui-tag" (click)="rememberTag($event); removeBrand(brand)">
+            <span class="visually-hidden">{{ 'catalog.removeFilter' | transloco }}</span>
+            {{ brand }} <i class="bi bi-x" aria-hidden="true"></i>
+          </button>
+        </li>
+      }
+      @if (inStockOnly()) {
+        <li>
+          <button type="button" class="ui-tag" (click)="rememberTag($event); setInStock(false)">
+            <span class="visually-hidden">{{ 'catalog.removeFilter' | transloco }}</span>
+            {{ 'catalog.inStockOnly' | transloco }} <i class="bi bi-x" aria-hidden="true"></i>
+          </button>
+        </li>
+      }
       @if (minPrice() || maxPrice()) {
         <li>
-          <button type="button" class="ui-tag" (click)="removePrice()">
+          <button type="button" class="ui-tag" (click)="rememberTag($event); removePrice()">
             <span class="visually-hidden">{{ 'catalog.removeFilter' | transloco }}</span>
             <span>
               @if (minPrice() && maxPrice()) {

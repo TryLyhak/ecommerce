@@ -112,10 +112,11 @@ Set on the API (`PAYMENT_MODE` in its `.env`): `simulated` (a pretend bank, for 
 
 ## Known issues
 
-- The initial bundle is about 684 kB, over the 500 kB budget (build warning). A plan to reduce it is in the Part 14 report.
+- The initial bundle is about 489 kB, under the 500 kB budget (reduced in Part 15).
 - `admin-chat.css` (6.0 kB) and `navbar.css` (6.0 kB) are over the 5 kB component style budget (warnings).
 - `product-detail.css` is close to its budget and has failed the production build before.
-- The brand and "in stock" filters on the product list are not built yet.
+- Brand filter: brands are matched by their exact spelling (letter case ignored), so "Home&Co" and "Home & Co" are two brands.
+  A "+" in a brand name or a search word is read as a space by the API (Angular's default URL encoding), so it never matches.
 - The flag dialog (Payments) only appears when a payment is flagged; normally there are none.
 - Without Reverb running, chat and notifications refresh every few seconds instead of live.
 - The language switcher's "|" divider has low contrast on purpose (decorative, hidden from screen readers).

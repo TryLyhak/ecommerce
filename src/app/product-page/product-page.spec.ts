@@ -5,7 +5,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { BehaviorSubject, of } from 'rxjs';
 import { translocoTesting } from '../../testing/transloco-testing';
-import { Category, Product, ProductFilters } from '../models/product.model';
+import { Brand, Category, Product, ProductFilters } from '../models/product.model';
 import { ProductCard } from '../product-card/product-card';
 import { CatalogService } from '../services/catalog.service';
 import { ProductPage } from './product-page';
@@ -30,10 +30,11 @@ describe('Product list page', () => {
   let query: BehaviorSubject<ReturnType<typeof convertToParamMap>>;
   let asked: ProductFilters[];
   let answer: { products: Product[]; total: number; lastPage: number };
+  let brands: Brand[];
   let navigate: jasmine.Spy;
 
   // wide = true: a computer screen (filters in the bar); false: a phone (filters in the drawer)
-  const render = (params: Record<string, string>, wide = true) => {
+  const render = (params: Record<string, string | string[]>, wide = true) => {
     query = new BehaviorSubject(convertToParamMap(params));
     asked = [];
     spyOn(window, 'matchMedia').and.returnValue({
@@ -53,6 +54,7 @@ describe('Product list page', () => {
           provide: CatalogService,
           useValue: {
             getCategories: () => of(categories),
+            getBrands: () => of(brands),
             getProducts: (filters: ProductFilters) => {
               asked.push(filters);
               return of({
@@ -76,6 +78,10 @@ describe('Product list page', () => {
 
   beforeEach(() => {
     answer = { products: [product(1, 'Lamp'), product(2, 'Mug')], total: 2, lastPage: 1 };
+    brands = [
+      { name: 'Lite', count: 1 },
+      { name: 'Nova', count: 3 },
+    ];
   });
 
   it('asks the server with the filters from the address, 12 per page', () => {
@@ -84,6 +90,129 @@ describe('Product list page', () => {
     expect(asked).toEqual([
       { search: 'lamp', category: 'shirts', sort: 'price_desc', min_price: 5, max_price: 50, page: 2, per_page: 12 },
     ]);
+  });
+
+  it('asks for the brands and "in stock" from the address (?brand=Nova&brand=Lite&in_stock=1)', () => {
+    render({ brand: ['Nova', 'Lite', '', 'Nova'], in_stock: '1' });
+
+    expect(asked[0].brand).toEqual(['Nova', 'Lite']); // empty ones and repeats are dropped
+    expect(asked[0].in_stock).toBeTrue();
+  });
+
+  it('a brand checkbox and "In stock only" change the address', () => {
+    const { page, fixture } = render({ brand: 'Nova' });
+
+    const button = page.querySelector<HTMLButtonElement>('#filter-brand')!;
+    expect(button.textContent!.trim()).toBe('Nova');
+    // Screen readers hear the label and the choice: "Brand, Nova"
+    expect(button.getAttribute('aria-labelledby')).toBe('filter-brand-label filter-brand-value');
+    expect(page.querySelector('#filter-brand-list')!.getAttribute('aria-labelledby')).toBe('filter-brand-label');
+    button.click();
+    fixture.detectChanges();
+    const boxes = [...page.querySelectorAll<HTMLInputElement>('#filter-brand-list input')];
+    // "(3)" is for the eyes; screen readers hear ", 3 products"
+    expect(boxes.map((box) => [box.closest('label')!.textContent!.replace(/\s+/g, ' ').trim(), box.checked])).toEqual([
+      ['Lite (1), 1 product', false],
+      ['Nova (3), 3 products', true],
+    ]);
+    expect(page.querySelector('.brand-count')!.getAttribute('aria-hidden')).toBe('true');
+
+    boxes[0].click(); // Lite on
+    expect(lastNavigation()).toEqual({ page: null, brand: ['Nova', 'Lite'] });
+    boxes[1].click(); // Nova off: no brand left
+    expect(lastNavigation()).toEqual({ page: null, brand: null });
+
+    page.querySelector<HTMLInputElement>('.filter-stock input')!.click();
+    expect(lastNavigation()).toEqual({ page: null, in_stock: '1' });
+  });
+
+  it('gives each brand and "In stock only" its own tag, counted on the phone button', () => {
+    const { page, fixture } = render({ brand: ['Nova', 'Lite'], in_stock: '1' }, false);
+
+    const tags = [...page.querySelectorAll<HTMLButtonElement>('.active-filters .ui-tag')];
+    expect(tags.map((tag) => tag.textContent!.replace(/\s+/g, ' ').trim())).toEqual([
+      'Remove filter: Nova',
+      'Remove filter: Lite',
+      'Remove filter: In stock only',
+    ]);
+    expect(page.querySelector('.filters-count')!.textContent!.trim()).toBe('3');
+
+    tags[0].click();
+    expect(lastNavigation()).toEqual({ page: null, brand: ['Lite'] });
+    tags[2].click();
+    expect(lastNavigation()).toEqual({ page: null, in_stock: null });
+    fixture.nativeElement.remove();
+  });
+
+  it('after a tag\'s ✕ the focus goes to the tag that takes its place, not to the page', () => {
+    const { page, fixture } = render({ brand: ['Nova', 'Lite'] });
+    document.body.appendChild(fixture.nativeElement);
+    // Like the real router: the new address arrives while the click is still being handled
+    const addresses = [{ brand: ['Lite'] }, {}];
+    navigate.and.callFake(() => {
+      query.next(convertToParamMap(addresses.shift()!));
+      return Promise.resolve(true);
+    });
+
+    page.querySelector<HTMLButtonElement>('.active-filters .ui-tag')!.click(); // Nova
+    fixture.detectChanges();
+    expect(document.activeElement!.textContent!.replace(/\s+/g, ' ').trim()).toBe('Remove filter: Lite');
+
+    page.querySelector<HTMLButtonElement>('.active-filters .ui-tag')!.click(); // Lite, the last one
+    fixture.detectChanges();
+    expect(document.activeElement!.id).toBe('filter-category'); // back to the first filter
+    fixture.nativeElement.remove();
+  });
+
+  it('the brand dropdown opens with its button and Escape closes it, back on the button', () => {
+    const { page, fixture } = render({});
+    document.body.appendChild(fixture.nativeElement);
+
+    const button = page.querySelector<HTMLButtonElement>('#filter-brand')!;
+    const list = page.querySelector<HTMLElement>('#filter-brand-list')!;
+    expect(button.textContent!.trim()).toBe('All brands');
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+    expect(list.hidden).toBeTrue();
+
+    button.click();
+    fixture.detectChanges();
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    expect(list.hidden).toBeFalse();
+
+    const first = list.querySelector<HTMLInputElement>('input')!;
+    first.focus();
+    first.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+    expect(list.hidden).toBeTrue();
+    expect(document.activeElement).toBe(button);
+
+    // A click outside closes it too
+    button.click();
+    fixture.detectChanges();
+    document.body.click();
+    fixture.detectChanges();
+    expect(list.hidden).toBeTrue();
+    fixture.nativeElement.remove();
+  });
+
+  it('shows the brands as a plain list in the phone drawer', () => {
+    const { page } = render({}, false);
+
+    const dialog = page.querySelector('dialog')!;
+    const group = [...dialog.querySelectorAll('fieldset.filter-group')].find(
+      (set) => set.querySelector('legend')!.textContent!.trim() === 'Brand',
+    )!;
+    expect(group.querySelectorAll('input[type="checkbox"]').length).toBe(2);
+    expect(dialog.querySelector('#filter-brand')).toBeNull(); // no dropdown in the drawer
+  });
+
+  it('hides the brand control completely when the shop has no brands', () => {
+    brands = [];
+    const { page } = render({});
+
+    expect(page.querySelector('#filter-brand')).toBeNull();
+    expect(page.querySelector('.brand-list')).toBeNull();
+    expect(page.querySelector('.filter-stock input')).not.toBeNull(); // "In stock only" stays
   });
 
   it('shows the category as the title, the trail and the item count', () => {
@@ -130,7 +259,15 @@ describe('Product list page', () => {
     const clear = [...page.querySelectorAll<HTMLButtonElement>('.active-filters button')].at(-1)!;
     expect(clear.textContent!.trim()).toBe('Clear filters');
     clear.click();
-    expect(lastNavigation()).toEqual({ page: null, category: null, sort: null, min_price: null, max_price: null });
+    expect(lastNavigation()).toEqual({
+      page: null,
+      category: null,
+      brand: null,
+      in_stock: null,
+      sort: null,
+      min_price: null,
+      max_price: null,
+    });
 
     answer.products = [];
     fixture.componentInstance.loadProducts();
@@ -139,6 +276,8 @@ describe('Product list page', () => {
     expect(lastNavigation()).toEqual({
       page: null,
       category: null,
+      brand: null,
+      in_stock: null,
       sort: null,
       min_price: null,
       max_price: null,
