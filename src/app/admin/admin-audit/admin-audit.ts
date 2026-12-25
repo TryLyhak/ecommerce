@@ -77,6 +77,7 @@ export const ACTIONS = [
   'delivery_zone.updated',
   'stock.adjusted',
   'system.timestamps_fixed',
+  'system.catalog_reset',
 ];
 
 // The areas for the "Area" filter (the same list as AuditLog::AREAS in the API).

@@ -287,6 +287,7 @@
     "chooseRole": "Choose at least one role."
   },
   "audit": {
+    "systemActor": "System",
     "count": "{{ count }} entry(ies)",
     "intro": "A record of sensitive actions: who did what, and when. Entries can never be edited or deleted. Passwords are never recorded.",
     "searchPlaceholder": "Words in the description",
@@ -402,7 +403,8 @@
         "reopened": "Chat reopened"
       },
       "system": {
-        "timestamps_fixed": "Times moved to UTC"
+        "timestamps_fixed": "Times moved to UTC",
+        "catalog_reset": "Catalog reset"
       },
       "stock": {
         "adjusted": "Stock adjusted"
@@ -1215,6 +1217,7 @@
   "banners": {
     "new": "New banner",
     "edit": "Edit {{ name }}",
+    "unnamed": "Banner #{{ id }}",
     "activeCount": "{{ count }} of {{ max }} active",
     "intro": "The pictures of the home page carousel, in this order. At most {{ max }} can be switched on at the same time. With none showing, the home page shows its 2 standard slides.",
     "picture": "Picture",

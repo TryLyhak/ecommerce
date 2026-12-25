@@ -65,6 +65,20 @@ describe('AdminAudit page', () => {
     expect(badges).toEqual(['Points adjusted', 'Order status changed', 'Main image changed']);
   });
 
+  it('a line written by a command says "System"; a deleted account still says "Deleted account"', () => {
+    const fixture = render([
+      entry({ id: 1, action: 'system.catalog_reset', actor: null, by_system: true }),
+      entry({ id: 2, action: 'product.created', actor: null, by_system: false }),
+    ]);
+    const who = [...fixture.nativeElement.querySelectorAll('tbody tr')].map((row: Element) =>
+      row.querySelectorAll('td')[1].textContent!.trim(),
+    );
+
+    expect(who).toEqual(['System', 'Deleted account']);
+    expect(fixture.componentInstance.actions()).toContain('system.catalog_reset');
+    expect(fixture.componentInstance.actionLabel('system.catalog_reset')).toBe('Catalog reset');
+  });
+
   it('has a label for every action in the filter menu', () => {
     const fixture = render([]);
     const page = fixture.componentInstance;

@@ -93,6 +93,9 @@
               @if (entry.actor) {
                 <strong>{{ entry.actor.name }}</strong>
                 <small>{{ entry.actor.email }}</small>
+              } @else if (entry.by_system) {
+                <!-- Written by a command or the shop itself, not by a person -->
+                <span class="muted">{{ 'admin.audit.systemActor' | transloco }}</span>
               } @else {
                 <span class="muted">{{ 'admin.common.deletedAccount' | transloco }}</span>
               }

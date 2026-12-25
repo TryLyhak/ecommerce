@@ -12,7 +12,7 @@
 <!-- The create / edit form -->
 @if (formOpen()) {
   <form class="admin-form form-card banner-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
-    <h2>{{ editing() ? ('admin.banners.edit' | transloco: { name: editing()!.title }) : ('admin.banners.new' | transloco) }}</h2>
+    <h2>{{ editing() ? ('admin.banners.edit' | transloco: { name: nameOf(editing()!) }) : ('admin.banners.new' | transloco) }}</h2>
     <app-form-problems />
 
     @if (formError()) {
@@ -38,7 +38,7 @@
       @for (field of ['title', 'subtitle', 'button_text']; track field) {
         @for (lang of ['', '_km']; track lang) {
           <label class="field ui-field">
-            <span>{{ ('admin.banners.fields.' + field) | transloco }} ({{ (lang ? 'admin.banners.khmer' : 'admin.banners.english') | transloco }})@if (field === 'title' && !lang) {<span class="field-req"> {{ 'admin.common.requiredMark' | transloco }}</span>}</span>
+            <span>{{ ('admin.banners.fields.' + field) | transloco }} ({{ (lang ? 'admin.banners.khmer' : 'admin.banners.english') | transloco }})</span>
             <input type="text" [formControlName]="field + lang" [attr.maxlength]="field === 'title' ? 120 : field === 'subtitle' ? 255 : 40" />
             @if (errorFor($any(field + lang)); as message) {
               <small class="field-error ui-field-error">{{ message }}</small>
@@ -96,7 +96,7 @@
       <li class="banner-row">
         <img [src]="banner.image_url" alt="" class="banner-thumb" loading="lazy" />
         <div class="banner-info">
-          <strong>{{ banner.title }}</strong>
+          <strong>{{ nameOf(banner) }}</strong>
           @if (banner.title_km) {
             <small>{{ banner.title_km }}</small>
           }
@@ -111,10 +111,10 @@
           <span class="ui-status ui-status--{{ statusTone(banner.state) }}">{{ ('admin.banners.state.' + banner.state) | transloco }}</span>
         </div>
         <div class="banner-actions">
-          <button type="button" class="icon-button" (click)="move(i, -1)" [disabled]="busy() || first" [attr.aria-label]="'admin.banners.moveUp' | transloco: { name: banner.title }">
+          <button type="button" class="icon-button" (click)="move(i, -1)" [disabled]="busy() || first" [attr.aria-label]="'admin.banners.moveUp' | transloco: { name: nameOf(banner) }">
             <i class="bi bi-arrow-up" aria-hidden="true"></i>
           </button>
-          <button type="button" class="icon-button" (click)="move(i, 1)" [disabled]="busy() || last" [attr.aria-label]="'admin.banners.moveDown' | transloco: { name: banner.title }">
+          <button type="button" class="icon-button" (click)="move(i, 1)" [disabled]="busy() || last" [attr.aria-label]="'admin.banners.moveDown' | transloco: { name: nameOf(banner) }">
             <i class="bi bi-arrow-down" aria-hidden="true"></i>
           </button>
           <button type="button" class="link-button" (click)="openForm(banner)" [disabled]="busy()">{{ 'common.edit' | transloco }}</button>

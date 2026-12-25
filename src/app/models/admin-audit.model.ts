@@ -16,6 +16,7 @@ export interface AuditEntry {
   ip_address: string | null;
   created_at: string;
   actor?: AuditActor | null;
+  by_system?: boolean; // written by a command or the shop itself ("System"), not by a person
 }
 
 // The filters the audit list accepts

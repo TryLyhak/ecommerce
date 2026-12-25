@@ -21,19 +21,24 @@
         <div class="carousel-item" [class.active]="i === current()">
           <div class="hero-slide">
             <div class="hero-text">
-              <!-- On computers this is a small solid card over the picture -->
-              <div class="hero-card">
-                <h2 class="hero-title">{{ banner | localized: 'title' }}</h2>
-                @if (banner | localized: 'subtitle'; as subtitle) {
-                  <p class="hero-copy">{{ subtitle }}</p>
-                }
-                @if (linkFor(banner); as link) {
-                  <a [routerLink]="link" class="ui-btn hero-cta">
-                    {{ (banner | localized: 'button_text') || ('slider.bannerCta' | transloco) }}
-                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
-                  </a>
-                }
-              </div>
+              <!-- The title is optional. A banner with no title, no text and no button has no card:
+                   only its picture shows. On computers the card is small and solid, over the picture. -->
+              @if ((banner | localized: 'title') || (banner | localized: 'subtitle') || linkFor(banner)) {
+                <div class="hero-card">
+                  @if (banner | localized: 'title'; as title) {
+                    <h2 class="hero-title">{{ title }}</h2>
+                  }
+                  @if (banner | localized: 'subtitle'; as subtitle) {
+                    <p class="hero-copy">{{ subtitle }}</p>
+                  }
+                  @if (linkFor(banner); as link) {
+                    <a [routerLink]="link" class="ui-btn hero-cta">
+                      {{ (banner | localized: 'button_text') || ('slider.bannerCta' | transloco) }}
+                      <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+                  }
+                </div>
+              }
             </div>
             <div class="hero-photo">
               <img [src]="banner.image_url" alt="" [attr.loading]="first ? null : 'lazy'" (error)="hidePicture($event)" />

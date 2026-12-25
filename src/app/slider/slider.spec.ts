@@ -1,3 +1,4 @@
+import { translate } from '@jsverse/transloco';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
@@ -44,6 +45,46 @@ describe('Slider (home carousel)', () => {
     expect(page.querySelector('.carousel-item img')?.getAttribute('src')).toBe('/pic2.jpg');
     expect(page.querySelector('h1.hero-title .hero-accent')).not.toBeNull();
     expect(page.querySelector('.hero-controls')).toBeNull();
+  });
+
+  describe('the title is optional', () => {
+    it('a banner without a title: no empty heading; its text and button still show on the card', () => {
+      const page = render([banner(1, { title: null, subtitle: 'Up to 80% off', link_url: '/product-page' })]);
+      const slide = page.querySelector('.carousel-item.active')!;
+
+      expect(slide.querySelector('h2, .hero-title')).withContext('no empty heading').toBeNull();
+      expect(slide.querySelector('.hero-card .hero-copy')?.textContent?.trim()).toBe('Up to 80% off');
+      expect(slide.querySelector('.hero-card a')).not.toBeNull();
+    });
+
+    it('a banner with no title, no text and no button: no card at all, only the picture', () => {
+      const page = render([banner(1, { title: null })]);
+      const slide = page.querySelector('.carousel-item.active')!;
+
+      expect(slide.querySelector('.hero-card')).withContext('no empty card').toBeNull();
+      expect(slide.querySelector('.hero-photo img')).not.toBeNull();
+    });
+
+    it('the page always has exactly one h1: the shop\'s own hidden heading, whatever the banner titles', () => {
+      const page = render([banner(1, { title: null }), banner(2)]);
+      const h1s = page.querySelectorAll('h1');
+
+      expect(h1s.length).toBe(1);
+      expect(h1s[0].classList).toContain('visually-hidden');
+      expect(h1s[0].textContent?.replace(/\s+/g, ' ').trim()).toBe(
+        `${translate('home.titleStart')} ${translate('home.titleEm')}`,
+      );
+    });
+
+    it('a banner link always has a name, and the picture is never a link (it stays decorative)', () => {
+      const page = render([banner(1, { title: null, link_url: '/product-page' })]);
+      const slide = page.querySelector('.carousel-item.active')!;
+      const link = slide.querySelector('a')!;
+
+      expect(link.textContent?.trim()).toBe(translate('slider.bannerCta')); // no button text: the shop's own words
+      expect(slide.querySelector('a img')).toBeNull();
+      expect(slide.querySelector('.hero-photo img')?.getAttribute('alt')).toBe('');
+    });
   });
 
   // Which slide and which dot are active, e.g. "1/1" = the second slide and the second dot

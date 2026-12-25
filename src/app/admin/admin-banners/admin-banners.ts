@@ -63,7 +63,7 @@ export class AdminBanners implements OnInit, OnDestroy {
   readonly shownPicture = computed(() => this.preview() ?? this.editing()?.image_url ?? null);
 
   form = this.fb.nonNullable.group({
-    title: ['', [Validators.required, Validators.maxLength(120)]],
+    title: ['', Validators.maxLength(120)], // optional: a banner can be only a picture
     title_km: ['', Validators.maxLength(120)],
     subtitle: ['', Validators.maxLength(255)],
     subtitle_km: ['', Validators.maxLength(255)],
@@ -252,9 +252,14 @@ export class AdminBanners implements OnInit, OnDestroy {
       });
   }
 
+  // How the page names a banner: its title (English, else Khmer), or "Banner #5" when it has none
+  nameOf(banner: AdminBanner): string {
+    return banner.title || banner.title_km || translate('admin.banners.unnamed', { id: banner.id });
+  }
+
   deleteBanner(banner: AdminBanner): void {
     Swal.fire({
-      titleText: translate('admin.banners.deleteTitle', { name: banner.title }),
+      titleText: translate('admin.banners.deleteTitle', { name: this.nameOf(banner) }),
       text: translate('admin.banners.deleteText'),
       icon: 'warning',
       showCancelButton: true,

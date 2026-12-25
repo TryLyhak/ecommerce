@@ -158,7 +158,7 @@ export interface HomeCategory {
 // A banner of the home page carousel (GET /home). Links are always shop pages ("/...").
 export interface Banner {
   id: number;
-  title: string;
+  title: string | null; // optional: a banner can be only a picture
   title_km: string | null;
   subtitle: string | null;
   subtitle_km: string | null;

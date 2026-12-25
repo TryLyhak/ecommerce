@@ -2,7 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { translocoTesting } from '../../../testing/transloco-testing';
-import { startTranslations, waitUntil } from '../../../testing/popup-testing';
+import Swal from 'sweetalert2';
+import { settlePopups, startTranslations, waitUntil } from '../../../testing/popup-testing';
 import { environment } from '../../../environments/environment';
 import { AdminBanner } from '../../models/admin-banner.model';
 import { toShopInput } from '../../utils/shop-time';
@@ -145,6 +146,59 @@ describe('AdminBanners', () => {
     expect(body.get('image')).toEqual(jasmine.any(File));
     request.flush({ data: banner(1) }, { status: 201, statusText: 'Created' });
     http.expectOne(url).flush({ data: [banner(1)], meta: { max_active: 5, active_count: 1 } });
+  });
+
+  it('the title is optional: a banner with only a picture can be saved', async () => {
+    const fixture = render([]);
+    const page = fixture.nativeElement as HTMLElement;
+    const component = fixture.componentInstance;
+    component.openForm();
+    fixture.detectChanges();
+
+    // No "required" mark next to the title, and an empty title is not an error
+    const titleLabel = [...page.querySelectorAll('label')].find((label) => label.textContent?.includes('Title (English)'))!;
+    expect(titleLabel.querySelector('.field-req')).toBeNull();
+    expect(component.form.controls.title.valid).toBeTrue();
+
+    const file = await picture(1600);
+    const input = page.querySelector<HTMLInputElement>('input[type=file]')!;
+    const transfer = new DataTransfer();
+    transfer.items.add(file);
+    input.files = transfer.files;
+    input.dispatchEvent(new Event('change'));
+    await waitUntil(() => component.image() !== null, 'the picture to be checked');
+    component.save();
+
+    const request = http.expectOne((req) => req.method === 'POST' && req.url === url);
+    expect((request.request.body as FormData).get('title')).toBe(''); // the server saves it as "no title"
+    request.flush({ data: banner(5, { title: null }) }, { status: 201, statusText: 'Created' });
+    http.expectOne(url).flush({ data: [banner(5, { title: null })], meta: { max_active: 5, active_count: 1 } });
+  });
+
+  it('a banner without a title is called "Banner #5" in the list, the arrows, the edit form and the delete question', async () => {
+    const fixture = render([banner(5, { title: null }), banner(6)]);
+    const page = fixture.nativeElement as HTMLElement;
+    const row = page.querySelector('.banner-row')!;
+
+    expect(row.querySelector('strong')?.textContent?.trim()).toBe('Banner #5');
+    expect(row.querySelector('[aria-label$="down"]')?.getAttribute('aria-label')).toBe('Move Banner #5 down');
+
+    fixture.componentInstance.openForm(fixture.componentInstance.banners()[0]);
+    fixture.detectChanges();
+    expect(page.textContent).toContain('Edit Banner #5');
+
+    fixture.componentInstance.deleteBanner(fixture.componentInstance.banners()[0]);
+    await waitUntil(() => !!Swal.getTitle()?.textContent, 'the delete question');
+    expect(Swal.getTitle()?.textContent).toBe('Delete "Banner #5"?');
+    await settlePopups();
+  });
+
+  it('a banner with only a Khmer title is called by that title, not "Banner #5"', () => {
+    const fixture = render([banner(5, { title: null, title_km: 'ការលក់រដូវវស្សា' })]);
+    const row = (fixture.nativeElement as HTMLElement).querySelector('.banner-row')!;
+
+    expect(fixture.componentInstance.nameOf(fixture.componentInstance.banners()[0])).toBe('ការលក់រដូវវស្សា');
+    expect(row.querySelector('[aria-label$="down"]')?.getAttribute('aria-label')).toBe('Move ការលក់រដូវវស្សា down');
   });
 
   it('starts a new banner switched off when 5 are on already', () => {

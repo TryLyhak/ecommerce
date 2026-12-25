@@ -67,6 +67,26 @@ describe('AdminLayout menu drawer (phones)', () => {
     page.remove();
   });
 
+  it('a long menu scrolls by itself: the logo, "Back to shop" and "Log out" always stay in view', async () => {
+    const { page } = await setup();
+    const sidebar = page.querySelector<HTMLElement>('.admin-sidebar')!;
+    const menu = page.querySelector<HTMLElement>('.admin-menu')!;
+    sidebar.style.height = '400px'; // a short screen: the full menu does not fit
+
+    // Scroll everything as far down as it goes
+    sidebar.scrollTop = 9999;
+    menu.scrollTop = 9999;
+    const box = sidebar.getBoundingClientRect();
+    const brand = page.querySelector('.admin-brand')!.getBoundingClientRect();
+    const footer = page.querySelector('.sidebar-footer')!.getBoundingClientRect();
+
+    expect(menu.scrollHeight).withContext('the menu list itself scrolls').toBeGreaterThan(menu.clientHeight);
+    expect(sidebar.scrollTop).withContext('the side menu as a whole does not scroll').toBe(0);
+    expect(brand.top).withContext('the logo stays at the top').toBeGreaterThanOrEqual(box.top);
+    expect(footer.bottom).withContext('the buttons stay at the bottom').toBeLessThanOrEqual(box.bottom + 0.5);
+    page.remove();
+  });
+
   it('closes on Escape and gives focus back to the menu button', async () => {
     const { fixture, page, layout } = await setup();
     // The menu button only exists on phones (CSS hides it above 767 px), and a hidden button
