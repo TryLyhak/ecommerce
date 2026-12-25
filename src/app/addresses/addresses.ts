@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { Location } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { finalize } from 'rxjs';
 import Swal from 'sweetalert2';
@@ -84,7 +84,7 @@ export class Addresses {
     ],
     province: ['', [Validators.required]],
     district: ['', [Validators.maxLength(255)]],
-    address_line: ['', [Validators.required, Validators.maxLength(500)]],
+    address_line: ['', [Validators.required, Validators.maxLength(255)]], // the API's limit
     is_default: [false],
   });
 
@@ -111,6 +111,14 @@ export class Addresses {
       },
       error: () => this.provincesFailed.set(true),
     });
+  }
+
+  // The message of a field. The address line has two: empty, or too long.
+  private messageKeyOf(name: string, control: AbstractControl): string {
+    if (name === 'address_line' && control.hasError('maxlength')) {
+      return 'addresses.errors.streetTooLong';
+    }
+    return FIELD_MESSAGES[name];
   }
 
   // The id the error list links to. With no province list, the dropdown is not on the page:
@@ -224,7 +232,7 @@ export class Addresses {
       this.problems.set(
         Object.entries(this.form.controls)
           .filter(([name, control]) => control.invalid && FIELD_MESSAGES[name])
-          .map(([name]) => ({ fieldId: this.fieldIdOf(name), message: translate(FIELD_MESSAGES[name]) })),
+          .map(([name, control]) => ({ fieldId: this.fieldIdOf(name), message: translate(this.messageKeyOf(name, control)) })),
       );
       return;
     }

@@ -102,7 +102,9 @@
           <div class="ui-field full-row">
             <label for="address-street">{{ 'addresses.street' | transloco }}</label>
             <textarea id="address-street" formControlName="address_line" rows="2"></textarea>
-            @if (form.controls.address_line.touched && form.controls.address_line.invalid) {
+            @if (form.controls.address_line.touched && form.controls.address_line.hasError('maxlength')) {
+              <p class="ui-field-error field-error">{{ 'addresses.errors.streetTooLong' | transloco }}</p>
+            } @else if (form.controls.address_line.touched && form.controls.address_line.invalid) {
               <p class="ui-field-error field-error">{{ 'addresses.errors.street' | transloco }}</p>
             }
             @if (serverError('address_line')) {

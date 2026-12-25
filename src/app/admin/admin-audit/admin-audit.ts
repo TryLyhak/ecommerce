@@ -1,3 +1,4 @@
+import { formatDate } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { pageFromUrl, valueFromUrl, writeListUrl } from '../list-url';
@@ -9,7 +10,9 @@ import { LocalDatePipe } from '../../pipes/local-date.pipe';
 import { AdminAuditService } from '../../services/admin-audit.service';
 import { AdminStaffService } from '../../services/admin-staff.service';
 import { AuthService } from '../../services/auth.service';
+import { LanguageService } from '../../services/language.service';
 import { apiErrorMessage } from '../../utils/api-error';
+import { SHOP_UTC_OFFSET } from '../../utils/shop-time';
 
 import { pluralKey } from '../../utils/plural';
 import { AdminFilters } from '../admin-filters/admin-filters';
@@ -30,6 +33,12 @@ export const ACTIONS = [
   'product_image.uploaded',
   'product_image.deleted',
   'product_image.main_set',
+  'attribute.created',
+  'attribute.updated',
+  'attribute.deleted',
+  'attribute_value.created',
+  'attribute_value.updated',
+  'attribute_value.deleted',
   'category.created',
   'category.updated',
   'category.deleted',
@@ -71,9 +80,9 @@ export const ACTIONS = [
 ];
 
 // The areas for the "Area" filter (the same list as AuditLog::AREAS in the API).
-// "product" also covers the product's options and images.
+// "product" also covers the product's options and images, and the option types (Size...) with their values.
 export const AREAS: Record<string, string[]> = {
-  product: ['product.', 'product_variant.', 'product_image.'],
+  product: ['product.', 'product_variant.', 'product_image.', 'attribute.', 'attribute_value.'],
   category: ['category.'],
   order: ['order.'],
   payment: ['payment.'],
@@ -92,7 +101,17 @@ export const AREAS: Record<string, string[]> = {
 };
 
 // Fields that hold money, shown as $12.00
-const MONEY_FIELDS = ['fee', 'free_delivery_min', 'price', 'sale_price', 'amount'];
+const MONEY_FIELDS = ['fee', 'free_delivery_min', 'price', 'sale_price', 'amount', 'min_subtotal', 'max_discount'];
+
+// Fields that hold a date and time, shown in Phnom Penh time in the app's "medium" style
+const DATE_FIELDS = ['starts_at', 'ends_at', 'expires_at'];
+
+// One product of a flash sale, as the API records it (no product name is recorded)
+interface FlashLine {
+  product_id: number;
+  discount_type: string;
+  discount_value: number;
+}
 
 // A translated text, or the fallback when there is no key for it (e.g. a new action or field)
 function translateOr(key: string, fallback: string): string {
@@ -114,6 +133,7 @@ export class AdminAudit {
   private router = inject(Router);
   private staffService = inject(AdminStaffService);
   private auth = inject(AuthService);
+  private language = inject(LanguageService);
 
   // The areas, and the actions of the chosen area (all of them when no area is chosen)
   readonly areas = Object.keys(AREAS);
@@ -341,10 +361,8 @@ export class AdminAudit {
       for (const [field, change] of Object.entries(
         changes as Record<string, { from: unknown; to: unknown }>,
       )) {
-        const label = translateOr(`admin.audit.field.${field}`, field);
-        lines.push(
-          `${label}: ${this.formatValue(field, change.from)} → ${this.formatValue(field, change.to)}`,
-        );
+        const label = this.fieldLabel(entry.action, field);
+        lines.push(`${label}: ${this.formatChange(entry, field, change.from, 'from')} → ${this.formatChange(entry, field, change.to, 'to')}`);
       }
     }
 
@@ -405,15 +423,92 @@ export class AdminAudit {
       );
     }
 
+    // Flash sales: the dates of a new sale, and each product with its discount
+    if (entry.action.startsWith('flash_sale.')) {
+      if (entry.action === 'flash_sale.created') {
+        for (const field of ['starts_at', 'ends_at']) {
+          if (metadata[field]) {
+            lines.push(`${this.fieldLabel(entry.action, field)}: ${this.formatValue(field, metadata[field])}`);
+          }
+        }
+      }
+      lines.push(...this.flashProductLines(metadata['products']));
+    }
+
+    // Option types (Size...) and their values: the names the API recorded
+    if (entry.action === 'attribute.created' || entry.action === 'attribute.deleted') {
+      lines.push(`${translate('admin.audit.optionType')}: ${this.formatValue('name', metadata['name'])}`);
+    }
+    if (entry.action === 'attribute_value.created' || entry.action === 'attribute_value.deleted') {
+      lines.push(`${translate('admin.audit.optionType')}: ${this.formatValue('name', metadata['attribute'])}`);
+      lines.push(`${this.fieldLabel(entry.action, 'value')}: ${this.formatValue('value', metadata['value'])}`);
+    }
+
     // Edits of long texts (e.g. a description) keep no old/new values: name the changed fields
     const fields = metadata['fields'];
-    const valuesShown = changes && typeof changes === 'object' ? Object.keys(changes).length : 0;
+    const productsShown = entry.action.startsWith('flash_sale.') && !!metadata['products'] ? 1 : 0;
+    const valuesShown = (changes && typeof changes === 'object' ? Object.keys(changes).length : 0) + productsShown;
     if (Array.isArray(fields) && fields.length > valuesShown) {
-      const names = fields.map((field) => translateOr(`admin.audit.field.${field}`, String(field)));
+      const names = fields.map((field) => this.fieldLabel(entry.action, String(field)));
       lines.push(translate('admin.audit.changedFields', { fields: names.join(', ') }));
     }
 
     return lines;
+  }
+
+  // The label of a field. A coupon's or flash sale's "value" is its discount value.
+  private fieldLabel(action: string, field: string): string {
+    const isDiscount = field === 'value' && (action.startsWith('coupon.') || action.startsWith('flash_sale.'));
+    const key = isDiscount ? 'discount_value' : field;
+    return translateOr(`admin.audit.field.${key}`, field);
+  }
+
+  // One side ("from" or "to") of a recorded change
+  private formatChange(entry: AuditEntry, field: string, value: unknown, side: 'from' | 'to'): string {
+    // A coupon value is dollars or a percent: shown as such only when the entry also
+    // recorded the discount type. Otherwise it stays a plain number (never a guess).
+    if (field === 'value' && entry.action.startsWith('coupon.')) {
+      const changes = entry.metadata?.['changes'] as Record<string, { from: unknown; to: unknown }> | undefined;
+      const type = changes?.['discount_type']?.[side];
+      if (typeof type === 'string') {
+        return this.discountText(type, value);
+      }
+    }
+    return this.formatValue(field, value);
+  }
+
+  // 20 -> "20%" for a percent discount, "$20.00" for a fixed one
+  private discountText(type: string, value: unknown): string {
+    if (value === null || value === undefined || value === '' || Number.isNaN(Number(value))) {
+      return this.formatValue('value', value);
+    }
+    return type === 'percent' ? `${Number(value)}%` : `$${Number(value).toFixed(2)}`;
+  }
+
+  // The flash sale products: a list (new sale) or {from, to} (an edit)
+  private flashProductLines(products: unknown): string[] {
+    const lineOf = (item: FlashLine) =>
+      translate('admin.audit.flashProduct', {
+        id: item.product_id,
+        discount: this.discountText(item.discount_type, item.discount_value),
+      });
+
+    if (Array.isArray(products)) {
+      return [translate('admin.audit.productsList'), ...(products as FlashLine[]).map(lineOf)];
+    }
+    if (products && typeof products === 'object') {
+      const { from, to } = products as { from?: FlashLine[]; to?: FlashLine[] };
+      // A side with no products says "none", so its heading is never left empty
+      const linesOf = (list?: FlashLine[]) =>
+        list?.length ? list.map(lineOf) : [translate('admin.audit.none')];
+      return [
+        translate('admin.audit.productsBefore'),
+        ...linesOf(from),
+        translate('admin.audit.productsAfter'),
+        ...linesOf(to),
+      ];
+    }
+    return [];
   }
 
   private formatValue(field: string, value: unknown): string {
@@ -422,6 +517,14 @@ export class AdminAudit {
     }
     if (typeof value === 'boolean') {
       return translate(value ? 'admin.audit.yes' : 'admin.audit.no');
+    }
+    // Dates: Phnom Penh time in the app's "medium" style, in the chosen language
+    if (DATE_FIELDS.includes(field) && typeof value === 'string' && !Number.isNaN(Date.parse(value))) {
+      return formatDate(value, 'medium', this.language.lang(), SHOP_UTC_OFFSET);
+    }
+    // A coupon's fixed / percent, with the words of the coupon form
+    if (field === 'discount_type' && (value === 'fixed' || value === 'percent')) {
+      return translate(`admin.coupons.${value}`);
     }
     // Money: the API sends numbers, or decimal text such as "19.90"
     if (MONEY_FIELDS.includes(field) && !Number.isNaN(Number(value))) {

@@ -1,3 +1,4 @@
+import { formatDate } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
 import { provideRouter } from '@angular/router';
@@ -120,5 +121,155 @@ describe('AdminAudit page', () => {
     );
 
     expect(lines).toEqual(['Price: $11.00 → $12.00', 'Changed: Price, Description']);
+  });
+
+  // ---- Batch 8: attribute actions, coupon and flash sale values ----
+
+  // A date as the details show it: Phnom Penh time (UTC+7), in the app's "medium" style
+  const shopDate = (iso: string) => formatDate(iso, 'medium', 'en', '+0700');
+
+  it('offers the option type and option value actions under Products, with labels', () => {
+    const fixture = render([]);
+    const page = fixture.componentInstance;
+
+    page.areaFilter.set('product');
+    for (const action of [
+      'attribute.created', 'attribute.updated', 'attribute.deleted',
+      'attribute_value.created', 'attribute_value.updated', 'attribute_value.deleted',
+    ]) {
+      expect(page.actions()).withContext(action).toContain(action);
+    }
+    expect(page.actionLabel('attribute.created')).toBe('Option type created');
+    expect(page.actionLabel('attribute_value.deleted')).toBe('Option value deleted');
+  });
+
+  it('shows a coupon edit with readable types, money, dates and counts', () => {
+    const fixture = render([]);
+    const lines = fixture.componentInstance.detailLines(
+      entry({
+        action: 'coupon.updated',
+        metadata: {
+          fields: ['discount_type', 'value', 'min_subtotal', 'max_discount', 'expires_at', 'usage_limit', 'per_customer_limit', 'description'],
+          changes: {
+            discount_type: { from: 'fixed', to: 'percent' },
+            value: { from: 5, to: 10 },
+            min_subtotal: { from: null, to: 20 },
+            max_discount: { from: null, to: 7.5 },
+            expires_at: { from: null, to: '2026-12-31T17:00:00+00:00' },
+            usage_limit: { from: 100, to: 50 },
+            per_customer_limit: { from: 1, to: 2 },
+          },
+        },
+      }),
+    );
+
+    expect(lines).toEqual([
+      'Discount type: Fixed amount ($) → Percent (%)',
+      'Discount value: $5.00 → 10%',
+      'Minimum purchase: empty → $20.00',
+      'Maximum discount: empty → $7.50',
+      `Ends: empty → ${shopDate('2026-12-31T17:00:00+00:00')}`,
+      'Total uses: 100 → 50',
+      'Uses per customer: 1 → 2',
+      // The description is only named, never shown
+      'Changed: Discount type, Discount value, Minimum purchase, Maximum discount, Ends, Total uses, Uses per customer, Description',
+    ]);
+    expect(lines.join(' ')).not.toContain('T17:00');
+  });
+
+  it('shows a coupon value as a plain number when the entry does not say percent or dollars', () => {
+    const fixture = render([]);
+    const lines = fixture.componentInstance.detailLines(
+      entry({ action: 'coupon.updated', metadata: { fields: ['value'], changes: { value: { from: 5, to: 8 } } } }),
+    );
+
+    expect(lines).toEqual(['Discount value: 5 → 8']);
+  });
+
+  it('says "none" under a product heading when that side had no products', () => {
+    const fixture = render([]);
+    const lines = fixture.componentInstance.detailLines(
+      entry({
+        action: 'flash_sale.updated',
+        metadata: {
+          fields: ['products'],
+          changes: {},
+          products: { from: [], to: [{ product_id: 12, discount_type: 'percent', discount_value: 20 }] },
+        },
+      }),
+    );
+
+    expect(lines).toEqual(['Products before:', 'none', 'Products after:', 'Product number 12: 20% off']);
+  });
+
+  it('lists each flash sale product with its discount before and after an edit', () => {
+    const fixture = render([]);
+    const lines = fixture.componentInstance.detailLines(
+      entry({
+        action: 'flash_sale.updated',
+        metadata: {
+          fields: ['ends_at', 'products'],
+          changes: { ends_at: { from: '2026-12-13T00:00:00+00:00', to: '2026-12-14T00:00:00+00:00' } },
+          products: {
+            from: [{ product_id: 12, discount_type: 'percent', discount_value: 20 }],
+            to: [
+              { product_id: 12, discount_type: 'percent', discount_value: 30 },
+              { product_id: 15, discount_type: 'fixed', discount_value: 2 },
+            ],
+          },
+        },
+      }),
+    );
+
+    expect(lines).toEqual([
+      `Ends: ${shopDate('2026-12-13T00:00:00+00:00')} → ${shopDate('2026-12-14T00:00:00+00:00')}`,
+      'Products before:',
+      'Product number 12: 20% off',
+      'Products after:',
+      'Product number 12: 30% off',
+      'Product number 15: $2.00 off',
+    ]);
+    expect(lines.join(' ')).not.toContain('Changed:'); // every change is already shown
+  });
+
+  it('lists the dates and products of a new flash sale', () => {
+    const fixture = render([]);
+    const lines = fixture.componentInstance.detailLines(
+      entry({
+        action: 'flash_sale.created',
+        metadata: {
+          starts_at: '2026-12-12T00:00:00+00:00',
+          ends_at: '2026-12-13T00:00:00+00:00',
+          products: [{ product_id: 7, discount_type: 'percent', discount_value: 25 }],
+        },
+      }),
+    );
+
+    expect(lines).toEqual([
+      `Starts: ${shopDate('2026-12-12T00:00:00+00:00')}`,
+      `Ends: ${shopDate('2026-12-13T00:00:00+00:00')}`,
+      'Products:',
+      'Product number 7: 25% off',
+    ]);
+  });
+
+  it('shows the option type and value of attribute entries', () => {
+    const fixture = render([]);
+    const page = fixture.componentInstance;
+
+    expect(page.detailLines(entry({ action: 'attribute.created', metadata: { name: 'Material' } }))).toEqual([
+      'Option type: Material',
+    ]);
+    expect(
+      page.detailLines(entry({ action: 'attribute_value.deleted', metadata: { attribute: 'Size', value: 'XL' } })),
+    ).toEqual(['Option type: Size', 'Value: XL']);
+    expect(
+      page.detailLines(
+        entry({
+          action: 'attribute_value.updated',
+          metadata: { changes: { value: { from: 'XL', to: 'XXL' }, value_km: { from: null, to: 'ធំ' } } },
+        }),
+      ),
+    ).toEqual(['Value: XL → XXL', 'Value in Khmer: empty → ធំ']);
   });
 });

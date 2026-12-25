@@ -646,6 +646,7 @@
       "phone": "Please enter a valid phone number, for example 012 345 678.",
       "province": "Please choose a province.",
       "districtTooLong": "District must be 255 characters or fewer.",
+      "streetTooLong": "Address must be 255 characters or fewer.",
       "street": "Please enter the street address."
     },
     "saved": "Address saved",

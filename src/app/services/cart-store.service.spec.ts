@@ -165,7 +165,12 @@ describe('CartStore', () => {
     it('never calls the API', async () => {
       await firstValueFrom(store.add(product(), 1));
       await firstValueFrom(store.refresh());
-      // http.verify() in afterEach fails if any request was made
+
+      // The line is kept in the browser...
+      expect(store.lines().length).toBe(1);
+      expect(JSON.parse(localStorage.getItem(GUEST_KEY)!).length).toBe(1);
+      // ...and not one request was sent (any URL, any method)
+      expect(http.match(() => true)).toEqual([]);
     });
   });
 

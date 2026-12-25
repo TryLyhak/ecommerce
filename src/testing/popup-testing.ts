@@ -47,3 +47,68 @@ export async function confirmAndWait(): Promise<void> {
     return !Swal.isVisible() || messageShown;
   }, 'the pop-up to show an error or to close');
 }
+
+// sweetalert2 gives the focus back 100 ms after a pop-up has closed (RESTORE_FOCUS_TIMEOUT)
+const FOCUS_RETURN_MS = 100;
+
+/**
+ * Closes any pop-up and waits until it is really finished: removed from the page (after its
+ * closing animation) AND the focus given back. Without this, a pop-up closed at the end of one
+ * test kept working during the next test: it moved the focus away, or a new pop-up opened
+ * while the old one was still closing (the flaky drawer and pop-up tests).
+ * `appeared`: a pop-up was shown during the test (it may already be gone, with its focus
+ * return still waiting).
+ */
+export async function settlePopups(appeared = !!document.querySelector('.swal2-container')): Promise<void> {
+  if (!appeared) {
+    return;
+  }
+  // Close only a pop-up that is still there: closing again would start another focus return
+  if (document.querySelector('.swal2-container')) {
+    Swal.close();
+    await waitUntil(() => !document.querySelector('.swal2-container'), 'the pop-up to leave the page');
+  }
+  await new Promise((resolve) => setTimeout(resolve, FOCUS_RETURN_MS + 20));
+}
+
+/**
+ * Notices whether a pop-up appears while a test runs. Used by the shared cleanup that runs
+ * after every test (src/testing/popup-cleanup.spec.ts).
+ */
+export function watchForPopups(): { appeared: () => boolean; stop: () => void } {
+  let seen = !!document.querySelector('.swal2-container');
+  // Read the ADDED nodes: a pop-up opened and closed quickly is already gone when we look
+  const note = (records: MutationRecord[]) => {
+    seen ||= records.some((record) =>
+      Array.from(record.addedNodes).some(
+        (node) => node instanceof HTMLElement && node.classList.contains('swal2-container'),
+      ),
+    );
+  };
+  const observer = new MutationObserver(note);
+  observer.observe(document.body, { childList: true });
+  return {
+    // takeRecords(): also the changes the observer has not reported yet (it reports a bit later)
+    appeared: () => {
+      note(observer.takeRecords());
+      return seen;
+    },
+    stop: () => observer.disconnect(),
+  };
+}
+
+/**
+ * The shared cleanup after each test: finish every pop-up the test started.
+ * A toast opens a moment AFTER showToast() (it first awaits import('sweetalert2')), so a test
+ * that ends at once still has its toast on the way. Wait until it is in the page before
+ * we look; otherwise it opened during the NEXT test and replaced that test's
+ * own toast (the flaky "signs out quietly ... short message" test).
+ */
+export async function finishPopups(watch: ReturnType<typeof watchForPopups>): Promise<void> {
+  // Ask for sweetalert2 too: the answers come in order, so when ours arrives, a toast
+  // started by the test has already been opened (no guessed waiting time)
+  await import('sweetalert2');
+  const appeared = watch.appeared();
+  watch.stop();
+  await settlePopups(appeared);
+}

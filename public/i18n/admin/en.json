@@ -308,10 +308,15 @@
     "fromIp": "from IP address {{ ip }}",
     "viewCustomer": "View this customer",
     "openDelivery": "Open Delivery fees",
-    "timeNote": "Times are shown in your browser's time zone. The date filters use the server's day (UTC for now).",
+    "timeNote": "Times are shown in your browser's time zone. Dates inside the details (sale and coupon dates) are in Phnom Penh time. The date filters use the server's day (UTC for now).",
     "roles": "Roles",
     "product": "Product",
     "productNumber": "Product number",
+    "optionType": "Option type",
+    "productsList": "Products:",
+    "productsBefore": "Products before:",
+    "productsAfter": "Products after:",
+    "flashProduct": "Product number {{ id }}: {{ discount }} off",
     "rating": {
       "one": "Rating: {{ count }} star",
       "other": "Rating: {{ count }} stars"
@@ -372,6 +377,16 @@
         "created": "Coupon created",
         "updated": "Coupon edited",
         "deleted": "Coupon deleted"
+      },
+      "attribute": {
+        "created": "Option type created",
+        "updated": "Option type edited",
+        "deleted": "Option type deleted"
+      },
+      "attribute_value": {
+        "created": "Option value added",
+        "updated": "Option value edited",
+        "deleted": "Option value deleted"
       },
       "flash_sale": {
         "created": "Flash sale created",
@@ -434,7 +449,19 @@
       "description_km": "Description (Khmer)",
       "type": "Report",
       "date_from": "From",
-      "date_to": "To"
+      "date_to": "To",
+      "discount_type": "Discount type",
+      "discount_value": "Discount value",
+      "value": "Value",
+      "value_km": "Value in Khmer",
+      "min_subtotal": "Minimum purchase",
+      "max_discount": "Maximum discount",
+      "starts_at": "Starts",
+      "ends_at": "Ends",
+      "expires_at": "Ends",
+      "usage_limit": "Total uses",
+      "per_customer_limit": "Uses per customer",
+      "products": "Products"
     },
     "area": {
       "product": "Products",

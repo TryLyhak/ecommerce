@@ -193,24 +193,36 @@ describe('OrderDetail payment card', () => {
     it('asks the server every 4 seconds while the KHQR waits', async () => {
       await open(orderWith({ method: 'khqr', qr_payload: khqrText }));
 
-      jasmine.clock().tick(4_100);
-      http.expectOne(`${url}/payment/check`).flush({ data: { payment_status: 'pending' } });
-      http.expectOne(url).flush({ data: orderWith({ method: 'khqr', qr_payload: khqrText }) });
+      // Not before 4 seconds...
+      jasmine.clock().tick(3_900);
+      expect(http.match(`${url}/payment/check`)).toEqual([]);
+
+      // ...then exactly one check, followed by one reload of the order
+      jasmine.clock().tick(200);
+      const checks = http.match(`${url}/payment/check`);
+      expect(checks.length).toBe(1);
+      expect(checks[0].request.method).toBe('POST');
+      checks[0].flush({ data: { payment_status: 'pending' } });
+
+      const reloads = http.match(url);
+      expect(reloads.length).toBe(1);
+      expect(reloads[0].request.method).toBe('GET');
+      reloads[0].flush({ data: orderWith({ method: 'khqr', qr_payload: khqrText }) });
     });
 
     it('stops asking once the time is over', async () => {
       await open(orderWith({ method: 'khqr', qr_payload: khqrText }, 'pending', -60_000));
 
       jasmine.clock().tick(12_100);
-      http.expectNone(`${url}/payment/check`);
-      http.expectNone(url);
+      expect(http.match(`${url}/payment/check`)).toEqual([]);
+      expect(http.match(url)).toEqual([]);
     });
 
     it('stops asking once the order is paid', async () => {
       await open(orderWith({ method: 'khqr', qr_payload: khqrText }, 'paid'));
 
       jasmine.clock().tick(12_100);
-      http.expectNone(`${url}/payment/check`);
+      expect(http.match(`${url}/payment/check`)).toEqual([]);
     });
   });
 
