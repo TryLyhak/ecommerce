@@ -17,6 +17,7 @@ import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
 import { orderStatusTone } from '../../utils/status-tone';
 import { Pagination } from '../../ui/pagination/pagination';
 import { AdminFilters } from '../admin-filters/admin-filters';
+import { keepScrollPlace } from '../list-url';
 
 @Component({
   selector: 'app-admin-orders',
@@ -97,6 +98,7 @@ export class AdminOrders {
     const clean = Object.fromEntries(
       Object.entries(changes).map(([key, value]) => [key, value === '' ? null : value]),
     );
+    keepScrollPlace(this.router); // a filter change does not jump to the top
     this.router.navigate([], {
       relativeTo: this.route,
       queryParams: { page: null, ...clean },

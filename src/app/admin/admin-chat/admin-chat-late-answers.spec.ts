@@ -110,6 +110,20 @@ describe('AdminChat: late answers never land in another chat (ADM-1)', () => {
   const openB = () => address.next(convertToParamMap({ conversation: '3' }));
   const heading = (element: HTMLElement) => element.querySelector('.who h2')!.textContent!.trim();
 
+  it('BUG-20: text typed while a reply is sending stays in the box', () => {
+    const fixture = render();
+    send(gets[0].answer, A);
+    send(pages[0].answer, page([message(20, 2)]));
+    const component = fixture.componentInstance;
+    component.draft.set('Your order ships today');
+    component.send();
+    component.draft.set('Your order ships today. Thank you!'); // typed while sending
+
+    send(replies[0].answer, { data: { ...message(21, 2, 'Your order ships today'), sender_role: 'staff' as const }, conversation: A });
+
+    expect(component.draft()).toBe('Your order ships today. Thank you!');
+  });
+
   it('a late "get" and "messages" answer of chat A do not replace chat B', () => {
     const fixture = render(); // A is opening: its answers wait
     openB();

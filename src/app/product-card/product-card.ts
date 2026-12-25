@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { toKHRPipe } from '../custom-pipe/to-khr-pipe';
@@ -16,6 +16,7 @@ import { Countdown } from '../countdown/countdown';
 import { LineArt } from '../ui/line-art/line-art';
 import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { LocalizedPipe } from '../pipes/localized.pipe';
+import { finalize } from 'rxjs';
 // A product in a grid (home, product list, related products). The server decides the price, the
 // sale and the stock; the card only shows them.
 @Component({
@@ -28,6 +29,8 @@ import { LocalizedPipe } from '../pipes/localized.pipe';
 export class ProductCard {
   // The parent page must pass a product from the Laravel API
   readonly product = input.required<Product>();
+  // Its flash sale countdown reached zero (gives the end time): the page loads the new prices
+  readonly saleEnded = output<string>();
 
   private cart = inject(CartStore);
   private wishlist = inject(WishlistStore);
@@ -37,6 +40,8 @@ export class ProductCard {
 
   // True while a wishlist request is running (stops double clicks)
   saving = signal(false);
+  // True while Add to cart is running (a double-click adds once)
+  adding = signal(false);
 
   // Is this product in the customer's wishlist?
   isSaved = computed(() => this.wishlist.has(this.product().id));
@@ -60,7 +65,11 @@ export class ProductCard {
   });
 
   addToCart(): void {
-    this.cart.add(this.product()).subscribe({
+    if (this.adding()) {
+      return;
+    }
+    this.adding.set(true);
+    this.cart.add(this.product()).pipe(finalize(() => this.adding.set(false))).subscribe({
       next: () => showToast('success', translate('product.added')),
       error: (err) => showToast('error', this.cart.errorMessage(err)),
     });

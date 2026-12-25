@@ -99,6 +99,12 @@
 }
 
 /* The small spinner while something is being saved */
+.ui-btn[aria-disabled='true'],
+.ui-square-btn[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed; /* busy (e.g. adding to the cart): looks off, but keeps the keyboard focus */
+}
+
 .ui-btn[aria-busy='true']::before {
   content: '';
   width: 1em;

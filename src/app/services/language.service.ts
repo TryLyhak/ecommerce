@@ -53,8 +53,9 @@ export class LanguageService {
     try {
       await firstValueFrom(this.transloco.load(lang));
     } catch {
-      // The file could not load: show English instead of keys
-      this.apply('en');
+      // The file could not load: show English instead of keys, for this visit only.
+      // The saved choice stays, so the next visit tries the chosen language again.
+      this.apply('en', false);
     }
   }
 
@@ -67,10 +68,13 @@ export class LanguageService {
     this.saveOnAccount(lang);
   }
 
-  private apply(lang: Language): void {
+  private apply(lang: Language, remember = true): void {
     this.transloco.setActiveLang(lang);
     document.documentElement.lang = lang; // the Khmer font and screen readers use this
     this.lang.set(lang);
+    if (!remember) {
+      return;
+    }
 
     try {
       localStorage.setItem(STORAGE_KEY, lang);

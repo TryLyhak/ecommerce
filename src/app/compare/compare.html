@@ -77,9 +77,22 @@
         }
 
         @for (row of rows(); track row.key) {
-          <div class="row-label" [class.differs]="row.differs"><span>{{ row.label }}</span></div>
+          <div class="row-label" [class.differs]="row.differs"><span>
+            @switch (row.key) {
+              @case ('category') { {{ 'compare.rows.category' | transloco }} }
+              @case ('brand') { {{ 'compare.rows.brand' | transloco }} }
+              @case ('rating') { {{ 'compare.rows.rating' | transloco }} }
+              @default { {{ row.label }} }
+            }
+          </span></div>
           @for (cell of row.cells; track $index) {
-            <div class="cell" [class.differs]="row.differs">{{ cell || '—' }}</div>
+            <div class="cell" [class.differs]="row.differs">
+              @if (row.key === 'rating' && cell) {
+                {{ 'compare.ratingText' | transloco: { rating: products()[$index].rating_average, count: products()[$index].reviews_count } }}
+              } @else {
+                {{ cell || '—' }}
+              }
+            </div>
           }
         }
       </div>

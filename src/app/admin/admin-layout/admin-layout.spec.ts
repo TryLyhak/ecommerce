@@ -69,6 +69,11 @@ describe('AdminLayout menu drawer (phones)', () => {
 
   it('closes on Escape and gives focus back to the menu button', async () => {
     const { fixture, page, layout } = await setup();
+    // The menu button only exists on phones (CSS hides it above 767 px), and a hidden button
+    // cannot take the focus. Show it here, so the test proves the same thing in any window size.
+    const toggle = page.querySelector<HTMLButtonElement>('.menu-toggle')!;
+    toggle.style.display = 'inline-flex';
+    expect(toggle.offsetParent).withContext('the button is visible, so it can take the focus').not.toBeNull();
     layout.openMenu();
     fixture.detectChanges();
 
@@ -76,7 +81,7 @@ describe('AdminLayout menu drawer (phones)', () => {
     fixture.detectChanges();
 
     expect(layout.menuOpen()).toBeFalse();
-    expect(document.activeElement).toBe(page.querySelector('.menu-toggle'));
+    expect(document.activeElement).toBe(toggle);
     page.remove();
   });
 

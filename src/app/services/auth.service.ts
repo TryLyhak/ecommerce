@@ -1,7 +1,7 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { finalize, switchMap, tap } from 'rxjs/operators';
+import { Observable, of, throwError } from 'rxjs';
+import { catchError, finalize, retry, switchMap, tap } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 import {
   AuthResponse,
@@ -15,6 +15,9 @@ import {
   ChangePasswordRequest,
   MessageResponse,
 } from '../models/auth.model';
+
+// The password was right, but the profile (GET /auth/me) did not load, even after a second try
+export class ProfileLoadError extends Error {}
 
 @Injectable({
   providedIn: 'root',
@@ -53,7 +56,18 @@ export class AuthService {
       .post<AuthResponse>(`${this.apiUrl}/auth/login`, credentials)
       .pipe(
         tap((response) => this.saveToken(response.token)),
-        switchMap(() => this.loadCurrentUser()),
+        // The profile is asked once more if it fails. If it still fails, the sign-in is undone
+        // (no half-signed-in state) and the login page explains it.
+        switchMap(() =>
+          this.loadCurrentUser().pipe(
+            // Once more for a network or server error (not for 401/403/429: asking again won't help)
+            retry({ count: 1, delay: (err) => (err?.status === 0 || err?.status >= 500 ? of(true) : throwError(() => err)) }),
+            catchError(() => {
+              this.clearSession();
+              return throwError(() => new ProfileLoadError());
+            }),
+          ),
+        ),
       );
   }
 

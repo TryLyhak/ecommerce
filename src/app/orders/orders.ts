@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { CurrencyPipe, Location } from '@angular/common';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LocalDatePipe } from '../pipes/local-date.pipe';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { Order } from '../models/order.model';
 import { OrderService } from '../services/order.service';
@@ -26,6 +26,7 @@ export class Orders {
   private orderService = inject(OrderService);
   private location = inject(Location);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
 
   // The colour of the status chip (the words say the status)
   readonly statusTone = orderStatusTone;
@@ -40,7 +41,14 @@ export class Orders {
   retried = signal(false); // "Try again" was pressed (for the keyboard focus)
 
   ngOnInit(): void {
-    this.load(1);
+    // The page lives in the address (?page=2), so Back from an order shows the same page
+    this.route.queryParamMap.subscribe((params) => this.load(this.pageInAddress(params)));
+  }
+
+  // ?page= in the address; a missing or broken page means page 1
+  private pageInAddress(params = this.route.snapshot.queryParamMap): number {
+    const page = Number(params.get('page'));
+    return Number.isInteger(page) && page > 1 ? page : 1;
   }
 
   goBack(): void {
@@ -85,7 +93,7 @@ export class Orders {
   // "Try again" after the list could not be loaded
   retryLoad(): void {
     this.retried.set(true);
-    this.load(this.currentPage());
+    this.load(this.pageInAddress()); // the page asked for (currentPage only changes once a load works)
   }
 
   // Used by the Previous / Next buttons
@@ -93,8 +101,9 @@ export class Orders {
     if (page < 1 || page > this.lastPage()) {
       return;
     }
-    this.load(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // The router then loads that page and scrolls to the top
+    // replaceUrl: paging is not a Back step (the page's Back button still leaves the list)
+    this.router.navigate([], { relativeTo: this.route, queryParams: { page: page > 1 ? page : null }, replaceUrl: true });
   }
 
   // How many items (quantities added up) are in an order

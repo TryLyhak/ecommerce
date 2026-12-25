@@ -291,7 +291,8 @@
     <h2 class="visually-hidden">{{ 'catalog.productsHeading' | transloco }}</h2>
     <div class="ui-grid list-grid">
       @for (item of products(); track item.id) {
-        <app-product-card [product]="item" />
+        <!-- A flash sale that ends: load the list again for the new prices -->
+        <app-product-card [product]="item" (saleEnded)="onSaleEnded($event)" />
       }
     </div>
 

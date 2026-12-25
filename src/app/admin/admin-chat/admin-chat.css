@@ -463,4 +463,10 @@
   .msg {
     max-width: 88%;
   }
+
+  /* The reply box is narrow here: grow it so the whole hint (name + keys) shows, up to 8rem */
+  .reply textarea {
+    min-height: 6.5rem;
+    field-sizing: content;
+  }
 }

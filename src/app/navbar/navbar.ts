@@ -67,6 +67,8 @@ export class Navbar {
     () => this.auth.isLoggedIn() && this.auth.profileLoaded() && !this.auth.isStaff(),
   );
   searchTerm = '';
+  // The short wait after a letter (only one search for a quickly typed word)
+  private typingTimer: ReturnType<typeof setTimeout> | undefined;
 
   // Which panels are open
   // Login / Register links remember this page (?returnUrl=...), so signing in comes back here
@@ -126,7 +128,10 @@ export class Navbar {
         takeUntilDestroyed(destroyRef),
       )
       .subscribe(() => {
-        this.searchTerm = this.router.parseUrl(this.router.url).queryParamMap.get('search') ?? '';
+        // (not while the visitor is still typing: their newest letters stay in the box)
+        if (this.typingTimer === undefined) {
+          this.searchTerm = this.router.parseUrl(this.router.url).queryParamMap.get('search') ?? '';
+        }
         this.megaOpen.set(false);
         this.menuOpen.set(false);
         this.cartOpen.set(false);
@@ -134,6 +139,7 @@ export class Navbar {
       });
 
     this.loadMenuData();
+    destroyRef.onDestroy(() => clearTimeout(this.typingTimer));
   }
 
   // The header is a bonus on every page: if a request fails, it simply shows less
@@ -160,11 +166,47 @@ export class Navbar {
     });
   }
 
+  // Typing: on the product list the results follow ~300 ms after the last letter, and the
+  // address is replaced (Back does not step through letters). On other pages (checkout, the
+  // account...) typing never leaves the page: Enter or the search button goes to the list.
+  onSearchInput(term: string): void {
+    this.searchTerm = term;
+    clearTimeout(this.typingTimer);
+    this.typingTimer = setTimeout(() => {
+      this.typingTimer = undefined;
+      if (this.onProductList()) {
+        this.goToSearch(term, true);
+      }
+    }, 300);
+  }
+
+  // Enter or the search button: show the results now
   search(term: string): void {
+    clearTimeout(this.typingTimer);
+    this.typingTimer = undefined;
+    this.goToSearch(term, false);
+  }
+
+  // The X button: empty the box (the list shows everything again; other pages stay)
+  clearSearch(): void {
+    clearTimeout(this.typingTimer);
+    this.typingTimer = undefined;
+    this.searchTerm = '';
+    if (this.onProductList()) {
+      this.goToSearch('', false);
+    }
+  }
+
+  private goToSearch(term: string, replaceUrl: boolean): void {
     this.searchTerm = term;
     this.router.navigate(['/product-page'], {
       queryParams: term.trim() ? { search: term.trim() } : {},
+      replaceUrl,
     });
+  }
+
+  private onProductList(): boolean {
+    return this.router.url.split(/[?#]/)[0] === '/product-page';
   }
 
   // ---- The "Categories" menu: a button that shows a panel (disclosure pattern) ----

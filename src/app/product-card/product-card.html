@@ -93,6 +93,7 @@
           type="button"
           class="ui-square-btn ui-square-btn--outline"
           (click)="addToCart()"
+          [attr.aria-disabled]="adding() || null"
           [attr.aria-label]="'product.addNamed' | transloco: { name: (product() | localized) }"
           [attr.title]="'product.addToCart' | transloco"
         >
@@ -103,7 +104,7 @@
 
     <!-- Flash sale: the countdown to the end (the price itself comes from the server) -->
     @if (product().flash_sale; as flash) {
-      <app-countdown [endsAt]="flash.ends_at" size="small" />
+      <app-countdown [endsAt]="flash.ends_at" size="small" (ended)="saleEnded.emit(flash.ends_at)" />
     }
   </div>
 </article>

@@ -3,7 +3,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslocoPipe, translate } from '@jsverse/transloco';
-import { AuthService } from '../services/auth.service';
+import { AuthService, ProfileLoadError } from '../services/auth.service';
 import { CartStore } from '../services/cart-store.service';
 import { PostSignIn } from '../services/post-sign-in.service';
 import { showMergeNotice } from '../utils/merge-notice';
@@ -72,8 +72,12 @@ export class Login {
           },
         });
       },
-      error: (err: HttpErrorResponse) => {
+      error: (err: HttpErrorResponse | ProfileLoadError) => {
         this.submitting.set(false);
+        if (err instanceof ProfileLoadError) {
+          this.errorKey.set('auth.login.profileFailed'); // not signed in: say so clearly
+          return;
+        }
         this.showError(err);
       },
     });

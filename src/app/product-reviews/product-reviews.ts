@@ -1,5 +1,6 @@
 import {
   Component,
+  computed,
   effect,
   inject,
   input,
@@ -81,16 +82,22 @@ export class ProductReviews {
     comment: ['', [Validators.maxLength(2000)]],
   });
 
+  // Only these two decide when the reviews load again. A new product object for the same
+  // product (new prices) or a new user object (a language change) is not a reason to close
+  // a half-written review.
+  private readonly slug = computed(() => this.product().slug);
+  private readonly userId = computed(() => this.auth.user()?.id ?? null);
+
   constructor() {
     // Runs again when another product is shown, or when someone signs in or out
     effect(() => {
-      this.product().slug;
-      const user = this.auth.user();
+      this.slug();
+      const userId = this.userId();
 
       untracked(() => {
         this.formOpen.set(false);
         this.loadReviews(1);
-        this.loadMine(user !== null);
+        this.loadMine(userId !== null);
       });
     });
   }

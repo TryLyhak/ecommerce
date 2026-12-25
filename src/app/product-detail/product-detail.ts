@@ -40,6 +40,10 @@ import { ColourPicker } from '../ui/colour-picker/colour-picker';
 import { BreadcrumbItem, Breadcrumbs } from '../ui/breadcrumbs/breadcrumbs';
 import { EmptyState } from '../ui/empty-state/empty-state';
 import { PluralKeyPipe } from '../pipes/plural-key.pipe';
+import { LoadError } from '../ui/load-error/load-error';
+import { focusMainHeading } from '../utils/focus-main-heading';
+import { EMPTY, Subject, catchError, finalize, switchMap, tap } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 // One option group as the shared pickers show it
 interface PickerGroup {
@@ -62,6 +66,7 @@ interface OptionGroup {
   selector: 'app-product-detail',
   standalone: true,
   imports: [
+    LoadError,
     CurrencyPipe,
     toKHRPipe,
     RouterLink,
@@ -110,7 +115,13 @@ export class ProductDetail {
   product = signal<Product | null>(null);
   related = signal<Product[]>([]);
   loading = signal(true);
-  notFound = signal(false);
+  notFound = signal(false); // only for a 404 (unknown or draft product)
+  loadError = signal(false); // any other failure: the shared "Try again" block
+  retried = signal(false); // "Try again" was pressed (for the keyboard focus)
+  adding = signal(false); // Add to cart is running (a double-click adds once)
+  // The slug to load; switchMap drops the answer of an older one (quick clicks on related products)
+  private productRequests = new Subject<string>();
+  private lastSlug = '';
 
   // ---- Gallery (shown by <app-product-gallery>) ----
   // All pictures of the product: the main one first, then the others
@@ -335,6 +346,13 @@ export class ProductDetail {
     });
     this.destroyRef.onDestroy(() => document.documentElement.classList.remove('has-buy-bar'));
 
+    this.productRequests
+      .pipe(
+        switchMap((slug) => this.fetchProduct(slug)),
+        takeUntilDestroyed(),
+      )
+      .subscribe();
+
     // Tab title: the product's name in the chosen language, e.g. "Wireless Earbuds | Scott Shop"
     inject(TranslatedTitleStrategy).useDataTitle(() => {
       const product = this.product();
@@ -354,17 +372,30 @@ export class ProductDetail {
     this.route.paramMap.subscribe((params) => {
       const slug = params.get('slug');
       if (slug) {
+        this.retried.set(false); // a new product, not a "Try again"
         this.loadProduct(slug);
       }
     });
   }
 
   private loadProduct(slug: string): void {
+    this.lastSlug = slug;
+    this.productRequests.next(slug);
+  }
+
+  // "Try again" after the product could not be loaded
+  retryLoad(): void {
+    this.retried.set(true);
+    this.loadProduct(this.lastSlug);
+  }
+
+  private fetchProduct(slug: string) {
     this.loading.set(true);
     this.notFound.set(false);
+    this.loadError.set(false);
 
-    this.catalog.getProduct(slug).subscribe({
-      next: (response) => {
+    return this.catalog.getProduct(slug).pipe(
+      tap((response) => {
         this.product.set(response.data);
         this.related.set(response.related);
         this.loading.set(false);
@@ -377,14 +408,24 @@ export class ProductDetail {
         this.quantity.set(1);
 
         window.scrollTo({ top: 0 });
-      },
-      error: () => {
-        // The API answers 404 for unknown and draft products
+        // After a "Try again" that worked, the button is gone: focus the product name
+        if (this.retried()) {
+          this.retried.set(false);
+          setTimeout(() => focusMainHeading());
+        }
+      }),
+      catchError((err) => {
+        // The API answers 404 for unknown and draft products; anything else can be tried again
         this.product.set(null);
-        this.notFound.set(true);
+        if (err?.status === 404) {
+          this.notFound.set(true);
+        } else {
+          this.loadError.set(true);
+        }
         this.loading.set(false);
-      },
-    });
+        return EMPTY; // the next product still loads
+      }),
+    );
   }
 
   private loadSpecs(productId: number): void {
@@ -417,8 +458,11 @@ export class ProductDetail {
 
     this.catalog.getProduct(product.slug).subscribe({
       next: (response) => {
-        this.product.set(response.data);
-        this.related.set(response.related);
+        // Only if the visitor is still on that product (not after a click on a related one)
+        if (this.product()?.slug === product.slug) {
+          this.product.set(response.data);
+          this.related.set(response.related);
+        }
       },
     });
   }
@@ -429,8 +473,12 @@ export class ProductDetail {
       return;
     }
 
+    if (this.adding()) {
+      return;
+    }
+    this.adding.set(true);
     // A product with options adds the chosen variant (the button is off until one is chosen)
-    this.cart.add(product, this.quantity(), this.selectedVariant()).subscribe({
+    this.cart.add(product, this.quantity(), this.selectedVariant()).pipe(finalize(() => this.adding.set(false))).subscribe({
       next: () => showToast('success', translate('product.added')),
       error: (err) => showToast('error', this.cart.errorMessage(err)),
     });

@@ -114,7 +114,7 @@
         } @else if (shownStock() === 'out_of_stock') {
           <button type="button" class="ui-btn add-btn" disabled>{{ 'product.outOfStock' | transloco }}</button>
         } @else {
-          <button type="button" class="ui-btn add-btn" (click)="addProductToCart()">
+          <button type="button" class="ui-btn add-btn" (click)="addProductToCart()" [attr.aria-disabled]="adding() || null" [attr.aria-busy]="adding() || null">
             <i class="bi bi-bag-plus" aria-hidden="true"></i> {{ 'product.addToCart' | transloco }}
           </button>
         }
@@ -269,7 +269,7 @@
       } @else if (shownStock() === 'out_of_stock') {
         <button type="button" class="ui-btn" disabled>{{ 'product.outOfStock' | transloco }}</button>
       } @else {
-        <button type="button" class="ui-btn" (click)="addProductToCart()">{{ 'product.addToCart' | transloco }}</button>
+        <button type="button" class="ui-btn" (click)="addProductToCart()" [attr.aria-disabled]="adding() || null" [attr.aria-busy]="adding() || null">{{ 'product.addToCart' | transloco }}</button>
       }
     </div>
   }
@@ -279,6 +279,11 @@
   <app-empty-state icon="bi-search" [title]="'product.notFoundTitle' | transloco" [text]="'product.notFoundText' | transloco">
     <a routerLink="/product-page" class="ui-btn">{{ 'home.viewAll' | transloco }}</a>
   </app-empty-state>
+</main>
+} @else if (loadError()) {
+<!-- A server or network error (not a 404): the shared "Try again" block -->
+<main class="detail-page ui-container">
+  <app-load-error [focusOnShow]="retried()" (retry)="retryLoad()" />
 </main>
 } @else {
 <main class="detail-page ui-container" role="status" aria-busy="true" [attr.aria-label]="'common.loading' | transloco">

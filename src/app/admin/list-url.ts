@@ -1,4 +1,4 @@
-import { ActivatedRoute, NavigationCancel, NavigationError, ParamMap, Router, Scroll } from '@angular/router';
+import { ActivatedRoute, NavigationCancel, NavigationError, NavigationSkipped, ParamMap, Router, Scroll } from '@angular/router';
 import { first } from 'rxjs';
 
 // Admin lists keep their filters and page in the address (?status=active&page=2), so Back,
@@ -48,16 +48,30 @@ export function writeListUrl(
     reload();
     return;
   }
-  // The app scrolls to the top after each page change (app.routes.ts). A filter or page change
-  // stays on the same list, so put the scroll back where it was once the router has scrolled.
+  keepScrollPlace(router);
+  router.navigateByUrl(target, { replaceUrl });
+}
+
+// The app scrolls to the top after each page change (app.routes.ts). A filter or page change
+// stays on the same list, so call this just before router.navigate: it puts the scroll back
+// where it was once the router has scrolled.
+export function keepScrollPlace(router: Router): void {
   const top = window.scrollY;
   router.events
-    .pipe(first((event) => event instanceof Scroll || event instanceof NavigationCancel || event instanceof NavigationError))
+    .pipe(
+      // Stop at the end of this navigation (also when the address was the same and it was skipped)
+      first(
+        (event) =>
+          event instanceof Scroll ||
+          event instanceof NavigationCancel ||
+          event instanceof NavigationError ||
+          event instanceof NavigationSkipped,
+      ),
+    )
     .subscribe((event) => {
       if (event instanceof Scroll) {
         // One tick later: the router's own scroll to the top runs right after this event
         setTimeout(() => window.scrollTo({ top, behavior: 'instant' }));
       }
     });
-  router.navigateByUrl(target, { replaceUrl });
 }

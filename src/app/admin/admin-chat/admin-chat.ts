@@ -215,6 +215,7 @@ export class AdminChat {
 
     this.sending.set(true);
     this.panelError.set('');
+    const sentText = this.draft(); // what was in the box when Send was pressed
 
     this.chatApi
       .reply(id, body)
@@ -228,7 +229,10 @@ export class AdminChat {
           }
           this.addMessages([data], true);
           this.selected.set(conversation);
-          this.draft.set('');
+          // Clear the box only if nothing was typed meanwhile (new text stays)
+          if (this.draft() === sentText) {
+            this.draft.set('');
+          }
         },
         error: (err) => this.isOpen(id) && this.panelError.set(apiErrorMessage(err)),
       });

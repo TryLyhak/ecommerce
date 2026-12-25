@@ -13,10 +13,13 @@ import { PageHeader } from '../ui/page-header/page-header';
 import { Breadcrumbs } from '../ui/breadcrumbs/breadcrumbs';
 import { EmptyState } from '../ui/empty-state/empty-state';
 
-// One row of the table: its label and one text per product ('' = not given)
+// One row of the table: its label and one text per product ('' = not given).
+// Our own rows (category, brand, rating) have no label here: the template translates their
+// names, so they follow the language even when its file arrives after the switch.
+// Option and spec names come from the server (label).
 interface CompareRow {
   key: string;
-  label: string;
+  label?: string;
   cells: string[];
   differs: boolean; // the products do not all have the same value
 }
@@ -86,14 +89,12 @@ export class Compare {
     const lang = this.language.lang();
     const text = (record: object | null | undefined, field = 'name') => localizedField(record, field, lang);
     const rows: CompareRow[] = [
-      { key: 'category', label: translate('compare.rows.category'), cells: products.map((p) => text(p.category)) },
-      { key: 'brand', label: translate('compare.rows.brand'), cells: products.map((p) => p.brand ?? '') },
+      { key: 'category', cells: products.map((p) => text(p.category)) },
+      { key: 'brand', cells: products.map((p) => p.brand ?? '') },
       {
         key: 'rating',
-        label: translate('compare.rows.rating'),
-        cells: products.map((p) =>
-          (p.reviews_count ?? 0) > 0 ? translate('compare.ratingText', { rating: p.rating_average, count: p.reviews_count }) : '',
-        ),
+        // The numbers only (to compare them); the template writes the sentence
+        cells: products.map((p) => ((p.reviews_count ?? 0) > 0 ? `${p.rating_average}/${p.reviews_count}` : '')),
       },
     ].map((row) => ({ ...row, differs: false }));
 

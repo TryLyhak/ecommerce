@@ -41,7 +41,14 @@
               @if (line.issue) {
                 <span class="mini-issue">
                   <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
-                  {{ (line.issue === 'unavailable' ? 'cart.issueUnavailable' : 'cart.issueOutOfStock') | transloco }}
+                  @switch (line.issue) {
+                    @case ('unavailable') { {{ 'cart.issueUnavailable' | transloco }} }
+                    <!-- More in the cart than in stock: say how many are left (as on the cart page) -->
+                    @case ('insufficient_stock') {
+                      {{ line.available_quantity ? ('cart.issueOnly' | transloco: { count: line.available_quantity }) : ('cart.issueOutOfStock' | transloco) }}
+                    }
+                    @default { {{ 'cart.issueOutOfStock' | transloco }} }
+                  }
                 </span>
               }
             </div>

@@ -41,7 +41,7 @@
           type="search"
           name="search"
           [value]="searchTerm"
-          (input)="search(searchInput.value)"
+          (input)="onSearchInput(searchInput.value)"
           [placeholder]="'nav.searchPlaceholder' | transloco"
           [attr.aria-label]="'nav.searchLabel' | transloco"
         />
@@ -51,7 +51,7 @@
           <button
             type="button"
             class="clear-search"
-            (click)="search(''); searchInput.value = ''; searchInput.focus()"
+            (click)="clearSearch(); searchInput.value = ''; searchInput.focus()"
             [attr.aria-label]="'nav.clearSearch' | transloco"
           >
             <i class="bi bi-x" aria-hidden="true"></i>

@@ -12,6 +12,8 @@ import {
 import { CurrencyPipe, NgTemplateOutlet, ViewportScroller } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink, Scroll } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { EMPTY, Subject, catchError, switchMap, tap } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { LocalizedPipe, localizedField } from '../pipes/localized.pipe';
 import { LanguageService } from '../services/language.service';
 import { PluralKeyPipe } from '../pipes/plural-key.pipe';
@@ -169,6 +171,13 @@ export class ProductPage {
       }
     });
     this.destroyRef.onDestroy(() => events.unsubscribe());
+
+    this.productRequests
+      .pipe(
+        switchMap((quiet) => this.fetchProducts(quiet)),
+        takeUntilDestroyed(),
+      )
+      .subscribe();
   }
 
   ngOnInit(): void {
@@ -207,11 +216,33 @@ export class ProductPage {
     });
   }
 
-  loadProducts(): void {
-    this.loading.set(true);
-    this.errorMessage.set('');
+  // Each request to load (true = quietly); switchMap drops the answer of an older one (quick
+  // typing, or a flash sale ending on several cards at once), so the newest list always wins
+  private productRequests = new Subject<boolean>();
+  // The sale end times already reloaded for (at most one reload each, so no loop)
+  private reloadedSaleEnds = new Set<string>();
 
-    this.catalog
+  loadProducts(): void {
+    this.productRequests.next(false);
+  }
+
+  // A card's flash sale ended: get the new prices quietly. The cards stay on screen (no
+  // skeleton), so a keyboard user keeps the focus, and a failure keeps the current list.
+  onSaleEnded(endsAt: string): void {
+    if (this.reloadedSaleEnds.has(endsAt)) {
+      return;
+    }
+    this.reloadedSaleEnds.add(endsAt);
+    this.productRequests.next(true);
+  }
+
+  private fetchProducts(quiet: boolean) {
+    if (!quiet) {
+      this.loading.set(true);
+      this.errorMessage.set('');
+    }
+
+    return this.catalog
       .getProducts({
         search: this.searchTerm(),
         category: this.selectedCategory(),
@@ -224,21 +255,25 @@ export class ProductPage {
         page: this.currentPage(),
         per_page: this.perPage,
       })
-      .subscribe({
-        next: (response) => {
+      .pipe(
+        tap((response) => {
           this.products.set(response.data);
           this.total.set(response.meta.total);
           this.lastPage.set(response.meta.last_page);
           this.loading.set(false);
           this.restoreScroll();
-        },
-        error: (err) => {
+        }),
+        catchError((err) => {
           console.error('Error loading products:', err);
+          if (quiet) {
+            return EMPTY; // the list on screen stays as it is
+          }
           this.errorMessage.set('catalog.loadError'); // translation keys from here on
           this.loading.set(false);
           this.restorePosition = null;
-        },
-      });
+          return EMPTY; // the next request still works
+        }),
+      );
   }
 
   // After Back: scroll to the old place once the cards are drawn (they make the page tall again)
