@@ -22,6 +22,10 @@ export function notificationIcon(notification: AppNotification): string {
       return 'bi-exclamation-triangle';
     case 'staff.payment.flagged':
       return 'bi-exclamation-octagon';
+    case 'staff.order.cancelled':
+      return 'bi-x-circle';
+    case 'staff.review.new':
+      return 'bi-star';
     case 'staff.chat.message':
       return 'bi-chat-dots';
     default:
@@ -36,8 +40,11 @@ export function notificationLink(notification: AppNotification): string | null {
 
   switch (notification.key) {
     case 'staff.order.new':
+    case 'staff.order.cancelled':
     case 'staff.payment.received':
       return p.order_id ? `/admin/orders/${p.order_id}` : null;
+    case 'staff.review.new':
+      return '/admin/reviews'; // opens on the Pending tab
     case 'staff.payment.flagged':
       return p.payment_id ? `/admin/payments/${p.payment_id}` : '/admin/payments?flag=open';
     case 'staff.stock.low':

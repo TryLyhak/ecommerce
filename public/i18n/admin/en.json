@@ -809,6 +809,8 @@
   "notifications": {
     "msg": {
       "staff_order_new": "New order {{ order_number }} from {{ customer_name }}: {{ total }} ({{ method }}).",
+      "staff_order_cancelled": "Order {{ order_number }} from {{ customer_name }} ({{ total }}) was cancelled by the customer.",
+      "staff_review_new": "A new review of {{ product }} waits for your approval.",
       "staff_payment_received": "Payment received for order {{ order_number }}: {{ amount }} by {{ method }}.",
       "staff_stock_low": "Low stock: {{ product }}, only {{ stock }} left.",
       "staff_stock_out": "Out of stock: {{ product }}.",

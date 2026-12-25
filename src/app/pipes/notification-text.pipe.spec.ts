@@ -64,6 +64,13 @@ describe('NotificationTextPipe', () => {
       .toBe('Low stock: Mug (Blue), only 2 left.');
   });
 
+  it('has staff texts for a customer cancel and a new review', () => {
+    expect(pipe.transform(note('staff.order.cancelled', { order_number: 'SS-7', customer_name: 'Dara', total: 40 })))
+      .toBe('Order SS-7 from Dara ($40.00) was cancelled by the customer.');
+    expect(pipe.transform(note('staff.review.new', { product_name: 'Silver Ring', rating: 4 })))
+      .toBe('A new review of Silver Ring waits for your approval.');
+  });
+
   it('says "out of stock" when the stock reached 0', () => {
     expect(pipe.transform(note('staff.stock.low', { product_name: 'Mug', stock: 0 }))).toBe('Out of stock: Mug.');
   });

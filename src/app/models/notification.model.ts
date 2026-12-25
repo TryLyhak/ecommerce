@@ -32,6 +32,8 @@ export interface NotificationParams {
   conversation_id?: number; // staff.chat.message
   payment_id?: number; // staff.payment.flagged
   preview?: string; // the start of the customer's message (their own words, not translated)
+  review_id?: number; // staff.review.new
+  rating?: number; // staff.review.new: 1 to 5 stars
 }
 
 // GET /notifications: a page of notifications + the unread count for the badge
