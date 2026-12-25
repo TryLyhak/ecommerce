@@ -1,4 +1,4 @@
-import { Component, DOCUMENT, inject, signal } from '@angular/core';
+import { Component, DOCUMENT, ElementRef, Injector, afterNextRender, effect, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -10,11 +10,13 @@ import { AuthService } from './services/auth.service';
 import { ChatLauncher } from './services/chat-launcher.service';
 import { CartStore } from './services/cart-store.service';
 import { ThemeService } from './services/theme.service';
+import { PageLoadError } from './services/page-load-error.service';
+import { EmptyState } from './ui/empty-state/empty-state';
 import { markAdminArea } from './utils/admin-area';
 
 @Component({
   selector: 'app-root',
-  imports: [Footer, RouterOutlet, Navbar, ChatWidget, TranslocoPipe],
+  imports: [Footer, RouterOutlet, Navbar, ChatWidget, TranslocoPipe, EmptyState],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -28,6 +30,10 @@ export class App {
   protected readonly chatLauncher = inject(ChatLauncher);
   // The "chat could not load" note was closed with its × button
   protected readonly chatNoteClosed = signal(false);
+  // A page could not open because the server did not answer: shows "Try again" (see app.html)
+  protected readonly pageError = inject(PageLoadError);
+  private readonly retryButton = viewChild<ElementRef<HTMLButtonElement>>('retryButton');
+  private injector = inject(Injector);
 
   // True while the address starts with /admin: the admin area has its own layout
   readonly isAdminArea = toSignal(
@@ -49,12 +55,40 @@ export class App {
       )
       .subscribe((event) => {
         markAdminArea(root, event.urlAfterRedirects);
+        // A page opened: the "could not open this page" message is no longer true
+        this.pageError.clear();
         // The admin area has no chat: forget a request that no chat widget took
         // (otherwise the chat would open by itself back in the shop)
         if (event.urlAfterRedirects.startsWith('/admin')) {
           this.chatLauncher.clear();
         }
       });
+  }
+
+  // When the message appears, put the keyboard focus on its "Try again" button
+  private readonly focusRetry = effect(() => {
+    if (this.pageError.failedUrl()) {
+      afterNextRender(() => this.retryButton()?.nativeElement.focus(), { injector: this.injector });
+    }
+  });
+
+  // "Try again" on the "could not open this page" message: open the same page again.
+  // The message closes meanwhile; if the server still does not answer, the guard shows it again
+  // (and screen readers announce it again).
+  retryPage(): void {
+    const url = this.pageError.failedUrl();
+    if (!url) {
+      return;
+    }
+    this.pageError.clear();
+    this.router.navigateByUrl(url).then((opened) => {
+      // The page opened: the button is gone, so give the focus to the new page
+      if (opened) {
+        const main = document.querySelector<HTMLElement>('main');
+        main?.setAttribute('tabindex', '-1');
+        main?.focus();
+      }
+    });
   }
 
   ngOnInit(): void {

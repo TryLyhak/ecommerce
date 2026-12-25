@@ -124,7 +124,7 @@
           <span class="header-icon-label" aria-hidden="true">{{ 'nav.wishlistShort' | transloco }}</span>
         </a>
       } @else {
-        <a routerLink="/login" class="header-icon login-link wide-only">
+        <a routerLink="/login" [queryParams]="signInQuery()" class="header-icon login-link wide-only">
           <i class="bi bi-person" aria-hidden="true"></i>
           <span class="header-icon-label">{{ 'nav.login' | transloco }}</span>
         </a>
@@ -242,8 +242,8 @@
           <a routerLink="/admin"><i class="bi bi-speedometer2" aria-hidden="true"></i>{{ 'nav.admin' | transloco }}</a>
         }
       } @else {
-        <a routerLink="/login"><i class="bi bi-person" aria-hidden="true"></i>{{ 'nav.login' | transloco }}</a>
-        <a routerLink="/register"><i class="bi bi-person-plus" aria-hidden="true"></i>{{ 'nav.register' | transloco }}</a>
+        <a routerLink="/login" [queryParams]="signInQuery()"><i class="bi bi-person" aria-hidden="true"></i>{{ 'nav.login' | transloco }}</a>
+        <a routerLink="/register" [queryParams]="signInQuery()"><i class="bi bi-person-plus" aria-hidden="true"></i>{{ 'nav.register' | transloco }}</a>
       }
       @if (compareCount() > 0) {
         <a routerLink="/compare">

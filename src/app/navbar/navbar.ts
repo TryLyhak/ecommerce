@@ -20,6 +20,7 @@ import { LocalizedPipe } from '../pipes/localized.pipe';
 import { Drawer } from '../ui/drawer/drawer';
 import { MiniCart } from '../mini-cart/mini-cart';
 import { focusMainHeading } from '../utils/focus-main-heading';
+import { injectSignInQuery } from '../utils/sign-in-query';
 
 // The shop header: a thin top bar, the main row (name, search, account, wishlist, cart)
 // and the category row with the "Categories" menu. On phones the links move into a menu drawer.
@@ -68,6 +69,8 @@ export class Navbar {
   searchTerm = '';
 
   // Which panels are open
+  // Login / Register links remember this page (?returnUrl=...), so signing in comes back here
+  readonly signInQuery = injectSignInQuery();
   readonly megaOpen = signal(false); // the "Categories" menu (computers)
   readonly menuOpen = signal(false); // the menu drawer (phones)
   readonly cartOpen = signal(false); // the mini cart drawer

@@ -41,6 +41,7 @@ describe('Cart with a product that is no longer available', () => {
             itemsCount: signal(2),
             subtotal: signal(10),
             hasIssues: signal(true),
+            loadError: signal(false),
             refresh: () => of(null),
             remove: (id: number) => {
               removed.push(id);
@@ -117,6 +118,7 @@ describe('Cart summary and phone bar', () => {
             itemsCount: signal(3),
             subtotal: signal(12),
             hasIssues: signal(false),
+            loadError: signal(false),
             refresh: () => of(null),
           },
         },
@@ -141,5 +143,73 @@ describe('Cart summary and phone bar', () => {
     expect(text('.ui-sticky-bar span')).toBe('Subtotal: $12.00');
     expect(text('.ui-sticky-bar button')).toBe('Checkout');
     expect(page.querySelectorAll('button.checkout-button, .ui-sticky-bar button').length).toBe(2);
+  });
+});
+
+// The account cart could not be loaded (server error or no connection, not an expired session)
+describe('Cart that could not be loaded', () => {
+  const refreshed: number[] = [];
+
+  const render = (lines: CartLine[]) => {
+    TestBed.configureTestingModule({
+      imports: [cart, translocoTesting()],
+      providers: [
+        provideRouter([]),
+        {
+          provide: CartStore,
+          useValue: {
+            lines: signal(lines),
+            loading: signal(false),
+            loadError: signal(true),
+            itemsCount: signal(lines.length),
+            subtotal: signal(10),
+            hasIssues: signal(false),
+            refresh: () => {
+              refreshed.push(1);
+              return of(null);
+            },
+          },
+        },
+        { provide: AuthService, useValue: { isLoggedIn: () => true, user: signal(null) } },
+      ],
+    });
+    const fixture = TestBed.createComponent(cart);
+    fixture.detectChanges();
+    refreshed.length = 0; // the page itself loads the cart once when it opens
+    return fixture.nativeElement as HTMLElement;
+  };
+
+  const mug = {
+    id: 2,
+    quantity: 1,
+    unit_price: 10,
+    line_total: 10,
+    issue: null,
+    available_quantity: 5,
+    product: { id: 2, name: 'Mug', name_km: null, slug: 'mug', main_image: null, brand: null } as unknown as Product,
+    variant: null,
+    flash_sale: null,
+  } as CartLine;
+
+  it('never says the cart is empty, and offers Try again', () => {
+    const page = render([]);
+
+    expect(page.querySelector('h2')?.textContent?.trim()).toBe(en.cart.loadErrorTitle);
+    expect(page.textContent).not.toContain(en.cart.emptyTitle);
+    expect(page.querySelector('[role="alert"]')).not.toBeNull();
+
+    const tryAgain = page.querySelector<HTMLButtonElement>('[role="alert"] button')!;
+    expect(tryAgain.textContent?.trim()).toBe('Try again');
+    tryAgain.click();
+    expect(refreshed.length).toBe(1);
+  });
+
+  it('keeps the last lines on screen with a note and Try again', () => {
+    const page = render([mug]);
+
+    expect(page.querySelectorAll('.cart-item').length).toBe(1);
+    expect(page.querySelector('.cart-load-error')?.textContent).toContain(en.cart.staleText);
+    page.querySelector<HTMLButtonElement>('.cart-load-error button')!.click();
+    expect(refreshed.length).toBe(1);
   });
 });

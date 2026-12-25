@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { pageFromUrl, valueFromUrl, writeListUrl } from '../list-url';
 import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { finalize } from 'rxjs';
 import Swal from 'sweetalert2';
@@ -30,6 +31,8 @@ export class AdminReviews {
   readonly statusTone = recordStatusTone;
 
   private reviewService = inject(AdminReviewService);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
 
   // Signals: the template updates automatically when they change
   reviews = signal<AdminReview[]>([]);
@@ -53,7 +56,14 @@ export class AdminReviews {
   private requestNumber = 0;
 
   ngOnInit(): void {
-    this.load(1);
+    // The filters and page live in the address, so Back, a reload and a shared link keep them
+    this.route.queryParamMap.subscribe((params) => {
+      // No status in the address = the Pending tab (the default); "all" = no status filter
+      const status = valueFromUrl(params, 'status', ['pending', 'approved', 'hidden', 'all']);
+      this.statusFilter.set((status === 'all' ? '' : status || 'pending') as StatusFilter);
+      this.search.set(valueFromUrl(params, 'search'));
+      this.load(pageFromUrl(params));
+    });
   }
 
   load(page: number): void {
@@ -97,17 +107,31 @@ export class AdminReviews {
 
   setStatus(status: StatusFilter): void {
     this.statusFilter.set(status);
-    this.load(1);
+    this.writeUrl(1);
   }
 
   applySearch(text: string): void {
     this.search.set(text.trim());
-    this.load(1);
+    this.writeUrl(1);
+  }
+
+  // A filter change only writes the address; ngOnInit's subscription then loads the list
+  private writeUrl(page: number): void {
+    writeListUrl(
+      this.router,
+      this.route,
+      {
+        status: this.statusFilter() === 'pending' ? '' : this.statusFilter() || 'all',
+        search: this.search(),
+      },
+      page,
+      () => this.load(page),
+    );
   }
 
   goToPage(page: number): void {
     if (page >= 1 && page <= this.lastPage()) {
-      this.load(page);
+      this.writeUrl(page);
     }
   }
 

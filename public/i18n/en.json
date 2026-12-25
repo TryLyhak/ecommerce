@@ -15,7 +15,10 @@
       "network": "Cannot reach the server. Please try again later.",
       "generic": "Something went wrong. Please try again.",
       "tooMany": "Too many attempts. Please wait a minute and try again.",
-      "notFound": "We could not find that. It may have been removed."
+      "notFound": "We could not find that. It may have been removed.",
+      "loadTitle": "We couldn't load this",
+      "pageTitle": "We couldn't open this page",
+      "pageText": "The shop's server did not answer. Check your connection and try again."
     },
     "saving": "Saving...",
     "pageOf": "Page {{ page }} of {{ last }}",
@@ -83,6 +86,7 @@
     "cod": "Cash on delivery"
   },
   "auth": {
+    "sessionExpired": "Your session expired. Please sign in again.",
     "email": "Email",
     "password": "Password",
     "errors": {
@@ -164,6 +168,9 @@
     "issueUnavailable": "No longer available. Remove it to check out.",
     "issueOnly": "Only {{ count }} in stock.",
     "maxPerItem": "You can buy up to {{ max }} of one item.",
+    "loadErrorTitle": "We couldn't load your cart",
+    "loadErrorText": "Check your connection and try again.",
+    "staleText": "We couldn't refresh your cart, so the prices and stock below may be out of date.",
     "setTo": "Set to {{ count }}",
     "decrease": "Decrease quantity",
     "increase": "Increase quantity",

@@ -1,4 +1,4 @@
-import { Component, inject, model } from '@angular/core';
+import { Component, ElementRef, inject, model, viewChild } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -19,6 +19,20 @@ import { EmptyState } from '../ui/empty-state/empty-state';
 export class MiniCart {
   readonly open = model(false);
   protected readonly store = inject(CartStore);
+  private readonly content = viewChild<ElementRef<HTMLElement>>('miniCart');
+
+  // "Try again" after the cart could not be loaded
+  // If it works, the message (and its button) goes away: keep the focus inside the drawer
+  retryLoad(): void {
+    if (this.store.loading()) {
+      return;
+    }
+    this.store.refresh().subscribe(() => {
+      if (!this.store.loadError()) {
+        this.content()?.nativeElement.focus();
+      }
+    });
+  }
 
   // A link inside closes the drawer, even when it points to the page we are on
   closeOnLink(event: MouseEvent): void {

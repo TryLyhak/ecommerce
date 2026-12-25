@@ -15,9 +15,11 @@ import { PluralKeyPipe } from '../pipes/plural-key.pipe';
 import { PageHeader } from '../ui/page-header/page-header';
 import { Breadcrumbs } from '../ui/breadcrumbs/breadcrumbs';
 import { EmptyState } from '../ui/empty-state/empty-state';
+import { LoadError } from '../ui/load-error/load-error';
+import { focusMainHeading } from '../utils/focus-main-heading';
 @Component({
   selector: 'app-wishlist',
-  imports: [PluralKeyPipe, CurrencyPipe, RouterLink, TranslocoPipe, LocalizedPipe, PageHeader, Breadcrumbs, EmptyState],
+  imports: [PluralKeyPipe, CurrencyPipe, RouterLink, TranslocoPipe, LocalizedPipe, PageHeader, Breadcrumbs, EmptyState, LoadError],
   templateUrl: './wishlist.html',
   styleUrl: './wishlist.css',
 })
@@ -29,6 +31,7 @@ export class Wishlist {
 
   loading = signal(true);
   errorMessage = signal('');
+  retried = signal(false); // "Try again" was pressed (for the keyboard focus)
   busyId = signal<number | null>(null); // the product being moved or removed
 
   constructor() {
@@ -40,10 +43,29 @@ export class Wishlist {
   }
 
   ngOnInit(): void {
+    this.load();
+  }
+
+  // "Try again" after the list could not be loaded
+  retryLoad(): void {
+    this.retried.set(true);
+    this.load();
+  }
+
+  private load(): void {
+    this.loading.set(true);
+    this.errorMessage.set('');
     this.wishlist
       .loadProducts()
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
+        // After a "Try again" that worked, the button is gone: focus the page title
+        next: () => {
+          if (this.retried()) {
+            this.retried.set(false);
+            focusMainHeading();
+          }
+        },
         error: (err) => this.errorMessage.set(apiErrorMessage(err)),
       });
   }

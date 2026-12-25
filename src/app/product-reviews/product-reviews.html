@@ -28,7 +28,7 @@
   <!-- Who may write a review -->
   <div class="write-box">
     @if (!auth.isLoggedIn()) {
-      <p><a routerLink="/login">{{ 'reviews.signInLink' | transloco }}</a> {{ 'reviews.signInToWrite' | transloco }}</p>
+      <p><a routerLink="/login" [queryParams]="signInQuery()">{{ 'reviews.signInLink' | transloco }}</a> {{ 'reviews.signInToWrite' | transloco }}</p>
     } @else {
       @if (mine(); as myReview) {
         <div class="my-review">

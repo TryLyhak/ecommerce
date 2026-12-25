@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { pageFromUrl, valueFromUrl, writeListUrl } from '../list-url';
 import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { finalize } from 'rxjs';
 import { AuditEntry } from '../../models/admin-audit.model';
@@ -109,6 +110,8 @@ function translateOr(key: string, fallback: string): string {
 })
 export class AdminAudit {
   private auditService = inject(AdminAuditService);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
   private staffService = inject(AdminStaffService);
   private auth = inject(AuthService);
 
@@ -168,7 +171,20 @@ export class AdminAudit {
       error: () => this.staff.set([]),
     });
 
-    this.load(1);
+    // The filters and page live in the address, so Back, a reload and a shared link keep them
+    this.route.queryParamMap.subscribe((params) => {
+      const day = /^\d{4}-\d{2}-\d{2}$/;
+      const from = valueFromUrl(params, 'date_from', day);
+      const to = valueFromUrl(params, 'date_to', day);
+      const datesOk = !from || !to || to >= from; // the same rule as the date fields
+      this.search.set(valueFromUrl(params, 'search'));
+      this.areaFilter.set(valueFromUrl(params, 'area', this.areas));
+      this.actionFilter.set(valueFromUrl(params, 'action', this.actions())); // an action of that area
+      this.actorFilter.set(valueFromUrl(params, 'user_id', /^\d+$/));
+      this.dateFrom.set(datesOk ? from : '');
+      this.dateTo.set(datesOk ? to : '');
+      this.load(pageFromUrl(params));
+    });
   }
 
   load(page: number): void {
@@ -216,17 +232,17 @@ export class AdminAudit {
   setArea(event: Event): void {
     this.areaFilter.set((event.target as HTMLSelectElement).value);
     this.actionFilter.set('');
-    this.load(1);
+    this.writeUrl(1);
   }
 
   setAction(event: Event): void {
     this.actionFilter.set((event.target as HTMLSelectElement).value);
-    this.load(1);
+    this.writeUrl(1);
   }
 
   setActor(event: Event): void {
     this.actorFilter.set((event.target as HTMLSelectElement).value);
-    this.load(1);
+    this.writeUrl(1);
   }
 
   setDates(from: string, to: string): void {
@@ -238,12 +254,12 @@ export class AdminAudit {
     this.dateError.set('');
     this.dateFrom.set(from);
     this.dateTo.set(to);
-    this.load(1);
+    this.writeUrl(1);
   }
 
   applySearch(text: string): void {
     this.search.set(text.trim());
-    this.load(1);
+    this.writeUrl(1);
   }
 
   clearFilters(
@@ -261,14 +277,32 @@ export class AdminAudit {
     this.dateFrom.set('');
     this.dateTo.set('');
     this.dateError.set('');
-    this.load(1);
+    this.writeUrl(1);
+  }
+
+  // A filter change only writes the address; ngOnInit's subscription then loads the list
+  private writeUrl(page: number): void {
+    writeListUrl(
+      this.router,
+      this.route,
+      {
+        search: this.search(),
+        area: this.areaFilter(),
+        action: this.actionFilter(),
+        user_id: this.actorFilter(),
+        date_from: this.dateFrom(),
+        date_to: this.dateTo(),
+      },
+      page,
+      () => this.load(page),
+    );
   }
 
   goToPage(page: number): void {
     if (page < 1 || page > this.lastPage()) {
       return;
     }
-    this.load(page);
+    this.writeUrl(page);
   }
 
   // ---- Showing an entry ----

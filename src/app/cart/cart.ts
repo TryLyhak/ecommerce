@@ -11,6 +11,7 @@ import { CartStore } from '../services/cart-store.service';
 import { CartLine } from '../models/cart.model';
 import { showToast } from '../utils/toast';
 import { reloadWhenFlashSaleEnds } from '../utils/flash-sale-end';
+import { loginUrlTree } from '../utils/safe-return-url';
 
 import { PluralKeyPipe } from '../pipes/plural-key.pipe';
 import { PageHeader } from '../ui/page-header/page-header';
@@ -47,6 +48,21 @@ export class cart {
   }
 
   readonly maxPerItem = CartStore.MAX_PER_ITEM;
+
+  // "Try again" after the cart could not be loaded. If it works, the message (and its button)
+  // goes away, so the keyboard focus moves to the page title instead of getting lost.
+  retryLoad(): void {
+    if (this.store.loading()) {
+      return;
+    }
+    this.store.refresh().subscribe(() => {
+      if (!this.store.loadError()) {
+        const title = document.querySelector<HTMLElement>('main h1');
+        title?.setAttribute('tabindex', '-1');
+        title?.focus();
+      }
+    });
+  }
 
   // The most the customer can have of this line (stock or the limit of 20)
   maxFor(line: CartLine): number {
@@ -112,9 +128,10 @@ export class cart {
       return;
     }
 
-    // A visitor signs in first. Their cart is merged into the account on sign-in.
+    // A visitor signs in first, then goes on to the checkout. Their cart is merged into the
+    // account on sign-in.
     if (!this.auth.isLoggedIn()) {
-      this.router.navigateByUrl('/login');
+      this.router.navigateByUrl(loginUrlTree(this.router, '/checkout'));
       return;
     }
 

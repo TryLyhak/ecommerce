@@ -97,6 +97,11 @@ describe('AdminStock page', () => {
     expect(fixture.nativeElement.querySelector('.count-text').textContent.trim()).toBe('2 changes');
   });
 
+  it('knows the reasons for a returned order and a deleted option', () => {
+    // The API (StockService::REASONS) can send these two since Batch 2
+    expect([...STOCK_REASONS] as string[]).toEqual(jasmine.arrayContaining(['order_returned', 'variant_deleted']));
+  });
+
   it('has a label for every reason', () => {
     const fixture = render([]);
     const options = [...fixture.nativeElement.querySelectorAll('select option')].map((option: Element) =>

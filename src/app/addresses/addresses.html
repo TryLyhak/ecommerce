@@ -128,7 +128,7 @@
   @if (loading()) {
     <p class="state-text" role="status">{{ 'addresses.loading' | transloco }}</p>
   } @else if (loadError()) {
-    <p class="ui-field-error" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ loadError() }}</p>
+    <app-load-error [text]="loadError()" [focusOnShow]="retried()" (retry)="retryLoad()" />
   } @else if (addresses().length === 0 && !showForm()) {
     <app-empty-state icon="bi-geo-alt" [title]="'addresses.emptyTitle' | transloco" [text]="'addresses.emptyText' | transloco" />
   } @else {

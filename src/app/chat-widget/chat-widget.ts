@@ -27,6 +27,7 @@ import { ChatLauncher } from '../services/chat-launcher.service';
 import { ChatService } from '../services/chat.service';
 import { RealtimeService } from '../services/realtime.service';
 import { apiErrorMessage } from '../utils/api-error';
+import { injectSignInQuery } from '../utils/sign-in-query';
 
 // How often to ask the API when the WebSocket is not live (Reverb down or switched off)
 const POLL_OPEN_MS = 5_000; // the panel is open: new messages soon
@@ -48,6 +49,8 @@ export class ChatWidget {
   private auth = inject(AuthService);
   private launcher = inject(ChatLauncher);
   readonly realtime = inject(RealtimeService);
+  // The visitor's Login / Register links come back to this page after signing in
+  readonly signInQuery = injectSignInQuery();
 
   // The page button that opened the panel (e.g. "Chat with us" on the contact page); null = the round button
   private returnFocusTo: HTMLElement | null = null;

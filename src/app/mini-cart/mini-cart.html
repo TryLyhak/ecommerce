@@ -1,5 +1,17 @@
 <app-drawer [(open)]="open" [heading]="'cart.title' | transloco">
-  <div class="mini-cart" (click)="closeOnLink($event)">
+  <div #miniCart class="mini-cart" tabindex="-1" (click)="closeOnLink($event)">
+    <!-- The cart could not be loaded (server error or no connection): never show "empty" by mistake -->
+    @if (store.loadError()) {
+      <div class="mini-load-error" role="alert">
+        <p class="ui-field-error">
+          <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+          {{ (store.lines().length > 0 ? 'cart.staleText' : 'cart.loadErrorTitle') | transloco }}
+        </p>
+        <button type="button" class="ui-btn ui-btn--quiet ui-btn--sm" (click)="retryLoad()">
+          {{ 'common.tryAgain' | transloco }}
+        </button>
+      </div>
+    }
     @if (store.lines().length > 0) {
       <ul class="mini-lines">
         @for (line of store.lines(); track line.id) {
@@ -58,7 +70,7 @@
           {{ 'cart.viewCart' | transloco }}
         </a>
       </div>
-    } @else {
+    } @else if (!store.loadError()) {
       <app-empty-state
         icon="bi-bag"
         [level]="3"

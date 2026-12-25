@@ -13,7 +13,9 @@
   } @else if (notFound()) {
   <app-empty-state icon="bi-receipt" [title]="'orders.notFoundTitle' | transloco" [text]="'orders.notFoundText' | transloco" />
   } @else if (errorMessage()) {
-  <p class="ui-field-error" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ errorMessage() }}</p>
+  <!-- The page still has its title for screen readers (the order number is unknown) -->
+  <h1 class="visually-hidden">{{ 'orders.order' | transloco }}</h1>
+  <app-load-error [text]="errorMessage()" [focusOnShow]="retried()" (retry)="retryLoad()" />
   } @else { @if (order(); as o) { @if (justPlaced() && o.status === 'pending') {
   <div class="thanks-banner">
     <h2><i class="bi bi-check-circle" aria-hidden="true"></i> {{ 'orders.thanks' | transloco }}</h2>

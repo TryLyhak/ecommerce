@@ -130,6 +130,11 @@ export class AdminProductForm {
   imageBusy = signal(false); // true while a picture change is being sent
   imageError = signal('');
 
+  // Used by unsavedChangesGuard: leaving with changes that are not saved asks first
+  hasUnsavedChanges(): boolean {
+    return this.form.dirty;
+  }
+
   ngOnInit(): void {
     // Runs on first load, and again if the address changes to another product
     this.route.paramMap.subscribe((params) => {
@@ -314,6 +319,7 @@ export class AdminProductForm {
         if (id === null) {
           // A new product: go to its edit page (images are added there in the next step)
           showToast('success', translate('admin.productForm.created'));
+          this.form.markAsPristine(); // saved: leaving for the edit page asks nothing
           this.router.navigate(['/admin/products', saved.id, 'edit']);
         } else {
           showToast('success', translate('admin.productForm.updated'));

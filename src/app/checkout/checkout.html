@@ -9,7 +9,15 @@
   @if (pageLoading()) {
   <p class="checkout-state" role="status">{{ 'checkout.loading' | transloco }}</p>
   } @else if (loadError()) {
-  <p class="ui-field-error" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ loadError() }}</p>
+  <app-load-error [text]="loadError()" [focusOnShow]="retried()" (retry)="retryLoad()" />
+  } @else if (cart.loadError()) {
+  <!-- The cart could not be loaded: never check out with lines that may be out of date -->
+  <app-load-error
+    [title]="'cart.loadErrorTitle' | transloco"
+    [text]="'cart.loadErrorText' | transloco"
+    [focusOnShow]="retried()"
+    (retry)="retryLoad()"
+  />
   } @else if (cart.lines().length === 0) {
   <app-empty-state icon="bi-bag" [title]="'checkout.emptyTitle' | transloco" [text]="'checkout.emptyText' | transloco">
     <a routerLink="/product-page" class="ui-btn">{{ 'slider.slide2Cta' | transloco }}</a>
@@ -46,7 +54,8 @@
 
         @if (addresses().length === 0) {
         <p class="part-text">{{ 'checkout.noAddress' | transloco }}</p>
-        <a routerLink="/account/addresses" class="ui-btn ui-btn--secondary">{{ 'checkout.addAddress' | transloco }}</a>
+        <!-- The address page comes back here after saving (the coupon, points and note are kept) -->
+        <a routerLink="/account/addresses" [queryParams]="{ returnUrl: '/checkout' }" class="ui-btn ui-btn--secondary">{{ 'checkout.addAddress' | transloco }}</a>
         } @else {
         <div class="choice-list" role="radiogroup" aria-labelledby="part-address">
           @for (address of addresses(); track address.id) {
@@ -72,7 +81,7 @@
           </label>
           }
         </div>
-        <a routerLink="/account/addresses" class="part-link">{{ 'checkout.manageAddresses' | transloco }}</a>
+        <a routerLink="/account/addresses" [queryParams]="{ returnUrl: '/checkout' }" class="part-link">{{ 'checkout.manageAddresses' | transloco }}</a>
         }
       </section>
 

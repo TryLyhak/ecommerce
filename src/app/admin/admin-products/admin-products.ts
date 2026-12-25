@@ -14,7 +14,8 @@ import { AuthService } from '../../services/auth.service';
 import { CatalogService } from '../../services/catalog.service';
 import { apiErrorMessage } from '../../utils/api-error';
 import { showToast } from '../../utils/toast';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { pageFromUrl, valueFromUrl, writeListUrl } from '../list-url';
 
 import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
 import { LocalizedPipe } from '../../pipes/localized.pipe';
@@ -34,6 +35,8 @@ export class AdminProducts {
   readonly statusTone = recordStatusTone;
 
   private productService = inject(AdminProductService);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
   private catalog = inject(CatalogService);
   private auth = inject(AuthService);
 
@@ -85,7 +88,15 @@ export class AdminProducts {
       next: (categories) => this.categories.set(categories),
       error: (err) => console.error('Error loading categories:', err),
     });
-    this.load(1);
+    // The filters and page live in the address, so Back, a reload and a shared link keep them
+    this.route.queryParamMap.subscribe((params) => {
+      this.search.set(valueFromUrl(params, 'search'));
+      this.status.set(valueFromUrl(params, 'status', this.statuses));
+      this.categoryId.set(valueFromUrl(params, 'category_id', /^\d+$/));
+      this.lowStockOnly.set(params.get('low_stock') === '1');
+      this.sort.set(valueFromUrl(params, 'sort', ['newest', 'oldest', 'name', 'stock_asc']) || 'newest');
+      this.load(pageFromUrl(params));
+    });
   }
 
   load(page: number): void {
@@ -115,9 +126,10 @@ export class AdminProducts {
             return;
           }
 
-          // The last item of a page was removed: show the page before it
+          // An empty page after page 1 (the last item was removed, or an old link to
+          // ?page=999): show the last page that has products, in one step
           if (response.data.length === 0 && page > 1) {
-            this.load(page - 1);
+            this.load(Math.max(1, Math.min(page - 1, response.meta.last_page)));
             return;
           }
 
@@ -137,27 +149,27 @@ export class AdminProducts {
   // Any filter change starts again from page 1
   setStatusFilter(event: Event): void {
     this.status.set(this.valueOf(event));
-    this.load(1);
+    this.writeUrl(1);
   }
 
   setCategory(event: Event): void {
     this.categoryId.set(this.valueOf(event));
-    this.load(1);
+    this.writeUrl(1);
   }
 
   setSort(event: Event): void {
     this.sort.set(this.valueOf(event));
-    this.load(1);
+    this.writeUrl(1);
   }
 
   toggleLowStock(event: Event): void {
     this.lowStockOnly.set((event.target as HTMLInputElement).checked);
-    this.load(1);
+    this.writeUrl(1);
   }
 
   applySearch(text: string): void {
     this.search.set(text.trim());
-    this.load(1);
+    this.writeUrl(1);
   }
 
   clearFilters(searchBox: HTMLInputElement): void {
@@ -167,14 +179,31 @@ export class AdminProducts {
     this.categoryId.set('');
     this.lowStockOnly.set(false);
     this.sort.set('newest');
-    this.load(1);
+    this.writeUrl(1);
+  }
+
+  // A filter change only writes the address; ngOnInit's subscription then loads the list
+  private writeUrl(page: number): void {
+    writeListUrl(
+      this.router,
+      this.route,
+      {
+        search: this.search(),
+        status: this.status(),
+        category_id: this.categoryId(),
+        low_stock: this.lowStockOnly() ? '1' : '',
+        sort: this.sort() === 'newest' ? '' : this.sort(),
+      },
+      page,
+      () => this.load(page),
+    );
   }
 
   goToPage(page: number): void {
     if (page < 1 || page > this.lastPage()) {
       return;
     }
-    this.load(page);
+    this.writeUrl(page);
   }
 
   // The sale price counts only when it is lower than the normal price

@@ -127,6 +127,7 @@ describe('Khmer names in the admin', () => {
       TestBed.configureTestingModule({
         imports: [AdminFlashSales, translocoTesting()],
         providers: [
+          provideRouter([]), // the list reads its filters from the address
           languageIs(lang),
           {
             provide: AdminFlashSaleService,

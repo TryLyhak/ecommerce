@@ -1,15 +1,18 @@
 import { HttpErrorResponse, provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { of, throwError } from 'rxjs';
+import { Subject, of, throwError } from 'rxjs';
 import { translocoTesting } from '../../testing/transloco-testing';
 import { Address, DeliveryQuote } from '../models/address.model';
 import { AddressService } from '../services/address.service';
+import { AuthService } from '../services/auth.service';
 import { CartStore } from '../services/cart-store.service';
 import { DeliveryService } from '../services/delivery.service';
 import { OrderService } from '../services/order.service';
 import { PaymentService } from '../services/payment.service';
+import { CheckoutDraft } from '../services/checkout-draft.service';
 import { Checkout } from './checkout';
 
 const home: Address = {
@@ -59,6 +62,7 @@ describe('Checkout page', () => {
           useValue: {
             refresh: () => of(undefined),
             hasIssues: () => false,
+            loadError: () => false,
             lines: () => [{ id: 1, product: { name: 'Test item' }, quantity: 2, line_total: 20 }],
           },
         },
@@ -124,5 +128,205 @@ describe('Checkout page', () => {
 
     links[0].click();
     expect(document.activeElement).toBe(page.querySelector('#part-address'));
+  });
+});
+
+// The quote answers arrive in any order: each request is answered by the test, one by one
+describe('Checkout quote answers', () => {
+  let fixture: ComponentFixture<Checkout>;
+  let component: Checkout;
+  let requests: { addressId: number; coupon: string | null; points: number | null; answer: Subject<DeliveryQuote> }[];
+  let cartLoadError: boolean;
+  let refreshes: number;
+
+  const work: Address = { ...home, id: 9, label: 'Work', province: 'Kandal', is_default: false };
+  const quoteFor = (addressId: number, extra: Partial<DeliveryQuote> = {}): DeliveryQuote => ({ ...quote, address_id: addressId, ...extra });
+  const couponRefused = new HttpErrorResponse({ status: 422, error: { errors: { coupon_code: ['This coupon has expired.'] } } });
+  const pointsRefused = new HttpErrorResponse({ status: 422, error: { errors: { redeem_points: ['Use at least 100 points.'] } } });
+
+  const render = (addresses: Address[] = [home, work], listAddresses = () => of(addresses)) => {
+    requests = [];
+    refreshes = 0;
+    TestBed.configureTestingModule({
+      imports: [Checkout, translocoTesting()],
+      providers: [
+        provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        {
+          provide: CartStore,
+          useValue: {
+            refresh: () => {
+              refreshes++;
+              return of(undefined);
+            },
+            hasIssues: () => false,
+            loadError: () => cartLoadError,
+            lines: () => [{ id: 1, product: { name: 'Test item' }, quantity: 2, line_total: 20 }],
+          },
+        },
+        { provide: AddressService, useValue: { list: () => listAddresses() } },
+        {
+          provide: DeliveryService,
+          useValue: {
+            getQuote: (addressId: number, coupon: string | null, points: number | null) => {
+              const answer = new Subject<DeliveryQuote>();
+              requests.push({ addressId, coupon, points, answer });
+              return answer;
+            },
+          },
+        },
+        { provide: PaymentService, useValue: { getMethods: () => of({ sandbox: false, mode: 'simulated', methods: ['cod'] }) } },
+        { provide: OrderService, useValue: { newIdempotencyKey: () => 'test-key', checkout: () => of({ data: { id: 1 } }) } },
+        // A signed-in customer (the checkout choices are kept per customer)
+        { provide: AuthService, useValue: { isLoggedIn: signal(true), user: signal({ id: 1, language: 'en' }) } },
+      ],
+    });
+    fixture = TestBed.createComponent(Checkout);
+    fixture.detectChanges();
+    component = fixture.componentInstance;
+  };
+
+  // Answer request number i with a quote, or with an error
+  const answer = (i: number, value: DeliveryQuote | HttpErrorResponse) => {
+    const request = requests[i].answer;
+    if (value instanceof HttpErrorResponse) {
+      request.error(value);
+    } else {
+      request.next(value);
+      request.complete();
+    }
+    fixture.detectChanges();
+  };
+
+  beforeEach(() => (cartLoadError = false));
+
+  it('BUG-2: a coupon answer for the old address never replaces the quote of the new address', () => {
+    render();
+    answer(0, quoteFor(8)); // the first quote, for Home
+
+    component.couponInput.set('SAVE5');
+    component.applyCoupon(); // request 1: Home + coupon (still on its way)
+    component.selectAddress(9); // request 2: Work
+    answer(2, quoteFor(9, { total: 30 }));
+    answer(1, quoteFor(8, { total: 15 })); // the late answer for Home arrives last
+
+    expect(component.quote()?.address_id).toBe(9);
+    expect(component.quote()?.total).toBe(30);
+  });
+
+  it('BUG-2: the same for a points answer', () => {
+    render();
+    answer(0, quoteFor(8));
+
+    component.pointsInput.set('100');
+    component.applyPoints(); // request 1: Home + points
+    component.selectAddress(9); // request 2: Work
+    answer(2, quoteFor(9, { total: 30 }));
+    answer(1, quoteFor(8, { total: 15 }));
+
+    expect(component.quote()?.address_id).toBe(9);
+  });
+
+  it('BUG-3: a refused coupon while the quote was loading does not leave "Calculating..." forever', () => {
+    render();
+    // Request 0 (the first quote) is still loading when the customer applies a coupon
+    component.couponInput.set('OLD');
+    component.applyCoupon(); // request 1
+    answer(1, couponRefused);
+    answer(0, quoteFor(8)); // the first quote arrives late (an older request)
+
+    // Either the page asked again without the coupon, or it shows a quote: never stuck
+    for (let i = 2; i < requests.length; i++) {
+      answer(i, quoteFor(8));
+    }
+    expect(component.quoteLoading()).toBeFalse();
+    expect(component.quote()).not.toBeNull();
+    expect(component.canPlaceOrder()).toBeTrue();
+  });
+
+  it('BUG-3: the same for refused points', () => {
+    render();
+    component.pointsInput.set('5');
+    component.applyPoints(); // request 1
+    answer(1, pointsRefused);
+    answer(0, quoteFor(8));
+    for (let i = 2; i < requests.length; i++) {
+      answer(i, quoteFor(8));
+    }
+
+    expect(component.quoteLoading()).toBeFalse();
+    expect(component.canPlaceOrder()).toBeTrue();
+  });
+
+  it('FLOW-2: "Add address" opens the address page with a way back to checkout', () => {
+    render([]);
+    const link = (fixture.nativeElement as HTMLElement).querySelector('a[href^="/account/addresses"]')!;
+    expect(link.getAttribute('href')).toBe('/account/addresses?returnUrl=%2Fcheckout');
+  });
+
+  it('FLOW-2: the coupon, points and note survive a trip to the address page', () => {
+    render();
+    answer(0, quoteFor(8));
+    component.couponInput.set('SAVE5');
+    component.applyCoupon();
+    answer(1, quoteFor(8, { discount: { code: 'SAVE5' } as DeliveryQuote['discount'] }));
+    component.pointsInput.set('100');
+    component.applyPoints();
+    answer(2, quoteFor(8, { loyalty: { ...quote.loyalty, points: 100 } }));
+    component.onNoteInput({ target: { value: 'Ring twice' } } as unknown as Event);
+
+    // Leave for the address page, then come back (a new checkout page)
+    fixture.destroy();
+    fixture = TestBed.createComponent(Checkout);
+    fixture.detectChanges();
+    component = fixture.componentInstance;
+
+    expect(component.appliedCoupon()).toBe('SAVE5');
+    expect(component.appliedPoints()).toBe(100);
+    expect(component.note()).toBe('Ring twice');
+    // The server checks them again with the first quote
+    expect(requests[requests.length - 1]).toEqual(jasmine.objectContaining({ coupon: 'SAVE5', points: 100 }));
+  });
+
+  it('FLOW-2: after the order is placed the choices are forgotten', () => {
+    render();
+    answer(0, quoteFor(8));
+    component.onNoteInput({ target: { value: 'Ring twice' } } as unknown as Event);
+    component.placeOrder();
+    fixture.destroy();
+
+    expect(TestBed.inject(CheckoutDraft).read()).toBeNull();
+  });
+
+  it('FLOW-4: a failed page load offers Try again, which loads again', () => {
+    let calls = 0;
+    render([home], () => {
+      calls++;
+      return calls === 1 ? throwError(() => new HttpErrorResponse({ status: 500 })) : of([home]);
+    });
+    const page = fixture.nativeElement as HTMLElement;
+
+    const tryAgain = page.querySelector<HTMLButtonElement>('[role="alert"] button')!;
+    expect(tryAgain?.textContent?.trim()).toBe('Try again');
+    tryAgain.click();
+    fixture.detectChanges();
+
+    expect(calls).toBe(2);
+    expect(page.querySelector('app-stepper')).not.toBeNull();
+  });
+
+  it('FLOW-4: says so when the cart could not be loaded, instead of using old lines', () => {
+    cartLoadError = true;
+    render();
+    const page = fixture.nativeElement as HTMLElement;
+
+    expect(page.querySelector('[role="alert"]')?.textContent).toContain("We couldn't load your cart");
+    expect(page.querySelector('app-stepper')).toBeNull();
+
+    cartLoadError = false;
+    page.querySelector<HTMLButtonElement>('[role="alert"] button')!.click();
+    fixture.detectChanges();
+    expect(refreshes).toBe(2);
   });
 });

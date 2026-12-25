@@ -170,7 +170,7 @@
     </label>
 
     <div class="form-actions">
-      <button type="submit" class="ui-btn" [disabled]="saving() || formLoading()">
+      <button type="submit" class="ui-btn" [disabled]="saving() || formLoading() || formLoadFailed()">
         {{ (saving() ? 'common.saving' : 'admin.flash.save') | transloco }}
       </button>
       <button type="button" class="ui-btn ui-btn--secondary" (click)="cancelForm()" [disabled]="saving()">{{ 'common.cancel' | transloco }}</button>

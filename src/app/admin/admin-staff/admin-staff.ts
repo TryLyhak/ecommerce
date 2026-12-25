@@ -9,6 +9,8 @@ import {
 } from '@angular/forms';
 import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { finalize, firstValueFrom } from 'rxjs';
+import { ActivatedRoute, Router } from '@angular/router';
+import { pageFromUrl, valueFromUrl, writeListUrl } from '../list-url';
 import Swal from 'sweetalert2';
 import {
   RoleOverview,
@@ -47,6 +49,8 @@ function strongPassword(control: AbstractControl): ValidationErrors | null {
 export class AdminStaff {
   private fb = inject(FormBuilder);
   private staffService = inject(AdminStaffService);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
 
   // The form and its rules (checked in the browser before anything is sent)
   form = this.fb.group({
@@ -99,7 +103,13 @@ export class AdminStaff {
       next: (roles) => this.roles.set(roles),
       error: (err) => console.error('Error loading roles:', err),
     });
-    this.load(1);
+    // The filters and page live in the address, so Back, a reload and a shared link keep them
+    this.route.queryParamMap.subscribe((params) => {
+      this.search.set(valueFromUrl(params, 'search'));
+      this.roleFilter.set(valueFromUrl(params, 'role', /^[a-z0-9_-]+$/));
+      this.activeFilter.set(valueFromUrl(params, 'is_active', ['1', '0']));
+      this.load(pageFromUrl(params));
+    });
   }
 
   load(page: number): void {
@@ -142,17 +152,17 @@ export class AdminStaff {
   // Any filter change starts again from page 1
   setRoleFilter(event: Event): void {
     this.roleFilter.set((event.target as HTMLSelectElement).value);
-    this.load(1);
+    this.writeUrl(1);
   }
 
   setActiveFilter(event: Event): void {
     this.activeFilter.set((event.target as HTMLSelectElement).value);
-    this.load(1);
+    this.writeUrl(1);
   }
 
   applySearch(text: string): void {
     this.search.set(text.trim());
-    this.load(1);
+    this.writeUrl(1);
   }
 
   clearFilters(searchBox: HTMLInputElement): void {
@@ -160,14 +170,25 @@ export class AdminStaff {
     this.search.set('');
     this.roleFilter.set('');
     this.activeFilter.set('');
-    this.load(1);
+    this.writeUrl(1);
+  }
+
+  // A filter change only writes the address; ngOnInit's subscription then loads the list
+  private writeUrl(page: number): void {
+    writeListUrl(
+      this.router,
+      this.route,
+      { search: this.search(), role: this.roleFilter(), is_active: this.activeFilter() },
+      page,
+      () => this.load(page),
+    );
   }
 
   goToPage(page: number): void {
     if (page < 1 || page > this.lastPage()) {
       return;
     }
-    this.load(page);
+    this.writeUrl(page);
   }
 
   // ---- The form ----
@@ -183,6 +204,7 @@ export class AdminStaff {
     this.form.reset({ name: '', email: '', phone: '', password: '' });
     this.selectedRoles.set([]);
     this.clearErrors();
+    this.submitted.set(false); // a fresh form: no messages until Save is pressed
     this.showForm.set(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -203,6 +225,7 @@ export class AdminStaff {
     });
     this.selectedRoles.set(member.roles.map((role) => role.name));
     this.clearErrors();
+    this.submitted.set(false); // a fresh form: no messages until Save is pressed
     this.showForm.set(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }

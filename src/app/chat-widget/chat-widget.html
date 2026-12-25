@@ -17,8 +17,8 @@
           <div class="chat-guest">
             <i class="bi bi-chat-heart" aria-hidden="true"></i>
             <p>{{ 'chat.loginPrompt' | transloco }}</p>
-            <a routerLink="/login" class="ui-btn" (click)="toggle()">{{ 'chat.login' | transloco }}</a>
-            <a routerLink="/register" class="ui-btn ui-btn--quiet" (click)="toggle()">{{ 'chat.register' | transloco }}</a>
+            <a routerLink="/login" [queryParams]="signInQuery()" class="ui-btn" (click)="toggle()">{{ 'chat.login' | transloco }}</a>
+            <a routerLink="/register" [queryParams]="signInQuery()" class="ui-btn ui-btn--quiet" (click)="toggle()">{{ 'chat.register' | transloco }}</a>
           </div>
         } @else {
           @if (reconnecting()) {

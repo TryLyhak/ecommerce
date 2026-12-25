@@ -641,6 +641,12 @@
     "deleted": "Product deleted",
     "couldNotDelete": "Could not delete"
   },
+  "unsaved": {
+    "title": "Leave without saving?",
+    "text": "Your changes are not saved yet. If you leave this page now, they will be lost.",
+    "leave": "Leave without saving",
+    "stay": "Keep editing"
+  },
   "productForm": {
     "all": "All products",
     "notFound": "Product not found",
@@ -844,7 +850,7 @@
     "unassignedToast": "Chat unassigned.",
     "closedToast": "Chat closed.",
     "reopenedToast": "Chat reopened.",
-    "replyPlaceholder": "Write a reply... (Enter sends, Shift+Enter for a new line)",
+    "replyTo": "Reply to {{ name }}... (Enter sends, Shift+Enter for a new line)",
     "send": "Send",
     "offline": "Live updates paused, refreshing every few seconds",
     "liveMessage": "New message from {{ name }}: {{ text }}",
@@ -925,10 +931,12 @@
       "order_placed": "Order placed",
       "order_cancelled": "Order cancelled",
       "order_expired": "Payment expired",
+      "order_returned": "Order returned (unpaid)",
       "refund_restock": "Refund: back in stock",
       "manual_adjust": "Changed by hand",
       "product_created": "Starting stock (new product)",
-      "variant_created": "Starting stock (new option)"
+      "variant_created": "Starting stock (new option)",
+      "variant_deleted": "Option deleted"
     }
   },
   "refund": {

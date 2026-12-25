@@ -8,7 +8,9 @@ import {
   Validators,
 } from '@angular/forms';
 import { TranslocoPipe, translate } from '@jsverse/transloco';
+import { ActivatedRoute, Router } from '@angular/router';
 import { finalize } from 'rxjs';
+import { pageFromUrl, valueFromUrl, writeListUrl } from '../list-url';
 import Swal from 'sweetalert2';
 import {
   AdminCoupon,
@@ -38,6 +40,10 @@ export class AdminCoupons {
 
   private fb = inject(FormBuilder);
   private couponService = inject(AdminCouponService);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  // Used to ignore an old answer when the search changes quickly
+  private requestNumber = 0;
 
   // Signals: the template updates automatically when they change
   coupons = signal<AdminCoupon[]>([]);
@@ -85,10 +91,17 @@ export class AdminCoupons {
   });
 
   ngOnInit(): void {
-    this.load();
+    // The filters and page live in the address (?search=&status=&page=), so Back and a reload keep them
+    this.route.queryParamMap.subscribe((params) => {
+      this.search.set(valueFromUrl(params, 'search'));
+      this.statusFilter.set(valueFromUrl(params, 'status', ['active', 'inactive']));
+      this.page.set(pageFromUrl(params));
+      this.load();
+    });
   }
 
   load(): void {
+    const requestNumber = ++this.requestNumber;
     this.loading.set(true);
     this.errorMessage.set('');
 
@@ -98,14 +111,17 @@ export class AdminCoupons {
         status: this.statusFilter(),
         page: this.page(),
       })
-      .pipe(finalize(() => this.loading.set(false)))
+      .pipe(finalize(() => requestNumber === this.requestNumber && this.loading.set(false)))
       .subscribe({
         next: (response) => {
+          if (requestNumber !== this.requestNumber) {
+            return; // an older search: a newer one is on its way
+          }
           this.coupons.set(response.data);
           this.lastPage.set(response.meta.last_page);
           this.total.set(response.meta.total);
         },
-        error: (err) => this.errorMessage.set(apiErrorMessage(err)),
+        error: (err) => requestNumber === this.requestNumber && this.errorMessage.set(apiErrorMessage(err)),
       });
   }
 
@@ -115,24 +131,28 @@ export class AdminCoupons {
   onSearchInput(event: Event): void {
     this.search.set((event.target as HTMLInputElement).value.trim());
     clearTimeout(this.searchTimer);
-    this.searchTimer = setTimeout(() => {
-      this.page.set(1);
-      this.load();
-    }, 350);
+    this.searchTimer = setTimeout(() => this.writeUrl(1, true), 350);
   }
 
   onStatusChange(event: Event): void {
     this.statusFilter.set((event.target as HTMLSelectElement).value);
-    this.page.set(1);
-    this.load();
+    this.writeUrl(1);
   }
 
   goToPage(page: number): void {
     if (page < 1 || page > this.lastPage()) {
       return;
     }
-    this.page.set(page);
-    this.load();
+    this.writeUrl(page);
+  }
+
+  // A filter change only writes the address; ngOnInit's subscription then loads the list
+  private writeUrl(page: number, replaceUrl = false): void {
+    const reload = () => {
+      this.page.set(page);
+      this.load();
+    };
+    writeListUrl(this.router, this.route, { search: this.search(), status: this.statusFilter() }, page, reload, replaceUrl);
   }
 
   // ---- The form ----

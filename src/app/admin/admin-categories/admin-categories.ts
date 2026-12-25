@@ -132,6 +132,7 @@ export class AdminCategories {
       is_active: true,
     });
     this.clearErrors();
+    this.submitted.set(false); // a fresh form: no messages until Save is pressed
     this.showForm.set(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -157,6 +158,7 @@ export class AdminCategories {
       is_active: category.is_active,
     });
     this.clearErrors();
+    this.submitted.set(false); // a fresh form: no messages until Save is pressed
     this.showForm.set(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }

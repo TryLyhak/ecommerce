@@ -94,6 +94,7 @@ describe('checkout order navigation', () => {
     const cart = {
       refresh: () => of(undefined),
       hasIssues: () => false,
+      loadError: () => false,
       lines: () => [
         {
           id: 1,

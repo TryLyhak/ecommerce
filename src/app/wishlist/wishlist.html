@@ -9,7 +9,7 @@
   @if (loading()) {
     <p class="state-text" role="status">{{ 'wishlist.loading' | transloco }}</p>
   } @else if (errorMessage()) {
-    <p class="ui-field-error" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ errorMessage() }}</p>
+    <app-load-error [text]="errorMessage()" [focusOnShow]="retried()" (retry)="retryLoad()" />
   } @else if (wishlist.products().length === 0) {
     <app-empty-state icon="bi-heart" [title]="'wishlist.empty' | transloco">
       <a routerLink="/product-page" class="ui-btn">{{ 'home.browse' | transloco }}</a>
@@ -43,6 +43,12 @@
           </div>
 
           <div class="item-actions">
+            @if (product.has_variants) {
+            <!-- Size, colour...: chosen on the product page (the cart needs the chosen option) -->
+            <a class="ui-btn ui-btn--sm" [routerLink]="['/product', product.slug]">
+              {{ 'product.chooseOptionsButton' | transloco }}<span class="visually-hidden">: {{ product | localized }}</span>
+            </a>
+            } @else {
             <button
               type="button"
               class="ui-btn ui-btn--sm"
@@ -51,6 +57,7 @@
             >
               {{ 'wishlist.moveToCart' | transloco }}<span class="visually-hidden">: {{ product | localized }}</span>
             </button>
+            }
             <button type="button" class="ui-btn ui-btn--quiet ui-btn--sm remove-button" [disabled]="busyId() !== null" (click)="remove(product)">
               {{ 'common.remove' | transloco }}<span class="visually-hidden">: {{ product | localized }}</span>
             </button>

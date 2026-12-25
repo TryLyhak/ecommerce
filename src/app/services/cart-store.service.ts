@@ -20,6 +20,7 @@ import {
   GuestCartLine,
   MergeResponse,
 } from '../models/cart.model';
+import { apiErrorMessage } from '../utils/api-error';
 
 import { translate } from '@jsverse/transloco';
 @Injectable({
@@ -40,6 +41,9 @@ export class CartStore {
   readonly subtotal = signal(0);
   readonly hasIssues = signal(false);
   readonly loading = signal(false);
+  // True when the account cart could not be loaded (server error or no connection).
+  // The lines on screen are then the last ones we had, so the cart page offers "Try again".
+  readonly loadError = signal(false);
 
   // Number of items (quantities added up), shown next to the cart icon
   readonly itemsCount = computed(() =>
@@ -56,9 +60,15 @@ export class CartStore {
     this.loading.set(true);
     return this.http.get<CartResponse>(`${this.apiUrl}/cart`).pipe(
       tap((response) => this.applyServerCart(response.data)),
-      catchError(() => {
-        // The session may have expired: fall back to the visitor cart
-        this.applyGuestCart(this.readGuestCart());
+      catchError((error: unknown) => {
+        if (error instanceof HttpErrorResponse && error.status === 401) {
+          // The session has expired: show the visitor cart
+          this.applyGuestCart(this.readGuestCart());
+          this.loadError.set(false);
+        } else {
+          // Any other problem: keep the lines we already show (never an empty cart by mistake)
+          this.loadError.set(true);
+        }
         return of(null);
       }),
       finalize(() => this.loading.set(false)),
@@ -106,10 +116,7 @@ export class CartStore {
 
       if (newTotal > CartStore.MAX_PER_ITEM) {
         return throwError(
-          () =>
-            new Error(
-              `You can order at most ${CartStore.MAX_PER_ITEM} of one product.`,
-            ),
+          () => new Error(translate('cart.maxPerItem', { max: CartStore.MAX_PER_ITEM })),
         );
       }
 
@@ -137,10 +144,7 @@ export class CartStore {
     return defer(() => {
       if (quantity > CartStore.MAX_PER_ITEM) {
         return throwError(
-          () =>
-            new Error(
-              `You can order at most ${CartStore.MAX_PER_ITEM} of one product.`,
-            ),
+          () => new Error(translate('cart.maxPerItem', { max: CartStore.MAX_PER_ITEM })),
         );
       }
 
@@ -223,28 +227,13 @@ export class CartStore {
   // Call this right after signing out: show the (now empty) visitor cart
   reset(): void {
     this.applyGuestCart(this.readGuestCart());
+    this.loadError.set(false);
   }
 
-  // Turns any error from the methods above into a message for the customer
+  // Turns any error from the methods above into a message for the customer.
+  // The shared helper also hides "Too Many Attempts." (429) and the raw text of server errors (5xx).
   errorMessage(error: unknown): string {
-    if (error instanceof HttpErrorResponse) {
-      if (error.status === 0) {
-        return translate('common.errors.network');
-      }
-      // Laravel validation errors: { errors: { quantity: ["Only 3 in stock."] } }
-      const firstGroup = error.error?.errors
-        ? (Object.values(error.error.errors)[0] as string[])
-        : null;
-      return (
-        firstGroup?.[0] ??
-        error.error?.message ??
-        translate('common.errors.generic')
-      );
-    }
-    if (error instanceof Error) {
-      return error.message;
-    }
-    return translate('common.errors.generic');
+    return apiErrorMessage(error);
   }
 
   // ---- Private helpers ----
@@ -258,8 +247,9 @@ export class CartStore {
     return variant ? -variant.id : product.id;
   }
 
-  // Show the cart exactly as the server worked it out
+  // Show the cart exactly as the server worked it out (fresh lines: no "out of date" note)
   private applyServerCart(cart: Cart): void {
+    this.loadError.set(false);
     this.lines.set(cart.items);
     this.subtotal.set(cart.subtotal);
     this.hasIssues.set(cart.has_issues);

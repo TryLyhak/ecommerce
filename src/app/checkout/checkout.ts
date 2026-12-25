@@ -1,11 +1,12 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, computed, inject, signal, viewChild } from '@angular/core';
+import { Component, OnDestroy, computed, inject, signal, viewChild } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { finalize, forkJoin } from 'rxjs';
 import { Address, DeliveryQuote } from '../models/address.model';
 import { AddressService } from '../services/address.service';
 import { CartStore } from '../services/cart-store.service';
+import { CheckoutDraft } from '../services/checkout-draft.service';
 import { DeliveryService } from '../services/delivery.service';
 import { OrderService } from '../services/order.service';
 import { apiErrorMessage, apiErrorMessages } from '../utils/api-error';
@@ -21,6 +22,8 @@ import { Breadcrumbs } from '../ui/breadcrumbs/breadcrumbs';
 import { EmptyState } from '../ui/empty-state/empty-state';
 import { Stepper } from '../ui/stepper/stepper';
 import { ErrorSummary, FieldProblem } from '../ui/error-summary/error-summary';
+import { LoadError } from '../ui/load-error/load-error';
+import { focusMainHeading } from '../utils/focus-main-heading';
 
 // Which part of the page a refused field belongs to (the error summary links there)
 const PART_FOR_FIELD: Record<string, string> = {
@@ -45,12 +48,14 @@ const PART_FOR_FIELD: Record<string, string> = {
     EmptyState,
     Stepper,
     ErrorSummary,
+    LoadError,
   ],
   templateUrl: './checkout.html',
   styleUrl: './checkout.css',
 })
-export class Checkout {
+export class Checkout implements OnDestroy {
   private router = inject(Router);
+  private draft = inject(CheckoutDraft);
   private addressService = inject(AddressService);
   private deliveryService = inject(DeliveryService);
   private orderService = inject(OrderService);
@@ -79,6 +84,8 @@ export class Checkout {
   quoteError = signal('');
   pageLoading = signal(true);
   loadError = signal('');
+  retried = signal(false); // "Try again" was pressed (for the keyboard focus)
+  private orderPlaced = false;
   note = signal('');
   placing = signal(false);
   errors = signal<string[]>([]);
@@ -142,6 +149,46 @@ export class Checkout {
   );
 
   ngOnInit(): void {
+    // Back from another page (e.g. "Add address"): the coupon, points and note chosen before.
+    // The first quote sends them to the server, which checks them again.
+    const saved = this.draft.read();
+    if (saved) {
+      this.appliedCoupon.set(saved.coupon);
+      this.appliedPoints.set(saved.points);
+      this.note.set(saved.note);
+    }
+
+    this.loadPage();
+
+    // Ask the server which payment methods work right now
+    this.paymentService.getMethods().subscribe({
+      next: (info) => {
+        this.availableMethods.set(info.methods);
+        this.sandboxMode.set(info.sandbox);
+        this.paymentMode.set(info.mode);
+      },
+      // If we cannot ask, offer only cash
+      error: () => this.availableMethods.set(['cod']),
+    });
+  }
+
+  // Leaving the page without ordering: remember the choices for when the customer comes back
+  ngOnDestroy(): void {
+    if (!this.orderPlaced) {
+      this.draft.save({ coupon: this.appliedCoupon(), points: this.appliedPoints(), note: this.note() });
+    }
+  }
+
+  // "Try again" after the page (or the cart) could not be loaded
+  retryLoad(): void {
+    this.retried.set(true);
+    this.loadPage();
+  }
+
+  private loadPage(): void {
+    this.pageLoading.set(true);
+    this.loadError.set('');
+
     // Load a fresh cart and the saved addresses together
     forkJoin({
       cart: this.cart.refresh(),
@@ -158,19 +205,14 @@ export class Checkout {
           if (chosen) {
             this.selectAddress(chosen.id);
           }
+          // After a "Try again" that worked, the button is gone: focus the page title
+          if (this.retried() && !this.cart.loadError()) {
+            this.retried.set(false);
+            focusMainHeading();
+          }
         },
         error: (err) => this.loadError.set(apiErrorMessage(err)),
       });
-    // Ask the server which payment methods work right now
-    this.paymentService.getMethods().subscribe({
-      next: (info) => {
-        this.availableMethods.set(info.methods);
-        this.sandboxMode.set(info.sandbox);
-        this.paymentMode.set(info.mode);
-      },
-      // If we cannot ask, offer only cash
-      error: () => this.availableMethods.set(['cod']),
-    });
   }
 
   selectAddress(id: number): void {
@@ -204,14 +246,18 @@ export class Checkout {
 
     this.applyingCoupon.set(true);
     this.couponError.set('');
-    // An older quote answer that is still on its way must not overwrite this one
-    this.quoteRequest++;
+    // An older quote answer that is still on its way must not overwrite this one, and this
+    // answer is ignored if the customer changes the address meanwhile (a newer request)
+    const requestNumber = ++this.quoteRequest;
 
     this.deliveryService
       .getQuote(addressId, code, this.appliedPoints())
       .pipe(finalize(() => this.applyingCoupon.set(false)))
       .subscribe({
         next: (quote) => {
+          if (requestNumber !== this.quoteRequest) {
+            return;
+          }
           this.quote.set(quote);
           this.quoteLoading.set(false);
           this.appliedCoupon.set(quote.discount?.code ?? code.toUpperCase());
@@ -219,6 +265,9 @@ export class Checkout {
           showToast('success', translate('checkout.couponToast'));
         },
         error: (err) => {
+          if (requestNumber !== this.quoteRequest) {
+            return;
+          }
           // The coupon made the goods smaller, so the points no longer fit:
           // drop the points, say why, and try the coupon again
           if (this.appliedPoints() && this.isPointsError(err)) {
@@ -228,6 +277,7 @@ export class Checkout {
             return;
           }
           this.couponError.set(apiErrorMessage(err));
+          this.afterRefusal();
         },
       });
   }
@@ -257,22 +307,43 @@ export class Checkout {
 
     this.applyingPoints.set(true);
     this.pointsError.set('');
-    this.quoteRequest++; // an older quote answer must not overwrite this one
+    // An older quote answer must not overwrite this one; this one is ignored after a newer request
+    const requestNumber = ++this.quoteRequest;
 
     this.deliveryService
       .getQuote(addressId, this.appliedCoupon(), points)
       .pipe(finalize(() => this.applyingPoints.set(false)))
       .subscribe({
         next: (quote) => {
+          if (requestNumber !== this.quoteRequest) {
+            return;
+          }
           this.quote.set(quote);
           this.quoteLoading.set(false);
           this.appliedPoints.set(quote.loyalty.points);
           this.pointsInput.set('');
           showToast('success', translate('checkout.pointsToast'));
         },
-        // For example "Use at least 100 points." (nothing changes)
-        error: (err) => this.pointsError.set(apiErrorMessage(err)),
+        // For example "Use at least 100 points." (nothing else changes)
+        error: (err) => {
+          if (requestNumber !== this.quoteRequest) {
+            return;
+          }
+          this.pointsError.set(apiErrorMessage(err));
+          this.afterRefusal();
+        },
       });
+  }
+
+  // The coupon or the points were refused. This request replaced any quote that was still
+  // loading, so never leave "Calculating..." on screen (Place order would stay off):
+  // keep the quote we have, or ask again for one (without the refused coupon or points).
+  private afterRefusal(): void {
+    if (this.quote()) {
+      this.quoteLoading.set(false);
+    } else {
+      this.loadQuote();
+    }
   }
 
   removePoints(): void {
@@ -377,6 +448,9 @@ export class Checkout {
       .pipe(finalize(() => this.placing.set(false)))
       .subscribe({
         next: (response) => {
+          // The order is placed: forget the coupon, points and note chosen for it
+          this.orderPlaced = true;
+          this.draft.clear();
           // The server emptied the cart, so reload it to show an empty cart
           this.cart.refresh().subscribe();
           // Go to the order page, which shows a "Thank you" banner

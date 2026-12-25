@@ -18,7 +18,7 @@
   @if (loading()) {
     <p class="state-text" role="status">{{ 'orders.loading' | transloco }}</p>
   } @else if (errorMessage()) {
-    <p class="ui-field-error" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ errorMessage() }}</p>
+    <app-load-error [text]="errorMessage()" [focusOnShow]="retried()" (retry)="retryLoad()" />
   } @else if (orders().length === 0) {
     <app-empty-state icon="bi-receipt" [title]="'orders.emptyTitle' | transloco" [text]="'orders.emptyText' | transloco">
       <a routerLink="/product-page" class="ui-btn">{{ 'slider.slide2Cta' | transloco }}</a>

@@ -21,6 +21,7 @@ import Swal from 'sweetalert2';
 import { environment } from '../../environments/environment';
 import { Order } from '../models/order.model';
 import { OrderService } from '../services/order.service';
+import { ClockService } from '../services/clock.service';
 import { apiErrorMessage } from '../utils/api-error';
 import { moneyText, orderTimeline } from '../utils/order-timeline';
 import { KhqrCard } from './khqr-card/khqr-card';
@@ -29,10 +30,12 @@ import { TranslatedTitleStrategy } from '../i18n/translated-title.strategy';
 import { ProvinceNamePipe } from '../pipes/province-name.pipe';
 import { EmptyState } from '../ui/empty-state/empty-state';
 import { orderStatusTone } from '../utils/status-tone';
+import { LoadError } from '../ui/load-error/load-error';
+import { focusMainHeading } from '../utils/focus-main-heading';
 
 @Component({
   selector: 'app-order-detail',
-  imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, LocalizedPipe, KhqrCard, ProvinceNamePipe, EmptyState],
+  imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, LocalizedPipe, KhqrCard, ProvinceNamePipe, EmptyState, LoadError],
   templateUrl: './order-detail.html',
   styleUrl: './order-detail.css',
 })
@@ -44,6 +47,9 @@ export class OrderDetail {
   private orderService = inject(OrderService);
   private destroyRef = inject(DestroyRef);
   private sanitizer = inject(DomSanitizer);
+  // The shop's clock (server time when known), so a phone clock that is wrong cannot end the
+  // payment time early (and hide the QR) or show extra minutes
+  private clock = inject(ClockService);
 
   // Friendly texts for the screen (never show the raw codes)
 
@@ -53,12 +59,13 @@ export class OrderDetail {
   loading = signal(true);
   notFound = signal(false);
   errorMessage = signal('');
+  retried = signal(false); // "Try again" was pressed (for the keyboard focus)
+  private orderId = 0;
   cancelling = signal(false);
   justPlaced = signal(false); // true right after checkout, to show the "Thank you" banner
   simulating = signal(false);
   checking = signal(false); // the "I have paid, check now" button is waiting
   qrImage = signal(''); // the QR code drawn as a picture
-  now = signal(Date.now()); // updated every second, for the countdown
 
   private lastQrText = '';
 
@@ -136,7 +143,8 @@ export class OrderDetail {
     }
     return Math.max(
       0,
-      Math.floor((new Date(expires).getTime() - this.now()) / 1000),
+      // clock.now() updates every second, so the countdown moves by itself
+      Math.floor((new Date(expires).getTime() - this.clock.now()) / 1000),
     );
   });
 
@@ -173,11 +181,6 @@ export class OrderDetail {
       this.load(id);
     });
 
-    // A tick every second for the countdown (stops by itself when the page closes)
-    interval(1000)
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(() => this.now.set(Date.now()));
-
     // While an online payment is pending, ask the server for the order every 4 seconds.
     // For PayWay the server first asks PayWay itself (it works even without a callback).
     // exhaustMap waits for an answer before sending the next request.
@@ -200,7 +203,14 @@ export class OrderDetail {
       .subscribe((order) => this.applyOrder(order));
   }
 
+  // "Try again" after the order could not be loaded
+  retryLoad(): void {
+    this.retried.set(true);
+    this.load(this.orderId);
+  }
+
   private load(id: number): void {
+    this.orderId = id;
     this.loading.set(true);
     this.notFound.set(false);
     this.errorMessage.set('');
@@ -209,7 +219,14 @@ export class OrderDetail {
       .get(id)
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
-        next: (order) => this.applyOrder(order),
+        next: (order) => {
+          this.applyOrder(order);
+          // After a "Try again" that worked, the button is gone: focus the page title
+          if (this.retried()) {
+            this.retried.set(false);
+            focusMainHeading();
+          }
+        },
         error: (err) => {
           // The API answers 404 for an order that does not exist or belongs to someone else
           if (err instanceof HttpErrorResponse && err.status === 404) {

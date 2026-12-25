@@ -5,6 +5,16 @@
 @if (!isAdminArea()) {
   <app-navbar></app-navbar>
 }
+<!-- A page could not open because the server did not answer (e.g. the admin area while the API is down) -->
+@if (pageError.failedUrl()) {
+  <section class="page-load-error ui-container" role="alert">
+    <app-empty-state icon="bi-cloud-slash" [title]="'common.errors.pageTitle' | transloco" [text]="'common.errors.pageText' | transloco">
+      <button #retryButton type="button" class="ui-btn" (click)="retryPage()">
+        {{ 'common.tryAgain' | transloco }}
+      </button>
+    </app-empty-state>
+  </section>
+}
 <router-outlet />
 @if (!isAdminArea()) {
   <app-footer></app-footer>

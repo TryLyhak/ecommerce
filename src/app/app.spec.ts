@@ -8,6 +8,8 @@ import { App } from './app';
 import { AuthService } from './services/auth.service';
 import { CartStore } from './services/cart-store.service';
 import { ChatLauncher } from './services/chat-launcher.service';
+import { PageLoadError } from './services/page-load-error.service';
+import { EmptyState } from './ui/empty-state/empty-state';
 
 // Small stand-ins for the header, footer and chat: this test is only about the app shell
 @Component({ selector: 'app-navbar', template: '' })
@@ -43,7 +45,7 @@ describe('App shell: the chat loads later (@defer)', () => {
       ],
     });
     TestBed.overrideComponent(App, {
-      set: { imports: [RouterOutlet, TranslocoPipe, NavbarStub, FooterStub, ChatWidgetStub] },
+      set: { imports: [RouterOutlet, TranslocoPipe, NavbarStub, FooterStub, ChatWidgetStub, EmptyState] },
     });
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
@@ -93,6 +95,40 @@ describe('App shell: the chat loads later (@defer)', () => {
 
     await TestBed.inject(Router).navigateByUrl('/admin');
     expect(launcher.request()).toBeNull(); // back in the shop, the chat will not open by itself
+  });
+
+  it('shows "We couldn\'t open this page" with a focused Try again button, which opens the page again', async () => {
+    const { fixture, page } = await render('staff');
+    const router = TestBed.inject(Router);
+    const navigate = spyOn(router, 'navigateByUrl').and.resolveTo(true);
+
+    // The permission guard could not reach the server for /admin
+    TestBed.inject(PageLoadError).show('/admin');
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const panel = page.querySelector('.page-load-error')!;
+    expect(panel.getAttribute('role')).toBe('alert');
+    expect(panel.querySelector('h2')?.textContent?.trim()).toBe("We couldn't open this page");
+    const tryAgain = panel.querySelector<HTMLButtonElement>('button')!;
+    expect(tryAgain.textContent?.trim()).toBe('Try again');
+    expect(document.activeElement).toBe(tryAgain);
+
+    tryAgain.click();
+    fixture.detectChanges();
+    expect(navigate).toHaveBeenCalledWith('/admin');
+    expect(page.querySelector('.page-load-error')).toBeNull();
+  });
+
+  it('closes that message when a page opens', async () => {
+    const { fixture, page } = await render('customer');
+    TestBed.inject(PageLoadError).show('/admin');
+    fixture.detectChanges();
+    expect(page.querySelector('.page-load-error')).not.toBeNull();
+
+    await TestBed.inject(Router).navigateByUrl('/');
+    fixture.detectChanges();
+    expect(page.querySelector('.page-load-error')).toBeNull();
   });
 
   it('says nothing to staff (they never get the chat button)', async () => {

@@ -10,7 +10,9 @@ import {
   Validators,
 } from '@angular/forms';
 import { TranslocoPipe, translate } from '@jsverse/transloco';
+import { ActivatedRoute, Router } from '@angular/router';
 import { finalize } from 'rxjs';
+import { pageFromUrl, valueFromUrl, writeListUrl } from '../list-url';
 import Swal from 'sweetalert2';
 import {
   AdminFlashSale,
@@ -56,6 +58,10 @@ export class AdminFlashSales implements OnInit {
 
   private fb = inject(FormBuilder);
   private flashSaleService = inject(AdminFlashSaleService);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  // Used to ignore an old answer when the search changes quickly
+  private requestNumber = 0;
   private productService = inject(AdminProductService);
   private language = inject(LanguageService);
 
@@ -76,6 +82,8 @@ export class AdminFlashSales implements OnInit {
   // The create / edit form
   formOpen = signal(false);
   formLoading = signal(false); // loading the products of the sale being edited
+  formLoadFailed = signal(false); // true: Save stays off (it would remove the sale's products)
+  private formRequest = 0; // only the answer for the sale being edited is used
   editing = signal<AdminFlashSale | null>(null); // null = creating a new sale
   saving = signal(false);
   submitted = signal(false);
@@ -107,10 +115,17 @@ export class AdminFlashSales implements OnInit {
   }
 
   ngOnInit(): void {
-    this.load();
+    // The filters and page live in the address (?search=&status=&page=), so Back and a reload keep them
+    this.route.queryParamMap.subscribe((params) => {
+      this.search.set(valueFromUrl(params, 'search'));
+      this.statusFilter.set(valueFromUrl(params, 'status', ['live', 'scheduled', 'ended', 'inactive']));
+      this.page.set(pageFromUrl(params));
+      this.load();
+    });
   }
 
   load(): void {
+    const requestNumber = ++this.requestNumber;
     this.loading.set(true);
     this.errorMessage.set('');
 
@@ -120,14 +135,17 @@ export class AdminFlashSales implements OnInit {
         status: this.statusFilter(),
         page: this.page(),
       })
-      .pipe(finalize(() => this.loading.set(false)))
+      .pipe(finalize(() => requestNumber === this.requestNumber && this.loading.set(false)))
       .subscribe({
         next: (response) => {
+          if (requestNumber !== this.requestNumber) {
+            return; // an older search: a newer one is on its way
+          }
           this.sales.set(response.data);
           this.lastPage.set(response.meta.last_page);
           this.total.set(response.meta.total);
         },
-        error: (err) => this.errorMessage.set(apiErrorMessage(err)),
+        error: (err) => requestNumber === this.requestNumber && this.errorMessage.set(apiErrorMessage(err)),
       });
   }
 
@@ -137,24 +155,28 @@ export class AdminFlashSales implements OnInit {
   onSearchInput(event: Event): void {
     this.search.set((event.target as HTMLInputElement).value.trim());
     clearTimeout(this.searchTimer);
-    this.searchTimer = setTimeout(() => {
-      this.page.set(1);
-      this.load();
-    }, 350);
+    this.searchTimer = setTimeout(() => this.writeUrl(1, true), 350);
   }
 
   onStatusChange(event: Event): void {
     this.statusFilter.set((event.target as HTMLSelectElement).value);
-    this.page.set(1);
-    this.load();
+    this.writeUrl(1);
   }
 
   goToPage(page: number): void {
     if (page < 1 || page > this.lastPage()) {
       return;
     }
-    this.page.set(page);
-    this.load();
+    this.writeUrl(page);
+  }
+
+  // A filter change only writes the address; ngOnInit's subscription then loads the list
+  private writeUrl(page: number, replaceUrl = false): void {
+    const reload = () => {
+      this.page.set(page);
+      this.load();
+    };
+    writeListUrl(this.router, this.route, { search: this.search(), status: this.statusFilter() }, page, reload, replaceUrl);
   }
 
   // ---- The form ----
@@ -166,6 +188,9 @@ export class AdminFlashSales implements OnInit {
     this.productResults.set([]);
     this.submitted.set(false);
     this.formError.set('');
+    this.formLoadFailed.set(false);
+    this.formLoading.set(false); // a load still running for another sale no longer counts
+    const formRequest = ++this.formRequest;
 
     this.form.reset({
       name: sale?.name ?? '',
@@ -186,9 +211,14 @@ export class AdminFlashSales implements OnInit {
     this.formLoading.set(true);
     this.flashSaleService
       .get(sale.id)
-      .pipe(finalize(() => this.formLoading.set(false)))
+      .pipe(finalize(() => formRequest === this.formRequest && this.formLoading.set(false)))
       .subscribe({
         next: (full) => {
+          // A late answer for a sale that is no longer being edited: ignore it
+          if (formRequest !== this.formRequest) {
+            return;
+          }
+          this.lines.clear();
           for (const product of full.products ?? []) {
             this.lines.push(
               this.makeLine(
@@ -203,7 +233,12 @@ export class AdminFlashSales implements OnInit {
             );
           }
         },
-        error: (err) => this.formError.set(apiErrorMessage(err)),
+        error: (err) => {
+          if (formRequest === this.formRequest) {
+            this.formError.set(apiErrorMessage(err));
+            this.formLoadFailed.set(true);
+          }
+        },
       });
   }
 
@@ -212,6 +247,10 @@ export class AdminFlashSales implements OnInit {
   }
 
   save(): void {
+    // The sale's products could not be loaded: saving now would remove them
+    if (this.formLoadFailed()) {
+      return;
+    }
     this.submitted.set(true);
     this.formError.set('');
 

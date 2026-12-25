@@ -1,4 +1,4 @@
-import { Router, UrlTree } from '@angular/router';
+import { Params, Router, UrlTree } from '@angular/router';
 
 // Pages a user should never be sent back to after signing in (it would loop)
 const AUTH_PAGES = ['/login', '/register', '/forgot-password', '/reset-password'];
@@ -39,8 +39,19 @@ export function safeReturnUrl(value: string | null | undefined): string | null {
   return value;
 }
 
+// True for /login, /register, /forgot-password and /reset-password (with or without ?query)
+export function isSignInPage(url: string): boolean {
+  return AUTH_PAGES.includes(url.split(/[?#]/)[0]);
+}
+
+// The ?returnUrl= part for a sign-in link: { returnUrl: '/checkout' }, or {} for the home page
+// or an address we do not accept
+export function returnUrlQuery(returnUrl: string): Params {
+  const safe = safeReturnUrl(returnUrl);
+  return safe && safe !== '/' ? { returnUrl: safe } : {};
+}
+
 // The login page, remembering where to come back to (e.g. /login?returnUrl=%2Fcheckout)
 export function loginUrlTree(router: Router, returnUrl: string): UrlTree {
-  const safe = safeReturnUrl(returnUrl);
-  return router.createUrlTree(['/login'], safe && safe !== '/' ? { queryParams: { returnUrl: safe } } : {});
+  return router.createUrlTree(['/login'], { queryParams: returnUrlQuery(returnUrl) });
 }

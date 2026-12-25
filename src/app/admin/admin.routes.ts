@@ -3,6 +3,7 @@ import { ResolveFn, Routes } from '@angular/router';
 import { TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { catchError, of } from 'rxjs';
 import { permissionGuard } from '../guards/permission.guard';
+import { unsavedChangesGuard } from './unsaved-changes.guard';
 
 // Loads the admin texts (public/i18n/admin/en.json or km.json) before the first admin page shows.
 // They live in their own "admin" scope, so customers in the shop never download them.
@@ -154,6 +155,7 @@ export const ADMIN_ROUTES: Routes = [
         path: 'products/new',
         title: 'admin.titles.newProduct',
         canActivate: [permissionGuard('products.create')],
+        canDeactivate: [unsavedChangesGuard], // unsaved changes: ask before leaving
         loadComponent: () =>
           import('./admin-product-form/admin-product-form').then(
             (m) => m.AdminProductForm,
@@ -163,6 +165,7 @@ export const ADMIN_ROUTES: Routes = [
         path: 'products/:id/edit',
         title: 'admin.titles.editProduct',
         canActivate: [permissionGuard('products.update')],
+        canDeactivate: [unsavedChangesGuard],
         loadComponent: () =>
           import('./admin-product-form/admin-product-form').then(
             (m) => m.AdminProductForm,

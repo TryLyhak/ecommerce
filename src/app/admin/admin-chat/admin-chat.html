@@ -171,7 +171,8 @@
           <p class="pane-note"><i class="bi bi-eye" aria-hidden="true"></i> {{ 'admin.chat.readOnly' | transloco }}</p>
         } @else if (selected()?.status === 'closed') {
           <p class="pane-note"><i class="bi bi-lock" aria-hidden="true"></i> {{ 'admin.chat.closedNote' | transloco }}</p>
-        } @else {
+        } @else if (selected()) {
+          <!-- Only once the open chat has loaded, and it says whose chat it is -->
           <form class="reply admin-form" (submit)="$event.preventDefault(); send()">
             <textarea
               #replyBox
@@ -180,8 +181,8 @@
               (input)="draft.set(replyBox.value)"
               (keydown.enter)="onEnter($event)"
               [attr.maxlength]="maxLength"
-              [placeholder]="'admin.chat.replyPlaceholder' | transloco"
-              [attr.aria-label]="'admin.chat.replyPlaceholder' | transloco"
+              [placeholder]="'admin.chat.replyTo' | transloco: { name: selected()?.customer?.name }"
+              [attr.aria-label]="'admin.chat.replyTo' | transloco: { name: selected()?.customer?.name }"
             ></textarea>
             <button type="submit" class="ui-btn send" [disabled]="sending() || !draft().trim()">
               <i class="bi bi-send-fill" aria-hidden="true"></i> {{ 'admin.chat.send' | transloco }}

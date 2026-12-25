@@ -36,6 +36,10 @@ const POLL_MS = 8_000;
 // "Near the bottom": closer than this, a new message scrolls down by itself
 const STICK_PX = 80;
 
+// The list order: newest message first
+const byNewest = (a: AdminConversation, b: AdminConversation) =>
+  (b.last_message_at ?? '').localeCompare(a.last_message_at ?? '') || b.id - a.id;
+
 // /admin/chat?conversation=12 : the support list on the left, one chat on the right.
 // chat.view = read only. chat.reply also shows the reply box, assign, close and reopen.
 // The selected chat is in the address (?conversation=), so the bell can open it and
@@ -101,6 +105,7 @@ export class AdminChat {
   private pollTimer: ReturnType<typeof setInterval> | null = null;
   private searchTimer: ReturnType<typeof setTimeout> | null = null;
   private markingRead = false;
+  private listRequest = 0; // a list refresh asked before a filter change is ignored
 
   constructor() {
     this.chatApi.start();
@@ -203,7 +208,8 @@ export class AdminChat {
   send(): void {
     const id = this.selectedId();
     const body = this.draft().trim();
-    if (!id || !body || body.length > this.maxLength || this.sending()) {
+    // The chat on screen must be the one that loaded (its name is in the reply box)
+    if (!id || this.selected()?.id !== id || !body || body.length > this.maxLength || this.sending()) {
       return;
     }
 
@@ -215,12 +221,16 @@ export class AdminChat {
       .pipe(finalize(() => this.sending.set(false)))
       .subscribe({
         next: ({ data, conversation }) => {
+          this.upsertRow(conversation);
+          // Another chat was opened meanwhile: the reply is saved, but stays out of that chat
+          if (!this.isOpen(id)) {
+            return;
+          }
           this.addMessages([data], true);
           this.selected.set(conversation);
-          this.upsertRow(conversation);
           this.draft.set('');
         },
-        error: (err) => this.panelError.set(apiErrorMessage(err)),
+        error: (err) => this.isOpen(id) && this.panelError.set(apiErrorMessage(err)),
       });
   }
 
@@ -254,6 +264,9 @@ export class AdminChat {
       .pipe(finalize(() => this.loadingOlder.set(false)))
       .subscribe({
         next: (page) => {
+          if (!this.isOpen(id)) {
+            return; // older messages of a chat that is no longer open
+          }
           this.messages.update((list) => [...page.data, ...list]);
           this.hasOlder.set(page.meta.has_more);
           // Keep the messages the staff member is reading in the same place
@@ -263,7 +276,7 @@ export class AdminChat {
             }
           }, 0);
         },
-        error: (err) => this.panelError.set(apiErrorMessage(err)),
+        error: (err) => this.isOpen(id) && this.panelError.set(apiErrorMessage(err)),
       });
   }
 
@@ -295,10 +308,9 @@ export class AdminChat {
   }
 
   // append = "Load more" (next page under the current rows)
-  private loadList(append = false, silent = false): void {
-    if (!silent) {
-      this.listLoading.set(true);
-    }
+  private loadList(append = false): void {
+    this.listRequest++;
+    this.listLoading.set(true);
     this.listError.set('');
 
     this.chatApi
@@ -312,6 +324,37 @@ export class AdminChat {
         },
         error: (err) => this.listError.set(apiErrorMessage(err)),
       });
+  }
+
+  // The refresh (poll or reconnect) asks for page 1 again and merges it by id, so the rows
+  // added with "Load more" stay. Rows of page 1 that changed (or no longer match) are updated.
+  private refreshFirstPage(): void {
+    const requestNumber = this.listRequest;
+    this.chatApi.list(this.filters(), 1).subscribe({
+      next: (page) => {
+        if (requestNumber !== this.listRequest) {
+          return; // the filters changed meanwhile
+        }
+        const fresh = new Set(page.data.map((row) => row.id));
+        const oldest = page.data.at(-1);
+        this.conversations.update((rows) => {
+          // Kept: loaded rows that come after page 1 (only when there is more than one page)
+          const later = rows.filter(
+            (row) => !fresh.has(row.id) && page.meta.last_page > 1 && !!oldest && byNewest(row, oldest) > 0,
+          );
+          return [...page.data, ...later].sort(byNewest);
+        });
+        this.lastPage.set(page.meta.last_page);
+        this.chatApi.unreadTotal.set(page.meta.unread_total);
+        this.listError.set('');
+      },
+      error: (err) => requestNumber === this.listRequest && this.listError.set(apiErrorMessage(err)),
+    });
+  }
+
+  // Late answers: only the chat that is open right now may change the screen
+  private isOpen(id: number): boolean {
+    return id === this.selectedId();
   }
 
   private openConversation(id: number | null): void {
@@ -336,37 +379,43 @@ export class AdminChat {
     });
 
     this.chatApi.get(id).subscribe({
-      next: (conversation) => this.selected.set(conversation),
-      error: (err) => this.panelError.set(apiErrorMessage(err)),
+      next: (conversation) => this.isOpen(id) && this.selected.set(conversation),
+      error: (err) => this.isOpen(id) && this.panelError.set(apiErrorMessage(err)),
     });
 
     this.messagesLoading.set(true);
     this.chatApi
       .getMessages(id)
-      .pipe(finalize(() => this.messagesLoading.set(false)))
+      .pipe(finalize(() => this.isOpen(id) && this.messagesLoading.set(false)))
       .subscribe({
         next: (page) => {
+          if (!this.isOpen(id)) {
+            return; // the messages of a chat that is no longer open
+          }
           this.messages.set(page.data);
           this.hasOlder.set(page.meta.has_more);
           this.scrollToBottom();
           this.markReadIfNeeded();
         },
-        error: (err) => this.panelError.set(apiErrorMessage(err)),
+        error: (err) => this.isOpen(id) && this.panelError.set(apiErrorMessage(err)),
       });
   }
 
   // After a reconnect, and on every poll while the WebSocket is down
   private refreshAll(): void {
-    this.loadList(false, true);
+    this.refreshFirstPage();
 
     const id = this.selectedId();
     if (!id) {
       return;
     }
-    this.chatApi.get(id).subscribe({ next: (conversation) => this.selected.set(conversation), error: () => {} });
+    this.chatApi.get(id).subscribe({ next: (conversation) => this.isOpen(id) && this.selected.set(conversation), error: () => {} });
     // The newest page: new messages AND fresh read ticks
     this.chatApi.getMessages(id).subscribe({
       next: (page) => {
+        if (!this.isOpen(id)) {
+          return;
+        }
         const lastKnown = this.messages().at(-1)?.id ?? 0;
         if (page.meta.has_more && (page.data[0]?.id ?? 0) > lastKnown) {
           this.messages.set(page.data); // more than a page was missed: start again from the newest
@@ -443,9 +492,7 @@ export class AdminChat {
       if (!this.matchesFilters(row) && !open) {
         return others;
       }
-      return [...others, shown].sort(
-        (a, b) => (b.last_message_at ?? '').localeCompare(a.last_message_at ?? '') || b.id - a.id,
-      );
+      return [...others, shown].sort(byNewest);
     });
   }
 
@@ -510,11 +557,13 @@ export class AdminChat {
       .pipe(finalize(() => (this.markingRead = false)))
       .subscribe({
         next: () => {
-          this.messages.update((list) =>
-            list.map((message) =>
-              message.sender_role === 'customer' && !message.read ? { ...message, read: true } : message,
-            ),
-          );
+          if (this.isOpen(id)) {
+            this.messages.update((list) =>
+              list.map((message) =>
+                message.sender_role === 'customer' && !message.read ? { ...message, read: true } : message,
+              ),
+            );
+          }
           this.conversations.update((rows) =>
             rows.map((row) => (row.id === id ? { ...row, unread_count: 0 } : row)),
           );
@@ -540,12 +589,16 @@ export class AdminChat {
       .pipe(finalize(() => this.busy.set(false)))
       .subscribe({
         next: (conversation) => {
-          this.selected.set(conversation);
+          if (this.isOpen(id)) {
+            this.selected.set(conversation);
+          }
           this.upsertRow(conversation);
           showToast('success', translate(successKey));
         },
         error: (err) => {
-          this.panelError.set(apiErrorMessage(err));
+          if (this.isOpen(id)) {
+            this.panelError.set(apiErrorMessage(err));
+          }
           showToast('error', apiErrorMessage(err));
         },
       });

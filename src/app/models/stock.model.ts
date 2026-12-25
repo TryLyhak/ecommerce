@@ -1,14 +1,17 @@
 // The stock history (GET /admin/stock-movements) and "Adjust stock"
 
-// Why the stock changed. Their names come from admin.stock.reasons.*
+// Why the stock changed, in the same order as the API (StockService::REASONS).
+// Their names come from admin.stock.reasons.*
 export const STOCK_REASONS = [
   'order_placed',
   'order_cancelled',
   'order_expired',
+  'order_returned', // an unpaid order came back (e.g. Cash on Delivery refused)
   'refund_restock',
   'manual_adjust',
   'product_created',
   'variant_created',
+  'variant_deleted', // an option with stock was deleted (and the product's old stock with the last option)
 ] as const;
 
 export type StockReason = (typeof STOCK_REASONS)[number];

@@ -6,6 +6,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { environment } from '../../environments/environment';
 import { translocoTesting } from '../../testing/transloco-testing';
 import { Order, OrderPayment } from '../models/order.model';
+import { ClockService } from '../services/clock.service';
 import { OrderDetail } from './order-detail';
 
 describe('OrderDetail payment card', () => {
@@ -152,6 +153,37 @@ describe('OrderDetail payment card', () => {
     expect(page.querySelector('.qr-image')).toBeNull();
     expect(page.querySelector('.pay-timer')).toBeNull();
     expect(page.querySelector('button.pay-button.secondary')).not.toBeNull();
+  });
+
+  it('BUG-4: counts down with the shop clock, so a phone clock that is 20 minutes fast still shows the QR', async () => {
+    // The server's time is 20 minutes behind this "phone"; the payment has 10 minutes left
+    const serverNow = Date.now() - 20 * 60_000;
+    spyOn(TestBed.inject(ClockService), 'now').and.returnValue(serverNow);
+    const order = orderWith({ method: 'khqr', qr_payload: khqrText });
+    order.payment_expires_at = new Date(serverNow + 10 * 60_000).toISOString();
+
+    const page = await open(order);
+
+    expect(page.querySelector('.pay-expired')).toBeNull();
+    expect(page.querySelector('app-khqr-card')).not.toBeNull();
+    expect(page.querySelector('.pay-timer')?.textContent).toContain('10:00');
+  });
+
+  it('FLOW-4: a failed load offers Try again, which loads the order again', async () => {
+    harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/orders/7', OrderDetail);
+    http.expectOne(url).flush({ message: 'Server Error' }, { status: 500, statusText: 'Error' });
+    harness.detectChanges();
+    const page = harness.routeNativeElement as HTMLElement;
+
+    const tryAgain = page.querySelector<HTMLButtonElement>('[role="alert"] button')!;
+    expect(tryAgain?.textContent?.trim()).toBe('Try again');
+    tryAgain.click();
+    http.expectOne(url).flush({ data: orderWith({}) });
+    harness.detectChanges();
+
+    expect(page.querySelector('[role="alert"] button')).toBeNull();
+    expect(page.textContent).toContain('ORD-7');
   });
 
   describe('polling', () => {

@@ -76,13 +76,14 @@ describe('AdminAudit page', () => {
     }
   });
 
-  it('filters by area, and then offers only the actions of that area', () => {
+  it('filters by area, and then offers only the actions of that area', async () => {
     const fixture = render([]);
     const page = fixture.componentInstance;
     const areaSelect: HTMLSelectElement = fixture.nativeElement.querySelector('select');
 
     areaSelect.value = 'product';
     areaSelect.dispatchEvent(new Event('change'));
+    await fixture.whenStable(); // the filter goes through the address, which then loads the list
     fixture.detectChanges();
 
     expect(sentFilters.at(-1)?.area).toBe('product');

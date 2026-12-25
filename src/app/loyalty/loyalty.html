@@ -44,7 +44,7 @@
       }
     </section>
   } @else if (infoError()) {
-    <p class="ui-field-error" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ infoError() }}</p>
+    <app-load-error [text]="infoError()" [focusOnShow]="infoRetried()" (retry)="retryInfo()" />
   }
 
   <!-- The history: a table on wide screens, cards on phones -->
@@ -54,7 +54,7 @@
     @if (loading()) {
       <p class="state-text" role="status">{{ 'loyalty.loading' | transloco }}</p>
     } @else if (historyError()) {
-      <p class="ui-field-error" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ historyError() }}</p>
+      <app-load-error [level]="3" [text]="historyError()" [focusOnShow]="historyRetried()" (retry)="retryHistory()" />
     } @else if (transactions().length === 0) {
       <app-empty-state icon="bi-coin" [level]="3" [title]="'loyalty.empty' | transloco">
         <a routerLink="/product-page" class="ui-btn">{{ 'loyalty.startShopping' | transloco }}</a>

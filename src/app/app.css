@@ -8,6 +8,11 @@ router-outlet {
   display: block;
 }
 
+/* "We couldn't open this page" + Try again (the server did not answer) */
+.page-load-error {
+  padding-block: var(--space-6);
+}
+
 /* Shown in place of the chat button when the chat's code could not be downloaded */
 .chat-load-error {
   position: fixed;

@@ -13,10 +13,12 @@ import { PageHeader } from '../ui/page-header/page-header';
 import { Breadcrumbs } from '../ui/breadcrumbs/breadcrumbs';
 import { EmptyState } from '../ui/empty-state/empty-state';
 import { Pagination } from '../ui/pagination/pagination';
+import { LoadError } from '../ui/load-error/load-error';
+import { focusMainHeading } from '../utils/focus-main-heading';
 import { orderStatusTone } from '../utils/status-tone';
 @Component({
   selector: 'app-orders',
-  imports: [PluralKeyPipe, CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, PageHeader, Breadcrumbs, EmptyState, Pagination],
+  imports: [PluralKeyPipe, CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, PageHeader, Breadcrumbs, EmptyState, Pagination, LoadError],
   templateUrl: './orders.html',
   styleUrl: './orders.css',
 })
@@ -35,6 +37,7 @@ export class Orders {
   total = signal(0);
   loading = signal(true);
   errorMessage = signal('');
+  retried = signal(false); // "Try again" was pressed (for the keyboard focus)
 
   ngOnInit(): void {
     this.load(1);
@@ -69,9 +72,20 @@ export class Orders {
           this.currentPage.set(response.meta.current_page);
           this.lastPage.set(response.meta.last_page);
           this.total.set(response.meta.total);
+          // After a "Try again" that worked, the button is gone: focus the page title
+          if (this.retried()) {
+            this.retried.set(false);
+            focusMainHeading();
+          }
         },
         error: (err) => this.errorMessage.set(apiErrorMessage(err)),
       });
+  }
+
+  // "Try again" after the list could not be loaded
+  retryLoad(): void {
+    this.retried.set(true);
+    this.load(this.currentPage());
   }
 
   // Used by the Previous / Next buttons

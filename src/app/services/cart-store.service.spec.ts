@@ -1,8 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
-import { provideHttpClient } from '@angular/common/http';
+import { HttpErrorResponse, provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { firstValueFrom } from 'rxjs';
+import { TranslocoService } from '@jsverse/transloco';
 import { environment } from '../../environments/environment';
 import { Cart } from '../models/cart.model';
 import { Product, ProductVariant } from '../models/product.model';
@@ -217,6 +218,103 @@ describe('CartStore', () => {
 
       expect(await done).toBeNull();
       http.expectNone(`${environment.apiUrl}/cart/merge`);
+    });
+  });
+
+  describe('when the account cart cannot load', () => {
+    const oneLineCart: Cart = {
+      items: [
+        {
+          id: 31,
+          quantity: 2,
+          unit_price: 10,
+          line_total: 20,
+          issue: null,
+          available_quantity: 8,
+          product: product(),
+        },
+      ],
+      items_count: 2,
+      subtotal: 20,
+      has_issues: false,
+    };
+
+    // Signed in, with one line on the screen
+    async function signedInWithOneLine() {
+      isLoggedIn.set(true);
+      const first = firstValueFrom(store.refresh());
+      http.expectOne(`${environment.apiUrl}/cart`).flush({ data: oneLineCart });
+      await first;
+      expect(store.lines().length).toBe(1);
+    }
+
+    it('keeps the lines on the screen when the server fails (not an expired session)', async () => {
+      await signedInWithOneLine();
+
+      const again = firstValueFrom(store.refresh());
+      http.expectOne(`${environment.apiUrl}/cart`).flush({ message: 'Server Error' }, { status: 500, statusText: 'Error' });
+      await again;
+
+      expect(store.lines().length).toBe(1);
+      expect(store.subtotal()).toBe(20);
+      expect(store.loadError()).toBeTrue(); // the cart page shows "Try again"
+
+      // Try again works: the error goes away
+      const retry = firstValueFrom(store.refresh());
+      http.expectOne(`${environment.apiUrl}/cart`).flush({ data: oneLineCart });
+      await retry;
+      expect(store.loadError()).toBeFalse();
+    });
+
+    it('keeps the lines when the server cannot be reached', async () => {
+      await signedInWithOneLine();
+
+      const again = firstValueFrom(store.refresh());
+      http.expectOne(`${environment.apiUrl}/cart`).error(new ProgressEvent('error'), { status: 0 });
+      await again;
+
+      expect(store.lines().length).toBe(1);
+      expect(store.loadError()).toBeTrue();
+
+      // A later change that works brings fresh lines: the "out of date" note goes away
+      const add = firstValueFrom(store.add(product(), 1));
+      http.expectOne(`${environment.apiUrl}/cart/items`).flush({ data: oneLineCart });
+      await add;
+      expect(store.loadError()).toBeFalse();
+    });
+
+    it('shows the visitor cart only when the session has expired (401)', async () => {
+      await signedInWithOneLine();
+      localStorage.setItem(GUEST_KEY, JSON.stringify([{ product: product({ id: 9 }), variant: null, quantity: 1 }]));
+
+      const again = firstValueFrom(store.refresh());
+      http.expectOne(`${environment.apiUrl}/cart`).flush({ message: 'Unauthenticated.' }, { status: 401, statusText: 'Unauthorized' });
+      await again;
+
+      expect(store.lines().map((line) => line.id)).toEqual([9]);
+      expect(store.loadError()).toBeFalse();
+    });
+  });
+
+  describe('error messages', () => {
+    it('never shows "Too Many Attempts." or the raw text of a server error', () => {
+      const transloco = TestBed.inject(TranslocoService);
+
+      const tooMany = new HttpErrorResponse({ status: 429, error: { message: 'Too Many Attempts.' } });
+      expect(store.errorMessage(tooMany)).toBe(transloco.translate('common.errors.tooMany'));
+
+      const serverError = new HttpErrorResponse({ status: 500, error: { message: 'SQLSTATE[HY000] secret detail' } });
+      expect(store.errorMessage(serverError)).toBe(transloco.translate('common.errors.generic'));
+    });
+
+    it('the "at most 20" message comes from the translation file', async () => {
+      const transloco = TestBed.inject(TranslocoService);
+      const expected = transloco.translate('cart.maxPerItem', { max: 20 });
+
+      await expectAsync(firstValueFrom(store.add(product(), 21))).toBeRejectedWithError(expected);
+
+      await firstValueFrom(store.add(product(), 1));
+      await expectAsync(firstValueFrom(store.setQuantity(1, 21))).toBeRejectedWithError(expected);
     });
   });
 });

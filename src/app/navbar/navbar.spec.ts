@@ -181,6 +181,7 @@ describe('Navbar cart count for screen readers', () => {
     loading,
     subtotal: signal(0),
     hasIssues: signal(false),
+    loadError: signal(false),
     itemsCount: computed(() => lines().reduce((count, line) => count + line.quantity, 0)),
     reset: () => lines.set([]),
   };

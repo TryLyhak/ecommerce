@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { pageFromUrl, valueFromUrl, writeListUrl } from '../list-url';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { finalize } from 'rxjs';
 import { AdminCustomer } from '../../models/admin-customer.model';
@@ -20,6 +21,8 @@ import { Pagination } from '../../ui/pagination/pagination';
 })
 export class AdminCustomers {
   private customerService = inject(AdminCustomerService);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
 
   // Signals: the template updates automatically when they change
   customers = signal<AdminCustomer[]>([]);
@@ -40,7 +43,13 @@ export class AdminCustomers {
   private requestNumber = 0;
 
   ngOnInit(): void {
-    this.load(1);
+    // The filters and page live in the address, so Back, a reload and a shared link keep them
+    this.route.queryParamMap.subscribe((params) => {
+      this.search.set(valueFromUrl(params, 'search'));
+      this.activeFilter.set(valueFromUrl(params, 'is_active', ['1', '0']));
+      this.sort.set(valueFromUrl(params, 'sort', ['newest', 'oldest', 'name', 'ordered_desc']) || 'newest');
+      this.load(pageFromUrl(params));
+    });
   }
 
   load(page: number): void {
@@ -83,17 +92,17 @@ export class AdminCustomers {
   // Any filter change starts again from page 1
   setActiveFilter(event: Event): void {
     this.activeFilter.set((event.target as HTMLSelectElement).value);
-    this.load(1);
+    this.writeUrl(1);
   }
 
   setSort(event: Event): void {
     this.sort.set((event.target as HTMLSelectElement).value);
-    this.load(1);
+    this.writeUrl(1);
   }
 
   applySearch(text: string): void {
     this.search.set(text.trim());
-    this.load(1);
+    this.writeUrl(1);
   }
 
   clearFilters(searchBox: HTMLInputElement): void {
@@ -101,13 +110,28 @@ export class AdminCustomers {
     this.search.set('');
     this.activeFilter.set('');
     this.sort.set('newest');
-    this.load(1);
+    this.writeUrl(1);
+  }
+
+  // A filter change only writes the address; ngOnInit's subscription then loads the list
+  private writeUrl(page: number): void {
+    writeListUrl(
+      this.router,
+      this.route,
+      {
+        search: this.search(),
+        is_active: this.activeFilter(),
+        sort: this.sort() === 'newest' ? '' : this.sort(),
+      },
+      page,
+      () => this.load(page),
+    );
   }
 
   goToPage(page: number): void {
     if (page < 1 || page > this.lastPage()) {
       return;
     }
-    this.load(page);
+    this.writeUrl(page);
   }
 }

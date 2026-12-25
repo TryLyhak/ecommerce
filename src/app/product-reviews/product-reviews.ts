@@ -28,6 +28,7 @@ import { apiErrorMessage } from '../utils/api-error';
 import { PluralKeyPipe } from '../pipes/plural-key.pipe';
 import { FORM_ERRORS } from '../directives/field-error.directive';
 import { Pagination } from '../ui/pagination/pagination';
+import { injectSignInQuery } from '../utils/sign-in-query';
 // What a customer sees next to their own review (translation keys)
 const STATUS_LABELS: Record<ReviewStatus, string> = {
   pending: 'reviews.status.pending',
@@ -50,6 +51,8 @@ export class ProductReviews {
   private reviewService = inject(ReviewService);
   private fb = inject(FormBuilder);
   auth = inject(AuthService);
+  // "Sign in" comes back to this product page afterwards
+  readonly signInQuery = injectSignInQuery();
 
   readonly pickerStars = [1, 2, 3, 4, 5]; // the stars of the form
   readonly barStars = [5, 4, 3, 2, 1]; // the bars above the list

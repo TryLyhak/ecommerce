@@ -18,10 +18,12 @@ import { PageHeader } from '../ui/page-header/page-header';
 import { Breadcrumbs } from '../ui/breadcrumbs/breadcrumbs';
 import { EmptyState } from '../ui/empty-state/empty-state';
 import { Pagination } from '../ui/pagination/pagination';
+import { LoadError } from '../ui/load-error/load-error';
+import { focusMainHeading } from '../utils/focus-main-heading';
 // /account/loyalty: the customer's points balance, the rules and the history
 @Component({
   selector: 'app-loyalty',
-  imports: [PluralKeyPipe, CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, PageHeader, Breadcrumbs, EmptyState, Pagination],
+  imports: [PluralKeyPipe, CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, PageHeader, Breadcrumbs, EmptyState, Pagination, LoadError],
   templateUrl: './loyalty.html',
   styleUrl: './loyalty.css',
 })
@@ -39,11 +41,13 @@ export class LoyaltyPage implements OnInit {
   // The balance card
   info = signal<LoyaltyInfo | null>(null);
   infoError = signal('');
+  infoRetried = signal(false); // "Try again" was pressed (for the keyboard focus)
 
   // The history table
   transactions = signal<LoyaltyTransaction[]>([]);
   loading = signal(true);
   historyError = signal('');
+  historyRetried = signal(false);
   page = signal(1);
   lastPage = signal(1);
 
@@ -60,11 +64,35 @@ export class LoyaltyPage implements OnInit {
   });
 
   ngOnInit(): void {
+    this.loadInfo();
+    this.loadHistory();
+  }
+
+  // "Try again" for the balance card
+  retryInfo(): void {
+    this.infoRetried.set(true);
+    this.loadInfo();
+  }
+
+  // "Try again" for the history
+  retryHistory(): void {
+    this.historyRetried.set(true);
+    this.loadHistory();
+  }
+
+  private loadInfo(): void {
+    this.infoError.set('');
     this.loyaltyService.getInfo().subscribe({
-      next: (info) => this.info.set(info),
+      next: (info) => {
+        this.info.set(info);
+        // After a "Try again" that worked, the button is gone: focus the page title
+        if (this.infoRetried()) {
+          this.infoRetried.set(false);
+          focusMainHeading();
+        }
+      },
       error: (err) => this.infoError.set(apiErrorMessage(err)),
     });
-    this.loadHistory();
   }
 
   loadHistory(): void {
@@ -78,6 +106,15 @@ export class LoyaltyPage implements OnInit {
         next: (response) => {
           this.transactions.set(response.data);
           this.lastPage.set(response.meta.last_page);
+          // After a "Try again" that worked: focus the history title (the button is gone)
+          if (this.historyRetried()) {
+            this.historyRetried.set(false);
+            setTimeout(() => {
+              const title = document.getElementById('history-title');
+              title?.setAttribute('tabindex', '-1');
+              title?.focus();
+            });
+          }
         },
         error: (err) => this.historyError.set(apiErrorMessage(err)),
       });

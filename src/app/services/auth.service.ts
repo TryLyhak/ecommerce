@@ -110,9 +110,31 @@ export class AuthService {
       .pipe(finalize(() => this.clearSession()));
   }
 
+  // The API answered 401 for this token (expired or deleted). Called by the interceptor.
+  // Returns true when it was this tab's current session, which is then forgotten.
+  // - An answer for an older token (this tab signed in again meanwhile) changes nothing.
+  // - The saved token is removed only if it is still the rejected one: another tab may have
+  //   signed in since and saved a new token, and that new session must stay.
+  endRejectedSession(rejectedToken: string): boolean {
+    if (this.tokenSignal() !== rejectedToken) {
+      return false;
+    }
+
+    if (localStorage.getItem(this.tokenKey) === rejectedToken) {
+      localStorage.removeItem(this.tokenKey);
+    }
+    this.forgetUser();
+    return true;
+  }
+
   // Forget the token and everything we know about the user
   clearSession(): void {
     localStorage.removeItem(this.tokenKey);
+    this.forgetUser();
+  }
+
+  // This tab's session state only (the browser's saved token is not touched here)
+  private forgetUser(): void {
     this.tokenSignal.set(null);
     this.user.set(null);
     this.roles.set([]);

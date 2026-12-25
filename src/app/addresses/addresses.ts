@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { Location } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { finalize } from 'rxjs';
 import Swal from 'sweetalert2';
 import { TranslocoPipe, translate } from '@jsverse/transloco';
@@ -17,6 +17,9 @@ import { PageHeader } from '../ui/page-header/page-header';
 import { Breadcrumbs } from '../ui/breadcrumbs/breadcrumbs';
 import { EmptyState } from '../ui/empty-state/empty-state';
 import { ErrorSummary, FieldProblem } from '../ui/error-summary/error-summary';
+import { LoadError } from '../ui/load-error/load-error';
+import { focusMainHeading } from '../utils/focus-main-heading';
+import { safeReturnUrl } from '../utils/safe-return-url';
 
 // The id of each field on the page, and the message shown under it (for the error summary)
 const FIELD_IDS: Record<string, string> = {
@@ -37,7 +40,7 @@ const FIELD_MESSAGES: Record<string, string> = {
 
 @Component({
   selector: 'app-addresses',
-  imports: [ReactiveFormsModule, FORM_ERRORS, TranslocoPipe, ProvinceNamePipe, PageHeader, Breadcrumbs, EmptyState, ErrorSummary],
+  imports: [ReactiveFormsModule, FORM_ERRORS, TranslocoPipe, ProvinceNamePipe, PageHeader, Breadcrumbs, EmptyState, ErrorSummary, LoadError],
   templateUrl: './addresses.html',
   styleUrl: './addresses.css',
 })
@@ -47,6 +50,8 @@ export class Addresses {
   private deliveryService = inject(DeliveryService);
   private location = inject(Location);
   private router = inject(Router);
+  // Opened from the checkout ("Add address"): ?returnUrl=/checkout. Checked before it is used.
+  private returnUrl = safeReturnUrl(inject(ActivatedRoute).snapshot.queryParamMap.get('returnUrl'));
 
   // The most addresses one customer can save (same limit as the API)
   readonly maxAddresses = 10;
@@ -56,6 +61,7 @@ export class Addresses {
   provinces = signal<string[]>([]);
   loading = signal(true);
   loadError = signal('');
+  retried = signal(false); // "Try again" was pressed (for the keyboard focus)
   showForm = signal(false);
   editingId = signal<number | null>(null); // null = adding a new address
   saving = signal(false);
@@ -109,9 +115,22 @@ export class Addresses {
       .list()
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
-        next: (addresses) => this.addresses.set(addresses),
+        next: (addresses) => {
+          this.addresses.set(addresses);
+          // After a "Try again" that worked, the button is gone: focus the page title
+          if (this.retried()) {
+            this.retried.set(false);
+            focusMainHeading();
+          }
+        },
         error: (err) => this.loadError.set(apiErrorMessage(err)),
       });
+  }
+
+  // "Try again" after the list could not be loaded
+  retryLoad(): void {
+    this.retried.set(true);
+    this.loadAddresses();
   }
 
   // Open the empty form
@@ -191,6 +210,11 @@ export class Addresses {
     request.pipe(finalize(() => this.saving.set(false))).subscribe({
       next: () => {
         showToast('success', translate(id === null ? 'addresses.saved' : 'addresses.updated'));
+        // A new address asked for by the checkout: go back there (the choices made there are kept)
+        if (id === null && this.returnUrl) {
+          this.router.navigateByUrl(this.returnUrl);
+          return;
+        }
         this.closeForm();
         this.loadAddresses();
       },
