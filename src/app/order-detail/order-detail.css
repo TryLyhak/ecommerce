@@ -94,8 +94,10 @@
   margin: 0;
 }
 
+/* overflow-wrap: a long map link in the address or note wraps, so the page never scrolls sideways */
 .plain-text {
   font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
 }
 
 .note-text,
@@ -125,6 +127,7 @@
   display: grid;
   gap: var(--space-1);
   min-width: 0;
+  overflow-wrap: anywhere; /* long product names wrap too */
 }
 
 .item-row small,

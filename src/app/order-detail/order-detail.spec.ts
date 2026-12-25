@@ -280,4 +280,30 @@ describe('OrderDetail payment card', () => {
     expect(rows).toEqual(['Subtotal $10.00', 'Delivery $1.50', 'Total $11.50']);
     expect(page.querySelector('.pay-card')).toBeNull();
   });
+
+  // Customers paste a map link as their address: it has no spaces, so it must be allowed to break
+  describe('WEB-05: long text without spaces wraps on a phone', () => {
+    const longText = 'https://maps.example.com/' + 'a'.repeat(120);
+    const item = { id: 1, product_name: 'T-shirt', variant_options: null, unit_price: 10, quantity: 1, line_total: 10 };
+
+    const cases: { name: string; change: object }[] = [
+      { name: 'address', change: { shipping: { address_line: longText } } },
+      { name: 'customer name', change: { shipping: { name: longText } } },
+      { name: 'note', change: { customer_note: longText } },
+      { name: 'product name', change: { items: [{ ...item, product_name: longText }] } },
+    ];
+
+    for (const { name, change } of cases) {
+      it(name, async () => {
+        const page = await open({ ...orderWith({}), payments: [], ...change } as unknown as Order);
+        page.style.display = 'block';
+        page.style.width = '360px'; // a phone
+        // The test window is wide, so set the single column that phones get (see .ui-split in ui.css)
+        page.querySelector<HTMLElement>('.ui-split')!.style.gridTemplateColumns = 'none';
+
+        expect(page.textContent).toContain(longText);
+        expect(page.scrollWidth).withContext('nothing sticks out on the right').toBeLessThanOrEqual(360);
+      });
+    }
+  });
 });

@@ -29,8 +29,10 @@
   </section>
 }
 <router-outlet />
-@if (!isAdminArea()) {
+@if (showFooter()) {
   <app-footer></app-footer>
+}
+@if (!isAdminArea()) {
   <!-- "Chat with us": the floating button in every shop page. Its code downloads after the page has
        loaded (when the browser is idle), or at once if a page asks to open the chat. -->
   @defer (on idle; when chatLauncher.request() !== null) {

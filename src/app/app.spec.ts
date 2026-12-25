@@ -138,3 +138,77 @@ describe('App shell: the chat loads later (@defer)', () => {
     expect(page.querySelector('.chat-load-error')).toBeNull();
   });
 });
+
+// WEB-04: the footer used to appear right under the header, then jump down when the page arrived
+describe('App shell: the footer waits for the first page', () => {
+  let deliverCode: () => void; // the page's code file has downloaded
+
+  const render = () => {
+    TestBed.configureTestingModule({
+      imports: [App, translocoTesting()],
+      deferBlockBehavior: DeferBlockBehavior.Manual,
+      providers: [
+        provideRouter([
+          { path: '', component: PageStub },
+          { path: 'slow', loadComponent: () => new Promise<typeof PageStub>((resolve) => (deliverCode = () => resolve(PageStub))) },
+          { path: 'broken', loadComponent: () => Promise.reject(new TypeError('Failed to fetch dynamically imported module')) },
+        ]),
+        {
+          provide: AuthService,
+          useValue: {
+            isLoggedIn: computed(() => false),
+            isStaff: computed(() => false),
+            profileLoaded: signal(true),
+            loadCurrentUser: () => of(null),
+          },
+        },
+        { provide: CartStore, useValue: { refresh: () => of(null) } },
+      ],
+    });
+    TestBed.overrideComponent(App, {
+      set: { imports: [RouterOutlet, TranslocoPipe, NavbarStub, FooterStub, ChatWidgetStub, EmptyState] },
+    });
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    return { fixture, page: fixture.nativeElement as HTMLElement, router: TestBed.inject(Router) };
+  };
+
+  it('shows the header but no footer while the first page downloads, then the footer below the page', async () => {
+    const { fixture, page, router } = render();
+    const opening = router.navigateByUrl('/slow');
+    await new Promise((resolve) => setTimeout(resolve)); // the router asks for the page's code
+    fixture.detectChanges();
+    expect(page.querySelector('app-navbar')).not.toBeNull();
+    expect(page.querySelector('app-footer')).toBeNull();
+
+    deliverCode();
+    await opening;
+    fixture.detectChanges();
+    const parts = Array.from(page.children).map((el) => el.tagName.toLowerCase());
+    expect(parts.indexOf('app-page-stub')).toBeGreaterThan(-1);
+    expect(parts.indexOf('app-footer')).toBeGreaterThan(parts.indexOf('app-page-stub'));
+  });
+
+  it('keeps the footer while the next page downloads', async () => {
+    const { fixture, page, router } = render();
+    await router.navigateByUrl('/');
+    fixture.detectChanges();
+    expect(page.querySelector('app-footer')).not.toBeNull();
+
+    const opening = router.navigateByUrl('/slow');
+    await new Promise((resolve) => setTimeout(resolve));
+    fixture.detectChanges();
+    expect(page.querySelector('app-footer')).not.toBeNull();
+    deliverCode();
+    await opening;
+  });
+
+  it('shows the footer under "We couldn\'t open this page" when the first page cannot download', async () => {
+    const { fixture, page, router } = render();
+    await router.navigateByUrl('/broken').catch(() => false);
+    fixture.detectChanges();
+
+    expect(page.querySelector('.page-load-error')).not.toBeNull();
+    expect(page.querySelector('app-footer')).not.toBeNull();
+  });
+});

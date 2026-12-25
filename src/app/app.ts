@@ -59,6 +59,12 @@ export class App {
   // True when the shop's header, footer and chat must not show
   readonly isAdminArea = computed(() => this.shell() !== 'shop');
 
+  // The footer waits for the first page (or the "could not open this page" message). Shown earlier,
+  // it would sit right under the header, then jump down when the page arrives.
+  readonly showFooter = computed(
+    () => !this.isAdminArea() && (this.shownUrl() !== null || this.pageError.failedUrl() !== null),
+  );
+
   constructor() {
     // The admin area: <html class="admin-area"> (the shop's tokens with a soft grey page, see styles.css).
     // index.html sets it on the first load; this keeps it right when you move between shop and admin.
