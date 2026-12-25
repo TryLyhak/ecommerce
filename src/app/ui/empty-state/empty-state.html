@@ -1,6 +1,8 @@
 <div class="empty">
   <span class="empty-picture" aria-hidden="true"><i class="bi" [class]="icon()"></i></span>
-  @if (level() === 2) {
+  @if (level() === 1) {
+    <h1 class="empty-title">{{ title() }}</h1>
+  } @else if (level() === 2) {
     <h2 class="empty-title">{{ title() }}</h2>
   } @else {
     <h3 class="empty-title">{{ title() }}</h3>

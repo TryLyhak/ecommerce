@@ -13,6 +13,6 @@ export class EmptyState {
   readonly icon = input.required<string>();
   readonly title = input.required<string>();
   readonly text = input<string>();
-  /** The heading level, so the page keeps a correct outline (h2 by default) */
-  readonly level = input<2 | 3>(2);
+  /** The heading level, so the page keeps a correct outline (h2 by default; h1 when it is the whole page) */
+  readonly level = input<1 | 2 | 3>(2);
 }

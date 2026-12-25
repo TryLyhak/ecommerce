@@ -2,7 +2,7 @@
   <!-- Loading: keeps the space so the page does not jump -->
   <div class="hero hero-placeholder" aria-hidden="true"></div>
 } @else {
-  <!-- One wide cream panel. No auto-play; arrows and dots only with 2+ banners (slider.ts moves it). -->
+  <!-- One wide picture with the text on small cards (phones: text below the picture). No auto-play; arrows and dots only with 2+ banners (slider.ts moves it). -->
   <div
     id="shopHero"
     class="carousel slide hero pointer-event"
@@ -21,19 +21,22 @@
         <div class="carousel-item" [class.active]="i === current()">
           <div class="hero-slide">
             <div class="hero-text">
-              <h2 class="hero-title">{{ banner | localized: 'title' }}</h2>
-              @if (banner | localized: 'subtitle'; as subtitle) {
-                <p class="hero-copy">{{ subtitle }}</p>
-              }
-              @if (linkFor(banner); as link) {
-                <a [routerLink]="link" class="ui-btn hero-cta">
-                  {{ (banner | localized: 'button_text') || ('slider.bannerCta' | transloco) }}
-                  <i class="bi bi-arrow-right" aria-hidden="true"></i>
-                </a>
-              }
+              <!-- On computers this is a small solid card over the picture -->
+              <div class="hero-card">
+                <h2 class="hero-title">{{ banner | localized: 'title' }}</h2>
+                @if (banner | localized: 'subtitle'; as subtitle) {
+                  <p class="hero-copy">{{ subtitle }}</p>
+                }
+                @if (linkFor(banner); as link) {
+                  <a [routerLink]="link" class="ui-btn hero-cta">
+                    {{ (banner | localized: 'button_text') || ('slider.bannerCta' | transloco) }}
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                  </a>
+                }
+              </div>
             </div>
             <div class="hero-photo">
-              <img [src]="banner.image_url" alt="" [attr.loading]="first ? null : 'lazy'" />
+              <img [src]="banner.image_url" alt="" [attr.loading]="first ? null : 'lazy'" (error)="hidePicture($event)" />
             </div>
           </div>
         </div>
@@ -42,18 +45,20 @@
         <div class="carousel-item active">
           <div class="hero-slide">
             <div class="hero-text">
-              <p class="hero-kicker">{{ 'slider.slide2Kicker' | transloco }}</p>
-              <h1 class="hero-title">
-                {{ 'home.titleStart' | transloco }}
-                <span class="hero-accent">{{ 'home.titleEm' | transloco }}</span>
-              </h1>
-              <p class="hero-copy">{{ 'slider.slide1Text' | transloco }}</p>
-              <a routerLink="/product-page" class="ui-btn hero-cta">
-                {{ 'slider.slide2Cta' | transloco }} <i class="bi bi-arrow-right" aria-hidden="true"></i>
-              </a>
+              <div class="hero-card">
+                <p class="hero-kicker">{{ 'slider.slide2Kicker' | transloco }}</p>
+                <h1 class="hero-title">
+                  {{ 'home.titleStart' | transloco }}
+                  <span class="hero-accent">{{ 'home.titleEm' | transloco }}</span>
+                </h1>
+                <p class="hero-copy">{{ 'slider.slide1Text' | transloco }}</p>
+                <a routerLink="/product-page" class="ui-btn hero-cta">
+                  {{ 'slider.slide2Cta' | transloco }} <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
             </div>
             <div class="hero-photo">
-              <img src="/pic2.jpg" alt="" />
+              <img src="/pic2.jpg" alt="" (error)="hidePicture($event)" />
             </div>
           </div>
         </div>

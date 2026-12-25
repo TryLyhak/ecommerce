@@ -13,6 +13,16 @@ router-outlet {
   padding-block: var(--space-6);
 }
 
+/* Reloading an admin page failed: the message as a card on the admin's grey page,
+   a little above the middle of the screen */
+.admin-boot-error {
+  width: min(100% - 2 * var(--space-5), 520px);
+  margin: 20vh auto var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
 /* Shown in place of the chat button when the chat's code could not be downloaded */
 .chat-load-error {
   position: fixed;

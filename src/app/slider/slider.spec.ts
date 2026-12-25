@@ -159,6 +159,142 @@ describe('Slider (home carousel)', () => {
     expect(page.querySelectorAll('.carousel-indicators button').length).toBe(3);
   });
 
+  it('hides a banner picture that cannot load (no broken-picture box), the title and badges stay', () => {
+    const page = render([banner(1)]);
+    const picture = page.querySelector<HTMLImageElement>('.hero-photo img')!;
+    expect(picture.hidden).toBeFalse();
+
+    picture.dispatchEvent(new Event('error')); // the file is missing
+    fixture.detectChanges();
+
+    expect(picture.hidden).toBeTrue();
+    expect(page.querySelector('.hero-title')?.textContent?.trim()).toBe('Banner 1');
+    expect(page.querySelectorAll('.hero-trust li').length).toBe(3);
+  });
+
+  describe('computers (768 px and wider): one full-width picture, the text on small cards on top', () => {
+    // A small picture made in the test, so nothing is downloaded
+    const picture = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"><rect width="40" height="20" fill="#c00"/></svg>');
+    let page: HTMLElement;
+
+    // Bootstrap's carousel rule (its CSS is not loaded in tests): only the active slide shows
+    const carouselRule = document.createElement('style');
+    carouselRule.textContent = '.carousel-item:not(.active) { display: none; }';
+
+    const show = async (banners: Banner[]) => {
+      document.head.appendChild(carouselRule);
+      page = render(banners);
+      document.body.appendChild(page); // so the component's styles and sizes apply
+      await new Promise((resolve) => setTimeout(resolve, 50)); // the picture loads
+      fixture.detectChanges();
+    };
+    const centre = (el: Element) => {
+      const box = el.getBoundingClientRect();
+      return [box.left + box.width / 2, box.top + box.height / 2] as const;
+    };
+    // What the pointer would hit in the middle of el
+    const onTop = (el: Element) => el.contains(document.elementFromPoint(...centre(el)));
+
+    beforeEach(() => expect(window.innerWidth).withContext('the test window is a computer width').toBeGreaterThanOrEqual(768));
+    afterEach(() => {
+      page.remove();
+      carouselRule.remove();
+    });
+
+    it('the picture covers the whole banner without stretching, under the title, badges and controls', async () => {
+      await show([banner(1, { image_url: picture }), banner(2, { image_url: picture })]);
+      const hero = page.querySelector('.hero')!.getBoundingClientRect();
+      const slide = page.querySelector('.carousel-item.active .hero-slide')!.getBoundingClientRect();
+      const photo = page.querySelector('.carousel-item.active .hero-photo')!.getBoundingClientRect();
+
+      expect(Math.round(slide.width)).withContext('the slide is as wide as the banner').toBe(Math.round(hero.width));
+      expect([photo.left, photo.top, photo.width, photo.height].map(Math.round)).toEqual(
+        [slide.left, slide.top, slide.width, slide.height].map(Math.round),
+      );
+      expect(getComputedStyle(page.querySelector('.carousel-item.active .hero-photo img')!).objectFit).toBe('cover');
+      expect(onTop(page.querySelector('.carousel-item.active .hero-title')!)).withContext('title on top').toBeTrue();
+      expect(onTop(page.querySelector('.hero-trust li')!)).withContext('badges on top').toBeTrue();
+      expect(onTop(page.querySelector('.hero-controls')!)).withContext('controls on top').toBeTrue();
+    });
+
+    it('the text keeps its colours on small solid cards; the picture has no tint; four rounded corners', async () => {
+      await show([banner(1, { image_url: picture })]);
+      const hero = getComputedStyle(page.querySelector('.hero')!);
+      const photo = page.querySelector('.carousel-item.active .hero-photo')!;
+      const title = page.querySelector('.carousel-item.active .hero-title')!;
+
+      // No tint and no gradient anywhere over the picture
+      const img = getComputedStyle(photo.querySelector('img')!);
+      expect(getComputedStyle(photo, '::after').content).toBe('none');
+      expect([img.filter, img.opacity]).toEqual(['none', '1']);
+      expect(getComputedStyle(photo).backgroundImage).toBe('none');
+      expect(getComputedStyle(page.querySelector('.carousel-item.active .hero-slide')!).backgroundImage).toBe('none');
+      expect(hero.backgroundColor).toBe('rgba(0, 0, 0, 0)');
+
+      // The title and the badges each sit on a solid card (no gradient), with the usual text colour
+      for (const card of [title.closest('.hero-card')!, page.querySelector('.hero-trust')!]) {
+        const style = getComputedStyle(card);
+        expect(style.backgroundImage).toBe('none');
+        expect(style.backgroundColor).toMatch(/^rgb\(/); // solid: rgb(), not see-through rgba()
+        expect(parseFloat(style.borderTopLeftRadius)).toBeGreaterThan(0);
+      }
+      expect(getComputedStyle(title).color).toBe(getComputedStyle(document.body).color);
+
+      // The cards are small: they do not cover the picture's right side
+      const slideBox = page.querySelector('.carousel-item.active .hero-slide')!.getBoundingClientRect();
+      const cardBox = title.closest('.hero-card')!.getBoundingClientRect();
+      expect(cardBox.right).toBeLessThan(slideBox.left + slideBox.width / 2);
+
+      for (const corner of ['TopLeft', 'TopRight', 'BottomLeft', 'BottomRight'] as const) {
+        expect(parseFloat(hero[`border${corner}Radius`])).withContext(corner).toBeGreaterThan(0);
+      }
+      expect(hero.overflow).toBe('hidden');
+    });
+
+    it('a long title with a subtitle and a button never runs under the badge card', async () => {
+      await show([
+        banner(1, {
+          image_url: picture,
+          title: 'The biggest end of year sale for the whole family',
+          subtitle: 'Up to 80% off thousands of things for your home, your kitchen and your garden',
+          link_url: '/product-page',
+          button_text: 'Shop the sale',
+        }),
+      ]);
+      page.style.width = '707px'; // the banner's width on a 768 px screen, where the badges stack
+      fixture.detectChanges();
+      const card = page.querySelector('.carousel-item.active .hero-card')!.getBoundingClientRect();
+      const badges = page.querySelector('.hero-trust')!.getBoundingClientRect();
+      expect(card.bottom).toBeLessThanOrEqual(badges.top);
+    });
+
+    it('the focus ring of the arrows stays on their pill, not on the picture', async () => {
+      await show([banner(1, { image_url: picture }), banner(2, { image_url: picture })]);
+      const arrow = page.querySelector<HTMLButtonElement>('.hero-controls button')!;
+      arrow.focus({ focusVisible: true } as FocusOptions);
+      const ring = getComputedStyle(arrow);
+      const reach = parseFloat(ring.outlineOffset) + parseFloat(ring.outlineWidth); // how far the ring goes outside the button
+      const box = arrow.getBoundingClientRect();
+      const pill = page.querySelector('.hero-controls')!.getBoundingClientRect();
+
+      expect(arrow.matches(':focus-visible')).toBeTrue();
+      expect(box.top - reach).toBeGreaterThanOrEqual(pill.top);
+      expect(box.bottom + reach).toBeLessThanOrEqual(pill.bottom);
+      expect(box.left - reach).toBeGreaterThanOrEqual(pill.left);
+    });
+
+    it('a banner whose picture cannot load: the soft solid background with dark text', async () => {
+      await show([banner(1, { image_url: picture })]);
+      const img = page.querySelector<HTMLImageElement>('.hero-photo img')!;
+      img.dispatchEvent(new Event('error'));
+      fixture.detectChanges();
+
+      const slide = getComputedStyle(page.querySelector('.carousel-item.active .hero-slide')!);
+      expect(slide.backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
+      expect(getComputedStyle(page.querySelector('.carousel-item.active .hero-photo')!).display).toBe('none');
+    });
+  });
+
   it('has no arrows or dots for a single banner', () => {
     const page = render([banner(1)]);
     expect(page.querySelectorAll('.carousel-item').length).toBe(1);

@@ -105,7 +105,8 @@
             "styles": [
               "src/bootstrap-icons-subset.css",
               "src/styles.css"
-            ]
+            ],
+            "karmaConfig": "karma.conf.js"
           }
         }
       }

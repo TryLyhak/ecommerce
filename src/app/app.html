@@ -2,13 +2,26 @@
 <a class="skip-link" href="#main" (click)="skipToContent($event)">
   {{ 'a11y.skipToContent' | transloco }}
 </a>
-@if (!isAdminArea()) {
-  <app-navbar></app-navbar>
+@switch (shell()) {
+  @case ('shop') {
+    <app-navbar></app-navbar>
+  }
+  @case ('admin-loading') {
+    <!-- An admin page is being reloaded (its permission check, texts and code): the same neutral
+         loading screen as the first load, never the shop's header and footer. role="status" is a live region. -->
+    <div class="app-splash admin-boot-loading" role="status">
+      <span class="app-splash-spinner" aria-hidden="true"></span>
+      <!-- tabindex: after Try again (or the skip link) the focus comes here and "Loading" is read once -->
+      <span class="visually-hidden" tabindex="-1">{{ 'common.loading' | transloco }}</span>
+    </div>
+  }
 }
-<!-- A page could not open because the server did not answer (e.g. the admin area while the API is down) -->
+<!-- A page could not open because the server did not answer (e.g. the admin area while the API is down).
+     Reloading an admin page that failed: the same message as a card on the admin's grey page, with an h1
+     (it is the whole page then). -->
 @if (pageError.failedUrl()) {
-  <section class="page-load-error ui-container" role="alert">
-    <app-empty-state icon="bi-cloud-slash" [title]="'common.errors.pageTitle' | transloco" [text]="'common.errors.pageText' | transloco">
+  <section class="page-load-error" [class]="shell() === 'admin-error' ? 'admin-boot-error' : 'ui-container'" role="alert">
+    <app-empty-state icon="bi-cloud-slash" [level]="shell() === 'admin-error' ? 1 : 2" [title]="'common.errors.pageTitle' | transloco" [text]="'common.errors.pageText' | transloco">
       <button #retryButton type="button" class="ui-btn" (click)="retryPage()">
         {{ 'common.tryAgain' | transloco }}
       </button>

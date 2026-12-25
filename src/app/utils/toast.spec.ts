@@ -20,6 +20,59 @@ describe('showToast', () => {
     return Swal.getPopup()!;
   };
 
+  it('does not dim or block the page: no backdrop behind a toast, clicks reach the page', async () => {
+    const behind = document.createElement('button');
+    behind.textContent = 'QA page button';
+    behind.style.cssText = 'position: fixed; top: 0; right: 0; width: 100vw; height: 100vh;';
+    document.body.appendChild(behind);
+    try {
+      const toast = await open('success', 'Added to cart');
+      const container = Swal.getContainer()!;
+      // A backdrop fades in (about 0.1 s): look after the fade would have ended
+      await new Promise((resolve) => setTimeout(resolve, 300));
+
+      expect(getComputedStyle(container).backgroundColor).withContext('no grey layer').toBe('rgba(0, 0, 0, 0)');
+      expect(getComputedStyle(container).pointerEvents).toBe('none');
+      // A point inside the toast's corner but beside the card: the page gets the click
+      const card = toast.getBoundingClientRect();
+      const box = container.getBoundingClientRect();
+      const x = Math.max(box.left + 2, card.left - 4);
+      const y = card.bottom + 6 < box.bottom ? card.bottom + 6 : box.bottom - 2;
+      expect(document.elementFromPoint(x, y)).withContext('what is under the pointer').toBe(behind);
+
+      // The toast card itself is unchanged: a dark card that is read out
+      expect(getComputedStyle(toast).backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
+      expect(toast.getAttribute('role')).toBe('alert');
+      expect(getComputedStyle(toast).pointerEvents).not.toBe('none');
+    } finally {
+      behind.remove();
+    }
+  });
+
+  it('a dialog opened while a toast is showing still gets its backdrop', async () => {
+    await open('success', 'Added to cart');
+    void Swal.fire({ title: 'QA dialog after a toast', showClass: { popup: '' }, hideClass: { popup: '' } });
+    await waitUntil(() => !!Swal.getPopup()?.textContent?.includes('QA dialog after a toast'), 'the dialog');
+
+    expect(document.body.classList).not.toContain('swal2-toast-shown');
+    await waitUntil(
+      () => getComputedStyle(Swal.getContainer()!).backgroundColor !== 'rgba(0, 0, 0, 0)',
+      'the dialog backdrop',
+    );
+  });
+
+  it('a real dialog keeps its backdrop', async () => {
+    void Swal.fire({ title: 'QA dialog', showClass: { popup: '' }, hideClass: { popup: '' } });
+    await waitUntil(() => Swal.isVisible(), 'the dialog');
+
+    // The backdrop fades in, so wait for it (fails after 3 s if it never comes)
+    await waitUntil(
+      () => getComputedStyle(Swal.getContainer()!).backgroundColor !== 'rgba(0, 0, 0, 0)',
+      'the dialog backdrop',
+    );
+    expect(getComputedStyle(Swal.getContainer()!).backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
+  });
+
   it('has a close button with a translated name, and closes when it is pressed', async () => {
     const toast = await open('success', 'Saved');
     const close = toast.querySelector<HTMLButtonElement>('.swal2-close')!;

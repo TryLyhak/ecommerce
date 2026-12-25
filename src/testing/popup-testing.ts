@@ -66,6 +66,11 @@ export async function settlePopups(appeared = !!document.querySelector('.swal2-c
   // Close only a pop-up that is still there: closing again would start another focus return
   if (document.querySelector('.swal2-container')) {
     Swal.close();
+    // sweetalert2 removes a closing pop-up when its closing animation sends "animationend".
+    // A browser window in the background may not run that animation for seconds, so send the
+    // event ourselves: sweetalert2 then finishes the close at once (its own steps, nothing faked
+    // about the result). We do not test the animation here, only a clean start for the next test.
+    Swal.getPopup()?.dispatchEvent(new AnimationEvent('animationend'));
     await waitUntil(() => !document.querySelector('.swal2-container'), 'the pop-up to leave the page');
   }
   await new Promise((resolve) => setTimeout(resolve, FOCUS_RETURN_MS + 20));

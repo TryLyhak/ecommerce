@@ -748,7 +748,9 @@ html:not(.admin-area) .swal2-popup:not(.swal2-toast) .swal2-icon :is([class^='sw
   background-color: var(--icon);
 }
 
-html:not(.admin-area) .swal2-container.swal2-backdrop-show {
+/* The dark layer behind real dialogs only. A toast must not dim or block the page:
+   sweetalert2 marks the body "swal2-toast-shown" and keeps a toast's container clear. */
+html:not(.admin-area) body:not(.swal2-toast-shown) .swal2-container.swal2-backdrop-show {
   background: var(--backdrop);
 }
 

@@ -78,6 +78,25 @@ describe('Pop-up cleanup between tests', () => {
     expect(document.querySelector('.swal2-container')).withContext('nothing opens later').toBeNull();
   });
 
+  it('finishes a pop-up whose closing animation does not end (a slow or background browser window)', async () => {
+    // A closing animation of 60 seconds stands for an animation the browser does not run
+    const style = document.createElement('style');
+    style.textContent = '.qa-slow-hide { animation: qa-slow-hide 60s; } @keyframes qa-slow-hide { to { opacity: 0.5; } }';
+    document.head.appendChild(style);
+    try {
+      void Swal.fire({ title: 'QA slow pop-up', showClass: { popup: '' }, hideClass: { popup: 'qa-slow-hide' } });
+      await waitUntil(() => Swal.isVisible(), 'the pop-up to open');
+      const started = Date.now();
+
+      await settlePopups();
+
+      expect(document.querySelector('.swal2-container')).toBeNull();
+      expect(Date.now() - started).withContext('milliseconds').toBeLessThan(1000);
+    } finally {
+      style.remove();
+    }
+  });
+
   it('also waits for a pop-up the test closed itself (its focus return may still be pending)', async () => {
     const watch = watchForPopups();
     await openPopup();

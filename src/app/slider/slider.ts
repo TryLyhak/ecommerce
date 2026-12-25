@@ -140,6 +140,12 @@ export class Slider {
     }, seconds * 1000 + 5); // in case transitionend never comes
   }
 
+  // A banner picture that cannot load (the file is missing): hide it, so the panel stays plain
+  // instead of showing the browser's broken-picture box. The title and badges are unchanged.
+  hidePicture(event: Event): void {
+    (event.target as HTMLImageElement).hidden = true;
+  }
+
   // "/product-page?category=phones" -> a link inside the shop. The server only accepts links
   // that start with one "/", and this check stays here too: anything else gets no link.
   linkFor(banner: Banner): UrlTree | null {

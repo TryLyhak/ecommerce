@@ -7,6 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "npm run check:i18n && npm run check:icons && npm run check:swal && ng test",
+    "test:visible": "npm run check:i18n && npm run check:icons && npm run check:swal && ng test --browsers=Chrome",
     "check:i18n": "node scripts/check-i18n.mjs",
     "check:swal": "node scripts/check-swal.mjs",
     "icons": "node scripts/icons.mjs",
