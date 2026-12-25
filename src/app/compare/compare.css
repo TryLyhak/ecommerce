@@ -34,6 +34,11 @@
   grid-template-columns: repeat(var(--count), var(--col));
 }
 
+/* The table rows (for screen readers) take no space: their cells sit straight in the grid */
+.compare-row {
+  display: contents;
+}
+
 .cell {
   padding: var(--space-3) var(--space-4) var(--space-4);
   border-inline-start: 1px solid var(--line);

@@ -23,6 +23,7 @@ import { showToast } from '../../utils/toast';
 import { LocalizedPipe } from '../../pipes/localized.pipe';
 import { FORM_ERRORS } from '../../directives/field-error.directive';
 import { FormProblems } from '../../ui/form-problems/form-problems';
+import { scrollBehavior } from '../../utils/motion';
 
 // The position must be a whole number
 function wholeNumber(control: AbstractControl): ValidationErrors | null {
@@ -134,7 +135,7 @@ export class AdminCategories {
     this.clearErrors();
     this.submitted.set(false); // a fresh form: no messages until Save is pressed
     this.showForm.set(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: scrollBehavior() }); // a jump when "reduce motion" is on
   }
 
   // Open the form filled with an existing category
@@ -160,7 +161,7 @@ export class AdminCategories {
     this.clearErrors();
     this.submitted.set(false); // a fresh form: no messages until Save is pressed
     this.showForm.set(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: scrollBehavior() }); // a jump when "reduce motion" is on
   }
 
   closeForm(): void {
@@ -328,7 +329,7 @@ export class AdminCategories {
     } else {
       this.formError.set(apiErrorMessage(err));
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: scrollBehavior() }); // a jump when "reduce motion" is on
   }
 
   private clearErrors(): void {

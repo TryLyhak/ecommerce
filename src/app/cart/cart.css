@@ -112,7 +112,7 @@
   cursor: pointer;
 }
 
-.quantity-control button:disabled {
+.quantity-control button[aria-disabled='true'] {
   color: var(--muted);
   cursor: not-allowed;
 }

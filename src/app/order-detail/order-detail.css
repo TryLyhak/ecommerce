@@ -29,15 +29,23 @@
   color: var(--ink);
 }
 
-.thanks-banner h2 {
+.thanks-banner p {
+  margin: 0;
+}
+
+/* Looks like the heading it used to be (bold, larger) */
+.thanks-banner .thanks-title {
   display: flex;
   gap: var(--space-2);
   margin: 0 0 var(--space-2);
   font-size: var(--fs-xl);
+  font-weight: 500;
+  line-height: 1.2;
 }
 
-.thanks-banner p {
-  margin: 0;
+/* :host-context reads <html lang>: a plain "html[lang='km']" never matches inside a component */
+:host-context(html[lang='km']) .thanks-banner .thanks-title {
+  line-height: 1.45; /* the Khmer heading line height, as before */
 }
 
 .order-heading {

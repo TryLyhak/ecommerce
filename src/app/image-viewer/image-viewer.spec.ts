@@ -89,13 +89,13 @@ describe('ImageViewer', () => {
   });
 
   it('has zoom buttons that stop at 4x and 1x, and a new picture starts unzoomed', () => {
-    expect(button('Zoom out').disabled).toBeTrue();
+    expect(button('Zoom out').getAttribute('aria-disabled')).toBe('true'); // switched off, but keeps the focus
     for (let i = 0; i < 5; i++) {
       button('Zoom in').click();
     }
     fixture.detectChanges();
     expect(viewer.zoom().scale).toBe(4);
-    expect(button('Zoom in').disabled).toBeTrue();
+    expect(button('Zoom in').getAttribute('aria-disabled')).toBe('true');
     expect(page.querySelector('.zoom-level')?.textContent).toContain('400%');
     expect(picture().style.transform).toBe('translate(0px, 0px) scale(4)');
 

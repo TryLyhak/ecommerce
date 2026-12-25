@@ -31,13 +31,18 @@
     <!-- The table scrolls sideways; on a phone 2 products fit on the screen.
          Each row name sits on its own line above the values and stays at the left when swiping. -->
     <div class="compare-scroll" role="region" [attr.aria-label]="'compare.title' | transloco" tabindex="0">
-      <div class="compare-grid" [style.--count]="products().length" [class.busy-row]="busy()">
+      <!-- A table for screen readers (role="table", rows and headers), so each value is read with
+           its product and its row name; the rows use display: contents, so the look is unchanged.
+           It has no name of its own: the scroll box around it already says "Compare products". -->
+      <div class="compare-grid" role="table" [attr.aria-colcount]="products().length + 1" [style.--count]="products().length" [class.busy-row]="busy()">
+        <div class="compare-row" role="row">
         @for (product of products(); track product.id) {
-          <div class="cell head">
+          <!-- Column 1 is the row names, so the products are columns 2, 3, ... (aria-colindex) -->
+          <div class="cell head" role="columnheader" [attr.aria-colindex]="$index + 2" [attr.aria-label]="product | localized">
             <div class="head-photo">
               <a [routerLink]="['/product', product.slug]" class="head-image" tabindex="-1" aria-hidden="true">
                 @if (product.main_image) {
-                  <img [src]="product.main_image" alt="" />
+                  <img [src]="product.main_image" alt="" width="300" height="300" [attr.loading]="$index > 1 ? 'lazy' : null" />
                 } @else {
                   <i class="bi bi-image"></i>
                 }
@@ -75,9 +80,11 @@
             }
           </div>
         }
+        </div>
 
         @for (row of rows(); track row.key) {
-          <div class="row-label" [class.differs]="row.differs"><span>
+          <div class="compare-row" role="row">
+          <div class="row-label" role="rowheader" aria-colindex="1" [class.differs]="row.differs"><span>
             @switch (row.key) {
               @case ('category') { {{ 'compare.rows.category' | transloco }} }
               @case ('brand') { {{ 'compare.rows.brand' | transloco }} }
@@ -86,7 +93,7 @@
             }
           </span></div>
           @for (cell of row.cells; track $index) {
-            <div class="cell" [class.differs]="row.differs">
+            <div class="cell" role="cell" [attr.aria-colindex]="$index + 2" [class.differs]="row.differs">
               @if (row.key === 'rating' && cell) {
                 {{ 'compare.ratingText' | transloco: { rating: products()[$index].rating_average, count: products()[$index].reviews_count } }}
               } @else {
@@ -94,6 +101,7 @@
               }
             </div>
           }
+          </div>
         }
       </div>
     </div>

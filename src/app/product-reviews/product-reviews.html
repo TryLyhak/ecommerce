@@ -76,6 +76,8 @@
                 type="button"
                 role="radio"
                 [attr.aria-checked]="formRating() === stars"
+                [attr.tabindex]="stars === tabStar() ? 0 : -1"
+                (keydown)="onStarKey($event, stars)"
                 [attr.aria-label]="(stars === 1 ? 'reviews.oneStar' : 'reviews.manyStars') | transloco: { count: stars }"
                 (click)="setRating(stars)"
                 (mouseenter)="hoverRating.set(stars)"

@@ -29,6 +29,7 @@ import Swal from 'sweetalert2';
 import { ProductImage } from '../../models/product.model';
 import { FORM_ERRORS } from '../../directives/field-error.directive';
 import { FormProblems } from '../../ui/form-problems/form-problems';
+import { scrollBehavior } from '../../utils/motion';
 
 // The stock numbers must be whole numbers
 function wholeNumber(control: AbstractControl): ValidationErrors | null {
@@ -343,7 +344,7 @@ export class AdminProductForm {
     } else {
       this.formError.set(apiErrorMessage(err));
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: scrollBehavior() }); // a jump when "reduce motion" is on
   }
 
   private clearErrors(): void {

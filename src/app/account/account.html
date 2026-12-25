@@ -41,7 +41,7 @@
         <div class="card-head">
           <h2 id="profile-title">{{ 'account.personal' | transloco }}</h2>
           @if (!editing()) {
-            <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" (click)="startEditing()">
+            <button id="edit-profile-button" type="button" class="ui-btn ui-btn--secondary ui-btn--sm" (click)="startEditing()">
               <i class="bi bi-pencil" aria-hidden="true"></i>
               {{ 'account.editDetails' | transloco }}
             </button>
@@ -142,7 +142,7 @@
         <div class="card-head">
           <h2 id="password-title">{{ 'account.passwordTitle' | transloco }}</h2>
           @if (!changingPassword()) {
-            <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" (click)="startChangingPassword()">
+            <button id="change-password-button" type="button" class="ui-btn ui-btn--secondary ui-btn--sm" (click)="startChangingPassword()">
               <i class="bi bi-key" aria-hidden="true"></i>
               {{ 'account.changePassword' | transloco }}
             </button>

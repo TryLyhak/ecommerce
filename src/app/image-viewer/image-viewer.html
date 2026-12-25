@@ -1,10 +1,10 @@
-<!-- The whole screen: fingers and the mouse are followed here (touch-action: none in the CSS) -->
-<div
+<!-- The whole screen: fingers and the mouse are followed here (touch-action: none in the CSS).
+     A real <dialog> opened with showModal(): the page behind cannot be clicked or tabbed to. -->
+<dialog
   #stage
   class="viewer"
-  role="dialog"
-  aria-modal="true"
   [attr.aria-label]="'product.viewer.title' | transloco"
+  (cancel)="onCancel($event)"
   (pointerdown)="onPointerDown($event)"
   (pointermove)="onPointerMove($event)"
   (pointerup)="onPointerUp($event)"
@@ -37,20 +37,21 @@
     />
   }
 
-  <!-- Zoom buttons, for the mouse and the keyboard -->
+  <!-- Zoom buttons, for the mouse and the keyboard. aria-disabled (not disabled): a button that
+       switches off at 100% or at the most keeps the keyboard focus. -->
   <div class="zoom-bar">
-    <button type="button" class="viewer-button" (click)="zoomOut()" [disabled]="zoom().scale <= minScale" [attr.aria-label]="'product.viewer.zoomOut' | transloco">
+    <button type="button" class="viewer-button" (click)="zoomOut()" [attr.aria-disabled]="zoom().scale <= minScale || null" [attr.aria-label]="'product.viewer.zoomOut' | transloco">
       <i class="bi bi-dash-lg" aria-hidden="true"></i>
     </button>
     <span class="zoom-level" aria-live="polite">{{ zoomPercent() }}%</span>
-    <button type="button" class="viewer-button" (click)="zoomIn()" [disabled]="zoom().scale >= maxScale" [attr.aria-label]="'product.viewer.zoomIn' | transloco">
+    <button type="button" class="viewer-button" (click)="zoomIn()" [attr.aria-disabled]="zoom().scale >= maxScale || null" [attr.aria-label]="'product.viewer.zoomIn' | transloco">
       <i class="bi bi-plus-lg" aria-hidden="true"></i>
     </button>
-    <button type="button" class="viewer-button" (click)="resetZoom()" [disabled]="zoom().scale <= minScale" [attr.aria-label]="'product.viewer.resetZoom' | transloco">
+    <button type="button" class="viewer-button" (click)="resetZoom()" [attr.aria-disabled]="zoom().scale <= minScale || null" [attr.aria-label]="'product.viewer.resetZoom' | transloco">
       <i class="bi bi-arrows-angle-contract" aria-hidden="true"></i>
     </button>
     @if (images().length > 1) {
       <span class="counter">{{ index() + 1 }} / {{ images().length }}</span>
     }
   </div>
-</div>
+</dialog>

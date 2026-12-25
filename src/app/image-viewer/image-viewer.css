@@ -11,6 +11,19 @@
   background: rgb(0 0 0 / 0.9);
   touch-action: none;
   user-select: none;
+  /* Undo the browser's own <dialog> look (a small centred box with a border) */
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* The dark background is the viewer itself */
+.viewer::backdrop {
+  background: transparent;
 }
 
 .viewer-image {
@@ -57,7 +70,7 @@
   box-shadow: 0 0 0 2px #111;
 }
 
-.viewer-button:disabled {
+.viewer-button[aria-disabled='true'] {
   color: #767676;
   cursor: not-allowed;
 }

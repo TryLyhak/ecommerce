@@ -21,7 +21,7 @@
           <!-- The photo repeats the name link: one tab stop per product -->
           <a [routerLink]="['/product', product.slug]" class="item-photo" tabindex="-1" aria-hidden="true">
             @if (product.main_image) {
-              <img [src]="product.main_image" alt="" />
+              <img [src]="product.main_image" alt="" width="300" height="300" [attr.loading]="$index > 1 ? 'lazy' : null" />
             } @else {
               <i class="bi bi-image"></i>
             }

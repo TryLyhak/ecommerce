@@ -44,6 +44,7 @@ import { LoadError } from '../ui/load-error/load-error';
 import { focusMainHeading } from '../utils/focus-main-heading';
 import { EMPTY, Subject, catchError, finalize, switchMap, tap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { scrollBehavior } from '../utils/motion';
 
 // One option group as the shared pickers show it
 interface PickerGroup {
@@ -444,7 +445,7 @@ export class ProductDetail {
   // The phone bar's button when options are still missing: go to the first picker
   goToOptions(): void {
     const first = document.querySelector<HTMLInputElement>('.option-pickers input[type=radio]:not(:disabled)');
-    first?.closest('fieldset')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    first?.closest('fieldset')?.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
     first?.focus({ preventScroll: true });
   }
 
@@ -503,7 +504,7 @@ export class ProductDetail {
     if (details) {
       details.open = true;
     }
-    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    section.scrollIntoView({ behavior: scrollBehavior(), block: 'start' }); // follows "reduce motion"
     section.focus({ preventScroll: true });
   }
 

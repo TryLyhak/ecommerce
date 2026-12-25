@@ -33,6 +33,7 @@ import { FORM_ERRORS } from '../../directives/field-error.directive';
 import { Pagination } from '../../ui/pagination/pagination';
 import { recordStatusTone } from '../../utils/status-tone';
 import { FormProblems } from '../../ui/form-problems/form-problems';
+import { FormFocus } from '../../utils/form-focus';
 // One product line of the form. name, name_km, price and has_variants are only for display.
 type ProductLine = FormGroup<{
   product_id: FormControl<number>;
@@ -181,6 +182,9 @@ export class AdminFlashSales implements OnInit {
 
   // ---- The form ----
 
+  // Moves the keyboard focus into the form when it opens, and back to its button when it closes
+  private formFocus = new FormFocus();
+
   openForm(sale?: AdminFlashSale): void {
     this.editing.set(sale ?? null);
     this.lines.clear();
@@ -202,6 +206,7 @@ export class AdminFlashSales implements OnInit {
     });
 
     this.formOpen.set(true);
+    this.formFocus.opened('form h2', '.heading-action'); // "New" is drawn again after closing
 
     if (!sale) {
       return;
@@ -244,6 +249,7 @@ export class AdminFlashSales implements OnInit {
 
   cancelForm(): void {
     this.formOpen.set(false);
+    this.formFocus.closed();
   }
 
   save(): void {
@@ -307,7 +313,7 @@ export class AdminFlashSales implements OnInit {
     request.pipe(finalize(() => this.saving.set(false))).subscribe({
       next: () => {
         showToast('success', translate(editing ? 'admin.flash.updated' : 'admin.flash.created'));
-        this.formOpen.set(false);
+        this.cancelForm(); // closes it and gives the focus back
         this.load();
       },
       error: (err) => this.handleSaveError(err),

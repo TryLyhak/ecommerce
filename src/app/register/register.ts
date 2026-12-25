@@ -117,13 +117,16 @@ export class Register {
 
   // The wrong fields, in page order, with the message shown under each one
   private findProblems(): FieldProblem[] {
-    const { name, email, password } = this.form.controls;
+    const { name, email, phone, password } = this.form.controls;
     const problems: FieldProblem[] = [];
     if (name.invalid) {
       problems.push({ fieldId: FIELD_IDS['name'], message: translate('auth.register.errors.name') });
     }
     if (email.invalid) {
       problems.push({ fieldId: FIELD_IDS['email'], message: translate('auth.errors.email') });
+    }
+    if (phone.invalid) {
+      problems.push({ fieldId: FIELD_IDS['phone'], message: translate('auth.register.errors.phoneTooLong') });
     }
     if (password.invalid) {
       problems.push({ fieldId: FIELD_IDS['password'], message: translate('auth.register.errors.passwordMin') });

@@ -32,6 +32,9 @@
       <div class="ui-field">
         <label for="register-phone">{{ 'auth.register.phone' | transloco }}</label>
         <input id="register-phone" type="tel" formControlName="phone" autocomplete="tel" placeholder="012 345 678" />
+        @if (form.controls.phone.touched && form.controls.phone.invalid) {
+          <p class="ui-field-error field-error">{{ 'auth.register.errors.phoneTooLong' | transloco }}</p>
+        }
         @if (serverError('phone')) {
           <p class="ui-field-error field-error">{{ serverError('phone') }}</p>
         }

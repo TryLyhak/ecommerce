@@ -28,6 +28,7 @@ import { FORM_ERRORS } from '../../directives/field-error.directive';
 import { AdminFilters } from '../admin-filters/admin-filters';
 import { Pagination } from '../../ui/pagination/pagination';
 import { FormProblems } from '../../ui/form-problems/form-problems';
+import { scrollBehavior } from '../../utils/motion';
 // A strong password: at least 10 characters, with letters and numbers (the same rule as the server)
 function isStrongPassword(value: string): boolean {
   return value.length >= 10 && /\p{L}/u.test(value) && /\p{N}/u.test(value);
@@ -206,7 +207,7 @@ export class AdminStaff {
     this.clearErrors();
     this.submitted.set(false); // a fresh form: no messages until Save is pressed
     this.showForm.set(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: scrollBehavior() }); // a jump when "reduce motion" is on
   }
 
   openEdit(member: StaffMember): void {
@@ -227,7 +228,7 @@ export class AdminStaff {
     this.clearErrors();
     this.submitted.set(false); // a fresh form: no messages until Save is pressed
     this.showForm.set(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: scrollBehavior() }); // a jump when "reduce motion" is on
   }
 
   closeForm(): void {
@@ -406,7 +407,7 @@ export class AdminStaff {
     } else {
       this.formError.set(apiErrorMessage(err));
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: scrollBehavior() }); // a jump when "reduce motion" is on
   }
 
   private clearErrors(): void {

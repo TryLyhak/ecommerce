@@ -20,6 +20,7 @@ import { ErrorSummary, FieldProblem } from '../ui/error-summary/error-summary';
 import { LoadError } from '../ui/load-error/load-error';
 import { focusMainHeading } from '../utils/focus-main-heading';
 import { safeReturnUrl } from '../utils/safe-return-url';
+import { FormFocus } from '../utils/form-focus';
 
 // The id of each field on the page, and the message shown under it (for the error summary)
 const FIELD_IDS: Record<string, string> = {
@@ -35,6 +36,7 @@ const FIELD_MESSAGES: Record<string, string> = {
   recipient_name: 'addresses.errors.recipient',
   phone: 'addresses.errors.phone',
   province: 'addresses.errors.province',
+  district: 'addresses.errors.districtTooLong',
   address_line: 'addresses.errors.street',
 };
 
@@ -89,11 +91,37 @@ export class Addresses {
   ngOnInit(): void {
     this.loadAddresses();
 
-    // The provinces we deliver to, for the dropdown
+    this.loadProvinces();
+  }
+
+  // The provinces we deliver to, for the dropdown. If they do not arrive, the form shows
+  // "Try again" in place of an empty dropdown.
+  provincesFailed = signal(false);
+  provincesRetried = signal(false); // "Try again" was pressed (for the keyboard focus)
+
+  private loadProvinces(): void {
     this.deliveryService.getProvinces().subscribe({
-      next: (provinces) => this.provinces.set(provinces),
-      error: (err) => console.error('Error loading provinces:', err),
+      next: (provinces) => {
+        // Keep a province added for an address being edited (see openEdit)
+        this.provinces.update((shown) => [...provinces, ...shown.filter((p) => !provinces.includes(p))]);
+        this.provincesFailed.set(false);
+        if (this.provincesRetried()) {
+          setTimeout(() => document.getElementById('address-province')?.focus()); // the button is gone
+        }
+      },
+      error: () => this.provincesFailed.set(true),
     });
+  }
+
+  // The id the error list links to. With no province list, the dropdown is not on the page:
+  // the link goes to the "Try again" block instead.
+  private fieldIdOf(name: string): string {
+    return name === 'province' && this.provincesFailed() ? 'address-province-retry' : FIELD_IDS[name];
+  }
+
+  retryProvinces(): void {
+    this.provincesRetried.set(true);
+    this.loadProvinces();
   }
 
   goBack(): void {
@@ -133,6 +161,9 @@ export class Addresses {
     this.loadAddresses();
   }
 
+  // Moves the keyboard focus into the form when it opens, and back to its button when it closes
+  private formFocus = new FormFocus();
+
   // Open the empty form
   openAdd(): void {
     this.editingId.set(null);
@@ -147,6 +178,7 @@ export class Addresses {
     });
     this.clearErrors();
     this.showForm.set(true);
+    this.formFocus.opened('#address-form-title', 'button[actions]');
   }
 
   // Open the form filled with an existing address
@@ -168,10 +200,12 @@ export class Addresses {
     });
     this.clearErrors();
     this.showForm.set(true);
+    this.formFocus.opened('#address-form-title', 'button[actions]');
   }
 
   closeForm(): void {
     this.showForm.set(false);
+    this.formFocus.closed();
     this.editingId.set(null);
     this.clearErrors();
   }
@@ -190,7 +224,7 @@ export class Addresses {
       this.problems.set(
         Object.entries(this.form.controls)
           .filter(([name, control]) => control.invalid && FIELD_MESSAGES[name])
-          .map(([name]) => ({ fieldId: FIELD_IDS[name], message: translate(FIELD_MESSAGES[name]) })),
+          .map(([name]) => ({ fieldId: this.fieldIdOf(name), message: translate(FIELD_MESSAGES[name]) })),
       );
       return;
     }

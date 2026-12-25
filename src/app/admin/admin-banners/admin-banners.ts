@@ -14,6 +14,7 @@ import { FORM_ERRORS } from '../../directives/field-error.directive';
 
 import { recordStatusTone } from '../../utils/status-tone';
 import { FormProblems } from '../../ui/form-problems/form-problems';
+import { FormFocus } from '../../utils/form-focus';
 // The picture rules (the server checks them again)
 export const BANNER_MIN_WIDTH = 1200;
 export const BANNER_MAX_BYTES = 4 * 1024 * 1024;
@@ -102,6 +103,9 @@ export class AdminBanners implements OnInit, OnDestroy {
 
   // ---- The form ----
 
+  // Moves the keyboard focus into the form when it opens, and back to its button when it closes
+  private formFocus = new FormFocus();
+
   openForm(banner?: AdminBanner): void {
     this.editing.set(banner ?? null);
     this.submitted.set(false);
@@ -123,10 +127,12 @@ export class AdminBanners implements OnInit, OnDestroy {
       is_active: banner ? banner.is_active : this.activeCount() < this.maxActive(),
     });
     this.formOpen.set(true);
+    this.formFocus.opened('form h2', '.heading-action'); // "New" is drawn again after closing
   }
 
   cancelForm(): void {
     this.formOpen.set(false);
+    this.formFocus.closed();
     this.setPreview(null);
   }
 

@@ -65,6 +65,12 @@
             }
           </div>
 
+          @if (provincesFailed()) {
+          <!-- The province list did not arrive: "Try again" instead of an empty dropdown -->
+          <div class="full-row" id="address-province-retry" tabindex="-1">
+            <app-load-error [level]="3" [text]="'addresses.provincesFailed' | transloco" [focusOnShow]="provincesRetried()" (retry)="retryProvinces()" />
+          </div>
+          } @else {
           <div class="ui-field">
             <label for="address-province">{{ 'addresses.province' | transloco }}</label>
             <select id="address-province" formControlName="province">
@@ -80,10 +86,14 @@
               <p class="ui-field-error field-error">{{ serverError('province') }}</p>
             }
           </div>
+          }
 
           <div class="ui-field">
             <label for="address-district">{{ 'addresses.district' | transloco }}</label>
             <input id="address-district" type="text" formControlName="district" />
+            @if (form.controls.district.touched && form.controls.district.invalid) {
+              <p class="ui-field-error field-error">{{ 'addresses.errors.districtTooLong' | transloco }}</p>
+            }
             @if (serverError('district')) {
               <p class="ui-field-error field-error">{{ serverError('district') }}</p>
             }

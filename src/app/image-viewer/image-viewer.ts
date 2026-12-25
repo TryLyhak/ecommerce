@@ -105,16 +105,57 @@ export class ImageViewer implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
+    // Open as a modal: the rest of the page becomes inert (no clicks, no Tab) until it closes
+    const dialog = this.dialog();
+    if (dialog.isConnected && !dialog.open) {
+      dialog.showModal();
+    }
     this.closeButton().nativeElement.focus(); // keyboard users start inside the viewer
   }
 
   ngOnDestroy(): void {
+    // Close the modal first: while it is open the page behind cannot take the focus back
+    const dialog = this.dialog();
+    if (dialog.open) {
+      dialog.close();
+    }
     this.document.body.style.overflow = this.previousOverflow;
     this.previousFocus?.focus?.(); // back to the picture that opened it
   }
 
   close(): void {
     this.closed.emit();
+  }
+
+  // The browser wants to close the dialog (Escape): let the page close it, so everything is tidied up
+  onCancel(event: Event): void {
+    event.preventDefault();
+    this.close();
+  }
+
+  private dialog(): HTMLDialogElement {
+    return this.stage().nativeElement as HTMLDialogElement;
+  }
+
+  // Tab on the last button goes back to the first one (Shift+Tab: the other way round),
+  // so the focus stays in the viewer instead of leaving for the browser's address bar
+  private keepFocusInside(event: KeyboardEvent): void {
+    const buttons = Array.from(this.dialog().querySelectorAll<HTMLElement>('button')).filter(
+      (button) => button.getClientRects().length > 0, // only the visible ones
+    );
+    if (buttons.length === 0) {
+      return;
+    }
+    const first = buttons[0];
+    const last = buttons[buttons.length - 1];
+    const active = this.document.activeElement;
+    if (event.shiftKey && (active === first || !this.dialog().contains(active))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (active === last || !this.dialog().contains(active))) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 
   // Next (+1) or previous (-1) picture, wrapping around at the ends
@@ -283,6 +324,10 @@ export class ImageViewer implements AfterViewInit, OnDestroy {
 
   @HostListener('document:keydown', ['$event'])
   onKeyDown(event: KeyboardEvent): void {
+    if (event.key === 'Tab') {
+      this.keepFocusInside(event);
+      return;
+    }
     const actions: Record<string, () => void> = {
       Escape: () => this.close(),
       ArrowRight: () => this.step(1),

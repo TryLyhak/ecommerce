@@ -14,6 +14,7 @@ import { FORM_ERRORS } from '../directives/field-error.directive';
 import { PageHeader } from '../ui/page-header/page-header';
 import { Breadcrumbs } from '../ui/breadcrumbs/breadcrumbs';
 import { EmptyState } from '../ui/empty-state/empty-state';
+import { FormFocus } from '../utils/form-focus';
 
 @Component({
   selector: 'app-account',
@@ -94,6 +95,10 @@ export class Account {
     this.router.navigateByUrl('/');
   }
 
+  // Move the keyboard focus into each form when it opens, and back to its button when it closes
+  private profileFocus = new FormFocus();
+  private passwordFocus = new FormFocus();
+
   startEditing(): void {
     const user = this.auth.user();
     if (!user) {
@@ -108,10 +113,12 @@ export class Account {
     });
     this.clearFormErrors();
     this.editing.set(true);
+    this.profileFocus.opened('#profile-name', '#edit-profile-button');
   }
 
   cancelEditing(): void {
     this.editing.set(false);
+    this.profileFocus.closed();
     this.clearFormErrors();
   }
 
@@ -138,6 +145,7 @@ export class Account {
       .subscribe({
         next: () => {
           this.editing.set(false);
+          this.profileFocus.closed();
           showToast('success', translate('account.updated'));
         },
         error: (err) => this.handleUpdateError(err),
@@ -153,10 +161,12 @@ export class Account {
     this.passwordFormError.set('');
     this.passwordServerErrors.set({});
     this.changingPassword.set(true);
+    this.passwordFocus.opened('#pw-current', '#change-password-button');
   }
 
   cancelChangingPassword(): void {
     this.changingPassword.set(false);
+    this.passwordFocus.closed();
     this.passwordForm.reset(); // never keep typed passwords around
   }
 

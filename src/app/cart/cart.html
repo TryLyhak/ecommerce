@@ -40,7 +40,7 @@
         <!-- The photo and the name link to the product page, except when the product left the shop -->
         <ng-template #photo>
           @if (line.product.main_image) {
-          <img [src]="line.product.main_image" [alt]="line.product | localized" />
+          <img [src]="line.product.main_image" [alt]="line.product | localized" width="96" height="96" [attr.loading]="$index > 1 ? 'lazy' : null" />
           } @else {
           <i class="bi bi-image" aria-hidden="true"></i>
           }
@@ -112,11 +112,12 @@
 
         <div class="item-actions">
           @if (line.issue !== 'unavailable') {
+          <!-- aria-disabled (not disabled): a switched-off button keeps the keyboard focus -->
           <div class="quantity-control" role="group" [attr.aria-label]="'cart.quantityShort' | transloco: { count: line.quantity }">
             <button
               type="button"
               (click)="changeQuantity(line, line.quantity - 1)"
-              [disabled]="busy() || line.quantity <= 1"
+              [attr.aria-disabled]="busy() || line.quantity <= 1 || null"
               [attr.aria-label]="'cart.decrease' | transloco"
             >
               <i class="bi bi-dash" aria-hidden="true"></i>
@@ -125,7 +126,7 @@
             <button
               type="button"
               (click)="changeQuantity(line, line.quantity + 1)"
-              [disabled]="busy() || line.quantity >= maxFor(line)"
+              [attr.aria-disabled]="busy() || line.quantity >= maxFor(line) || null"
               [attr.aria-label]="'cart.increase' | transloco"
               [attr.aria-describedby]="!line.issue && line.quantity >= maxFor(line) ? 'limit-' + line.id : null"
             >

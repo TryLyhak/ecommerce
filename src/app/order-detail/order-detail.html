@@ -17,8 +17,9 @@
   <h1 class="visually-hidden">{{ 'orders.order' | transloco }}</h1>
   <app-load-error [text]="errorMessage()" [focusOnShow]="retried()" (retry)="retryLoad()" />
   } @else { @if (order(); as o) { @if (justPlaced() && o.status === 'pending') {
+  <!-- A message, not a heading: the page title (h1, the order number) must come first -->
   <div class="thanks-banner">
-    <h2><i class="bi bi-check-circle" aria-hidden="true"></i> {{ 'orders.thanks' | transloco }}</h2>
+    <p class="thanks-title"><i class="bi bi-check-circle" aria-hidden="true"></i> {{ 'orders.thanks' | transloco }}</p>
     @if (o.payment_method === 'cod' && o.payment_status === 'pending') {
     <p>{{ 'orders.codReady' | transloco: { amount: (o.total | currency) } }}</p>
     } @else if (o.payment_method !== 'cod' && o.payment_status === 'pending') {

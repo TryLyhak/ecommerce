@@ -106,7 +106,7 @@
       <tr [class.busy-row]="busyId() === product.id">
         <td class="thumb-cell">
           @if (product.main_image) {
-          <img [src]="product.main_image" [alt]="product.name" class="thumb" />
+          <img [src]="product.main_image" [alt]="product.name" class="thumb" width="44" height="44" [attr.loading]="$index > 1 ? 'lazy' : null" />
           } @else {
           <div class="thumb thumb-empty"><i class="bi bi-image" aria-hidden="true"></i></div>
           }

@@ -99,7 +99,8 @@ describe('Compare page', () => {
 
   // [label, cells...] for every row
   const table = (page: HTMLElement) => {
-    const items = [...page.querySelectorAll('.compare-grid > .row-label, .compare-grid > .cell:not(.head)')];
+    // Each table row (display: contents) holds its row name and its values
+    const items = [...page.querySelectorAll('.compare-grid > .compare-row > .row-label, .compare-grid > .compare-row > .cell:not(.head)')];
     const rows: string[][] = [];
     for (const item of items) {
       if (item.classList.contains('row-label')) {

@@ -27,6 +27,7 @@ import { FORM_ERRORS } from '../../directives/field-error.directive';
 import { Pagination } from '../../ui/pagination/pagination';
 import { recordStatusTone } from '../../utils/status-tone';
 import { FormProblems } from '../../ui/form-problems/form-problems';
+import { FormFocus } from '../../utils/form-focus';
 @Component({
   selector: 'app-admin-coupons',
   // The shared admin page styles (admin-shared.css, admin-list.css...: see AdminSharedStyles)
@@ -157,6 +158,9 @@ export class AdminCoupons {
 
   // ---- The form ----
 
+  // Moves the keyboard focus into the form when it opens, and back to its button when it closes
+  private formFocus = new FormFocus();
+
   openForm(coupon?: AdminCoupon): void {
     this.editing.set(coupon ?? null);
 
@@ -184,10 +188,12 @@ export class AdminCoupons {
     this.submitted.set(false);
     this.formError.set('');
     this.formOpen.set(true);
+    this.formFocus.opened('form h2', '.heading-action'); // "New" is drawn again after closing
   }
 
   cancelForm(): void {
     this.formOpen.set(false);
+    this.formFocus.closed();
   }
 
   save(): void {
@@ -241,7 +247,7 @@ export class AdminCoupons {
     request.pipe(finalize(() => this.saving.set(false))).subscribe({
       next: () => {
         showToast('success', translate(editing ? 'admin.coupons.updated' : 'admin.coupons.created'));
-        this.formOpen.set(false);
+        this.cancelForm(); // closes it and gives the focus back
         this.load();
       },
       error: (err) => this.handleSaveError(err),

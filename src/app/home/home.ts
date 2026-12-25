@@ -13,6 +13,7 @@ import { LocalizedPipe } from '../pipes/localized.pipe';
 import { PluralKeyPipe } from '../pipes/plural-key.pipe';
 import { LineArt } from '../ui/line-art/line-art';
 import { EmptyState } from '../ui/empty-state/empty-state';
+import { scrollBehavior } from '../utils/motion';
 
 // One product row of the home page (its title and the products the server chose).
 // The id is the anchor: the header's "Best sellers" link jumps to #home-bestSellers.
@@ -142,8 +143,7 @@ export class Home {
   // The ‹ › buttons of the category row (phones): scroll by most of its width
   scrollCategories(direction: 1 | -1): void {
     const row = this.categoryRow()?.nativeElement;
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    row?.scrollBy({ left: direction * row.clientWidth * 0.8, behavior: still ? 'auto' : 'smooth' });
+    row?.scrollBy({ left: direction * row.clientWidth * 0.8, behavior: scrollBehavior() });
   }
 
   ngOnInit(): void {

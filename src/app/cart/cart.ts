@@ -73,7 +73,8 @@ export class cart {
   }
 
   changeQuantity(line: CartLine, quantity: number): void {
-    if (quantity < 1) {
+    // The buttons only look switched off (aria-disabled), so check here: busy, below 1, or above the most
+    if (this.busy() || quantity < 1 || (quantity > line.quantity && quantity > this.maxFor(line))) {
       return;
     }
     this.run(this.store.setQuantity(line.id, quantity));
@@ -135,12 +136,6 @@ export class cart {
       return;
     }
 
-    // Honest placeholder: no fake payment. Real checkout is built in the next phase.
-    // Swal.fire({
-    //   icon: 'info',
-    //   title: 'Checkout is coming soon',
-    //   text: 'Your cart is saved to your account. Ordering and payment will be available in the next update.',
-    // });
     this.router.navigateByUrl('/checkout');
   }
 

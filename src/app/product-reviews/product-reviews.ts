@@ -171,6 +171,30 @@ export class ProductReviews {
     this.ratingError.set('');
   }
 
+  // The star reached with Tab: the chosen one, or the first while none is chosen
+  readonly tabStar = computed(() => this.formRating() || 1);
+
+  // Like radio buttons: the arrow keys, Home and End move to another star and choose it
+  onStarKey(event: KeyboardEvent, stars: number): void {
+    const count = this.pickerStars.length;
+    const moves: Record<string, number> = {
+      ArrowRight: stars + 1,
+      ArrowDown: stars + 1,
+      ArrowLeft: stars - 1,
+      ArrowUp: stars - 1,
+      Home: 1,
+      End: count,
+    };
+    if (!(event.key in moves)) {
+      return;
+    }
+    event.preventDefault(); // the arrows must not scroll the page
+    const next = ((moves[event.key] - 1 + count) % count) + 1; // past the last star: back to the first
+    this.setRating(next);
+    const group = (event.currentTarget as HTMLElement).parentElement;
+    group?.querySelectorAll<HTMLElement>('[role="radio"]')[next - 1]?.focus();
+  }
+
   submit(): void {
     if (this.saving()) {
       return;

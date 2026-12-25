@@ -119,6 +119,7 @@
       "mergeFailed": "Account created, but your cart could not be merged. Please try again.",
       "errors": {
         "name": "Please enter your name.",
+        "phoneTooLong": "Phone number must be 20 characters or fewer.",
         "passwordMin": "Your password needs at least 8 characters, with at least one letter and one number.",
         "mismatch": "The two passwords do not match.",
         "confirmRequired": "Please type your new password again."
@@ -630,6 +631,7 @@
     "phone": "Phone",
     "province": "Province",
     "chooseProvince": "Choose a province",
+    "provincesFailed": "The list of provinces could not be loaded.",
     "district": "District (optional)",
     "street": "Street, house number and landmarks",
     "useDefault": "Use as my default address",
@@ -643,6 +645,7 @@
       "recipient": "Please enter the recipient's name.",
       "phone": "Please enter a valid phone number, for example 012 345 678.",
       "province": "Please choose a province.",
+      "districtTooLong": "District must be 255 characters or fewer.",
       "street": "Please enter the street address."
     },
     "saved": "Address saved",
