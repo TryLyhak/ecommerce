@@ -1,6 +1,6 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, DeferBlockBehavior, DeferBlockState, TestBed } from '@angular/core/testing';
 import { computed, signal } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { of } from 'rxjs';
@@ -8,6 +8,16 @@ import { translocoTesting } from '../../testing/transloco-testing';
 import { AuthService } from '../services/auth.service';
 import { CartStore } from '../services/cart-store.service';
 import { Navbar } from './navbar';
+
+// The mini cart and the bell load later (@defer): wait until the element is on the page
+async function waitFor(fixture: ComponentFixture<Navbar>, selector: string): Promise<Element | null> {
+  const page: HTMLElement = fixture.nativeElement;
+  for (let i = 0; i < 100 && !page.querySelector(selector); i++) {
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    fixture.detectChanges();
+  }
+  return page.querySelector(selector);
+}
 
 // A small stand-in for AuthService: only what the navbar reads
 function fakeAuth(options: { loggedIn: boolean; staff?: boolean; name?: string }) {
@@ -206,16 +216,32 @@ describe('Navbar cart count for screen readers', () => {
     return { fixture, page, liveText };
   };
 
-  it('opens the mini cart from the cart button', () => {
+  it('opens the mini cart from the cart button', async () => {
     const { fixture, page } = setup();
     lines.set([line(1, 2)]);
     fixture.detectChanges();
 
+    expect(page.querySelector('app-mini-cart')).toBeNull(); // not there before the first click
     (page.querySelector('.cart-button') as HTMLButtonElement).click();
     fixture.detectChanges();
 
+    expect((await waitFor(fixture, '.mini-line'))?.textContent).toContain('Mug');
     expect(fixture.componentInstance.cartOpen()).toBeTrue();
-    expect(page.querySelector('.mini-line')!.textContent).toContain('Mug');
+    expect(page.querySelector<HTMLDialogElement>('app-mini-cart dialog')!.open).toBeTrue();
+  });
+
+  it('opens the cart page when the code of the mini cart could not be downloaded', async () => {
+    TestBed.configureTestingModule({ deferBlockBehavior: DeferBlockBehavior.Manual });
+    const { fixture, page } = setup();
+    const navigate = spyOn(TestBed.inject(Router), 'navigateByUrl').and.resolveTo(true);
+    const miniCart = (await fixture.getDeferBlocks()).at(-1)!; // the last @defer in the header
+    await miniCart.render(DeferBlockState.Error);
+    expect(navigate).not.toHaveBeenCalled(); // only after a click
+
+    (page.querySelector('.cart-button') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(navigate).toHaveBeenCalledOnceWith('/cart');
+    expect(fixture.componentInstance.cartOpen()).toBeFalse(); // the next click works again
   });
 
   it('names the cart link with its count ("Cart, 2 items")', () => {
@@ -248,6 +274,47 @@ describe('Navbar cart count for screen readers', () => {
     fixture.detectChanges();
     expect(liveText()).toBe('Cart, 1 item');
   });
+});
+
+describe('Navbar notification bell (customers only)', () => {
+  const setup = (who: { loggedIn: boolean; staff?: boolean }, deferBlockBehavior: DeferBlockBehavior) => {
+    const auth = fakeAuth(who);
+    auth.profileLoaded.set(who.loggedIn);
+    TestBed.configureTestingModule({
+      imports: [Navbar, translocoTesting()],
+      deferBlockBehavior,
+      providers: [
+        provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting(), // the bell asks for notifications: never the real API
+        { provide: AuthService, useValue: auth },
+      ],
+    });
+    const fixture = TestBed.createComponent(Navbar);
+    fixture.detectChanges();
+    return { auth, fixture, page: fixture.nativeElement as HTMLElement };
+  };
+
+  it('shows a signed-in customer the bell once its code has loaded, and hides it after signing out', async () => {
+    const { auth, fixture, page } = setup({ loggedIn: true }, DeferBlockBehavior.Playthrough);
+    expect(await waitFor(fixture, 'app-notification-bell .bell-button')).not.toBeNull();
+
+    auth.profileLoaded.set(false); // what signing out does
+    fixture.detectChanges();
+    expect(page.querySelector('app-notification-bell')).toBeNull();
+  });
+
+  for (const { name, who } of [
+    { name: 'a visitor', who: { loggedIn: false } },
+    { name: 'staff (their bell is in the admin)', who: { loggedIn: true, staff: true } },
+  ]) {
+    it(`never shows ${name} the bell, even when its code is there`, async () => {
+      const { fixture, page } = setup(who, DeferBlockBehavior.Manual);
+      const [bell] = await fixture.getDeferBlocks(); // the first @defer in the header
+      await bell.render(DeferBlockState.Complete);
+      expect(page.querySelector('app-notification-bell')).toBeNull();
+    });
+  }
 });
 
 describe('Navbar menu data (categories, "Hot", free delivery)', () => {

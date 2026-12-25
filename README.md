@@ -112,8 +112,8 @@ Set on the API (`PAYMENT_MODE` in its `.env`): `simulated` (a pretend bank, for 
 
 ## Known issues
 
-- The initial bundle is about 503 kB (144 kB compressed), over the 500 kB budget: a build warning, not an error.
-  It was 497 kB before the security update to Angular 20.3; making it smaller is a separate step.
+- The initial bundle is about 484 kB (138 kB compressed), under the 500 kB budget. The mini cart and the
+  notification bell are not part of it: they load later (`@defer` in `navbar.html`).
 - `admin-chat.css` (6.0 kB) and `navbar.css` (6.0 kB) are over the 5 kB component style budget (warnings).
 - `product-detail.css` is close to its budget and has failed the production build before.
 - Brand filter: brands are matched by their exact spelling (letter case ignored), so "Home&Co" and "Home & Co" are two brands.

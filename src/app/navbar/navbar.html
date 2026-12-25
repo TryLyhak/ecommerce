@@ -64,8 +64,12 @@
     </form>
 
     <div class="header-actions">
-      @if (showBell()) {
-        <app-notification-bell />
+      <!-- The bell's code is not part of the first download: it comes once someone is signed in.
+           The @if inside takes the bell away again after signing out. -->
+      @defer (when showBell(); prefetch when auth.isLoggedIn()) {
+        @if (showBell()) {
+          <app-notification-bell />
+        }
       }
 
       @if (auth.isLoggedIn()) {
@@ -298,4 +302,10 @@
   </div>
 </app-drawer>
 
-<app-mini-cart [(open)]="cartOpen" />
+<!-- The mini cart's code downloads when the browser is idle, and shows on the first click on the cart button -->
+@defer (when cartOpen(); prefetch on idle) {
+  <app-mini-cart [(open)]="cartOpen" />
+} @error {
+  <!-- Its code could not be downloaded: the cart button opens the cart page instead (see navbar.ts) -->
+  <span #miniCartFailed hidden></span>
+}

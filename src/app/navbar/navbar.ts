@@ -99,6 +99,16 @@ export class Navbar {
   private readonly accountBox = viewChild<ElementRef<HTMLElement>>('accountBox');
   private readonly accountToggle = viewChild<ElementRef<HTMLButtonElement>>('accountToggle');
 
+  // The mini cart's code could not be downloaded (offline, or the shop was just updated):
+  // the cart button opens the full cart page, so it always does something
+  private readonly miniCartFailed = viewChild<ElementRef<HTMLElement>>('miniCartFailed');
+  private readonly openCartPage = effect(() => {
+    if (this.miniCartFailed() && this.cartOpen()) {
+      this.cartOpen.set(false);
+      this.router.navigateByUrl('/cart');
+    }
+  });
+
   // Read out by screen readers when the cart count changes (an empty text says nothing)
   cartAnnouncement = signal<number | null>(null);
   private shownCount: number | null = null;
