@@ -175,6 +175,6 @@ describe('shop routes', () => {
     await new Promise((resolve) => setTimeout(resolve, 50));
 
     expect(router.url).toBe('/product-page');
-    expect(scroller.scrollToPosition).toHaveBeenCalledWith([0, 1200]);
+    expect(scroller.scrollToPosition.calls.mostRecent().args[0]).toEqual([0, 1200]);
   });
 });
