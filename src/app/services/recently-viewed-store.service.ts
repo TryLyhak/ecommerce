@@ -5,6 +5,7 @@ import { environment } from '../../environments/environment';
 import { Product } from '../models/product.model';
 import { AuthService } from './auth.service';
 import { CatalogService } from './catalog.service';
+import { readStored, removeStored, writeStored } from '../utils/browser-storage';
 
 // A guest's list in the browser: the newest first
 export const GUEST_VIEWED_KEY = 'scott_recently_viewed';
@@ -74,7 +75,7 @@ export class RecentlyViewedStore {
   clear(): Observable<unknown> {
     const request: Observable<unknown> = this.auth.isLoggedIn()
       ? this.http.delete(this.url)
-      : of(localStorage.removeItem(GUEST_VIEWED_KEY));
+      : of(removeStored(GUEST_VIEWED_KEY));
 
     return request.pipe(tap(() => this.products.set([])));
   }
@@ -89,7 +90,7 @@ export class RecentlyViewedStore {
 
     const items = views.map((view) => ({ product_id: view.id, viewed_at: view.viewed_at }));
     return this.http.post(`${this.url}/merge`, { items }).pipe(
-      tap(() => localStorage.removeItem(GUEST_VIEWED_KEY)),
+      tap(() => removeStored(GUEST_VIEWED_KEY)),
       map(() => undefined),
       catchError(() => of(undefined)),
     );
@@ -122,7 +123,7 @@ export class RecentlyViewedStore {
   private readGuest(): GuestView[] {
     let saved: unknown;
     try {
-      saved = JSON.parse(localStorage.getItem(GUEST_VIEWED_KEY) ?? '[]');
+      saved = JSON.parse(readStored(GUEST_VIEWED_KEY) ?? '[]');
     } catch {
       return [];
     }
@@ -144,6 +145,6 @@ export class RecentlyViewedStore {
   }
 
   private saveGuest(views: GuestView[]): void {
-    localStorage.setItem(GUEST_VIEWED_KEY, JSON.stringify(views.slice(0, VIEWED_KEEP)));
+    writeStored(GUEST_VIEWED_KEY, JSON.stringify(views.slice(0, VIEWED_KEEP)));
   }
 }

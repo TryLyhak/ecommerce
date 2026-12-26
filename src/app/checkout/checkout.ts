@@ -82,6 +82,8 @@ export class Checkout implements OnDestroy {
   quote = signal<DeliveryQuote | null>(null); // the discount, fee and total, worked out by the server
   quoteLoading = signal(false);
   quoteError = signal('');
+  quoteCanRetry = signal(false); // asking again can help (no connection, server error, too many requests)
+  quoteRetried = signal(false); // "Try again" was pressed for the fee (for the keyboard focus)
   pageLoading = signal(true);
   loadError = signal('');
   retried = signal(false); // "Try again" was pressed (for the keyboard focus)
@@ -260,6 +262,7 @@ export class Checkout implements OnDestroy {
           }
           this.quote.set(quote);
           this.quoteLoading.set(false);
+          this.quoteError.set(''); // an earlier failed fee must not hide the new total
           this.appliedCoupon.set(quote.discount?.code ?? code.toUpperCase());
           this.couponInput.set('');
           showToast('success', translate('checkout.couponToast'));
@@ -369,8 +372,13 @@ export class Checkout implements OnDestroy {
     this.loadQuote();
   }
 
+  // "Try again" after the delivery fee could not be loaded. The address, coupon, points and note stay.
+  retryQuote(): void {
+    this.loadQuote(true);
+  }
+
   // Ask the server for the discount, the delivery fee and the total for the chosen address
-  private loadQuote(): void {
+  private loadQuote(retried = false): void {
     const addressId = this.selectedAddressId();
 
     if (addressId === null || this.cart.lines().length === 0) {
@@ -381,6 +389,7 @@ export class Checkout implements OnDestroy {
     const requestNumber = ++this.quoteRequest;
     this.quoteLoading.set(true);
     this.quoteError.set('');
+    this.quoteRetried.set(retried);
     this.quote.set(null);
 
     this.deliveryService.getQuote(addressId, this.appliedCoupon(), this.appliedPoints()).subscribe({
@@ -388,6 +397,9 @@ export class Checkout implements OnDestroy {
         if (requestNumber === this.quoteRequest) {
           this.quote.set(quote);
           this.quoteLoading.set(false);
+          if (retried) {
+            this.focusDeliveryHeading();
+          }
         }
       },
       error: (err) => {
@@ -400,21 +412,38 @@ export class Checkout implements OnDestroy {
         if (this.appliedCoupon() && this.isCouponError(err)) {
           this.couponError.set(apiErrorMessage(err));
           this.appliedCoupon.set(null);
-          this.loadQuote();
+          this.loadQuote(retried);
           return;
         }
 
         // The points do not fit any more (the cart or the balance changed): drop them too
         if (this.appliedPoints() && this.isPointsError(err)) {
           this.dropPoints(err);
-          this.loadQuote();
+          this.loadQuote(retried);
           return;
         }
 
         this.quoteError.set(apiErrorMessage(err));
+        this.quoteCanRetry.set(this.isTemporaryError(err));
         this.quoteLoading.set(false);
       },
     });
+  }
+
+  // The "Try again" button is gone after it worked: put the keyboard focus on the Delivery heading,
+  // unless the customer has already moved to another part of the page
+  private focusDeliveryHeading(): void {
+    setTimeout(() => {
+      if (document.activeElement === document.body) {
+        document.getElementById('part-delivery')?.focus();
+      }
+    });
+  }
+
+  // True when the same question can get a better answer later: no connection (0), too many
+  // requests (429) or a server error (5xx). "We do not deliver there" (422) stays the same.
+  private isTemporaryError(err: unknown): boolean {
+    return err instanceof HttpErrorResponse && (err.status === 0 || err.status === 429 || err.status >= 500);
   }
 
   // True when the server refused because of the coupon (not because of the address)

@@ -21,6 +21,7 @@ import {
   MergeResponse,
 } from '../models/cart.model';
 import { apiErrorMessage } from '../utils/api-error';
+import { readStored, removeStored, writeStored } from '../utils/browser-storage';
 
 import { translate } from '@jsverse/transloco';
 @Injectable({
@@ -218,7 +219,7 @@ export class CartStore {
       .pipe(
         tap((response) => {
           // Only forget the browser cart once the server has it
-          localStorage.removeItem(this.guestKey);
+          removeStored(this.guestKey);
           this.applyServerCart(response.data);
         }),
       );
@@ -326,7 +327,7 @@ export class CartStore {
 
   private readGuestCart(): GuestCartLine[] {
     try {
-      const saved = JSON.parse(localStorage.getItem(this.guestKey) ?? '[]');
+      const saved = JSON.parse(readStored(this.guestKey) ?? '[]');
       return Array.isArray(saved) ? saved : [];
     } catch {
       return []; // damaged data: start with an empty cart
@@ -334,7 +335,7 @@ export class CartStore {
   }
 
   private saveGuestCart(guest: GuestCartLine[]): void {
-    localStorage.setItem(this.guestKey, JSON.stringify(guest));
+    writeStored(this.guestKey, JSON.stringify(guest));
     this.applyGuestCart(guest);
   }
 }

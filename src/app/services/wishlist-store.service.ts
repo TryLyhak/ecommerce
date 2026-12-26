@@ -11,6 +11,7 @@ import { Observable, catchError, map, of, tap } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { AuthService } from './auth.service';
 import { Product } from '../models/product.model';
+import { readStored, removeStored, writeStored } from '../utils/browser-storage';
 
 // Where a visitor's heart tap waits while they sign in
 const PENDING_KEY = 'scott-pending-wishlist';
@@ -75,14 +76,14 @@ export class WishlistStore {
   // A visitor tapped a heart: remember the product until they have signed in.
   // sessionStorage: kept for this tab only, and gone when the tab is closed.
   rememberForAfterSignIn(productId: number): void {
-    sessionStorage.setItem(PENDING_KEY, String(productId));
+    writeStored(PENDING_KEY, String(productId), 'session');
   }
 
   // After signing in: save the remembered product (if any), then forget it.
   // Emits true when a product was saved. A failure is not shown: the heart simply stays empty.
   savePendingAfterSignIn(): Observable<boolean> {
-    const productId = Number(sessionStorage.getItem(PENDING_KEY));
-    sessionStorage.removeItem(PENDING_KEY);
+    const productId = Number(readStored(PENDING_KEY, 'session'));
+    removeStored(PENDING_KEY, 'session');
 
     if (!Number.isInteger(productId) || productId <= 0) {
       return of(false);

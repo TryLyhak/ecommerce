@@ -329,4 +329,98 @@ describe('Checkout quote answers', () => {
     fixture.detectChanges();
     expect(refreshes).toBe(2);
   });
+
+  // ---- WEB-16: "Try again" when the delivery fee could not be loaded ----
+  const serverError = new HttpErrorResponse({ status: 500 });
+  const element = () => fixture.nativeElement as HTMLElement;
+  const retryButton = () => element().querySelector<HTMLButtonElement>('app-load-error button');
+  const pressTryAgain = () => {
+    retryButton()!.click();
+    fixture.detectChanges();
+  };
+  // Keyboard focus only works while the page is in the document, and it moves a moment later
+  const putInDocument = () => document.body.appendChild(element());
+  const nextMoment = () => new Promise((resolve) => setTimeout(resolve, 20));
+
+  it('WEB-16: a failed delivery fee offers one Try again, which keeps every choice', async () => {
+    render();
+    putInDocument();
+    answer(0, quoteFor(8));
+    component.selectAddress(9);
+    component.appliedCoupon.set('SAVE5');
+    component.appliedPoints.set(100);
+    component.note.set('Ring twice');
+    answer(1, serverError);
+
+    expect(element().querySelectorAll('app-load-error').length).toBe(1);
+    expect(component.canPlaceOrder()).toBeFalse();
+
+    pressTryAgain();
+    expect(requests[2]).toEqual(jasmine.objectContaining({ addressId: 9, coupon: 'SAVE5', points: 100 }));
+    answer(2, quoteFor(9));
+    await nextMoment();
+
+    expect(retryButton()).toBeNull();
+    expect(component.note()).toBe('Ring twice');
+    expect(component.canPlaceOrder()).toBeTrue();
+    expect(document.activeElement?.id).toBe('part-delivery');
+  });
+
+  it('WEB-16: when it fails again, the new button takes the focus; choosing an address does not', async () => {
+    render();
+    putInDocument();
+    answer(0, serverError);
+    pressTryAgain();
+    answer(1, serverError);
+    await nextMoment();
+    expect(retryButton()).not.toBeNull();
+    expect(document.activeElement).toBe(retryButton());
+
+    const work = element().querySelectorAll<HTMLInputElement>('input[name="address"]')[1];
+    work.focus();
+    component.selectAddress(9);
+    answer(2, serverError);
+    await nextMoment();
+    expect(document.activeElement).toBe(work);
+  });
+
+  it('WEB-16: a customer who moved on while it loads keeps the focus', async () => {
+    render();
+    putInDocument();
+    answer(0, serverError);
+    pressTryAgain();
+    const note = element().querySelector<HTMLTextAreaElement>('#checkout-note')!;
+    note.focus();
+    answer(1, quoteFor(8));
+    await nextMoment();
+    expect(document.activeElement).toBe(note);
+  });
+
+  it('WEB-16: Try again also for no connection and too many requests', () => {
+    for (const status of [0, 429, 503]) {
+      TestBed.resetTestingModule();
+      render();
+      answer(0, new HttpErrorResponse({ status }));
+      expect(retryButton()).withContext(`status ${status}`).not.toBeNull();
+    }
+  });
+
+  it('WEB-16: only the message when trying again cannot help', () => {
+    render();
+    answer(0, new HttpErrorResponse({ status: 422, error: { message: 'We do not deliver there yet.' } }));
+    expect(retryButton()).toBeNull();
+    expect(element().querySelector('[aria-labelledby="part-delivery"]')?.textContent).toContain('We do not deliver there yet.');
+  });
+
+  it('WEB-16: a coupon that works after a failed fee also clears the old error', () => {
+    render();
+    answer(0, serverError);
+    component.couponInput.set('SAVE5');
+    component.applyCoupon();
+    answer(1, quoteFor(8, { total: 15, discount: { code: 'SAVE5', amount: 5 } as DeliveryQuote['discount'] }));
+
+    expect(component.canPlaceOrder()).toBeTrue();
+    expect(element().querySelector('.ui-summary-total')?.textContent).toContain('15');
+    expect(element().textContent).not.toContain('Something went wrong');
+  });
 });

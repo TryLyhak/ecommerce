@@ -15,6 +15,7 @@ import {
   ChangePasswordRequest,
   MessageResponse,
 } from '../models/auth.model';
+import { clearMemoryFallback, readStored, removeStored, writeStored } from '../utils/browser-storage';
 
 // Signed in or registered, but the profile (GET /auth/me) did not load, even after a second try
 export class ProfileLoadError extends Error {}
@@ -29,7 +30,7 @@ export class AuthService {
 
   // The session state, kept in Signals so the templates update automatically
   private tokenSignal = signal<string | null>(
-    localStorage.getItem(this.tokenKey),
+    readStored(this.tokenKey), // null when the browser blocks storage
   );
   readonly user = signal<AuthUser | null>(null);
   readonly roles = signal<string[]>([]);
@@ -123,7 +124,12 @@ export class AuthService {
   logout(): Observable<unknown> {
     return this.http
       .post(`${this.apiUrl}/auth/logout`, {})
-      .pipe(finalize(() => this.clearSession()));
+      .pipe(
+        finalize(() => {
+          this.clearSession();
+          clearMemoryFallback(); // nothing of this customer stays when storage is blocked
+        }),
+      );
   }
 
   // The API answered 401 for this token (expired or deleted). Called by the interceptor.
@@ -136,8 +142,8 @@ export class AuthService {
       return false;
     }
 
-    if (localStorage.getItem(this.tokenKey) === rejectedToken) {
-      localStorage.removeItem(this.tokenKey);
+    if (readStored(this.tokenKey) === rejectedToken) {
+      removeStored(this.tokenKey);
     }
     this.forgetUser();
     return true;
@@ -145,7 +151,7 @@ export class AuthService {
 
   // Forget the token and everything we know about the user
   clearSession(): void {
-    localStorage.removeItem(this.tokenKey);
+    removeStored(this.tokenKey);
     this.forgetUser();
   }
 
@@ -159,7 +165,7 @@ export class AuthService {
   }
 
   private saveToken(token: string): void {
-    localStorage.setItem(this.tokenKey, token);
+    writeStored(this.tokenKey, token);
     this.tokenSignal.set(token);
   }
 }

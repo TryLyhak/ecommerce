@@ -92,7 +92,10 @@
           @if (quoteLoading()) {
           <p class="part-text">{{ 'checkout.calculating' | transloco }}</p>
           } @else if (quoteError()) {
+          <!-- With "Try again" (below) the message is shown there, so it is not read out twice -->
+          @if (!quoteCanRetry()) {
           <p class="ui-field-error"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ quoteError() }}</p>
+          }
           } @else {
           @if (quote(); as q) {
           <p class="delivery-line">
@@ -110,6 +113,9 @@
           }
           }
         </div>
+        @if (quoteError() && quoteCanRetry() && !quoteLoading()) {
+        <app-load-error [level]="3" [text]="quoteError()" [focusOnShow]="quoteRetried()" (retry)="retryQuote()" />
+        }
       </section>
 
       <!-- 3. Payment: the server says which methods work right now -->

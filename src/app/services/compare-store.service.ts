@@ -4,6 +4,7 @@ import { Observable, catchError, defer, map, of, tap, throwError } from 'rxjs';
 import { translate } from '@jsverse/transloco';
 import { environment } from '../../environments/environment';
 import { AuthService } from './auth.service';
+import { readStored, removeStored, writeStored } from '../utils/browser-storage';
 
 // A guest's compare list in this browser (product ids, oldest first)
 export const GUEST_COMPARE_KEY = 'scott_compare';
@@ -119,7 +120,7 @@ export class CompareStore {
     }
     return this.http.post<{ data: number[]; not_added: number }>(`${this.url}/merge`, { ids }).pipe(
       tap((response) => {
-        localStorage.removeItem(GUEST_COMPARE_KEY);
+        removeStored(GUEST_COMPARE_KEY);
         this.ids.set(response.data);
       }),
       map((response) => response.not_added),
@@ -132,7 +133,7 @@ export class CompareStore {
   private readGuest(): number[] {
     let saved: unknown;
     try {
-      saved = JSON.parse(localStorage.getItem(GUEST_COMPARE_KEY) ?? '[]');
+      saved = JSON.parse(readStored(GUEST_COMPARE_KEY) ?? '[]');
     } catch {
       return [];
     }
@@ -145,7 +146,7 @@ export class CompareStore {
 
   private saveGuest(ids: number[]): void {
     const clean = ids.slice(0, COMPARE_MAX);
-    localStorage.setItem(GUEST_COMPARE_KEY, JSON.stringify(clean));
+    writeStored(GUEST_COMPARE_KEY, JSON.stringify(clean));
     this.ids.set(clean);
   }
 }
