@@ -56,6 +56,8 @@ const FOCUS_RETURN_MS = 100;
  * closing animation) AND the focus given back. Without this, a pop-up closed at the end of one
  * test kept working during the next test: it moved the focus away, or a new pop-up opened
  * while the old one was still closing (the flaky drawer and pop-up tests).
+ * It also makes sweetalert2 forget the button it remembered: a toast that opens right after a pop-up
+ * closed cancels the focus return, and the NEXT pop-up would give the focus to that old button.
  * `appeared`: a pop-up was shown during the test (it may already be gone, with its focus
  * return still waiting).
  */
@@ -73,6 +75,10 @@ export async function settlePopups(appeared = !!document.querySelector('.swal2-c
     Swal.getPopup()?.dispatchEvent(new AnimationEvent('animationend'));
     await waitUntil(() => !document.querySelector('.swal2-container'), 'the pop-up to leave the page');
   }
+  // One empty pop-up, opened and closed at once: its own focus return (waited for below) uses up
+  // the remembered button. No extra waiting, and nothing is left for the next test.
+  void Swal.fire({ showClass: { popup: '' }, hideClass: { popup: '' } });
+  Swal.close();
   await new Promise((resolve) => setTimeout(resolve, FOCUS_RETURN_MS + 20));
 }
 

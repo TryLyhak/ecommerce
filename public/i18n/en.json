@@ -117,6 +117,7 @@
       "haveAccount": "Already have an account?",
       "signIn": "Sign in",
       "mergeFailed": "Account created, but your cart could not be merged. Please try again.",
+      "profileFailed": "Your account was created, but we could not sign you in. Please use the Sign in link below.",
       "errors": {
         "name": "Please enter your name.",
         "phoneTooLong": "Phone number must be 20 characters or fewer.",

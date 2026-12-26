@@ -1,8 +1,13 @@
 import { ApplicationRef, signal } from '@angular/core';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { Observable, of } from 'rxjs';
 import Swal from 'sweetalert2';
+import en from '../../public/i18n/en.json';
+import km from '../../public/i18n/km.json';
+import { environment } from '../environments/environment';
 import { translocoTesting } from '../testing/transloco-testing';
 import { Login } from './login/login';
 import { Product } from './models/product.model';
@@ -150,5 +155,105 @@ describe('Sign-in pages and small pages', () => {
       expect(document.activeElement?.getAttribute('tabindex')).toBe('-1');
       fixture.nativeElement.remove();
     });
+  });
+});
+
+// WEB-03: the account is created (or the password is right), but the profile (GET /auth/me) does not
+// load. The visitor must never stay half signed in.
+describe('Signing in when the profile does not load', () => {
+  const tokenKey = 'scott_auth_token';
+  const me = `${environment.apiUrl}/auth/me`;
+  const profile = { user: { id: 1, name: 'Dara', language: 'en' }, roles: ['customer'], permissions: [] };
+  const serverError = { status: 500, statusText: 'Server Error' };
+  let http: HttpTestingController;
+  let cart: { syncAfterSignIn: jasmine.Spy };
+  let postSignIn: { finish: jasmine.Spy };
+
+  beforeEach(() => {
+    localStorage.removeItem(tokenKey);
+    cart = { syncAfterSignIn: jasmine.createSpy('syncAfterSignIn').and.returnValue(of(null)) };
+    postSignIn = { finish: jasmine.createSpy('finish') };
+    TestBed.configureTestingModule({
+      imports: [translocoTesting()],
+      providers: [
+        provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: CartStore, useValue: cart },
+        { provide: PostSignIn, useValue: postSignIn },
+        { provide: LanguageService, useValue: { lang: signal('en') } },
+      ],
+    });
+    http = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => {
+    http.verify();
+    localStorage.removeItem(tokenKey);
+  });
+
+  // Fills in the register form and sends it; the API creates the account
+  const register = () => {
+    const fixture = TestBed.createComponent(Register);
+    fixture.componentInstance.form.patchValue({
+      name: 'Dara',
+      email: 'dara@test.com',
+      password: 'Abcdefg1',
+      password_confirmation: 'Abcdefg1',
+    });
+    fixture.detectChanges();
+    const page: HTMLElement = fixture.nativeElement;
+    page.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
+    http.expectOne(`${environment.apiUrl}/auth/register`).flush({ token: 'new-token' });
+    return { fixture, page };
+  };
+
+  it('register: asks twice, then signs out fully and says the account was created', () => {
+    const { fixture, page } = register();
+    http.expectOne(me).flush(null, serverError);
+    http.expectOne(me).flush(null, serverError); // the second try
+    fixture.detectChanges();
+
+    expect(TestBed.inject(AuthService).isLoggedIn()).toBeFalse();
+    expect(localStorage.getItem(tokenKey)).toBeNull();
+    expect(cart.syncAfterSignIn).not.toHaveBeenCalled();
+    expect(page.querySelector('.form-error')?.textContent?.trim()).toBe(
+      'Your account was created, but we could not sign you in. Please use the Sign in link below.',
+    );
+    expect(page.querySelector('.auth-switch a')?.getAttribute('href')).toBe('/login');
+    expect(page.querySelector<HTMLButtonElement>('button[type="submit"]')!.disabled).toBeFalse();
+  });
+
+  it('register: signs in as usual when the second try works', () => {
+    const { page } = register();
+    http.expectOne(me).flush(null, serverError);
+    http.expectOne(me).flush(profile);
+
+    expect(TestBed.inject(AuthService).isLoggedIn()).toBeTrue();
+    expect(postSignIn.finish).toHaveBeenCalledTimes(1);
+    expect(page.querySelector('.form-error')).toBeNull();
+  });
+
+  it('sign in: still asks twice, then signs out fully with its own message', () => {
+    const fixture = TestBed.createComponent(Login);
+    fixture.componentInstance.form.patchValue({ email: 'dara@test.com', password: 'Abcdefg1' });
+    fixture.detectChanges();
+    const page: HTMLElement = fixture.nativeElement;
+    page.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
+    http.expectOne(`${environment.apiUrl}/auth/login`).flush({ token: 'new-token' });
+    http.expectOne(me).flush(null, serverError);
+    http.expectOne(me).flush(null, serverError);
+    fixture.detectChanges();
+
+    expect(TestBed.inject(AuthService).isLoggedIn()).toBeFalse();
+    expect(localStorage.getItem(tokenKey)).toBeNull();
+    expect(page.querySelector('.form-error')?.textContent).toContain('so you are not signed in');
+  });
+
+  it('the register message names the link with the same words as the link itself (EN and KM)', () => {
+    for (const texts of [en, km]) {
+      const register = texts.auth.register as { signIn: string; profileFailed?: string };
+      expect(register.profileFailed).toContain(register.signIn);
+    }
   });
 });

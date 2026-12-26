@@ -16,7 +16,7 @@ import {
   MessageResponse,
 } from '../models/auth.model';
 
-// The password was right, but the profile (GET /auth/me) did not load, even after a second try
+// Signed in or registered, but the profile (GET /auth/me) did not load, even after a second try
 export class ProfileLoadError extends Error {}
 
 @Injectable({
@@ -56,18 +56,7 @@ export class AuthService {
       .post<AuthResponse>(`${this.apiUrl}/auth/login`, credentials)
       .pipe(
         tap((response) => this.saveToken(response.token)),
-        // The profile is asked once more if it fails. If it still fails, the sign-in is undone
-        // (no half-signed-in state) and the login page explains it.
-        switchMap(() =>
-          this.loadCurrentUser().pipe(
-            // Once more for a network or server error (not for 401/403/429: asking again won't help)
-            retry({ count: 1, delay: (err) => (err?.status === 0 || err?.status >= 500 ? of(true) : throwError(() => err)) }),
-            catchError(() => {
-              this.clearSession();
-              return throwError(() => new ProfileLoadError());
-            }),
-          ),
-        ),
+        switchMap(() => this.loadProfileOrSignOut()),
       );
   }
 
@@ -77,8 +66,21 @@ export class AuthService {
       .post<AuthResponse>(`${this.apiUrl}/auth/register`, data)
       .pipe(
         tap((response) => this.saveToken(response.token)),
-        switchMap(() => this.loadCurrentUser()),
+        switchMap(() => this.loadProfileOrSignOut()),
       );
+  }
+
+  // The last step of signing in and registering. The profile is asked once more if it fails.
+  // If it still fails, the sign-in is undone (no half-signed-in state) and the page explains it.
+  private loadProfileOrSignOut(): Observable<MeResponse> {
+    return this.loadCurrentUser().pipe(
+      // Once more for a network or server error (not for 401/403/429: asking again won't help)
+      retry({ count: 1, delay: (err) => (err?.status === 0 || err?.status >= 500 ? of(true) : throwError(() => err)) }),
+      catchError(() => {
+        this.clearSession();
+        return throwError(() => new ProfileLoadError());
+      }),
+    );
   }
 
   // GET /auth/me: who is signed in, with roles and permissions

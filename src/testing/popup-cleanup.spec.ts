@@ -64,6 +64,24 @@ describe('Pop-up cleanup between tests', () => {
     expect(document.activeElement).toBe(other); // nothing jumps later any more
   });
 
+  it('WEB-24: forgets the old button when a toast opened right after the pop-up closed', async () => {
+    // An earlier test: a pop-up closes and a toast opens at once (e.g. "Item removed"), then its page
+    // goes away. The toast cancels the focus return, so sweetalert2 still remembers the old button.
+    const watch = watchForPopups();
+    await openPopup();
+    Swal.close();
+    void Swal.fire({ toast: true, title: 'QA toast' });
+    before.remove();
+    await finishPopups(watch);
+
+    // The next test: its pop-up gives the focus back to its own button, not to the old one
+    other.focus();
+    void Swal.fire({ title: 'QA next pop-up', showClass: { popup: '' }, hideClass: { popup: '' } });
+    await waitUntil(() => Swal.isVisible(), 'the next pop-up to open');
+    await settlePopups();
+    expect(document.activeElement).toBe(other);
+  });
+
   it('a toast still on its way when the test ends is finished too (not left for the next test)', async () => {
     TestBed.configureTestingModule({ imports: [translocoTesting()] });
     startTranslations(); // showToast() translates the close button's label

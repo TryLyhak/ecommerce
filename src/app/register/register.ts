@@ -3,7 +3,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslocoPipe, translate } from '@jsverse/transloco';
-import { AuthService } from '../services/auth.service';
+import { AuthService, ProfileLoadError } from '../services/auth.service';
 import { CartStore } from '../services/cart-store.service';
 import { PostSignIn } from '../services/post-sign-in.service';
 import { LanguageService } from '../services/language.service';
@@ -95,8 +95,13 @@ export class Register {
           },
         });
       },
-      error: (err: HttpErrorResponse) => {
+      error: (err: HttpErrorResponse | ProfileLoadError) => {
         this.submitting.set(false);
+        if (err instanceof ProfileLoadError) {
+          // The account exists, but the visitor is not signed in: say so, and point to "Sign in"
+          this.errorKey.set('auth.register.profileFailed');
+          return;
+        }
 
         if (err.status === 422 && err.error?.errors) {
           // Validation errors from Laravel, grouped by field name
