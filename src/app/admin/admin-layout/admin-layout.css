@@ -145,6 +145,24 @@
   text-align: center;
 }
 
+/* Work that waits for the staff (orders, payments, reviews): red */
+.menu-badge--work,
+.menu-dot {
+  background: var(--danger-text);
+  color: var(--on-danger);
+}
+
+/* The red dot on the phone menu button */
+.menu-dot {
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  height: 14px;
+  position: absolute;
+  right: -5px;
+  top: -5px;
+  width: 14px;
+}
+
 .menu-link.disabled {
   cursor: default;
   opacity: 0.6;
@@ -268,6 +286,7 @@
     font-size: var(--fs-lg);
     height: 40px;
     justify-content: center;
+    position: relative; /* the red dot sits on its corner */
     width: 40px;
   }
 

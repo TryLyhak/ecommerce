@@ -19,6 +19,21 @@
     "chat": "Support chat",
     "open": "Open menu",
     "close": "Close menu",
+    "openWithWork": "Open menu. There is work waiting.",
+    "waiting": {
+      "orders": {
+        "one": "{{ count }} order to handle",
+        "other": "{{ count }} orders to handle"
+      },
+      "payments": {
+        "one": "{{ count }} payment to check",
+        "other": "{{ count }} payments to check"
+      },
+      "reviews": {
+        "one": "{{ count }} review to check",
+        "other": "{{ count }} reviews to check"
+      }
+    },
     "stock": "Stock history",
     "reports": "Reports",
     "banners": "Banners",

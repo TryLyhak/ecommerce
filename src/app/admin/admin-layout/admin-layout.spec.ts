@@ -4,9 +4,13 @@ import { Router, provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { of } from 'rxjs';
+import { TranslocoService } from '@jsverse/transloco';
+import adminKm from '../../../../public/i18n/admin/km.json';
 import { translocoTesting } from '../../../testing/transloco-testing';
 import { AuthService } from '../../services/auth.service';
 import { AdminChatService } from '../../services/admin-chat.service';
+import { AdminAttentionService } from '../../services/admin-attention.service';
+import { AttentionCounts } from '../../models/admin-attention.model';
 import { NotificationBell } from '../../notification-bell/notification-bell';
 import { AdminLayout } from './admin-layout';
 
@@ -18,6 +22,14 @@ class FakeBell {
 
 @Component({ template: '' })
 class EmptyPage {}
+
+// The counts beside the menu items, without the API (the real service has its own spec)
+const fakeAttention = (counts: AttentionCounts = {}) => ({
+  counts: signal(counts),
+  hasWork: signal(Object.values(counts).some((count) => count > 0)),
+  open: jasmine.createSpy('open'),
+  close: jasmine.createSpy('close'),
+});
 
 describe('AdminLayout menu drawer (phones)', () => {
   const setup = async () => {
@@ -38,6 +50,7 @@ describe('AdminLayout menu drawer (phones)', () => {
           },
         },
         { provide: AdminChatService, useValue: { unreadTotal: signal(0), start: () => {} } },
+        { provide: AdminAttentionService, useValue: fakeAttention() },
       ],
     }).overrideComponent(AdminLayout, {
       remove: { imports: [NotificationBell] },
@@ -170,6 +183,7 @@ describe('AdminLayout menu per role', () => {
           },
         },
         { provide: AdminChatService, useValue: { unreadTotal: signal(0), start: () => {} } },
+        { provide: AdminAttentionService, useValue: fakeAttention() },
       ],
     }).overrideComponent(AdminLayout, {
       remove: { imports: [NotificationBell] },
@@ -246,5 +260,118 @@ describe('AdminLayout menu per role', () => {
     // Each page shows its title once, in its own h1
     expect(page.querySelector('.admin-topbar .topbar-title')).toBeNull();
     expect(page.querySelector('a.menu-link[href="/admin/orders"]')?.getAttribute('aria-current')).toBe('page');
+  });
+});
+
+// The red numbers beside Orders, Payments and Reviews, and the red dot on the phone menu button
+describe('AdminLayout badges for waiting work', () => {
+  const setup = (counts: AttentionCounts, chat = 0, khmer = false) => {
+    const attention = fakeAttention(counts);
+    TestBed.configureTestingModule({
+      imports: [AdminLayout, translocoTesting()],
+      providers: [
+        provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        {
+          provide: AuthService,
+          useValue: {
+            user: signal({ id: 1, name: 'QA', language: 'en' }),
+            roles: signal(['super_admin']),
+            isLoggedIn: computed(() => true),
+            hasPermission: () => true,
+            logout: () => of(null),
+          },
+        },
+        { provide: AdminChatService, useValue: { unreadTotal: signal(chat), start: () => {} } },
+        { provide: AdminAttentionService, useValue: attention },
+      ],
+    }).overrideComponent(AdminLayout, {
+      remove: { imports: [NotificationBell] },
+      add: { imports: [FakeBell] },
+    });
+    if (khmer) {
+      const transloco = TestBed.inject(TranslocoService);
+      transloco.setTranslation({ admin: adminKm }, 'km');
+      transloco.setActiveLang('km');
+    }
+    const fixture = TestBed.createComponent(AdminLayout);
+    fixture.detectChanges();
+    const page: HTMLElement = fixture.nativeElement;
+    // { '/admin/orders': '3' }: which menu items have a badge, and its text
+    const badges = () =>
+      Object.fromEntries(
+        Array.from(page.querySelectorAll('.menu-badge')).map((badge) => [
+          badge.closest('a')!.getAttribute('href'),
+          badge.textContent!.trim(),
+        ]),
+      );
+    const label = (path: string) => page.querySelector(`a[href="${path}"] .menu-badge`)?.getAttribute('aria-label');
+    const button = page.querySelector<HTMLElement>('.menu-toggle')!;
+    return { fixture, page, attention, badges, label, button };
+  };
+
+  it('shows each number beside its own menu item', () => {
+    const { badges } = setup({ orders: 3, payments: 2, reviews: 5 });
+    expect(badges()).toEqual({ '/admin/orders': '3', '/admin/payments': '2', '/admin/reviews': '5' });
+  });
+
+  it('shows no badge for zero, and none for a count the API did not send', () => {
+    const { badges, button } = setup({ orders: 0, reviews: 1 });
+    expect(badges()).toEqual({ '/admin/reviews': '1' });
+    expect(button.querySelector('.menu-dot')).not.toBeNull();
+  });
+
+  it('shows nothing at all while loading or when nothing waits', () => {
+    const { badges, button } = setup({});
+    expect(badges()).toEqual({});
+    expect(button.querySelector('.menu-dot')).toBeNull();
+    expect(button.getAttribute('aria-label')).toBe('Open menu');
+  });
+
+  it('shows 99 as 99 and more as 99+, but reads the exact number', () => {
+    const { badges, label } = setup({ orders: 99, payments: 100 });
+    expect(badges()).toEqual({ '/admin/orders': '99', '/admin/payments': '99+' });
+    expect(label('/admin/payments')).toBe('100 payments to check');
+  });
+
+  it('has labels in English', () => {
+    const { label, button } = setup({ orders: 1, payments: 2, reviews: 1 });
+    expect(label('/admin/orders')).toBe('1 order to handle');
+    expect(label('/admin/payments')).toBe('2 payments to check');
+    expect(label('/admin/reviews')).toBe('1 review to check');
+    expect(button.getAttribute('aria-label')).toBe('Open menu. There is work waiting.');
+  });
+
+  it('has labels in Khmer', () => {
+    const { label, button } = setup({ orders: 1, payments: 2, reviews: 3 }, 0, true);
+    expect(label('/admin/orders')).toBe('ការបញ្ជាទិញ 1 ត្រូវដោះស្រាយ');
+    expect(label('/admin/payments')).toBe('ការទូទាត់ 2 ត្រូវពិនិត្យ');
+    expect(label('/admin/reviews')).toBe('ការវាយតម្លៃ 3 ត្រូវពិនិត្យ');
+    expect(button.getAttribute('aria-label')).toBe('បើកម៉ឺនុយ។ មានការងាររង់ចាំ។');
+  });
+
+  it('follows the new numbers without a reload', () => {
+    const { fixture, attention, badges, button } = setup({ orders: 2 });
+    attention.counts.set({ orders: 0 });
+    attention.hasWork.set(false);
+    fixture.detectChanges();
+    expect(badges()).toEqual({});
+    expect(button.querySelector('.menu-dot')).toBeNull();
+  });
+
+  it('keeps the chat badge as it was, beside the new ones', () => {
+    const { badges, label, page } = setup({ orders: 1 }, 4);
+    expect(badges()).toEqual({ '/admin/orders': '1', '/admin/chat': '4' });
+    expect(label('/admin/chat')).toBe('4 unread');
+    expect(page.querySelector('a[href="/admin/chat"] .menu-badge--work')).toBeNull();
+  });
+
+  it('asks for the counts only while the admin area is open', () => {
+    const { fixture, attention } = setup({});
+    expect(attention.open).toHaveBeenCalledTimes(1);
+    expect(attention.close).not.toHaveBeenCalled();
+    fixture.destroy();
+    expect(attention.close).toHaveBeenCalledTimes(1);
   });
 });

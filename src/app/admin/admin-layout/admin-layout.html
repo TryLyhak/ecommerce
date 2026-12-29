@@ -44,6 +44,14 @@
                   @if (item.path === '/admin/chat' && chatUnread() > 0) {
                     <span class="menu-badge" [attr.aria-label]="'admin.chat.unreadCount' | transloco: { count: chatUnread() }">{{ chatUnread() > 99 ? '99+' : chatUnread() }}</span>
                   }
+                  <!-- Work that waits for the staff. Screen readers hear the exact number in words. -->
+                  @if (waiting(item); as count) {
+                    <span
+                      class="menu-badge menu-badge--work"
+                      role="img"
+                      [attr.aria-label]="'admin.menu.waiting.' + item.attention | pluralKey: count | transloco: { count: count }"
+                    >{{ count > 99 ? '99+' : count }}</span>
+                  }
                 </a>
               } @else {
                 <span class="menu-link disabled">
@@ -80,10 +88,14 @@
         class="menu-toggle"
         aria-controls="admin-sidebar"
         [attr.aria-expanded]="menuOpen()"
-        [attr.aria-label]="'admin.menu.open' | transloco"
+        [attr.aria-label]="(hasWork() ? 'admin.menu.openWithWork' : 'admin.menu.open') | transloco"
         (click)="openMenu()"
       >
         <i class="bi bi-list" aria-hidden="true"></i>
+        <!-- The badges are inside the closed menu: this dot says that something waits there -->
+        @if (hasWork()) {
+          <span class="menu-dot" aria-hidden="true"></span>
+        }
       </button>
       <!-- No page name here: each page shows its title once, in its own h1 -->
       <div class="topbar-tools">

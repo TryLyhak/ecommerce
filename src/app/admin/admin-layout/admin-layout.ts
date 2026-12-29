@@ -22,9 +22,12 @@ import {
 import { AuthService } from '../../services/auth.service';
 import { CartStore } from '../../services/cart-store.service';
 import { AdminChatService } from '../../services/admin-chat.service';
+import { AdminAttentionService } from '../../services/admin-attention.service';
+import { AttentionKey } from '../../models/admin-attention.model';
 import { AdminSharedStyles } from '../admin-shared-styles';
 
 import { TranslocoPipe } from '@jsverse/transloco';
+import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
 import { LanguageSwitcher } from '../../language-switcher/language-switcher';
 import { ThemeToggle } from '../../theme-toggle/theme-toggle';
 import { NotificationBell } from '../../notification-bell/notification-bell';
@@ -51,6 +54,7 @@ interface MenuItem {
   permission: string | null;
   exact: boolean;
   ready: boolean;
+  attention?: AttentionKey; // which count of waiting work belongs to this page
 }
 
 // The role names are translation keys: admin.roles.super_admin and so on (public/i18n/admin/*.json)
@@ -64,6 +68,7 @@ interface MenuItem {
     LanguageSwitcher,
     NotificationBell,
     TranslocoPipe,
+    PluralKeyPipe,
     AdminSharedStyles,
   ],
   templateUrl: './admin-layout.html',
@@ -77,6 +82,10 @@ export class AdminLayout {
 
   // Unread customer chat messages: the badge on the "Support chat" menu item
   readonly chatUnread = this.adminChat.unreadTotal;
+
+  // Work that waits for the staff: the red badges on Orders, Payments and Reviews
+  private attention = inject(AdminAttentionService);
+  readonly hasWork = this.attention.hasWork;
 
   // Phones: is the menu drawer open? (On wider screens the menu is always shown.)
   readonly menuOpen = signal(false);
@@ -107,6 +116,10 @@ export class AdminLayout {
         untracked(() => this.adminChat.start());
       }
     });
+
+    // The badges are kept up to date only while the admin area is open
+    this.attention.open();
+    this.destroyRef.onDestroy(() => this.attention.close());
   }
 
   // Every menu item, in the order shown (grouped below). "ready" is false until its page is built in a later step.
@@ -128,6 +141,7 @@ export class AdminLayout {
       permission: 'orders.view',
       exact: false,
       ready: true,
+      attention: 'orders',
     },
     {
       labelKey: 'admin.menu.payments',
@@ -137,6 +151,7 @@ export class AdminLayout {
       permission: 'payments.view',
       exact: false,
       ready: true,
+      attention: 'payments',
     },
     {
       labelKey: 'admin.menu.coupons',
@@ -209,6 +224,7 @@ export class AdminLayout {
       permission: 'reviews.moderate',
       exact: false,
       ready: true,
+      attention: 'reviews',
     },
     {
       labelKey: 'admin.menu.customers',
@@ -281,6 +297,11 @@ export class AdminLayout {
       items: this.visibleMenu().filter((item) => item.group === group.key),
     })).filter((group) => group.items.length > 0),
   );
+
+  // How much work waits for this menu item. 0 = no badge (also while loading, or without permission).
+  waiting(item: MenuItem): number {
+    return (item.attention && this.attention.counts()[item.attention]) || 0;
+  }
 
   openMenu(): void {
     this.menuOpen.set(true);
