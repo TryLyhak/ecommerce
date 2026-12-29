@@ -148,7 +148,10 @@
       "submitting": "Saving...",
       "incompleteLink": "This link is incomplete. Please open the whole link from the email, or ask for a new one.",
       "requestNew": "Ask for a new link"
-    }
+    },
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "passwordHint": "At least 8 characters, with at least one letter and one number."
   },
   "cart": {
     "merge": {

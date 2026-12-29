@@ -214,10 +214,44 @@
   border-color: var(--danger-text);
 }
 
+/* The eye button sits on top of its password box, at the end */
+.ui-field > input:has(+ app-password-eye),
+.ui-field > app-password-eye {
+  grid-area: 2 / 1; /* the same place: under the label */
+}
+
+.ui-field > input:has(+ app-password-eye) {
+  padding-inline-end: 52px;
+}
+
+.ui-field > app-password-eye {
+  display: grid; /* exactly as high as its button */
+  place-self: center end; /* in the middle: the box is higher in Khmer */
+}
+
+app-password-eye button {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--fs-lg);
+}
+
+/* Edge draws its own eye: one is enough (boxes without our eye keep Edge's) */
+.ui-field > input:has(+ app-password-eye)::-ms-reveal {
+  display: none;
+}
+
 .ui-field-hint {
   margin: 0;
   color: var(--muted);
   font-size: var(--fs-sm);
+}
+
+.ui-field-hint:empty {
+  display: none;
 }
 
 /* An error under a field: an icon and words, never colour alone */

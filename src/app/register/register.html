@@ -3,9 +3,6 @@
     <h1 id="register-title">{{ 'auth.register.title' | transloco }}</h1>
     <p class="auth-intro">{{ 'auth.register.eyebrow' | transloco }}</p>
 
-    <!-- After a failed "Create account": the problems as links to their fields -->
-    <app-error-summary [problems]="problems()" />
-
     <form class="auth-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
       <div class="ui-field">
         <label for="register-name">{{ 'auth.register.name' | transloco }}</label>
@@ -42,7 +39,11 @@
 
       <div class="ui-field">
         <label for="register-password">{{ 'auth.password' | transloco }}</label>
-        <input id="register-password" type="password" formControlName="password" autocomplete="new-password" />
+        <input #password id="register-password" type="password" formControlName="password" autocomplete="new-password" aria-describedby="register-password-hint" />
+        <app-password-eye [field]="password" />
+        <!-- The rule is there from the start; the error below says the same, so only one of them shows.
+             The <p> itself always stays (empty = hidden), because the box points to its id -->
+        <p id="register-password-hint" class="ui-field-hint">@if (!(form.controls.password.touched && form.controls.password.invalid)) {{{ 'auth.passwordHint' | transloco }}}</p>
         @if (form.controls.password.touched && form.controls.password.invalid) {
           <p class="ui-field-error field-error">{{ 'auth.register.errors.passwordMin' | transloco }}</p>
         }
@@ -53,8 +54,11 @@
 
       <div class="ui-field">
         <label for="register-confirm">{{ 'auth.register.confirmPassword' | transloco }}</label>
-        <input id="register-confirm" type="password" formControlName="password_confirmation" autocomplete="new-password" />
-        @if (form.controls.password_confirmation.touched && form.hasError('passwordMismatch')) {
+        <input #confirm id="register-confirm" type="password" formControlName="password_confirmation" autocomplete="new-password" />
+        <app-password-eye [field]="confirm" />
+        @if (form.controls.password_confirmation.touched && form.controls.password_confirmation.hasError('required')) {
+          <p class="ui-field-error field-error">{{ 'auth.register.errors.confirmRequired' | transloco }}</p>
+        } @else if (form.controls.password_confirmation.touched && form.hasError('passwordMismatch')) {
           <p class="ui-field-error field-error">{{ 'auth.register.errors.mismatch' | transloco }}</p>
         }
       </div>

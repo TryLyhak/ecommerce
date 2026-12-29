@@ -10,13 +10,14 @@ import { newPasswordValidators, passwordsMatch } from '../utils/password-rules';
 import { showToast } from '../utils/toast';
 import { FORM_ERRORS } from '../directives/field-error.directive';
 import { ErrorSummary, FieldProblem } from '../ui/error-summary/error-summary';
+import { PasswordEye } from '../ui/password-eye/password-eye';
 
 // The page the emailed link opens: /reset-password?token=...&email=...
 // The customer chooses a new password; the API checks the token (60 minutes, works once).
 // The look of this page is shared by the 4 sign-in pages: src/app/ui/auth-page.css
 @Component({
   selector: 'app-reset-password',
-  imports: [ReactiveFormsModule, FORM_ERRORS, RouterLink, TranslocoPipe, ErrorSummary],
+  imports: [PasswordEye, ReactiveFormsModule, FORM_ERRORS, RouterLink, TranslocoPipe, ErrorSummary],
   templateUrl: './reset-password.html',
   styleUrl: '../ui/auth-page.css',
 })

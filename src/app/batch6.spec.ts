@@ -269,7 +269,8 @@ describe('A11Y-3: a field that is too long says so', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    expect(summaryLinks(page)).toEqual(['#register-phone']);
+    expect(summaryLinks(page)).toEqual([]); // no list above this form
+    expect(page.querySelector('[aria-invalid="true"]')?.id).toBe('register-phone');
     expect(messageUnder(page, 'register-phone')).toEqual(['Phone number must be 20 characters or fewer.']);
     page.remove();
   });

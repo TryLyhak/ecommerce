@@ -15,10 +15,11 @@ import { PageHeader } from '../ui/page-header/page-header';
 import { Breadcrumbs } from '../ui/breadcrumbs/breadcrumbs';
 import { EmptyState } from '../ui/empty-state/empty-state';
 import { FormFocus } from '../utils/form-focus';
+import { PasswordEye } from '../ui/password-eye/password-eye';
 
 @Component({
   selector: 'app-account',
-  imports: [ReactiveFormsModule, FORM_ERRORS, RouterLink, TranslocoPipe, PageHeader, Breadcrumbs, EmptyState],
+  imports: [PasswordEye, ReactiveFormsModule, FORM_ERRORS, RouterLink, TranslocoPipe, PageHeader, Breadcrumbs, EmptyState],
   templateUrl: './account.html',
   styleUrl: './account.css',
 })

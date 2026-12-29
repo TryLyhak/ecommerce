@@ -6,11 +6,14 @@ import { Router, provideRouter } from '@angular/router';
 import { waitUntil } from '../testing/popup-testing';
 import { translocoTesting } from '../testing/transloco-testing';
 import { Footer } from './footer/footer';
+import { Login } from './login/login';
 import { Navbar } from './navbar/navbar';
+import { Register } from './register/register';
 import { AuthService } from './services/auth.service';
 import { ShopMenu } from './services/shop-menu.service';
 
-// The improvements from the "shop as a customer" review: search suggestions, the remembered menu
+// The improvements from the "shop as a customer" review: search suggestions, the remembered menu,
+// the eye button
 describe('Customer review improvements', () => {
   const visitor = {
     user: signal(null),
@@ -203,5 +206,28 @@ describe('Customer review improvements', () => {
       expect(page.querySelector('app-search-suggestions')).toBeNull();
       page.remove();
     });
+  });
+
+  it('the eye button shows and hides the password without sending the form', () => {
+    const fixture = TestBed.createComponent(Login);
+    fixture.detectChanges();
+    const page: HTMLElement = fixture.nativeElement;
+    const box = page.querySelector<HTMLInputElement>('#login-password')!;
+    const eye = page.querySelector<HTMLButtonElement>('app-password-eye button')!;
+    expect([box.type, eye.type, eye.getAttribute('aria-label')]).toEqual(['password', 'button', 'Show password']);
+
+    eye.click();
+    fixture.detectChanges();
+    expect([box.type, eye.getAttribute('aria-label')]).toEqual(['text', 'Hide password']);
+    eye.click();
+    expect(box.type).toBe('password');
+  });
+
+  it('register says the password rule before anything goes wrong', () => {
+    const fixture = TestBed.createComponent(Register);
+    fixture.detectChanges();
+    const page: HTMLElement = fixture.nativeElement;
+    expect(text(page.querySelector('#register-password-hint'))).toContain('At least 8 characters');
+    expect(page.querySelector('#register-password')?.getAttribute('aria-describedby')).toBe('register-password-hint');
   });
 });

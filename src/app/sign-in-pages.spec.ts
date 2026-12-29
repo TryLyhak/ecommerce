@@ -58,10 +58,19 @@ describe('Sign-in pages and small pages', () => {
     });
   }
 
-  it('sign in: an empty form lists both fields in the summary, the focus stays on the email field', async () => {
+  // Login and register have no list above the form: the message is under each wrong box
+  function wrongFields(page: HTMLElement): string[] {
+    expect(page.querySelector('.error-summary')).toBeNull();
+    return Array.from(page.querySelectorAll('input[aria-invalid="true"]')).map((input) => {
+      expect(text(input.closest('.ui-field')!.querySelector('.field-error'))).withContext(input.id).not.toBe('');
+      return input.id;
+    });
+  }
+
+  it('sign in: an empty form says what is wrong under both fields, the focus goes to the email field', async () => {
     const page = await sendEmpty(TestBed.createComponent(Login));
 
-    expect(summaryTargets(page)).toEqual(['login-email', 'login-password']);
+    expect(wrongFields(page)).toEqual(['login-email', 'login-password']);
     expect(document.activeElement?.id).toBe('login-email');
     // The labels name their fields (no more labels wrapped around the boxes)
     expect(text(page.querySelector('label[for="login-email"]'))).toBe('Email');
@@ -69,12 +78,12 @@ describe('Sign-in pages and small pages', () => {
     page.remove();
   });
 
-  it('register: the summary lists the wrong fields in page order, with the mismatch on the confirm field', async () => {
+  it('register: the messages are under the wrong fields, with the mismatch on the confirm field', async () => {
     const fixture = TestBed.createComponent(Register);
     fixture.componentInstance.form.patchValue({ password: 'Abcdefg1', password_confirmation: 'other' });
     const page = await sendEmpty(fixture);
 
-    expect(summaryTargets(page)).toEqual(['register-name', 'register-email', 'register-confirm']);
+    expect(wrongFields(page)).toEqual(['register-name', 'register-email', 'register-confirm']);
     page.remove();
   });
 

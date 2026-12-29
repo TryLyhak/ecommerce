@@ -84,13 +84,14 @@
             @if (emailChanged()) {
               <div class="ui-field">
                 <label for="profile-current-password">{{ 'account.currentPassword' | transloco }}</label>
-                <input
+                <input #profilePassword
                   id="profile-current-password"
                   type="password"
                   formControlName="currentPassword"
                   autocomplete="current-password"
                   aria-describedby="profile-current-password-hint"
                 />
+                <app-password-eye [field]="profilePassword" />
                 <p id="profile-current-password-hint" class="ui-field-hint">{{ 'account.currentPasswordHint' | transloco }}</p>
                 @if (form.controls.currentPassword.touched && !form.controls.currentPassword.value) {
                   <p class="ui-field-error field-error">{{ 'account.errors.currentPasswordRequired' | transloco }}</p>
@@ -157,7 +158,8 @@
 
             <div class="ui-field">
               <label for="pw-current">{{ 'account.currentPassword' | transloco }}</label>
-              <input id="pw-current" type="password" formControlName="current_password" autocomplete="current-password" />
+              <input #currentPassword id="pw-current" type="password" formControlName="current_password" autocomplete="current-password" />
+              <app-password-eye [field]="currentPassword" />
               @if (passwordForm.controls.current_password.touched && passwordForm.controls.current_password.invalid) {
                 <p class="ui-field-error field-error">{{ 'auth.errors.password' | transloco }}</p>
               } @else if (passwordServerError('current_password')) {
@@ -167,7 +169,8 @@
 
             <div class="ui-field">
               <label for="pw-new">{{ 'auth.reset.newPassword' | transloco }}</label>
-              <input id="pw-new" type="password" formControlName="password" autocomplete="new-password" aria-describedby="pw-hint" />
+              <input #newPassword id="pw-new" type="password" formControlName="password" autocomplete="new-password" aria-describedby="pw-hint" />
+              <app-password-eye [field]="newPassword" />
               <p id="pw-hint" class="ui-field-hint">{{ 'account.changePasswordHint' | transloco }}</p>
               @if (passwordForm.controls.password.touched && passwordForm.controls.password.invalid) {
                 <p class="ui-field-error field-error">{{ 'auth.register.errors.passwordMin' | transloco }}</p>
@@ -178,8 +181,11 @@
 
             <div class="ui-field">
               <label for="pw-confirm">{{ 'auth.register.confirmPassword' | transloco }}</label>
-              <input id="pw-confirm" type="password" formControlName="password_confirmation" autocomplete="new-password" />
-              @if (passwordForm.controls.password_confirmation.touched && passwordForm.hasError('passwordMismatch')) {
+              <input #confirmPassword id="pw-confirm" type="password" formControlName="password_confirmation" autocomplete="new-password" />
+              <app-password-eye [field]="confirmPassword" />
+              @if (passwordForm.controls.password_confirmation.touched && passwordForm.controls.password_confirmation.hasError('required')) {
+                <p class="ui-field-error field-error">{{ 'auth.register.errors.confirmRequired' | transloco }}</p>
+              } @else if (passwordForm.controls.password_confirmation.touched && passwordForm.hasError('passwordMismatch')) {
                 <p class="ui-field-error field-error">{{ 'auth.register.errors.mismatch' | transloco }}</p>
               }
             </div>
