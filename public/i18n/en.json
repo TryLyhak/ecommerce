@@ -566,6 +566,11 @@
     "chooseAddress": "Choose an address to see the delivery fee.",
     "place": "Place order",
     "placing": "Placing order...",
+    "totalChange": {
+      "title": "The total of your order has changed",
+      "text": "It was {{ before }} and is now {{ now }}. Your order is not placed yet. Please check your order below, then agree to the new total to continue.",
+      "agree": "Agree to {{ now }}"
+    },
     "payCod": "You pay in cash when your order arrives.",
     "payNext": "You will pay in the next step.",
     "couponToast": "Coupon applied",

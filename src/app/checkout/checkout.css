@@ -30,6 +30,18 @@
   font-weight: 600;
 }
 
+/* "The total has changed": the title and the text each get a full row, then the button and the link */
+.total-change {
+  align-items: center;
+  scroll-margin-top: 170px;
+}
+
+.total-change strong,
+.total-change p {
+  flex-basis: 100%;
+  margin: 0;
+}
+
 .checkout-parts {
   display: grid;
   gap: var(--space-4);

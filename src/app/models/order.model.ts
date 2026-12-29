@@ -146,6 +146,9 @@ export interface CheckoutRequest {
   customer_note?: string;
   coupon_code?: string;
   redeem_points?: number; // loyalty points to use (the server checks the limits)
+  // The total on the screen. The server never uses it as the price: when its own total is
+  // different, it refuses the order (422, code "checkout_total_changed") so the customer can agree first.
+  expected_total: number;
   idempotency_key: string;
 }
 

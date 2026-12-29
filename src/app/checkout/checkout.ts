@@ -96,6 +96,16 @@ export class Checkout implements OnDestroy {
   problems = signal<FieldProblem[]>([]);
   private errorSummary = viewChild(ErrorSummary);
 
+  // ---- The total changed while the customer was on this page ----
+  // The total on the screen when the server refused the order (null = nothing to agree to)
+  private refusedTotal = signal<number | null>(null);
+  // Set when the new quote has a different total: "Place order" stays off until the customer agrees
+  totalChange = computed(() => {
+    const before = this.refusedTotal();
+    const quote = this.quote();
+    return before !== null && quote !== null && quote.total !== before ? { before, now: quote.total } : null;
+  });
+
   // The stepper only shows progress (0 Address, 1 Delivery, 2 Payment, 3 Review):
   // no address yet -> 0; waiting for the server's delivery fee -> 1; then a payment method is
   // always chosen (cash by default), so the customer is at the review.
@@ -142,6 +152,7 @@ export class Checkout implements OnDestroy {
     () =>
       this.selectedAddressId() !== null &&
       this.quote() !== null &&
+      this.totalChange() === null &&
       !this.quoteLoading() &&
       !this.applyingCoupon() &&
       !this.applyingPoints() &&
@@ -377,6 +388,17 @@ export class Checkout implements OnDestroy {
     this.loadQuote(true);
   }
 
+  // The customer agrees to the new total. "Place order" works again and sends this total.
+  agreeToNewTotal(): void {
+    this.refusedTotal.set(null);
+    // This button is gone now: move the keyboard focus to the "Place order" button on the screen
+    // (computers show the one in the summary, phones the one in the bar at the bottom)
+    setTimeout(() => {
+      const buttons = Array.from(document.querySelectorAll<HTMLElement>('.place-button, .place-bar-button'));
+      buttons.find((button) => button.getClientRects().length > 0)?.focus();
+    });
+  }
+
   // Ask the server for the discount, the delivery fee and the total for the chosen address
   private loadQuote(retried = false): void {
     const addressId = this.selectedAddressId();
@@ -397,6 +419,15 @@ export class Checkout implements OnDestroy {
         if (requestNumber === this.quoteRequest) {
           this.quote.set(quote);
           this.quoteLoading.set(false);
+          if (this.totalChange()) {
+            // Unless the reasons of the refused order (the error summary) already have the focus
+            if (this.problems().length === 0) {
+              setTimeout(() => document.getElementById('total-change')?.focus());
+            }
+            return;
+          }
+          // The same total as before the refusal: nothing to agree to
+          this.refusedTotal.set(null);
           if (retried) {
             this.focusDeliveryHeading();
           }
@@ -446,6 +477,11 @@ export class Checkout implements OnDestroy {
     return err instanceof HttpErrorResponse && (err.status === 0 || err.status === 429 || err.status >= 500);
   }
 
+  // True when the server refused because its total is not the one on the screen
+  private isTotalChangedError(err: unknown): boolean {
+    return err instanceof HttpErrorResponse && err.error?.code === 'checkout_total_changed';
+  }
+
   // True when the server refused because of the coupon (not because of the address)
   private isCouponError(err: unknown): boolean {
     return err instanceof HttpErrorResponse && !!err.error?.errors?.coupon_code;
@@ -453,9 +489,10 @@ export class Checkout implements OnDestroy {
 
   placeOrder(): void {
     const addressId = this.selectedAddressId();
+    const quote = this.quote();
 
     // The button is switched off in these cases, but we check again anyway
-    if (addressId === null || !this.canPlaceOrder()) {
+    if (addressId === null || quote === null || !this.canPlaceOrder()) {
       return;
     }
 
@@ -472,6 +509,7 @@ export class Checkout implements OnDestroy {
         customer_note: note || undefined,
         coupon_code: this.appliedCoupon() ?? undefined,
         redeem_points: this.appliedPoints() ?? undefined,
+        expected_total: quote.total, // what the customer sees now; the server compares it with its own total
         idempotency_key: this.idempotencyKey,
       })
       .pipe(finalize(() => this.placing.set(false)))
@@ -493,9 +531,14 @@ export class Checkout implements OnDestroy {
             this.dropPoints(err);
           }
 
-          // Nothing was changed on the server. Show why, and reload the real cart and fee.
-          this.errors.set(apiErrorMessages(err));
-          this.problems.set(this.toProblems(err));
+          // Nothing was changed on the server. Reload the real cart and fee. When the new total is
+          // different (for any reason, also an expired coupon), the customer must agree to it first.
+          this.refusedTotal.set(quote.total);
+          // Show why the order was refused. A changed total has its own message (#total-change).
+          if (!this.isTotalChangedError(err)) {
+            this.errors.set(apiErrorMessages(err));
+            this.problems.set(this.toProblems(err));
+          }
           this.cart.refresh().subscribe(() => this.loadQuote());
           // Move the keyboard focus to the summary of reasons (it scrolls into view too)
           setTimeout(() => this.errorSummary()?.focus());

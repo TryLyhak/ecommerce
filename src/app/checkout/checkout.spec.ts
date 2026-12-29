@@ -2,10 +2,11 @@ import { HttpErrorResponse, provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { Subject, of, throwError } from 'rxjs';
 import { translocoTesting } from '../../testing/transloco-testing';
 import { Address, DeliveryQuote } from '../models/address.model';
+import { CheckoutRequest } from '../models/order.model';
 import { AddressService } from '../services/address.service';
 import { AuthService } from '../services/auth.service';
 import { CartStore } from '../services/cart-store.service';
@@ -422,5 +423,197 @@ describe('Checkout quote answers', () => {
     expect(component.canPlaceOrder()).toBeTrue();
     expect(element().querySelector('.ui-summary-total')?.textContent).toContain('15');
     expect(element().textContent).not.toContain('Something went wrong');
+  });
+});
+
+// QA BUG-01: the customer must agree when the total is not the one the page showed.
+// A small fake server: `serverTotal` is the real total; a checkout with another expected_total is refused.
+describe('Checkout when the total changes', () => {
+  let fixture: ComponentFixture<Checkout>;
+  let component: Checkout;
+  let page: HTMLElement;
+  let serverTotal: number;
+  let sent: CheckoutRequest[];
+  let orders: number;
+  let refuseWith: HttpErrorResponse | null; // another reason to refuse the next checkout
+  let couponExpired: boolean;
+  let quoteFails: boolean;
+
+  const couponRefused = () => new HttpErrorResponse({ status: 422, error: { errors: { coupon_code: ['This coupon has expired.'] } } });
+
+  const checkout = (request: CheckoutRequest) => {
+    sent.push(request);
+    const problem = refuseWith;
+    refuseWith = null;
+    if (problem) {
+      return throwError(() => problem);
+    }
+    if (request.expected_total !== serverTotal) {
+      const message = 'The total of your order has changed.';
+      return throwError(
+        () =>
+          new HttpErrorResponse({
+            status: 422,
+            error: {
+              message,
+              code: 'checkout_total_changed',
+              errors: { expected_total: [message] },
+              data: { expected_total: request.expected_total, total: serverTotal },
+            },
+          }),
+      );
+    }
+    orders++;
+    return of({ data: { id: 1 } });
+  };
+
+  const getQuote = (_address: number, coupon: string | null) => {
+    if (quoteFails) {
+      return throwError(() => new HttpErrorResponse({ status: 500 }));
+    }
+    return coupon && couponExpired ? throwError(couponRefused) : of({ ...quote, total: serverTotal });
+  };
+
+  beforeEach(() => {
+    serverTotal = 21.5;
+    sent = [];
+    orders = 0;
+    refuseWith = null;
+    couponExpired = false;
+    quoteFails = false;
+    TestBed.configureTestingModule({
+      imports: [Checkout, translocoTesting()],
+      providers: [
+        provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        {
+          provide: CartStore,
+          useValue: {
+            refresh: () => of(undefined),
+            hasIssues: () => false,
+            loadError: () => false,
+            lines: () => [{ id: 1, product: { name: 'Test item' }, quantity: 2, line_total: 20 }],
+          },
+        },
+        { provide: AddressService, useValue: { list: () => of([home]) } },
+        { provide: DeliveryService, useValue: { getQuote } },
+        { provide: PaymentService, useValue: { getMethods: () => of({ sandbox: false, mode: 'simulated', methods: ['cod'] }) } },
+        { provide: OrderService, useValue: { newIdempotencyKey: () => 'test-key', checkout } },
+      ],
+    });
+    fixture = TestBed.createComponent(Checkout);
+    fixture.detectChanges();
+    component = fixture.componentInstance;
+    spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true);
+    page = fixture.nativeElement as HTMLElement;
+    document.body.appendChild(page); // the keyboard focus only works inside the document
+  });
+
+  const placeButton = () => page.querySelector<HTMLButtonElement>('.place-button')!;
+  const notice = () => page.querySelector<HTMLElement>('#total-change');
+  const click = async (button: HTMLElement) => {
+    button.click();
+    fixture.detectChanges();
+    await new Promise((resolve) => setTimeout(resolve));
+    fixture.detectChanges();
+  };
+
+  it('sends the total on the screen, and an unchanged total places the order at once', async () => {
+    await click(placeButton());
+
+    expect(sent.length).toBe(1);
+    expect(sent[0].expected_total).toBe(21.5);
+    expect(orders).toBe(1);
+    expect(notice()).toBeNull();
+  });
+
+  for (const [direction, newTotal, shown] of [['higher', 31.5, '$31.50'], ['lower', 11.5, '$11.50']] as const) {
+    it(`shows a ${direction} total and places no order until the customer agrees`, async () => {
+      serverTotal = newTotal;
+      await click(placeButton());
+
+      expect(orders).toBe(0);
+      expect(notice()!.textContent).toContain(`It was $21.50 and is now ${shown}.`);
+      expect(document.activeElement).toBe(notice());
+      expect(page.querySelector('.ui-summary-total dd')?.textContent).toBe(shown);
+      expect(page.querySelector('.error-summary')).toBeNull(); // the reason is said once
+      expect(placeButton().disabled).toBeTrue();
+      expect(page.querySelector<HTMLButtonElement>('.place-bar-button')!.disabled).toBeTrue();
+
+      // Calling it another way does not help either
+      component.placeOrder();
+      expect(sent.length).toBe(1);
+
+      await click(notice()!.querySelector<HTMLButtonElement>('.agree-button')!);
+      expect(notice()).toBeNull();
+      expect(orders).toBe(0); // agreeing does not order yet
+      expect(['place-button', 'place-bar-button'].some((name) => document.activeElement?.classList.contains(name))).toBeTrue();
+
+      await click(placeButton());
+      expect(sent[1].expected_total).toBe(newTotal);
+      expect(sent[1].idempotency_key).toBe(sent[0].idempotency_key); // the same key: never two orders
+      expect(orders).toBe(1);
+    });
+  }
+
+  it('places no order when the customer does not agree and leaves', async () => {
+    serverTotal = 31.5;
+    await click(placeButton());
+
+    expect(notice()!.querySelector('a')?.getAttribute('href')).toBe('/cart');
+    fixture.destroy();
+    expect(sent.length).toBe(1);
+    expect(orders).toBe(0);
+  });
+
+  it('asks again when the total changes a second time', async () => {
+    serverTotal = 31.5;
+    await click(placeButton());
+    await click(notice()!.querySelector<HTMLButtonElement>('.agree-button')!);
+    serverTotal = 41.5;
+    await click(placeButton());
+
+    expect(notice()!.textContent).toContain('It was $31.50 and is now $41.50.');
+    expect(orders).toBe(0);
+  });
+
+  it('asks too when a coupon that expired makes the total higher', async () => {
+    component.appliedCoupon.set('SAVE5');
+    couponExpired = true;
+    refuseWith = couponRefused();
+    serverTotal = 26.5;
+    await click(placeButton());
+
+    expect(page.querySelector('.error-summary')?.textContent).toContain('This coupon has expired.');
+    expect(component.appliedCoupon()).toBeNull();
+    expect(notice()!.textContent).toContain('It was $21.50 and is now $26.50.');
+    expect(placeButton().disabled).toBeTrue();
+  });
+
+  it('still asks when the new total could only be loaded with Try again', async () => {
+    serverTotal = 31.5;
+    quoteFails = true;
+    await click(placeButton());
+    expect(placeButton().disabled).toBeTrue();
+
+    quoteFails = false;
+    component.retryQuote();
+    fixture.detectChanges();
+    expect(notice()).not.toBeNull();
+    expect(placeButton().disabled).toBeTrue();
+  });
+
+  it('does not ask when another refusal leaves the total the same, also after a later address change', async () => {
+    refuseWith = new HttpErrorResponse({ status: 422, error: { errors: { cart: ['Only 1 of Test item in stock.'] } } });
+    await click(placeButton());
+    expect(notice()).toBeNull();
+    expect(placeButton().disabled).toBeFalse();
+
+    serverTotal = 23; // the customer chooses another address with another fee
+    component.selectAddress(8);
+    fixture.detectChanges();
+    expect(notice()).toBeNull();
+    expect(placeButton().disabled).toBeFalse();
   });
 });

@@ -38,6 +38,19 @@
   <!-- After a refused order: the reasons, each one a link to the part it is about -->
   <app-error-summary [problems]="problems()" />
 
+  <!-- The total changed while the customer was here: the old and the new total. "Place order" stays
+       off until the customer agrees. Saying no = leaving the page or changing the cart. -->
+  @if (totalChange(); as change) {
+  <div id="total-change" class="checkout-notice total-change" role="alert" tabindex="-1">
+    <strong><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ 'checkout.totalChange.title' | transloco }}</strong>
+    <p>{{ 'checkout.totalChange.text' | transloco: { before: (change.before | currency), now: (change.now | currency) } }}</p>
+    <button type="button" class="ui-btn agree-button" (click)="agreeToNewTotal()">
+      {{ 'checkout.totalChange.agree' | transloco: { now: (change.now | currency) } }}
+    </button>
+    <a routerLink="/cart">{{ 'checkout.goToCart' | transloco }}</a>
+  </div>
+  }
+
   @if (cart.hasIssues()) {
   <p class="checkout-notice" role="status">
     <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
