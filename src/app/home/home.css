@@ -15,6 +15,20 @@
   font-weight: 600;
 }
 
+/* A product row is always full: 4 cards on phones (2 columns), 3 on tablets, 4 on small
+   computers, 5 on wide screens. The other cards are on the "View all" page. */
+@media (max-width: 1199.98px) {
+  .home-row > :nth-child(n + 5) {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .home-row > :nth-child(n + 4) {
+    display: none;
+  }
+}
+
 /* ---- Shop by category: round pictures; on phones one row that scrolls, with ‹ › buttons ---- */
 .category-scroller {
   display: flex;
@@ -201,23 +215,20 @@
     margin-top: var(--space-8);
   }
 
-  /* Enough room: the categories wrap and the ‹ › buttons go away */
+  /* Enough room: the categories share the whole width, and the ‹ › buttons go away */
   .scroll-button {
     display: none;
   }
 
   .category-row {
-    flex-wrap: wrap;
-    gap: var(--space-5) var(--space-6);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: var(--space-5) var(--space-4);
     overflow: visible;
   }
 
-  .category-row li {
-    flex-basis: 120px;
-  }
-
   .category-circle {
-    width: 112px;
+    width: 120px;
   }
 
   .tiles {

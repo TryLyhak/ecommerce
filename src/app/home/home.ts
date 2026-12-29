@@ -23,6 +23,18 @@ interface ProductSection {
   products: Product[];
 }
 
+// One full row on a computer (5 columns). home.css shows fewer on smaller screens, so no row has a gap.
+const ROW_SIZE = 5;
+
+// The products of one row: first the ones not shown higher on the page. A small shop may not have
+// enough of those; then a product is shown again rather than leaving the row nearly empty.
+function pickRow(products: Product[], shownAbove: Product[]): Product[] {
+  const shownIds = new Set(shownAbove.map((product) => product.id));
+  const fresh = products.filter((product) => !shownIds.has(product.id));
+  const repeated = products.filter((product) => shownIds.has(product.id));
+  return [...fresh, ...repeated].slice(0, ROW_SIZE);
+}
+
 // A promo tile, built only from what the server sent (no invented offers)
 interface PromoTile {
   kind: 'flash' | 'new' | 'best';
@@ -77,12 +89,17 @@ export class Home {
   readonly trending = computed<ProductSection>(() => ({
     id: 'home-bestSellers',
     title: 'home.sections.trending',
-    products: this.sections()?.best_sellers ?? [],
+    products: pickRow(this.sections()?.best_sellers ?? [], []),
   }));
-  readonly laterSections = computed<ProductSection[]>(() => [
-    { id: 'home-featured', title: 'home.sections.recommended', products: this.sections()?.featured ?? [] },
-    { id: 'home-newArrivals', title: 'home.sections.newArrivals', products: this.sections()?.new_arrivals ?? [] },
-  ]);
+  readonly laterSections = computed<ProductSection[]>(() => {
+    const trending = this.trending().products;
+    const recommended = pickRow(this.sections()?.featured ?? [], trending);
+    const newArrivals = pickRow(this.sections()?.new_arrivals ?? [], [...trending, ...recommended]);
+    return [
+      { id: 'home-featured', title: 'home.sections.recommended', products: recommended },
+      { id: 'home-newArrivals', title: 'home.sections.newArrivals', products: newArrivals },
+    ];
+  });
 
   // The last products this visitor looked at (their own list only; hidden when empty)
   readonly recentlyViewed = computed(() => this.recentlyViewedStore.products() ?? []);
@@ -137,7 +154,8 @@ export class Home {
         photo: home.best_sellers[0].main_image,
       });
     }
-    return tiles;
+    // "New arrivals" alone would be one big, nearly empty box, and its products are on this page anyway
+    return tiles.length === 1 && tiles[0].kind === 'new' ? [] : tiles;
   });
 
   // The ‹ › buttons of the category row (phones): scroll by most of its width
@@ -218,15 +236,24 @@ export class Home {
     });
   }
 
-  // A countdown reached 0: the server now gives the normal prices, so load everything again
+  // A countdown reached 0: the server now gives the normal prices, so load everything again.
+  // The tile and every sale have their own countdown. Those that end at the same moment load once;
+  // a sale that ends a second later still loads again.
+  private reloading = false;
   onFlashSaleEnded(): void {
+    if (this.reloading) {
+      return;
+    }
+    this.reloading = true;
+    setTimeout(() => (this.reloading = false));
     this.loadFlashSales();
-    this.loadProducts();
+    this.loadProducts(true);
   }
 
-  // The home sections come in one request (GET /home)
-  loadProducts(): void {
-    this.loading.set(true);
+  // The home sections come in one request (GET /home).
+  // quietly: the page stays on screen meanwhile, so someone who is reading keeps their place
+  loadProducts(quietly = false): void {
+    this.loading.set(!quietly);
     this.errorMessage.set('');
 
     this.catalog.getHome().subscribe({

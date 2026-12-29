@@ -77,6 +77,29 @@ describe('Home sections', () => {
     expect(links[0].getAttribute('href')).toBe('/product-page?category=phones');
   });
 
+  it('shows one full row of 5, and New arrivals does not repeat a product shown above it', () => {
+    const many = (...ids: number[]) => ids.map((id) => product(id, `P${id}`));
+    const names = (page: HTMLElement, id: string) =>
+      [...page.querySelectorAll(`section#${id} .card`)].map((card) => card.textContent!.trim());
+    answer = () =>
+      of({ banners: [], featured: many(1, 2, 3, 4, 5, 6), new_arrivals: many(1, 7, 2, 8, 9, 10, 11), best_sellers: [], categories: [] });
+    const page = render();
+
+    expect(names(page, 'home-featured')).toEqual(['P1', 'P2', 'P3', 'P4', 'P5']);
+    expect(names(page, 'home-newArrivals')).toEqual(['P7', 'P8', 'P9', 'P10', 'P11']);
+  });
+
+  it('a small shop: repeats a product rather than leaving New arrivals nearly empty', () => {
+    answer = () =>
+      of({ banners: [], featured: [product(1, 'Lamp')], new_arrivals: [product(1, 'Lamp')], best_sellers: [], categories: [] });
+    expect(render().querySelectorAll('section#home-newArrivals .card').length).toBe(1);
+  });
+
+  it('hides the "Fresh in the shop" tile when it would be alone in the row', () => {
+    answer = () => of({ banners: [], featured: [], new_arrivals: [product(2, 'Mug')], best_sellers: [], categories: [] });
+    expect(render().querySelector('.tile')).toBeNull();
+  });
+
   it('builds the promo tiles from real data only: no flash tile without a running sale', () => {
     answer = () =>
       of({ banners: [], featured: [], new_arrivals: [product(2, 'Mug')], best_sellers: [product(1, 'Lamp')], categories: [] });
@@ -169,6 +192,68 @@ describe('Home: recently viewed', () => {
     fixture.detectChanges();
     expect(page.querySelector('section[aria-labelledby="home-recentlyViewed"]')).toBeNull();
     expect(localStorage.getItem(key)).toBeNull();
+  });
+});
+
+describe('Home: a flash sale ends while someone is reading', () => {
+  const sections = (name: string): HomeSections => ({ banners: [], featured: [product(1, name)], new_arrivals: [], best_sellers: [], categories: [] });
+
+  const setup = () => {
+    const homes: Subject<HomeSections>[] = [];
+    let salesCalls = 0;
+    TestBed.configureTestingModule({
+      imports: [Home, translocoTesting()],
+      providers: [
+        provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        {
+          provide: CatalogService,
+          useValue: {
+            getHome: () => homes[homes.push(new Subject<HomeSections>()) - 1],
+            getActiveFlashSales: () => (salesCalls++, of([])),
+            lookupProducts: () => of({ data: [], missing: [] }),
+          },
+        },
+      ],
+    });
+    TestBed.overrideComponent(Home, { remove: { imports: [ProductCard] }, add: { imports: [FakeCard] } });
+    const fixture = TestBed.createComponent(Home);
+    fixture.detectChanges();
+    homes[0].next(sections('$5 lamp'));
+    fixture.detectChanges();
+    return { fixture, homes, page: fixture.nativeElement as HTMLElement, salesCalls: () => salesCalls };
+  };
+
+  it('keeps the page on screen while the new prices load, then shows them', () => {
+    const { fixture, homes, page } = setup();
+    fixture.componentInstance.onFlashSaleEnded();
+    fixture.detectChanges();
+    expect(page.querySelector('.card')?.textContent).toBe('$5 lamp');
+    expect(page.querySelector('.skeleton-card')).toBeNull();
+    homes[1].next(sections('$9 lamp'));
+    fixture.detectChanges();
+    expect(page.querySelector('.card')?.textContent).toBe('$9 lamp');
+  });
+
+  it('loads once for countdowns that end together, and again for a sale that ends later', async () => {
+    const { fixture, homes, salesCalls } = setup();
+    fixture.componentInstance.onFlashSaleEnded();
+    fixture.componentInstance.onFlashSaleEnded();
+    fixture.componentInstance.onFlashSaleEnded();
+    expect([homes.length, salesCalls()]).toEqual([2, 2]); // the first load + one reload
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    fixture.componentInstance.onFlashSaleEnded(); // another sale, while the first answer is still on its way
+    expect(homes.length).toBe(3);
+  });
+
+  it('never keeps the old sale prices when the new ones cannot load: it offers Try again', () => {
+    const { fixture, homes, page } = setup();
+    fixture.componentInstance.onFlashSaleEnded();
+    homes[1].error(new Error('offline'));
+    fixture.detectChanges();
+    expect(page.querySelector('.card')).toBeNull();
+    expect(page.querySelector('[role=alert] .ui-btn')).not.toBeNull();
   });
 });
 

@@ -2,7 +2,7 @@
   <app-slider [banners]="banners()"></app-slider>
 
   @if (loading()) {
-    <div class="ui-grid home-grid home-section" role="status" [attr.aria-label]="'home.loadingProducts' | transloco" aria-busy="true">
+    <div class="ui-grid home-grid home-row home-section" role="status" [attr.aria-label]="'home.loadingProducts' | transloco" aria-busy="true">
       @for (card of skeletonCards; track $index) {
         <div class="skeleton-card" aria-hidden="true">
           <span class="skeleton-media"></span>
@@ -152,7 +152,7 @@
           {{ 'home.viewAllShort' | transloco }} <i class="bi bi-arrow-right" aria-hidden="true"></i>
         </a>
       </div>
-      <div class="ui-grid home-grid">
+      <div class="ui-grid home-grid home-row">
         @for (item of section.products; track item.id) {
           <app-product-card [product]="item"></app-product-card>
         }
