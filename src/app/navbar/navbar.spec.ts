@@ -59,6 +59,15 @@ describe('Navbar', () => {
     expect(page.querySelector('.phone-menu')!.textContent).toContain('Register');
   });
 
+  it('the logo is one link home, called "Scott Shop", and only as wide as the logo itself', () => {
+    const page = render(fakeAuth({ loggedIn: false }));
+    const logo = page.querySelector<HTMLAnchorElement>('.wordmark')!;
+    expect(logo.getAttribute('href')).toBe('/');
+    expect(logo.textContent!.trim()).toBe('Scott Shop');
+    expect(logo.querySelector('img')!.getAttribute('alt')).toBe(''); // the name is not read twice
+    expect(getComputedStyle(logo).justifySelf).toBe('start'); // the empty space beside it is not a link
+  });
+
   it('has the top bar links: Track your order and Help', () => {
     const page = render(fakeAuth({ loggedIn: false }));
 

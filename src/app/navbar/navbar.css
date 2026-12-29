@@ -70,12 +70,23 @@
 }
 
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   grid-area: name;
+  justify-self: start; /* only the logo is the link, not the empty space beside it */
   color: var(--ink);
   font-size: var(--fs-xl);
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
+}
+
+/* Very small phones: no room for the mark beside the bell, heart and cart */
+@media (max-width: 359.98px) {
+  .wordmark img {
+    display: none;
+  }
 }
 
 /* The search box and its square black button */
