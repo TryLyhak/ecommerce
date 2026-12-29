@@ -1,14 +1,16 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { signal } from '@angular/core';
-import { DeferBlockBehavior, TestBed } from '@angular/core/testing';
+import { DeferBlockBehavior, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { waitUntil } from '../testing/popup-testing';
 import { translocoTesting } from '../testing/transloco-testing';
+import { Footer } from './footer/footer';
 import { Navbar } from './navbar/navbar';
 import { AuthService } from './services/auth.service';
+import { ShopMenu } from './services/shop-menu.service';
 
-// The improvements from the "shop as a customer" review: search suggestions
+// The improvements from the "shop as a customer" review: search suggestions, the remembered menu
 describe('Customer review improvements', () => {
   const visitor = {
     user: signal(null),
@@ -18,8 +20,10 @@ describe('Customer review improvements', () => {
     hasPermission: () => false,
   };
   const text = (element: Element | null) => element?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+  const fashion = { id: 1, parent_id: null, name: 'Fashion', name_km: null, slug: 'fashion', description: null, image: null };
 
   beforeEach(() => {
+    localStorage.removeItem('scott_menu');
     TestBed.configureTestingModule({
       deferBlockBehavior: DeferBlockBehavior.Playthrough,
       imports: [translocoTesting()],
@@ -29,6 +33,85 @@ describe('Customer review improvements', () => {
         provideHttpClientTesting(),
         { provide: AuthService, useValue: visitor },
       ],
+    });
+  });
+  afterEach(() => localStorage.removeItem('scott_menu'));
+
+  describe('the shop menu', () => {
+    const categories = () => TestBed.inject(HttpTestingController).expectOne((req) => req.url.endsWith('/categories'));
+    const failed = { status: 500, statusText: 'Server error' };
+
+    it('shows the remembered categories at once and refreshes them from the API', () => {
+      localStorage.setItem('scott_menu', JSON.stringify({ categories: [fashion], hasBestSellers: true }));
+      const menu = TestBed.inject(ShopMenu);
+      expect(menu.categories().map((category) => category.name)).toEqual(['Fashion']);
+      expect(menu.hasBestSellers()).toBeTrue();
+
+      menu.load();
+      categories().flush({ data: [{ ...fashion, name: 'Clothes' }], meta: { has_best_sellers: false } });
+      expect(menu.categories().map((category) => category.name)).toEqual(['Clothes']);
+      expect(menu.hasBestSellers()).toBeFalse();
+      expect(localStorage.getItem('scott_menu')).toContain('Clothes');
+    });
+
+    it('tries once more after a failure, and keeps the remembered menu when that fails too', fakeAsync(() => {
+      localStorage.setItem('scott_menu', JSON.stringify({ categories: [fashion], hasBestSellers: false }));
+      const menu = TestBed.inject(ShopMenu);
+      menu.load();
+      categories().flush(null, failed);
+      tick(2000);
+      categories().flush(null, failed);
+      tick(5000);
+      TestBed.inject(HttpTestingController).expectNone((req) => req.url.endsWith('/categories'));
+      expect(menu.categories().length).toBe(1);
+      TestBed.inject(HttpTestingController).match(() => true); // the flash sale request is not checked here
+    }));
+
+    it('ignores damaged saved data', () => {
+      localStorage.setItem('scott_menu', '{"categories": 5}');
+      expect(TestBed.inject(ShopMenu).categories()).toEqual([]);
+    });
+
+    for (const damaged of ['{"categories": [null], "hasBestSellers": true}', '{"categories": [{"id": 1}]}', 'x']) {
+      it(`ignores a damaged list: ${damaged}`, () => {
+        localStorage.setItem('scott_menu', damaged);
+        const menu = TestBed.inject(ShopMenu);
+        expect(menu.categories()).toEqual([]);
+        expect(menu.hasBestSellers()).toBeFalse();
+      });
+    }
+
+    it('"Top deals" needs a running sale that has products to show', () => {
+      const menu = TestBed.inject(ShopMenu);
+      const sale = (ms: number, products: object[]) => ({ id: ms, name: 'Sale', ends_at: new Date(Date.now() + ms).toISOString(), products });
+      const answer = (...sales: object[]) => {
+        menu.load();
+        TestBed.inject(HttpTestingController)
+          .expectOne((req) => req.url.endsWith('/flash-sales/active'))
+          .flush({ data: sales, meta: { server_time: new Date().toISOString() } });
+        return menu.saleRunning();
+      };
+      expect(answer(sale(3_600_000, []))).toBeFalse(); // all its products are hidden: nothing to see
+      expect(answer(sale(3_600_000, []), sale(60_000, [{ id: 7 }]))).toBeTrue();
+      expect(answer(sale(-1000, [{ id: 7 }]))).toBeFalse(); // it has ended
+    });
+
+    it('the footer hides "Top deals" and "Best sellers" while they lead to nothing', () => {
+      const fixture = TestBed.createComponent(Footer);
+      fixture.detectChanges();
+      const shopLinks = () => text(fixture.nativeElement.querySelector('[aria-labelledby="footer-shop"]'));
+      expect(shopLinks()).not.toContain('Top deals');
+      expect(shopLinks()).not.toContain('Best sellers');
+
+      TestBed.inject(ShopMenu).load();
+      categories().flush({ data: [fashion], meta: { has_best_sellers: true } });
+      TestBed.inject(HttpTestingController).expectOne((req) => req.url.endsWith('/flash-sales/active')).flush({
+        data: [{ id: 1, name: 'Sale', ends_at: new Date(Date.now() + 3_600_000).toISOString(), products: [{ id: 7 }] }],
+        meta: { server_time: new Date().toISOString() },
+      });
+      fixture.detectChanges();
+      expect(shopLinks()).toContain('Top deals');
+      expect(shopLinks()).toContain('Best sellers');
     });
   });
 

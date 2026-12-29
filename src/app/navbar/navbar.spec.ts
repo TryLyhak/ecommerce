@@ -378,7 +378,7 @@ describe('Navbar menu data (categories, "Hot", free delivery)', () => {
     expect(hot()).toBeNull();
 
     http.expectOne((req) => req.url.endsWith('/flash-sales/active')).flush({
-      data: [{ id: 1, name: 'Sale', description: null, starts_at: '', ends_at: inAnHour(), products: [] }],
+      data: [{ id: 1, name: 'Sale', description: null, starts_at: '', ends_at: inAnHour(), products: [{ id: 7 }] }],
       meta: { server_time: new Date().toISOString() },
     });
     fixture.detectChanges();

@@ -11,6 +11,12 @@ export interface Category {
   children?: Category[]; // only present on the /categories endpoint
 }
 
+// What the shop menu needs (GET /categories), also the shape remembered in the browser
+export interface ShopMenuData {
+  categories: Category[];
+  hasBestSellers: boolean; // the home page has best sellers to show
+}
+
 export interface ProductImage {
   id: number;
   url: string;

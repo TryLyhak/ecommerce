@@ -18,8 +18,12 @@
         <ul>
           <li><a routerLink="/product-page">{{ 'footer.allProducts' | transloco }}</a></li>
           <li><a routerLink="/product-page">{{ 'nav.newArrivals' | transloco }}</a></li>
-          <li><a routerLink="/" fragment="deals">{{ 'nav.topDeals' | transloco }}</a></li>
-          <li><a routerLink="/" fragment="home-bestSellers">{{ 'nav.bestSellers' | transloco }}</a></li>
+          @if (menu.saleRunning()) {
+            <li><a routerLink="/" fragment="deals">{{ 'nav.topDeals' | transloco }}</a></li>
+          }
+          @if (menu.hasBestSellers()) {
+            <li><a routerLink="/" fragment="home-bestSellers">{{ 'nav.bestSellers' | transloco }}</a></li>
+          }
         </ul>
       </nav>
 

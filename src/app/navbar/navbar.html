@@ -235,18 +235,21 @@
 </header>
 
 <!-- New arrivals, Top deals, Best sellers: in the category row and in the phone menu.
-     Deals and Best sellers go to the home page sections for now (decision D2). -->
+     Deals and Best sellers go to the home page sections for now (decision D2), and are only
+     shown while those sections have products. -->
 <ng-template #shopLinks>
   <li><a routerLink="/product-page">{{ 'nav.newArrivals' | transloco }}</a></li>
-  <li>
-    <a routerLink="/" fragment="deals">
-      {{ 'nav.topDeals' | transloco }}
-      @if (saleRunning()) {
+  @if (saleRunning()) {
+    <li>
+      <a routerLink="/" fragment="deals">
+        {{ 'nav.topDeals' | transloco }}
         <span class="ui-badge ui-badge--sale">{{ 'nav.hot' | transloco }}</span>
-      }
-    </a>
-  </li>
-  <li><a routerLink="/" fragment="home-bestSellers">{{ 'nav.bestSellers' | transloco }}</a></li>
+      </a>
+    </li>
+  }
+  @if (hasBestSellers()) {
+    <li><a routerLink="/" fragment="home-bestSellers">{{ 'nav.bestSellers' | transloco }}</a></li>
+  }
 </ng-template>
 
 <!-- Phone menu: a drawer from the left -->

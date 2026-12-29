@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { ShopMenu } from '../services/shop-menu.service';
 
 @Component({
   selector: 'app-footer',
@@ -9,5 +10,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
   styleUrl: './footer.css',
 })
 export class Footer {
+  // The header loads the menu; the footer shows the same links
+  readonly menu = inject(ShopMenu);
   readonly currentYear = new Date().getFullYear();
 }

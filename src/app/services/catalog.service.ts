@@ -14,6 +14,7 @@ import {
   ProductDetailResponse,
   ProductFilters,
   ProductLookupResponse,
+  ShopMenuData,
 } from '../models/product.model';
 import { ClockService } from './clock.service';
 
@@ -104,6 +105,18 @@ export class CatalogService {
     return this.http
       .get<{ data: Brand[] }>(`${this.apiUrl}/brands`)
       .pipe(map((response) => response.data));
+  }
+
+  // GET /categories: the category tree, and whether the "Best sellers" link has something to show
+  getMenu(): Observable<ShopMenuData> {
+    return this.http
+      .get<{ data: Category[]; meta?: { has_best_sellers: boolean } }>(`${this.apiUrl}/categories`)
+      .pipe(
+        map((response) => ({
+          categories: response.data,
+          hasBestSellers: response.meta?.has_best_sellers ?? false,
+        })),
+      );
   }
 
   // GET /categories (top-level categories with their children)

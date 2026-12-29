@@ -11,10 +11,8 @@ import { CartStore } from '../services/cart-store.service';
 import { AuthService } from '../services/auth.service';
 import { WishlistStore } from '../services/wishlist-store.service';
 import { CompareStore } from '../services/compare-store.service';
-import { CatalogService } from '../services/catalog.service';
+import { ShopMenu } from '../services/shop-menu.service';
 import { DeliveryService } from '../services/delivery.service';
-import { ClockService } from '../services/clock.service';
-import { Category } from '../models/product.model';
 import { PluralKeyPipe } from '../pipes/plural-key.pipe';
 import { LocalizedPipe } from '../pipes/localized.pipe';
 import { Drawer } from '../ui/drawer/drawer';
@@ -55,9 +53,8 @@ const MIN_SUGGEST_LETTERS = 2;
 export class Navbar {
   private cartStore = inject(CartStore);
   private router = inject(Router);
-  private catalog = inject(CatalogService);
+  private shopMenu = inject(ShopMenu);
   private delivery = inject(DeliveryService);
-  private clock = inject(ClockService);
   private wishlistStore = inject(WishlistStore);
   private compareStore = inject(CompareStore);
   auth = inject(AuthService);
@@ -87,17 +84,13 @@ export class Navbar {
   readonly cartOpen = signal(false); // the mini cart drawer
   readonly accountOpen = signal(false); // the account menu (computers)
 
-  // The real category tree from the API (active categories only, in the admin's order)
-  readonly categories = signal<Category[]>([]);
+  // Remembered in the browser and refreshed from the API (see ShopMenu)
+  readonly categories = this.shopMenu.categories;
   readonly topCategories = computed(() => this.categories().slice(0, 5));
 
-  // "Hot" next to Top deals: only while a flash sale is really running.
-  // clock.now() ticks every second, so "Hot" goes away by itself when the last sale ends.
-  private readonly saleEndTimes = signal<number[]>([]);
-  readonly saleRunning = computed(() => {
-    const now = this.clock.now();
-    return this.saleEndTimes().some((endsAt) => endsAt > now);
-  });
+  // "Top deals" and "Best sellers" are only shown while the home page has something there
+  readonly saleRunning = this.shopMenu.saleRunning;
+  readonly hasBestSellers = this.shopMenu.hasBestSellers;
 
   // "Free delivery over $X": X comes from the delivery zones. It is only shown when every zone
   // has the same free-delivery amount, so the sentence is true for every province.
@@ -164,15 +157,7 @@ export class Navbar {
 
   // The header is a bonus on every page: if a request fails, it simply shows less
   private loadMenuData(): void {
-    this.catalog.getCategories().subscribe({
-      next: (categories) => this.categories.set(categories),
-      error: () => this.categories.set([]),
-    });
-
-    this.catalog.getActiveFlashSales().subscribe({
-      next: (sales) => this.saleEndTimes.set(sales.map((sale) => new Date(sale.ends_at).getTime())),
-      error: () => this.saleEndTimes.set([]),
-    });
+    this.shopMenu.load();
 
     this.delivery.getZones().subscribe({
       next: (zones) => {
