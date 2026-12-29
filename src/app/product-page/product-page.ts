@@ -69,7 +69,10 @@ export class ProductPage {
   categories = signal<Category[]>([]);
   searchTerm = signal('');
   selectedCategory = signal(''); // category slug, '' = all
-  selectedSort = signal<NonNullable<ProductFilters['sort']>>('newest');
+  // 'best' (the best match first) is the default while searching, 'newest' otherwise
+  selectedSort = signal<'best' | NonNullable<ProductFilters['sort']>>('newest');
+  // Shown when nothing was found, so the page is never a dead end
+  popular = signal<Product[]>([]);
   minPrice = signal('');
   maxPrice = signal('');
   brands = signal<Brand[]>([]); // every brand the shop has (loaded once)
@@ -206,7 +209,9 @@ export class ProductPage {
       this.inStockOnly.set(params.get('in_stock') === '1');
 
       const sort = params.get('sort');
-      this.selectedSort.set(sort === 'price_asc' || sort === 'price_desc' ? sort : 'newest');
+      this.selectedSort.set(
+        sort === 'price_asc' || sort === 'price_desc' || sort === 'newest' ? sort : this.defaultSort(),
+      );
 
       // A missing or broken ?page= means page 1
       const page = Number(params.get('page'));
@@ -242,6 +247,7 @@ export class ProductPage {
       this.errorMessage.set('');
     }
 
+    const sort = this.selectedSort();
     return this.catalog
       .getProducts({
         search: this.searchTerm(),
@@ -249,7 +255,8 @@ export class ProductPage {
         // Brands and "in stock" are only sent when they are on
         ...(this.selectedBrands().length ? { brand: this.selectedBrands() } : {}),
         ...(this.inStockOnly() ? { in_stock: true } : {}),
-        sort: this.selectedSort(),
+        // Without a sort the API puts the best match first
+        sort: sort === 'best' ? undefined : sort,
         min_price: this.minPrice() ? Number(this.minPrice()) : undefined,
         max_price: this.maxPrice() ? Number(this.maxPrice()) : undefined,
         page: this.currentPage(),
@@ -260,6 +267,9 @@ export class ProductPage {
           this.products.set(response.data);
           this.total.set(response.meta.total);
           this.lastPage.set(response.meta.last_page);
+          if (response.meta.total === 0) {
+            this.loadPopular();
+          }
           this.loading.set(false);
           this.restoreScroll();
         }),
@@ -274,6 +284,24 @@ export class ProductPage {
           return EMPTY; // the next request still works
         }),
       );
+  }
+
+  // A few popular products for the "nothing found" screen (asked for once)
+  private loadPopular(): void {
+    if (this.popular().length) {
+      return;
+    }
+    this.catalog.getHome().subscribe({
+      next: (home) => {
+        const list = home.best_sellers.length ? home.best_sellers : home.featured;
+        this.popular.set(list.slice(0, 4));
+      },
+      error: () => undefined, // only a bonus: the page works without it
+    });
+  }
+
+  private defaultSort(): 'best' | 'newest' {
+    return this.searchTerm() ? 'best' : 'newest';
   }
 
   // After Back: scroll to the old place once the cards are drawn (they make the page tall again)
@@ -294,7 +322,7 @@ export class ProductPage {
   // Called by the sort dropdown
   onSortChange(event: Event): void {
     const sort = (event.target as HTMLSelectElement).value;
-    this.updateFilters({ sort: sort === 'newest' ? null : sort });
+    this.updateFilters({ sort: sort === this.defaultSort() ? null : sort });
   }
 
   // The ✕ on one tag removes only that filter

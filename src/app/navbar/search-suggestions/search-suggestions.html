@@ -1,0 +1,28 @@
+@if (found(); as result) {
+  <div class="suggestions">
+    <!-- Read out by screen readers each time the list changes -->
+    <p class="suggestions-count" role="status">
+      {{ 'nav.suggestions' | pluralKey: result.total | transloco: { count: result.total, term: result.search } }}
+    </p>
+    @if (result.products.length) {
+      <ul>
+        @for (product of result.products; track product.id) {
+          <li>
+            <a [routerLink]="['/product', product.slug]">
+              @if (product.images?.[0]; as image) {
+                <img [src]="image.url" alt="" width="44" height="44" />
+              } @else {
+                <span class="no-image" aria-hidden="true"><i class="bi bi-image"></i></span>
+              }
+              <span class="suggestion-name">{{ product | localized }}</span>
+              <span class="suggestion-price">{{ product.current_price | currency }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+      <a class="suggestions-all" routerLink="/product-page" [queryParams]="{ search: result.search }">
+        {{ 'nav.allResults' | transloco }} <i class="bi bi-arrow-right" aria-hidden="true"></i>
+      </a>
+    }
+  </div>
+}

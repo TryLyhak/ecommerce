@@ -310,7 +310,7 @@ describe('Navbar notification bell (customers only)', () => {
   ]) {
     it(`never shows ${name} the bell, even when its code is there`, async () => {
       const { fixture, page } = setup(who, DeferBlockBehavior.Manual);
-      const [bell] = await fixture.getDeferBlocks(); // the first @defer in the header
+      const [, bell] = await fixture.getDeferBlocks(); // after the @defer of the search suggestions
       await bell.render(DeferBlockState.Complete);
       expect(page.querySelector('app-notification-bell')).toBeNull();
     });

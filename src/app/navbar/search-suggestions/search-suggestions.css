@@ -1,0 +1,76 @@
+/* A panel under the search box (the form in navbar.css is its position: relative parent) */
+.suggestions {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  inset-inline: 0;
+  max-height: min(70vh, 480px);
+  overflow-y: auto;
+  padding: var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.suggestions ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.suggestions-count {
+  margin: 0;
+  padding: var(--space-2);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.suggestions a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 48px;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.suggestions a:hover,
+.suggestions a:focus-visible {
+  background: var(--neutral-bg);
+}
+
+.suggestions img,
+.no-image {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-sm);
+  background: var(--neutral-bg);
+  object-fit: contain;
+}
+
+.no-image {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+/* A long name ends with "..." on one line, so the price always fits */
+.suggestion-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.suggestion-price {
+  font-weight: 600;
+}
+
+.suggestions .suggestions-all {
+  justify-content: center;
+  font-weight: 600;
+}

@@ -34,12 +34,20 @@
 
     <a class="wordmark" routerLink="/">Scott Shop</a>
 
-    <form class="header-search" role="search" (submit)="$event.preventDefault(); search(searchInput.value)">
+    <form
+      #searchForm
+      class="header-search"
+      role="search"
+      (submit)="$event.preventDefault(); search(searchInput.value)"
+      (keydown)="onSearchKeydown($event, searchInput)"
+      (focusout)="onSearchFocusOut($event)"
+    >
       <div class="search-box">
         <input
           #searchInput
           type="search"
           name="search"
+          autocomplete="off"
           [value]="searchTerm"
           (input)="onSearchInput(searchInput.value)"
           [placeholder]="'nav.searchPlaceholder' | transloco"
@@ -61,6 +69,12 @@
       <button type="submit" class="ui-square-btn" [attr.aria-label]="'nav.search' | transloco">
         <i class="bi bi-search" aria-hidden="true"></i>
       </button>
+      <!-- A few products while typing. Its code downloads when the browser is idle. -->
+      @defer (when suggestFor(); prefetch on idle) {
+        @if (suggestFor(); as word) {
+          <app-search-suggestions [term]="word" />
+        }
+      }
     </form>
 
     <div class="header-actions">

@@ -166,6 +166,9 @@
     <div class="ui-field filter-sort">
       <label for="filter-sort">{{ 'catalog.sortBy' | transloco }}</label>
       <select id="filter-sort" (change)="onSortChange($event)">
+        @if (searchTerm()) {
+          <option value="best" [selected]="selectedSort() === 'best'">{{ 'catalog.sortBest' | transloco }}</option>
+        }
         <option value="newest" [selected]="selectedSort() === 'newest'">{{ 'catalog.sortNewest' | transloco }}</option>
         <option value="price_asc" [selected]="selectedSort() === 'price_asc'">{{ 'catalog.sortPriceAsc' | transloco }}</option>
         <option value="price_desc" [selected]="selectedSort() === 'price_desc'">{{ 'catalog.sortPriceDesc' | transloco }}</option>
@@ -306,5 +309,27 @@
         <a routerLink="/" class="ui-btn ui-btn--secondary">{{ 'catalog.backHome' | transloco }}</a>
       </app-empty-state>
     </section>
+
+    <!-- Somewhere to go next: the categories and a few popular products -->
+    @if (categories().length) {
+      <section class="try-instead" aria-labelledby="try-categories">
+        <h2 id="try-categories">{{ 'catalog.tryCategories' | transloco }}</h2>
+        <ul class="try-categories">
+          @for (category of categories(); track category.id) {
+            <li><a class="ui-tag" routerLink="/product-page" [queryParams]="{ category: category.slug }">{{ category | localized }}</a></li>
+          }
+        </ul>
+      </section>
+    }
+    @if (popular().length) {
+      <section class="try-instead" aria-labelledby="try-popular">
+        <h2 id="try-popular">{{ 'catalog.tryPopular' | transloco }}</h2>
+        <div class="ui-grid">
+          @for (item of popular(); track item.id) {
+            <app-product-card [product]="item" />
+          }
+        </div>
+      </section>
+    }
   }
 </main>

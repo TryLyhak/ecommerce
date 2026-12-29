@@ -71,7 +71,12 @@
     "menu": "Menu",
     "openMenu": "Open menu",
     "allIn": "All in {{ name }}",
-    "settings": "Language and theme"
+    "settings": "Language and theme",
+    "suggestions": {
+      "one": "{{ count }} product for \"{{ term }}\"",
+      "other": "{{ count }} products for \"{{ term }}\""
+    },
+    "allResults": "See all results"
   },
   "footer": {
     "tagline": "Thoughtful finds for everyday living.",
@@ -368,7 +373,10 @@
     "availability": "Availability",
     "inStockOnly": "In stock only",
     "productsHeading": "Products",
-    "backHome": "Back to the home page"
+    "backHome": "Back to the home page",
+    "sortBest": "Best match",
+    "tryCategories": "Browse a category",
+    "tryPopular": "You may like these"
   },
   "reviews": {
     "title": "Customer reviews",

@@ -19,8 +19,12 @@ import { PluralKeyPipe } from '../pipes/plural-key.pipe';
 import { LocalizedPipe } from '../pipes/localized.pipe';
 import { Drawer } from '../ui/drawer/drawer';
 import { MiniCart } from '../mini-cart/mini-cart';
+import { SearchSuggestions } from './search-suggestions/search-suggestions';
 import { focusMainHeading } from '../utils/focus-main-heading';
 import { injectSignInQuery } from '../utils/sign-in-query';
+
+// Suggestions start at the second letter: one letter fits almost every product
+const MIN_SUGGEST_LETTERS = 2;
 
 // The shop header: a thin top bar, the main row (name, search, account, wishlist, cart)
 // and the category row with the "Categories" menu. On phones the links move into a menu drawer.
@@ -39,6 +43,7 @@ import { injectSignInQuery } from '../utils/sign-in-query';
     LocalizedPipe,
     Drawer,
     MiniCart,
+    SearchSuggestions,
   ],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
@@ -69,6 +74,10 @@ export class Navbar {
   searchTerm = '';
   // The short wait after a letter (only one search for a quickly typed word)
   private typingTimer: ReturnType<typeof setTimeout> | undefined;
+
+  // The word the suggestions under the search box are for ('' = closed)
+  readonly suggestFor = signal('');
+  private readonly searchForm = viewChild<ElementRef<HTMLFormElement>>('searchForm');
 
   // Which panels are open
   // Login / Register links remember this page (?returnUrl=...), so signing in comes back here
@@ -142,6 +151,7 @@ export class Navbar {
         if (this.typingTimer === undefined) {
           this.searchTerm = this.router.parseUrl(this.router.url).queryParamMap.get('search') ?? '';
         }
+        this.suggestFor.set('');
         this.megaOpen.set(false);
         this.menuOpen.set(false);
         this.cartOpen.set(false);
@@ -178,7 +188,8 @@ export class Navbar {
 
   // Typing: on the product list the results follow ~300 ms after the last letter, and the
   // address is replaced (Back does not step through letters). On other pages (checkout, the
-  // account...) typing never leaves the page: Enter or the search button goes to the list.
+  // account...) typing never leaves the page: it shows a few suggestions under the box, and
+  // Enter or the search button goes to the list.
   onSearchInput(term: string): void {
     this.searchTerm = term;
     clearTimeout(this.typingTimer);
@@ -186,14 +197,54 @@ export class Navbar {
       this.typingTimer = undefined;
       if (this.onProductList()) {
         this.goToSearch(term, true);
+      } else {
+        this.suggest(term);
       }
     }, 300);
+  }
+
+  // Open the suggestions (only while the search box is still in use)
+  private suggest(term: string): void {
+    const word = term.trim();
+    const inUse = this.searchForm()?.nativeElement.contains(document.activeElement);
+    this.suggestFor.set(inUse && word.length >= MIN_SUGGEST_LETTERS ? word : '');
+  }
+
+  // Keyboard: Arrow Down / Up move between the box and the suggestions, Escape closes them
+  onSearchKeydown(event: KeyboardEvent, box: HTMLInputElement): void {
+    if (!this.suggestFor()) {
+      return;
+    }
+    if (event.key === 'Escape') {
+      event.preventDefault(); // the browser would also empty the box
+      event.stopPropagation();
+      this.suggestFor.set('');
+      box.focus();
+      return;
+    }
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') {
+      return;
+    }
+    event.preventDefault();
+    const links = this.searchForm()?.nativeElement.querySelectorAll<HTMLElement>('app-search-suggestions a') ?? [];
+    const stops = [box, ...Array.from(links)];
+    const next = stops.indexOf(document.activeElement as HTMLElement) + (event.key === 'ArrowDown' ? 1 : -1);
+    stops[Math.min(Math.max(next, 0), stops.length - 1)].focus();
+  }
+
+  // Leaving the search with Tab closes the suggestions
+  onSearchFocusOut(event: FocusEvent): void {
+    const next = event.relatedTarget as Node | null;
+    if (next && !this.searchForm()?.nativeElement.contains(next)) {
+      this.suggestFor.set('');
+    }
   }
 
   // Enter or the search button: show the results now
   search(term: string): void {
     clearTimeout(this.typingTimer);
     this.typingTimer = undefined;
+    this.suggestFor.set('');
     this.goToSearch(term, false);
   }
 
@@ -202,6 +253,7 @@ export class Navbar {
     clearTimeout(this.typingTimer);
     this.typingTimer = undefined;
     this.searchTerm = '';
+    this.suggestFor.set('');
     if (this.onProductList()) {
       this.goToSearch('', false);
     }
@@ -245,6 +297,9 @@ export class Navbar {
 
   // A click anywhere outside the menu closes it
   onDocumentClick(event: MouseEvent): void {
+    if (this.suggestFor() && !this.searchForm()?.nativeElement.contains(event.target as Node)) {
+      this.suggestFor.set('');
+    }
     if (this.megaOpen() && !this.megaBox()?.nativeElement.contains(event.target as Node)) {
       this.megaOpen.set(false);
     }

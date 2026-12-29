@@ -80,6 +80,7 @@
 
 /* The search box and its square black button */
 .header-search {
+  position: relative; /* the suggestions open under it */
   grid-area: search;
   display: flex;
   gap: var(--space-2);
@@ -110,6 +111,11 @@
   color: var(--ink);
   font-size: var(--fs-md);
   outline: none;
+}
+
+/* The browser's own X: the shop has its own (.clear-search) */
+.search-box input::-webkit-search-cancel-button {
+  display: none;
 }
 
 .search-box input::placeholder {

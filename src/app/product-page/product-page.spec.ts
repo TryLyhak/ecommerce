@@ -55,6 +55,7 @@ describe('Product list page', () => {
           useValue: {
             getCategories: () => of(categories),
             getBrands: () => of(brands),
+            getHome: () => of({ banners: [], featured: [product(8, 'Kettle')], new_arrivals: [], best_sellers: [], categories: [] }),
             getProducts: (filters: ProductFilters) => {
               asked.push(filters);
               return of({
@@ -90,6 +91,25 @@ describe('Product list page', () => {
     expect(asked).toEqual([
       { search: 'lamp', category: 'shirts', sort: 'price_desc', min_price: 5, max_price: 50, page: 2, per_page: 12 },
     ]);
+  });
+
+  it('a search shows the best match first, unless the customer chose another sorting', () => {
+    const { page } = render({ search: 'lamp' });
+    expect(asked[0].sort).toBeUndefined();
+    const select = page.querySelector<HTMLSelectElement>('#filter-sort')!;
+    expect(select.selectedOptions[0].textContent).toBe('Best match');
+
+    select.value = 'newest';
+    select.dispatchEvent(new Event('change'));
+    expect(lastNavigation()).toEqual({ sort: 'newest', page: null });
+  });
+
+  it('nothing found: offers the categories and popular products', () => {
+    answer = { products: [], total: 0, lastPage: 1 };
+    const { page, fixture } = render({ search: 'spaceship' });
+    fixture.detectChanges();
+    expect(page.querySelectorAll('.try-categories a').length).toBe(categories.length);
+    expect(page.querySelector('[aria-labelledby="try-popular"] .ui-grid')!.children.length).toBe(1);
   });
 
   it('asks for the brands and "in stock" from the address (?brand=Nova&brand=Lite&in_stock=1)', () => {

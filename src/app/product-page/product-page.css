@@ -263,3 +263,23 @@
   display: block;
   margin-top: var(--space-7);
 }
+
+/* Nothing found: categories and popular products to try instead */
+.try-instead {
+  margin-top: var(--space-6);
+}
+
+.try-instead h2 {
+  margin: 0 0 var(--space-4);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+}
+
+.try-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
