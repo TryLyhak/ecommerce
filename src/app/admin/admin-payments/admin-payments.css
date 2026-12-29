@@ -1,36 +1,9 @@
 /* Payments list: the shared list rules are in admin-list.css */
 
-/* "2 PayWay refunds are approved but not sent yet" (orange), "money not accepted" (red) */
-.reminder {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-3);
-  margin-bottom: var(--space-4);
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--r-md);
-  background: var(--warning-bg);
-  color: var(--warning-text);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-}
-
+/* The red bar: money that was not accepted (the orange .reminder is in admin-list.css) */
 .reminder.danger {
   background: var(--danger-bg);
   color: var(--danger-text);
-}
-
-.reminder-button {
-  margin-inline-start: auto;
-  border-color: currentColor;
-  background: transparent;
-  color: inherit;
-}
-
-.reminder-button:hover:not(:disabled) {
-  border-color: currentColor;
-  background: var(--surface);
-  color: inherit;
 }
 
 .ui-table small.refund-waiting,

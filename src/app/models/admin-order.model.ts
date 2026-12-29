@@ -102,6 +102,7 @@ export interface AdminOrderFilters {
   status?: string;
   payment_status?: string;
   payment_method?: string;
+  attention?: string; // '1' = only the orders of the menu badge
   sort?: string;
   page?: number;
   per_page?: number;

@@ -1,11 +1,34 @@
 <div class="page-heading">
   <h1>{{ 'admin.dashboard.welcome' | transloco: { name: auth.user()?.name } }}</h1>
   @if (canSeeDashboard()) {
-    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm refresh-button" (click)="load()" [disabled]="loading()">
+    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm refresh-button" (click)="refresh()" [disabled]="loading()">
       {{ (loading() ? 'admin.dashboard.refreshing' : 'admin.dashboard.refresh') | transloco }}
     </button>
   }
 </div>
+
+<!-- Work that waits for this person, live (the same numbers as the menu badges).
+     Also for staff who cannot see the figures below. -->
+@if (attentionCards().length > 0) {
+  <section class="attention" aria-labelledby="attention-title">
+    <h2 id="attention-title">{{ 'admin.dashboard.attention.title' | transloco }}</h2>
+    @if (nothingWaits()) {
+      <p class="muted-text"><i class="bi bi-check-circle" aria-hidden="true"></i> {{ 'admin.dashboard.attention.allClear' | transloco }}</p>
+    } @else {
+      <ul class="stat-grid attention-list">
+        @for (card of attentionCards(); track card.key) {
+          <li>
+            <a class="ui-card stat-card attention-card" [class.has-work]="card.count > 0" [routerLink]="card.link" [queryParams]="card.params">
+              <span class="stat-label"><i class="bi {{ card.icon }}" aria-hidden="true"></i> {{ 'admin.menu.' + card.key | transloco }}</span>
+              <strong class="stat-value">{{ card.count }}</strong>
+              <small>{{ (card.count > 0 ? 'admin.dashboard.attention.' + card.key : 'admin.dashboard.attention.nothing') | transloco }}</small>
+            </a>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+}
 
 @if (canSeeDashboard()) {
   @if (errorMessage()) {
