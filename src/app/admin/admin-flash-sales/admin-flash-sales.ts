@@ -273,8 +273,9 @@ export class AdminFlashSales implements OnInit {
     const raw = this.form.getRawValue();
 
     // Quick checks here for a fast answer. The server checks everything again.
+    // 100% would make the product free, so it is refused too.
     const badPercent = raw.products.find(
-      (line) => line.discount_type === 'percent' && (line.discount_value ?? 0) > 100,
+      (line) => line.discount_type === 'percent' && (line.discount_value ?? 0) >= 100,
     );
     if (badPercent) {
       this.formError.set(translate('admin.flash.percentMax', { name: this.lineName(badPercent) }));

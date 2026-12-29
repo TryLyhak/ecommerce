@@ -366,6 +366,23 @@ describe('ADM-3: flash sale form loads only the sale being edited', () => {
     expect(page.lines.length).toBe(0);
   });
 
+  it('QA BUG-02: 100% off is refused before it is sent (the product would be free); 99% is sent', () => {
+    const fixture = render();
+    const page = fixture.componentInstance;
+    page.openForm(sale(1));
+    gets[0].answer.next(withProduct(1, 11));
+    gets[0].answer.complete();
+
+    page.lines.at(0).controls.discount_value.setValue(100);
+    page.save();
+    expect(saves).toBe(0);
+    expect(page.formError()).toContain('Product 11: a percent discount must be less than 100.');
+
+    page.lines.at(0).controls.discount_value.setValue(99);
+    page.save();
+    expect(saves).toBe(1);
+  });
+
   it('after a failed load, Save is switched off (it would remove the products of the sale)', () => {
     const fixture = render();
     const page = fixture.componentInstance;
