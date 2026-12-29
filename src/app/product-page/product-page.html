@@ -10,7 +10,7 @@
           ? (currentCategory() | localized)
           : ('catalog.title' | transloco)
     "
-    [subtitle]="loading() ? '\u00a0' : ('catalog.count' | pluralKey: total() | transloco: { count: total() })"
+    [subtitle]="loading() || errorMessage() ? '\u00a0' : ('catalog.count' | pluralKey: total() | transloco: { count: total() })"
   >
     <app-breadcrumbs crumbs [items]="crumbs('common.home' | transloco, 'titles.products' | transloco)" />
   </app-page-header>
@@ -199,7 +199,11 @@
         <ng-container [ngTemplateOutlet]="filterFields" />
         <div class="drawer-actions">
           <button type="button" class="ui-btn ui-btn--block" (click)="filtersOpen.set(false)">
-            {{ 'catalog.showResults' | pluralKey: total() | transloco: { count: total() } }}
+            @if (errorMessage()) {
+              {{ 'common.close' | transloco }}
+            } @else {
+              {{ 'catalog.showResults' | pluralKey: total() | transloco: { count: total() } }}
+            }
           </button>
           @if (activeCount()) {
             <button type="button" class="ui-btn ui-btn--quiet ui-btn--block" (click)="clearFilters()">

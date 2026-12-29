@@ -15,7 +15,14 @@
                 <span class="no-image" aria-hidden="true"><i class="bi bi-image"></i></span>
               }
               <span class="suggestion-name">{{ product | localized }}</span>
-              <span class="suggestion-price">{{ product.current_price | currency }}</span>
+              <!-- As on the product card: with options it is the cheapest option ("From $15") -->
+              <span class="suggestion-price">
+                @if (product.has_variants) {
+                  {{ 'product.priceFrom' | transloco: { price: (product.current_price | currency) } }}
+                } @else {
+                  {{ product.current_price | currency }}
+                }
+              </span>
             </a>
           </li>
         }

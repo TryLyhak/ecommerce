@@ -1,9 +1,11 @@
 import { Component, input } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router, convertToParamMap, provideRouter } from '@angular/router';
-import { provideHttpClient } from '@angular/common/http';
+import { HttpErrorResponse, provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { BehaviorSubject, of } from 'rxjs';
+import { BehaviorSubject, Observable, Subject, of, throwError } from 'rxjs';
+import { TranslocoService } from '@jsverse/transloco';
+import km from '../../../public/i18n/km.json';
 import { translocoTesting } from '../../testing/transloco-testing';
 import { Brand, Category, Product, ProductFilters } from '../models/product.model';
 import { ProductCard } from '../product-card/product-card';
@@ -30,11 +32,13 @@ describe('Product list page', () => {
   let query: BehaviorSubject<ReturnType<typeof convertToParamMap>>;
   let asked: ProductFilters[];
   let answer: { products: Product[]; total: number; lastPage: number };
+  let refused: number | null; // the list request fails with this status
   let brands: Brand[];
   let navigate: jasmine.Spy;
+  let getHome: jasmine.Spy<() => Observable<unknown>>;
 
   // wide = true: a computer screen (filters in the bar); false: a phone (filters in the drawer)
-  const render = (params: Record<string, string | string[]>, wide = true) => {
+  const render = (params: Record<string, string | string[]>, wide = true, khmer = false) => {
     query = new BehaviorSubject(convertToParamMap(params));
     asked = [];
     spyOn(window, 'matchMedia').and.returnValue({
@@ -55,9 +59,12 @@ describe('Product list page', () => {
           useValue: {
             getCategories: () => of(categories),
             getBrands: () => of(brands),
-            getHome: () => of({ banners: [], featured: [product(8, 'Kettle')], new_arrivals: [], best_sellers: [], categories: [] }),
+            getHome: () => getHome(),
             getProducts: (filters: ProductFilters) => {
               asked.push(filters);
+              if (refused) {
+                return throwError(() => new HttpErrorResponse({ status: refused! }));
+              }
               return of({
                 data: answer.products,
                 meta: { total: answer.total, last_page: answer.lastPage, current_page: 1, per_page: 12 },
@@ -69,6 +76,11 @@ describe('Product list page', () => {
     });
     TestBed.overrideComponent(ProductPage, { remove: { imports: [ProductCard] }, add: { imports: [FakeCard] } });
     navigate = spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true);
+    if (khmer) {
+      const transloco = TestBed.inject(TranslocoService);
+      transloco.setTranslation(km, 'km');
+      transloco.setActiveLang('km');
+    }
     const fixture = TestBed.createComponent(ProductPage);
     fixture.detectChanges();
     return { fixture, page: fixture.nativeElement as HTMLElement };
@@ -77,7 +89,11 @@ describe('Product list page', () => {
   const product = (id: number, name: string) => ({ id, name }) as Product;
   const lastNavigation = () => navigate.calls.mostRecent().args[1].queryParams;
 
+  const home = (featured: Product[], best_sellers: Product[] = []) => ({ banners: [], featured, new_arrivals: [], best_sellers, categories: [] });
+
   beforeEach(() => {
+    refused = null;
+    getHome = jasmine.createSpy('getHome').and.callFake(() => of(home([product(8, 'Kettle')])));
     answer = { products: [product(1, 'Lamp'), product(2, 'Mug')], total: 2, lastPage: 1 };
     brands = [
       { name: 'Lite', count: 1 },
@@ -110,6 +126,140 @@ describe('Product list page', () => {
     fixture.detectChanges();
     expect(page.querySelectorAll('.try-categories a').length).toBe(categories.length);
     expect(page.querySelector('[aria-labelledby="try-popular"] .ui-grid')!.children.length).toBe(1);
+  });
+
+  describe('when the products cannot be loaded', () => {
+    const heading = (page: HTMLElement) => page.querySelector('app-page-header')!.textContent!;
+    const alert = (page: HTMLElement) => page.querySelector('[role="alert"]')?.textContent ?? '';
+
+    it('too many searches (429): says to wait, without "0 products", and Try again works', () => {
+      refused = 429;
+      const { page, fixture } = render({ search: 'lamp' });
+      expect(alert(page)).toContain('Too many attempts. Please wait a minute and try again.');
+      expect(heading(page)).toContain('lamp');
+      expect(heading(page)).not.toContain('products');
+      expect(getHome).not.toHaveBeenCalled(); // blocked is not the same as "nothing found"
+
+      refused = null;
+      page.querySelector<HTMLButtonElement>('[role="alert"] button')!.click();
+      fixture.detectChanges();
+      expect(alert(page)).toBe('');
+      expect(heading(page)).toContain('2 products');
+    });
+
+    it('429 in Khmer', () => {
+      refused = 429;
+      const { page } = render({ search: 'lamp' }, true, true);
+      expect(alert(page)).toContain('សូមរង់ចាំមួយនាទី');
+      expect(heading(page)).not.toContain('ផលិតផល 0');
+    });
+
+    it('does not keep the count of the search before', () => {
+      const { page, fixture } = render({ search: 'lamp' });
+      expect(heading(page)).toContain('2 products');
+      refused = 429;
+      query.next(convertToParamMap({ search: 'lamps' }));
+      fixture.detectChanges();
+      expect(heading(page)).not.toContain('2 products');
+    });
+
+    it('another error keeps the general message, also without a count', () => {
+      refused = 500;
+      const { page } = render({ search: 'lamp' });
+      expect(alert(page)).toContain('Could not load products. Please try again later.');
+      expect(heading(page)).not.toContain('products');
+    });
+
+    it('the button in the phone filters does not promise "0 products"', () => {
+      refused = 429;
+      const { page, fixture } = render({ search: 'lamp' }, false);
+      page.querySelector<HTMLButtonElement>('.filters-button')!.click();
+      fixture.detectChanges();
+      const button = document.querySelector('.drawer-actions button')!;
+      expect(button.textContent!.trim()).toBe('Close');
+    });
+  });
+
+  describe('the popular products when nothing is found (QA review L2)', () => {
+    let page: HTMLElement;
+    let search: (word: string) => void;
+    const popular = () => [...page.querySelectorAll('[aria-labelledby="try-popular"] .card')].map((card) => card.textContent);
+
+    const start = () => {
+      answer = { products: [], total: 0, lastPage: 1 };
+      const view = render({ search: 'zzz' });
+      page = view.page;
+      view.fixture.detectChanges();
+      search = (word) => {
+        query.next(convertToParamMap({ search: word }));
+        view.fixture.detectChanges();
+      };
+      return view.fixture;
+    };
+
+    it('quick searches while the answer is on its way ask only once', () => {
+      const slow = new Subject<unknown>();
+      getHome.and.returnValue(slow);
+      const fixture = start();
+      search('zzzq');
+      search('zzzqq');
+      expect(getHome).toHaveBeenCalledTimes(1);
+
+      slow.next(home([product(8, 'Kettle')], [product(9, 'Teapot')]));
+      slow.complete();
+      fixture.detectChanges();
+      expect(popular()).toEqual(['Teapot']); // best sellers go before the featured products
+      search('zzzqqq');
+      expect(getHome).toHaveBeenCalledTimes(1);
+    });
+
+    it('a shop without popular products is asked only once too', () => {
+      getHome.and.callFake(() => of(home([])));
+      start();
+      search('zzzq');
+      expect(getHome).toHaveBeenCalledTimes(1);
+      expect(page.querySelector('[aria-labelledby="try-popular"]')).toBeNull();
+    });
+
+    it('a failed request does not break the page, and the next search without results tries again', () => {
+      let failing = new Subject<unknown>();
+      getHome.and.callFake(() => failing);
+      const fixture = start();
+      search('zzzq'); // still waiting: no second request
+      expect(getHome).toHaveBeenCalledTimes(1);
+      failing.error(new Error('500'));
+      fixture.detectChanges();
+      expect(page.querySelectorAll('.try-categories a').length).toBe(categories.length);
+      expect(popular()).toEqual([]);
+      expect(getHome).toHaveBeenCalledTimes(1); // it does not try again by itself
+
+      failing = new Subject();
+      search('zzzqq');
+      failing.next(home([product(8, 'Kettle')]));
+      failing.complete();
+      fixture.detectChanges();
+      expect(getHome).toHaveBeenCalledTimes(2);
+      expect(popular()).toEqual(['Kettle']);
+    });
+
+    it('asks again after 5 minutes, so the prices do not get old', () => {
+      const now = spyOn(Date, 'now').and.returnValue(1_000_000);
+      start();
+      now.and.returnValue(1_000_000 + 4 * 60_000);
+      search('zzzq');
+      expect(getHome).toHaveBeenCalledTimes(1);
+
+      now.and.returnValue(1_000_000 + 5 * 60_000);
+      getHome.and.callFake(() => of(home([product(9, 'Teapot')])));
+      search('zzzqq');
+      expect(getHome).toHaveBeenCalledTimes(2);
+      expect(popular()).toEqual(['Teapot']);
+    });
+
+    it('is not asked for while there are results', () => {
+      render({ search: 'lamp' });
+      expect(getHome).not.toHaveBeenCalled();
+    });
   });
 
   it('asks for the brands and "in stock" from the address (?brand=Nova&brand=Lite&in_stock=1)', () => {

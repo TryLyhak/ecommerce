@@ -12,7 +12,7 @@ import {
 import { CurrencyPipe, NgTemplateOutlet, ViewportScroller } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink, Scroll } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { EMPTY, Subject, catchError, switchMap, tap } from 'rxjs';
+import { EMPTY, Subject, catchError, finalize, switchMap, tap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { LocalizedPipe, localizedField } from '../pipes/localized.pipe';
 import { LanguageService } from '../services/language.service';
@@ -28,6 +28,9 @@ import { EmptyState } from '../ui/empty-state/empty-state';
 
 /** Wide screens show the filters in a bar; smaller ones get a "Filters" button and a drawer */
 const WIDE_SCREEN = '(min-width: 992px)';
+
+/** The popular products are asked for again after this time, so their prices do not get old */
+const POPULAR_FRESH_MS = 5 * 60 * 1000;
 
 @Component({
   selector: 'app-product-page',
@@ -278,7 +281,8 @@ export class ProductPage {
           if (quiet) {
             return EMPTY; // the list on screen stays as it is
           }
-          this.errorMessage.set('catalog.loadError'); // translation keys from here on
+          // Translation keys from here on. 429 = too many searches in a minute: say to wait
+          this.errorMessage.set(err.status === 429 ? 'common.errors.tooMany' : 'catalog.loadError');
           this.loading.set(false);
           this.restorePosition = null;
           return EMPTY; // the next request still works
@@ -286,18 +290,35 @@ export class ProductPage {
       );
   }
 
-  // A few popular products for the "nothing found" screen (asked for once)
+  private popularLoading = false;
+  private popularLoadedAt: number | null = null; // null = not loaded yet, or the last try failed
+
+  // A few popular products for the "nothing found" screen. Several searches without results use
+  // the same answer; after a failure the next such search tries again.
   private loadPopular(): void {
-    if (this.popular().length) {
+    const fresh = this.popularLoadedAt !== null && Date.now() - this.popularLoadedAt < POPULAR_FRESH_MS;
+    if (this.popularLoading || fresh) {
       return;
     }
-    this.catalog.getHome().subscribe({
-      next: (home) => {
-        const list = home.best_sellers.length ? home.best_sellers : home.featured;
-        this.popular.set(list.slice(0, 4));
-      },
-      error: () => undefined, // only a bonus: the page works without it
-    });
+    this.popularLoading = true;
+    this.catalog
+      .getHome()
+      .pipe(
+        finalize(() => (this.popularLoading = false)),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: (home) => {
+          const list = home.best_sellers.length ? home.best_sellers : home.featured;
+          this.popular.set(list.slice(0, 4));
+          this.popularLoadedAt = Date.now();
+        },
+        error: () => {
+          // Only a bonus: the page works without it. Old products could have wrong prices: hide them.
+          this.popular.set([]);
+          this.popularLoadedAt = null;
+        },
+      });
   }
 
   private defaultSort(): 'best' | 'newest' {

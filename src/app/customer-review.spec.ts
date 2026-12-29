@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { signal } from '@angular/core';
 import { DeferBlockBehavior, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { waitUntil } from '../testing/popup-testing';
 import { translocoTesting } from '../testing/transloco-testing';
 import { Navbar } from './navbar/navbar';
@@ -35,7 +35,8 @@ describe('Customer review improvements', () => {
   describe('search suggestions in the header', () => {
     const lamp = { id: 7, name: 'Desk Lamp', name_km: null, slug: 'desk-lamp', current_price: 12, images: [] };
 
-    async function typeLamp() {
+    // answer: what the server says to the search (a list of products, or an error)
+    async function typeLamp(answer: object[] | 'error' = [lamp]) {
       const fixture = TestBed.createComponent(Navbar);
       const page: HTMLElement = fixture.nativeElement;
       document.body.appendChild(page);
@@ -53,7 +54,11 @@ describe('Customer review improvements', () => {
         return request.length > 0;
       }, 'the suggestions request');
       expect(request[0].request.params.get('search')).toBe('lamp');
-      request[0].flush({ data: [lamp], meta: { total: 1, last_page: 1, current_page: 1, per_page: 5 } });
+      if (answer === 'error') {
+        request[0].flush({ message: 'Too Many Attempts.' }, { status: 429, statusText: 'Too Many Requests' });
+      } else {
+        request[0].flush({ data: answer, meta: { total: answer.length, last_page: 1, current_page: 1, per_page: 5 } });
+      }
       fixture.detectChanges();
       return { fixture, page, box };
     }
@@ -66,6 +71,33 @@ describe('Customer review improvements', () => {
       expect(links.map((link) => link.getAttribute('href'))).toEqual(['/product/desk-lamp', '/product-page?search=lamp']);
       expect(text(links[0])).toContain('$12.00');
       expect(text(page.querySelector('.suggestions-count'))).toBe('1 product for "lamp"');
+      page.remove();
+    });
+
+    it('a product with options says "From", like the product card', async () => {
+      const { page } = await typeLamp([
+        { ...lamp, has_variants: false },
+        { ...lamp, id: 8, slug: 'lamp-set', current_price: 25, has_variants: true },
+        { ...lamp, id: 9, slug: 'sale-lamp', price: 30, current_price: 20, on_sale: true, has_variants: false },
+      ]);
+      const prices = [...page.querySelectorAll('.suggestion-price')].map((price) => text(price));
+      expect(prices).toEqual(['$12.00', 'From $25.00', '$20.00']); // on sale: the price to pay
+      page.remove();
+    });
+
+    it('nothing found: says so, without a list or a link to all results', async () => {
+      const { page } = await typeLamp([]);
+      expect(text(page.querySelector('.suggestions-count'))).toBe('0 products for "lamp"');
+      expect(page.querySelectorAll('app-search-suggestions a').length).toBe(0);
+      page.remove();
+    });
+
+    it('a failed or refused request (too many searches) shows nothing, and Enter still searches', async () => {
+      const { page, box } = await typeLamp('error');
+      expect(page.querySelector('.suggestions')).toBeNull();
+      const go = spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true);
+      box.form!.requestSubmit();
+      expect(go.calls.mostRecent().args[1]?.queryParams?.['search']).toBe('lamp');
       page.remove();
     });
 
