@@ -8,6 +8,11 @@ describe('lineArtKind', () => {
     expect(lineArtKind('jewelry')).toBe('ring');
     expect(lineArtKind('home-living')).toBe('lamp');
     expect(lineArtKind('toys-games')).toBe('toy');
+    expect(lineArtKind('car', 'Car')).toBe('toy');
+    expect(lineArtKind('airplane', 'Airplane')).toBe('plane');
+    expect(lineArtKind('anime', 'Anime')).toBe('bear');
+    expect(lineArtKind('model-cars', 'Model cars')).toBe('toy');
+    expect(lineArtKind('skincare', 'Skincare')).toBe('bottle'); // "car" inside another word is not a car
     expect(lineArtKind('something-else', null)).toBe('bag');
   });
 });
