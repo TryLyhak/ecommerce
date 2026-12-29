@@ -17,6 +17,8 @@
 .zoom-frame {
   position: absolute;
   inset: 0;
+  display: grid; /* centres the "no image" text */
+  place-items: center;
   overflow: hidden;
   cursor: zoom-in;
   touch-action: manipulation; /* a quick tap opens the viewer (no double-tap page zoom wait) */

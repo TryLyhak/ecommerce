@@ -327,7 +327,8 @@
       "zoneFee": "{{ zone }}: {{ fee }}",
       "checkout": "Your exact delivery fee is shown at checkout, after you choose your address.",
       "payment": "Pay with cash on delivery or by KHQR."
-    }
+    },
+    "chooseMissing": "Please choose: {{ options }}"
   },
   "catalog": {
     "title": "Discover products",

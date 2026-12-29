@@ -46,10 +46,6 @@
         <app-countdown [endsAt]="flash.ends_at" [label]="flash.name" size="large" (ended)="refreshPrices()" />
       }
 
-      @if (item | localized: 'description'; as summary) {
-        <p class="detail-summary">{{ summary }}</p>
-      }
-
       <!-- Options: real radio groups (Tab in, arrow keys to move). The rules are the page's own. -->
       @if (item.has_variants && pickerGroups().length > 0) {
         <div class="option-pickers">
@@ -109,8 +105,9 @@
           </button>
         </div>
 
-        @if (item.has_variants && !selectedVariant()) {
-          <button type="button" class="ui-btn add-btn" disabled>{{ 'product.chooseOptionsButton' | transloco }}</button>
+        @if (missingOptions()) {
+          <!-- Says what is still missing, and jumps to it -->
+          <button type="button" class="ui-btn add-btn" (click)="goToOptions()">{{ 'product.chooseMissing' | transloco: { options: missingOptions() } }}</button>
         } @else if (shownStock() === 'out_of_stock') {
           <button type="button" class="ui-btn add-btn" disabled>{{ 'product.outOfStock' | transloco }}</button>
         } @else {
@@ -264,8 +261,8 @@
           <s class="ui-price-old">{{ shownOldPrice() | currency }}</s>
         }
       </div>
-      @if (item.has_variants && !selectedVariant()) {
-        <button type="button" class="ui-btn" (click)="goToOptions()">{{ 'product.chooseOptionsButton' | transloco }}</button>
+      @if (missingOptions()) {
+        <button type="button" class="ui-btn" (click)="goToOptions()">{{ 'product.chooseMissing' | transloco: { options: missingOptions() } }}</button>
       } @else if (shownStock() === 'out_of_stock') {
         <button type="button" class="ui-btn" disabled>{{ 'product.outOfStock' | transloco }}</button>
       } @else {

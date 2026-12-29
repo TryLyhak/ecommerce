@@ -58,16 +58,6 @@
   font-size: var(--fs-2xl);
 }
 
-/* The short version of the description (the whole text is in "Description" below) */
-.detail-summary {
-  display: -webkit-box;
-  overflow: hidden;
-  color: var(--muted);
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-}
-
 .option-pickers {
   display: grid;
   gap: var(--space-5);
@@ -241,15 +231,18 @@
 
 .buy-bar-price {
   display: flex;
+  flex: none;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 var(--space-2);
-  min-width: 0;
+  max-width: 50%;
 }
 
+/* A long "Please choose: ..." goes on a second line, so it never covers the price */
 .buy-bar .ui-btn {
-  flex: none;
+  min-width: 0;
   min-height: 48px;
+  padding-block: var(--space-1);
 }
 
 @media (min-width: 768px) {

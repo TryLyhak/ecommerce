@@ -1,9 +1,10 @@
 import { Component, input, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
-import { provideHttpClient } from '@angular/common/http';
+import { HttpErrorResponse, provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
+import { popupOpen } from '../../testing/popup-testing';
 import { translocoTesting } from '../../testing/transloco-testing';
 import { Product, ProductVariant } from '../models/product.model';
 import { DeliveryZone } from '../models/address.model';
@@ -136,9 +137,14 @@ describe('Product page', () => {
     expect(legends[1]).toContain('Color');
     expect(page.querySelectorAll('.option-pickers .colour-swatch').length).toBe(2); // Color gets swatches
 
-    // Nothing chosen yet: the button asks for the options
-    expect(addButton().disabled).toBeTrue();
-    expect(addButton().textContent).toContain('Choose your options');
+    // Nothing chosen yet: the button says what is missing and jumps to it
+    expect(addButton().textContent).toContain('Please choose: Size, Color');
+    pick('L');
+    expect(addButton().textContent).toContain('Please choose: Color');
+    document.body.appendChild(page);
+    addButton().click();
+    expect((document.activeElement as HTMLInputElement).closest('fieldset')?.textContent).toContain('Color');
+    page.remove();
   });
 
   it('shows the chosen variant price, the old price and the "-20%" pill', () => {
@@ -228,10 +234,60 @@ describe('Product page', () => {
     fixture.componentInstance.buyBarVisible.set(true);
     fixture.detectChanges();
     expect(text('.buy-bar .ui-price')).toBe('$1,299.00');
-    expect(text('.buy-bar button')).toBe('Choose your options');
+    expect(text('.buy-bar button')).toBe('Please choose: Size, Color');
     expect(document.documentElement.classList).toContain('has-buy-bar');
 
     fixture.destroy();
     expect(document.documentElement.classList).not.toContain('has-buy-bar');
+  });
+
+  it('a product whose options are all switched off: "Out of stock", never an empty "Please choose:"', () => {
+    render({ ...laptop, variants: [] });
+    expect(addButton().textContent?.trim()).toBe('Out of stock');
+    expect(addButton().disabled).toBeTrue();
+    expect(text('.detail-stock')).toContain('Out of stock');
+    fixture.componentInstance.buyBarVisible.set(true);
+    fixture.detectChanges();
+    expect(text('.buy-bar button')).toBe('Out of stock');
+  });
+
+  it('small phones: a long "Please choose" stays inside the bar and never covers the price', () => {
+    const long = (value: ProductVariant) => ({
+      ...value,
+      options: value.options.map((option) => ({ ...option, attribute: `${option.attribute} and connection type` })),
+    });
+    render({ ...laptop, variants: variants.map(long) });
+    fixture.componentInstance.buyBarVisible.set(true);
+    fixture.detectChanges();
+    document.body.appendChild(page);
+    const bar = page.querySelector<HTMLElement>('.buy-bar')!;
+    Object.assign(bar.style, { display: 'flex', width: '320px', right: 'auto', boxSizing: 'border-box' });
+    const button = bar.querySelector('button')!;
+    const price = bar.querySelector('.ui-price')!.getBoundingClientRect();
+    expect(button.getBoundingClientRect().right).toBeLessThanOrEqual(bar.getBoundingClientRect().right);
+    expect(button.getBoundingClientRect().left).toBeGreaterThanOrEqual(price.right);
+    page.remove();
+  });
+
+  describe('the flash sale ends, but the new price cannot load', () => {
+    const end = (status: number) => {
+      render();
+      spyOn(TestBed.inject(CatalogService), 'getProduct').and.returnValue(throwError(() => new HttpErrorResponse({ status })));
+      fixture.componentInstance.refreshPrices();
+      fixture.detectChanges();
+    };
+
+    it('no connection: says so', async () => {
+      end(0);
+      await popupOpen('swal2-title');
+      expect(document.getElementById('swal2-title')!.textContent).toContain('Cannot reach the server');
+      expect(text('.detail-name')).toBe('Asus G16');
+    });
+
+    it('the product was hidden meanwhile: shows "not found"', () => {
+      end(404);
+      expect(page.querySelector('.detail-name')).toBeNull();
+      expect(page.querySelector('app-empty-state')).not.toBeNull();
+    });
   });
 });

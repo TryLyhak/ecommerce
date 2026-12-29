@@ -223,11 +223,12 @@ export class ProductDetail {
     const variant = this.selectedVariant();
     return variant ? (variant.flash_sale ?? null) : (this.product()?.flash_sale ?? null);
   });
-  shownStock = computed(
-    () =>
-      this.selectedVariant()?.stock_status ??
-      this.product()?.stock_status ??
-      'out_of_stock',
+  // Sold in options, but every option is switched off: there is nothing to choose or to buy
+  private noOptionsLeft = computed(() => !!this.product()?.has_variants && this.optionGroups().length === 0);
+  shownStock = computed(() =>
+    this.noOptionsLeft()
+      ? 'out_of_stock'
+      : (this.selectedVariant()?.stock_status ?? this.product()?.stock_status ?? 'out_of_stock'),
   );
 
   // ---- Quantity: 1 to 20, the same limit the cart and the server use ----
@@ -263,6 +264,11 @@ export class ProductDetail {
       })),
     }));
   });
+
+  // The options without a choice yet, for the button: "Size" or "Colour, Size"
+  missingOptions = computed(() =>
+    this.pickerGroups().filter((group) => !group.value).map((group) => group.label).join(', '),
+  );
 
   // A picker reports a choice. null = the chosen value was clicked again (take it away),
   // which is what chooseOption() does when it gets the value that is already chosen.
@@ -444,7 +450,10 @@ export class ProductDetail {
 
   // The phone bar's button when options are still missing: go to the first picker
   goToOptions(): void {
-    const first = document.querySelector<HTMLInputElement>('.option-pickers input[type=radio]:not(:disabled)');
+    // The pickers are in the same order as pickerGroups()
+    const missing = Math.max(0, this.pickerGroups().findIndex((group) => !group.value));
+    const picker = document.querySelectorAll('.option-pickers > *')[missing];
+    const first = picker?.querySelector<HTMLInputElement>('input[type=radio]:not(:disabled)');
     first?.closest('fieldset')?.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
     first?.focus({ preventScroll: true });
   }
@@ -463,6 +472,17 @@ export class ProductDetail {
         if (this.product()?.slug === product.slug) {
           this.product.set(response.data);
           this.related.set(response.related);
+        }
+      },
+      error: (err) => {
+        if (this.product()?.slug !== product.slug) {
+          return;
+        }
+        if (err?.status === 404) {
+          this.product.set(null); // the shop hid the product meanwhile
+          this.notFound.set(true);
+        } else {
+          showToast('error', apiErrorMessage(err));
         }
       },
     });

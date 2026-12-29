@@ -14,13 +14,19 @@
     (keydown.enter)="openLightbox(); $event.preventDefault()"
     (keydown.space)="openLightbox(); $event.preventDefault()"
   >
+    <!-- The frame stays when a picture cannot load, so the keyboard focus is never lost -->
+    @if (currentBroken()) {
+    <div class="no-image">{{ 'product.noImage' | transloco }}</div>
+    } @else {
     <img
       [src]="image.url"
       [alt]="image.alt"
       class="product-image"
       [class.zoomed]="zooming()"
       [style.transform-origin]="zoomOrigin()"
+      (error)="markBroken(image.url)"
     />
+    }
   </div>
   @if (images().length > 1) {
   <!-- "2 / 4": which picture this is (the thumbnails say the same to screen readers) -->

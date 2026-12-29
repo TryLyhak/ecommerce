@@ -32,6 +32,14 @@ export class ProductGallery {
   // The picture that is shown right now
   readonly currentImage = computed(() => this.images()[this.selectedIndex()] ?? null);
 
+  // Pictures that could not load (their addresses): "no image" instead of a broken box
+  private readonly broken = signal<ReadonlySet<string>>(new Set());
+  readonly currentBroken = computed(() => this.broken().has(this.currentImage()?.url ?? ''));
+
+  markBroken(url: string): void {
+    this.broken.update((urls) => new Set(urls).add(url));
+  }
+
   // Only the addresses: a new language changes the alt texts but must not reset the gallery
   private readonly imageUrls = computed(() => this.images().map((image) => image.url).join('|'));
 
