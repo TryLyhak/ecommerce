@@ -5,7 +5,7 @@ import { CurrencyPipe } from '@angular/common';
 import { TranslocoPipe, translate } from '@jsverse/transloco';
 import { LocalDatePipe } from '../pipes/local-date.pipe';
 import { LocalizedPipe } from '../pipes/localized.pipe';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import {
   EMPTY,
@@ -19,13 +19,15 @@ import {
 import * as QRCode from 'qrcode';
 import Swal from 'sweetalert2';
 import { environment } from '../../environments/environment';
-import { Order } from '../models/order.model';
+import { Order, OrderItem } from '../models/order.model';
 import { OrderService } from '../services/order.service';
 import { ClockService } from '../services/clock.service';
 import { apiErrorMessage } from '../utils/api-error';
 import { moneyText, orderTimeline } from '../utils/order-timeline';
 import { KhqrCard } from './khqr-card/khqr-card';
 import { showToast } from '../utils/toast';
+import { showMergeNotice } from '../utils/merge-notice';
+import { CartStore } from '../services/cart-store.service';
 import { TranslatedTitleStrategy } from '../i18n/translated-title.strategy';
 import { ProvinceNamePipe } from '../pipes/province-name.pipe';
 import { EmptyState } from '../ui/empty-state/empty-state';
@@ -46,6 +48,8 @@ export class OrderDetail {
   private route = inject(ActivatedRoute);
   private orderService = inject(OrderService);
   private destroyRef = inject(DestroyRef);
+  private cart = inject(CartStore);
+  private router = inject(Router);
   private sanitizer = inject(DomSanitizer);
   // The shop's clock (server time when known), so a phone clock that is wrong cannot end the
   // payment time early (and hide the QR) or show extra minutes
@@ -62,6 +66,9 @@ export class OrderDetail {
   retried = signal(false); // "Try again" was pressed (for the keyboard focus)
   private orderId = 0;
   cancelling = signal(false);
+  buyingAgain = signal(false);
+  // "Buy again" is for orders that are over (delivered, cancelled or returned)
+  canBuyAgain = computed(() => ['delivered', 'cancelled', 'returned'].includes(this.order()?.status ?? ''));
   justPlaced = signal(false); // true right after checkout, to show the "Thank you" banner
   simulating = signal(false);
   checking = signal(false); // the "I have paid, check now" button is waiting
@@ -106,6 +113,44 @@ export class OrderDetail {
   );
 
   readonly moneyText = moneyText;
+
+  // Put the same products in the cart again, at today's prices, and open the cart
+  buyAgain(): void {
+    const items = this.order()?.items ?? [];
+    if (this.buyingAgain() || items.length === 0) {
+      return;
+    }
+
+    // Bought with an option (e.g. "XL") that the shop has deleted since: leave it out,
+    // or the customer could get the product without the option
+    const optionGone = (item: OrderItem) => !!item.variant_options?.length && !item.variant_id;
+    const wanted = items.filter((item) => !optionGone(item));
+    const leftOut = items.filter(optionGone).map((item) => ({ product_id: item.product_id, reason: 'option_deleted' }));
+    if (wanted.length === 0) {
+      showToast('error', translate('orders.buyAgainNone'));
+      return;
+    }
+
+    const orderPage = this.router.url;
+    this.buyingAgain.set(true);
+    this.cart
+      .addMany(wanted.map((item) => ({ product_id: item.product_id, variant_id: item.variant_id ?? null, quantity: item.quantity })))
+      .pipe(finalize(() => this.buyingAgain.set(false)))
+      .subscribe({
+        next: (result) => {
+          if (result.merged === 0) {
+            showToast('error', translate('orders.buyAgainNone'));
+            return;
+          }
+          showMergeNotice({ ...result, skipped: [...result.skipped, ...leftOut] }, translate('orders.buyAgainDone'));
+          // Not when the customer already went on to another page
+          if (this.router.url === orderPage) {
+            void this.router.navigateByUrl('/cart');
+          }
+        },
+        error: (err) => showToast('error', apiErrorMessage(err)),
+      });
+  }
 
   // True when PayWay made the payment: the server must ASK PayWay whether it is paid
   isPayWay = computed(() => this.pendingOnlinePayment()?.gateway === 'payway');

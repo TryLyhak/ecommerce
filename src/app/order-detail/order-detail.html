@@ -291,6 +291,18 @@
         }
       </section>
 
+      @if (canBuyAgain()) {
+      <button
+        type="button"
+        class="ui-btn ui-btn--block"
+        (click)="buyAgain()"
+        [disabled]="buyingAgain()"
+        [attr.aria-busy]="buyingAgain()"
+      >
+        <i class="bi bi-bag-plus" aria-hidden="true"></i> {{ 'orders.buyAgain' | transloco }}
+      </button>
+      }
+
       @if (o.can_cancel) {
       <button
         type="button"

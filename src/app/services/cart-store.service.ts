@@ -132,6 +132,14 @@ export class CartStore {
     });
   }
 
+  // Add several products at once (an old order bought again). The server checks what can still
+  // be sold, the stock and the prices of today, and says what it had to leave out.
+  addMany(items: { product_id: number; variant_id?: number | null; quantity: number }[]): Observable<MergeResponse> {
+    return this.http
+      .post<MergeResponse>(`${this.apiUrl}/cart/merge`, { items })
+      .pipe(tap((response) => this.applyServerCart(response.data)));
+  }
+
   // Set the quantity of one cart line (it replaces the old quantity)
   setQuantity(lineId: number, quantity: number): Observable<unknown> {
     if (this.auth.isLoggedIn()) {

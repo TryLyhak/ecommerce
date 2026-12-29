@@ -532,7 +532,10 @@
       "payment": "Payment",
       "status": "Status",
       "total": "Total"
-    }
+    },
+    "buyAgain": "Buy again",
+    "buyAgainDone": "Added to your cart, at today's prices",
+    "buyAgainNone": "These products cannot be added now: they are unavailable, out of stock, or already at the maximum in your cart."
   },
   "checkout": {
     "title": "Checkout",

@@ -226,6 +226,32 @@ describe('CartStore', () => {
     });
   });
 
+  describe('buying an old order again (addMany)', () => {
+    const items = [{ product_id: 1, variant_id: null, quantity: 2 }];
+
+    it('sends ids and quantities, and shows the whole cart the server answers', async () => {
+      isLoggedIn.set(true);
+      const line = (id: number, quantity: number) => ({ id, quantity, unit_price: 5, line_total: 5 * quantity, issue: null });
+      const done = firstValueFrom(store.addMany(items));
+      const request = http.expectOne(`${environment.apiUrl}/cart/merge`);
+      expect(request.request.body).toEqual({ items });
+      // Line 1 was in the cart before; the server put the two together
+      request.flush({ merged: 1, adjusted: [], skipped: [], data: { items: [line(1, 3), line(2, 1)], items_count: 4, subtotal: 20, has_issues: false } });
+      expect((await done).merged).toBe(1);
+      expect(store.lines().map((item) => item.quantity)).toEqual([3, 1]);
+      expect(store.subtotal()).toBe(20);
+    });
+
+    it('keeps the cart on screen when it fails', async () => {
+      isLoggedIn.set(true);
+      store.subtotal.set(12);
+      const done = firstValueFrom(store.addMany(items));
+      http.expectOne(`${environment.apiUrl}/cart/merge`).flush(null, { status: 500, statusText: 'Error' });
+      await expectAsync(done).toBeRejected();
+      expect(store.subtotal()).toBe(12);
+    });
+  });
+
   describe('when the account cart cannot load', () => {
     const oneLineCart: Cart = {
       items: [

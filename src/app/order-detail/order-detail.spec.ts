@@ -1,11 +1,13 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { environment } from '../../environments/environment';
+import { popupOpen } from '../../testing/popup-testing';
 import { translocoTesting } from '../../testing/transloco-testing';
 import { Order, OrderPayment } from '../models/order.model';
+import { CartStore } from '../services/cart-store.service';
 import { ClockService } from '../services/clock.service';
 import { OrderDetail } from './order-detail';
 
@@ -86,6 +88,163 @@ describe('OrderDetail payment card', () => {
     const page = await open(orderWith({ deeplink: 'javascript:alert(1)' }));
 
     expect(page.querySelector('a.pay-button')).toBeNull();
+  });
+
+  describe('"Buy again"', () => {
+    const bought = (changes: object = {}) =>
+      ({
+        ...orderWith({ status: 'paid' }, 'paid'),
+        status: 'delivered',
+        can_cancel: false,
+        items: [
+          { id: 1, product_id: 10, variant_id: 4, product_name: 'Shirt', product_sku: null, unit_price: 5, quantity: 2, line_total: 10 },
+          { id: 2, product_id: 11, product_name: 'Mug', product_sku: null, unit_price: 5, quantity: 1, line_total: 5 },
+        ],
+        ...changes,
+      }) as unknown as Order;
+    const button = (page: HTMLElement) =>
+      [...page.querySelectorAll('button')].find((candidate) => candidate.textContent?.includes('Buy again'));
+    const answer = (merged: number) => ({
+      merged,
+      adjusted: [],
+      skipped: [],
+      data: { items: [], items_count: 3, subtotal: 15, has_issues: false },
+    });
+
+    it('sends the products and quantities (never prices), then opens the cart', async () => {
+      const page = await open(bought());
+      const go = spyOn(TestBed.inject(Router), 'navigateByUrl').and.resolveTo(true);
+      button(page)!.click();
+      button(page)!.click(); // a double click adds it only once
+      const request = http.expectOne(`${environment.apiUrl}/cart/merge`);
+      expect(request.request.body).toEqual({
+        items: [
+          { product_id: 10, variant_id: 4, quantity: 2 },
+          { product_id: 11, variant_id: null, quantity: 1 },
+        ],
+      });
+      request.flush(answer(2));
+      expect(go).toHaveBeenCalledOnceWith('/cart');
+    });
+
+    it('stays on the order when nothing can be added any more', async () => {
+      const page = await open(bought());
+      const go = spyOn(TestBed.inject(Router), 'navigateByUrl').and.resolveTo(true);
+      button(page)!.click();
+      http.expectOne(`${environment.apiUrl}/cart/merge`).flush(answer(0));
+      expect(go).not.toHaveBeenCalled();
+    });
+
+    it('is not offered while the order is still on its way', async () => {
+      expect(button(await open(bought({ status: 'shipped' })))).toBeUndefined();
+    });
+
+    for (const status of ['pending', 'confirmed', 'processing']) {
+      it(`is not offered for an order that is ${status}`, async () => {
+        expect(button(await open(bought({ status })))).toBeUndefined();
+      });
+    }
+    for (const status of ['cancelled', 'returned']) {
+      it(`is offered for an order that was ${status}`, async () => {
+        expect(button(await open(bought({ status })))).toBeDefined();
+      });
+    }
+
+    const merge = () => http.expectOne(`${environment.apiUrl}/cart/merge`);
+    const message = async (part: 'title' | 'html-container') => {
+      await popupOpen(`swal2-${part}`);
+      return document.getElementById(`swal2-${part}`)!.textContent!.trim();
+    };
+    const spyOnGo = () => spyOn(TestBed.inject(Router), 'navigateByUrl').and.resolveTo(true);
+
+    it('everything added: says so, and the header shows the new count', async () => {
+      const page = await open(bought());
+      spyOnGo();
+      button(page)!.click();
+      const line = { id: 1, quantity: 5, unit_price: 6, line_total: 30, issue: null };
+      merge().flush({ ...answer(2), data: { items: [line], items_count: 5, subtotal: 30, has_issues: false } });
+      expect(await message('title')).toBe("Added to your cart, at today's prices");
+      const cart = TestBed.inject(CartStore);
+      expect([cart.itemsCount(), cart.subtotal()]).toEqual([5, 30]); // the server's cart, not the order's prices
+    });
+
+    it('a part is sold out and a part has less stock: opens the cart and says both', async () => {
+      const page = await open(bought());
+      const go = spyOnGo();
+      button(page)!.click();
+      merge().flush({
+        ...answer(1),
+        adjusted: [{ product_id: 10, variant_id: 4, requested: 2, added: 1 }],
+        skipped: [{ product_id: 11, reason: 'out_of_stock' }],
+      });
+      expect(go).toHaveBeenCalledOnceWith('/cart');
+      expect(await message('html-container')).toBe(
+        '1 item could not be added (unavailable, out of stock or already at the maximum) · 1 item was reduced to the available stock',
+      );
+    });
+
+    it('nothing can be added: explains why, and the button works again', async () => {
+      const page = await open(bought());
+      button(page)!.click();
+      merge().flush({ ...answer(0), skipped: [{ product_id: 10, variant_id: 4, reason: 'unavailable' }, { product_id: 11, reason: 'out_of_stock' }] });
+      expect(await message('title')).toContain('These products cannot be added now');
+      harness.detectChanges();
+      expect(button(page)!.disabled).toBeFalse();
+    });
+
+    // Staff deleted the option (XL): the order line keeps its words but has no variant_id any more
+    const deletedOption = { id: 3, product_id: 12, variant_id: null, variant_options: [{ attribute: 'Size', value: 'XL' }],
+      product_name: 'Cap', product_sku: null, unit_price: 5, quantity: 1, line_total: 5 };
+
+    it('never buys a product without the option it was bought with', async () => {
+      const page = await open(bought({ items: [deletedOption, ...bought().items!] }));
+      const go = spyOnGo();
+      button(page)!.click();
+      const request = merge();
+      expect(request.request.body.items.map((item: { product_id: number }) => item.product_id)).toEqual([10, 11]);
+      request.flush(answer(2));
+      expect(go).toHaveBeenCalledOnceWith('/cart');
+      expect(await message('html-container')).toContain('1 item could not be added');
+    });
+
+    it('asks the server nothing when every option is gone', async () => {
+      const page = await open(bought({ items: [deletedOption] }));
+      const go = spyOnGo();
+      button(page)!.click();
+      http.expectNone(`${environment.apiUrl}/cart/merge`);
+      expect(await message('title')).toContain('These products cannot be added now');
+      expect(go).not.toHaveBeenCalled();
+    });
+
+    it('a server error: stays here with a message, and a second try works', async () => {
+      const page = await open(bought());
+      const go = spyOnGo();
+      button(page)!.click();
+      harness.detectChanges();
+      expect(button(page)!.disabled).toBeTrue();
+      expect(button(page)!.getAttribute('aria-busy')).toBe('true');
+      merge().flush({ message: 'SQLSTATE secret' }, { status: 500, statusText: 'Server Error' });
+      expect(await message('title')).toBe('Something went wrong. Please try again.');
+      expect(go).not.toHaveBeenCalled();
+
+      harness.detectChanges();
+      expect(button(page)!.disabled).toBeFalse();
+      button(page)!.click();
+      merge().flush(answer(2));
+      expect(go).toHaveBeenCalledOnceWith('/cart');
+    });
+
+    it('a customer who went on to another page is not pulled to the cart', async () => {
+      const page = await open(bought());
+      button(page)!.click();
+      const request = merge();
+      await harness.navigateByUrl('/orders/8');
+      http.expectOne(`${environment.apiUrl}/orders/8`).flush({ data: bought({ id: 8 }) });
+      const go = spyOnGo();
+      request.flush(answer(2));
+      expect(go).not.toHaveBeenCalled();
+      expect(await message('title')).toBe("Added to your cart, at today's prices"); // but they do hear about it
+    });
   });
 
   it('"check now" asks the server, then shows the paid order', async () => {

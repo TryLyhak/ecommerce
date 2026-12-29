@@ -4,8 +4,9 @@ import { MergeResponse } from '../models/cart.model';
 import { showToast } from './toast';
 
 import { pluralKey } from './plural';
-// Tells the customer what happened when their browser cart was merged
-export function showMergeNotice(result: MergeResponse | null): void {
+// Tells the customer what happened when a list of products (their browser cart, or an old order)
+// was added to the cart. successText is used when everything went in without changes.
+export function showMergeNotice(result: MergeResponse | null, successText = translate('cart.merge.success')): void {
   // null means there was no browser cart to merge
   if (!result) {
     return;
@@ -22,7 +23,7 @@ export function showMergeNotice(result: MergeResponse | null): void {
 
   // Everything was merged without changes: a small message is enough
   if (problems.length === 0) {
-    showToast('success', translate('cart.merge.success'));
+    showToast('success', successText);
     return;
   }
 
