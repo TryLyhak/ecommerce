@@ -328,7 +328,8 @@
       "checkout": "Your exact delivery fee is shown at checkout, after you choose your address.",
       "payment": "Pay with cash on delivery or by KHQR."
     },
-    "chooseMissing": "Please choose: {{ options }}"
+    "chooseMissing": "Please choose: {{ options }}",
+    "priceMayBeOld": "The sale has ended, but we could not load the new price. The price shown may be old. The right price is in your cart and at checkout."
   },
   "catalog": {
     "title": "Discover products",

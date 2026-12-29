@@ -4,7 +4,6 @@ import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/route
 import { HttpErrorResponse, provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { of, throwError } from 'rxjs';
-import { popupOpen } from '../../testing/popup-testing';
 import { translocoTesting } from '../../testing/transloco-testing';
 import { Product, ProductVariant } from '../models/product.model';
 import { DeliveryZone } from '../models/address.model';
@@ -277,12 +276,23 @@ describe('Product page', () => {
       fixture.detectChanges();
     };
 
-    it('no connection: says so', async () => {
-      end(0);
-      await popupOpen('swal2-title');
-      expect(document.getElementById('swal2-title')!.textContent).toContain('Cannot reach the server');
-      expect(text('.detail-name')).toBe('Asus G16');
-    });
+    for (const status of [0, 500]) {
+      it(`answer ${status}: warns beside the price that it may be old, until "Try again" works`, () => {
+        end(status);
+        expect(text('.price-warning')).toContain('The price shown may be old');
+        expect(text('.detail-name')).toBe('Asus G16');
+        fixture.componentInstance.buyBarVisible.set(true);
+        fixture.detectChanges();
+        expect(page.querySelector('.buy-bar .ui-price')).toBeNull(); // no old price without its warning
+
+        const answer = { data: { ...laptop, current_price: 1499 }, related: [] };
+        (TestBed.inject(CatalogService).getProduct as jasmine.Spy).and.returnValue(of(answer));
+        page.querySelector<HTMLButtonElement>('.price-retry')!.click();
+        fixture.detectChanges();
+        expect(page.querySelector('.price-warning')).toBeNull();
+        expect(text('.buy-bar .ui-price')).toBe('$1,499.00');
+      });
+    }
 
     it('the product was hidden meanwhile: shows "not found"', () => {
       end(404);

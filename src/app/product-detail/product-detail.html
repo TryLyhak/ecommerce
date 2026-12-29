@@ -41,6 +41,16 @@
         <p class="detail-muted">{{ shownPrice() | toKHR }}</p>
       </div>
 
+      <!-- The sale ended, but the new price could not load -->
+      <div role="alert">
+        @if (priceMayBeOld()) {
+          <p class="price-warning">
+            <i class="bi bi-exclamation-triangle" aria-hidden="true"></i> {{ 'product.priceMayBeOld' | transloco }}
+            <button type="button" class="price-retry" (click)="refreshPrices()">{{ 'common.tryAgain' | transloco }}</button>
+          </p>
+        }
+      </div>
+
       <!-- Flash sale countdown. When it ends, the page asks the server for the normal price. -->
       @if (shownFlashSale(); as flash) {
         <app-countdown [endsAt]="flash.ends_at" [label]="flash.name" size="large" (ended)="refreshPrices()" />
@@ -255,12 +265,15 @@
   <!-- Phones: price + the same button, while the real one is out of sight -->
   @if (buyBarVisible()) {
     <div class="buy-bar">
+      <!-- An old price is not repeated here, where its warning is out of sight -->
+      @if (!priceMayBeOld()) {
       <div class="buy-bar-price">
         <span class="ui-price">{{ shownPrice() | currency }}</span>
         @if (shownOnSale()) {
           <s class="ui-price-old">{{ shownOldPrice() | currency }}</s>
         }
       </div>
+      }
       @if (missingOptions()) {
         <button type="button" class="ui-btn" (click)="goToOptions()">{{ 'product.chooseMissing' | transloco: { options: missingOptions() } }}</button>
       } @else if (shownStock() === 'out_of_stock') {

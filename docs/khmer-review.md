@@ -122,6 +122,7 @@ ones we are least sure about. Check each one in the app (switch to ខ្មែ�
 | `nav.suggestions`, `nav.allResults` | The list under the search box while typing | ផលិតផល {{ count }} សម្រាប់ "…"; មើលលទ្ធផលទាំងអស់ |
 | `auth.showPassword`, `auth.hidePassword`, `auth.passwordHint` | The eye button in password boxes (screen readers), and the password rule | បង្ហាញ/លាក់ពាក្យសម្ងាត់; យ៉ាងតិច ៨ តួ... |
 | `product.chooseMissing` | Product page: the button while an option is missing ("Please choose: Size") | សូមជ្រើសរើស៖ {{ options }} |
+| `product.priceMayBeOld` | Product page: a flash sale ended, but the new price could not load | ការបញ្ចុះតម្លៃបានបញ្ចប់ ប៉ុន្តែយើងមិនអាចផ្ទុកតម្លៃថ្មីបានទេ។ តម្លៃដែលបង្ហាញអាចជាតម្លៃចាស់។ តម្លៃត្រឹមត្រូវមាននៅក្នុងកន្ត្រក និងពេលបង់ប្រាក់។ |
 | `catalog.sortBest`, `catalog.tryCategories`, `catalog.tryPopular` | Product list: the "Best match" sorting, and the two titles when nothing was found | ត្រូវនឹងការស្វែងរកបំផុត (is there a shorter way?); រកមើលតាមប្រភេទទំនិញ; អ្នកអាចចូលចិត្តផលិតផលទាំងនេះ |
 | `orders.buyAgain`, `orders.buyAgainDone`, `orders.buyAgainNone` | An old order: the "Buy again" button and its messages | ទិញម្តងទៀត; បានដាក់ក្នុងកន្ត្រករបស់អ្នក តាមតម្លៃថ្ងៃនេះ |
 | `checkout.totalChange.*`, and `checkout.total_changed`, `checkout.refresh_page` in `scott-shop-api/lang/km/shop.php` | Checkout: the total changed while the customer was on the page, and they must agree to the new one (QA BUG-01) | តម្លៃសរុប...បានផ្លាស់ប្តូរ; យល់ព្រម {{ now }} ("Agree to $21.50"): natural enough? |

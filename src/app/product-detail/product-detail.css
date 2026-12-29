@@ -58,6 +58,22 @@
   font-size: var(--fs-2xl);
 }
 
+.price-warning {
+  margin: 0;
+  color: var(--danger-text);
+  font-weight: 600;
+}
+
+.price-retry {
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+}
+
 .option-pickers {
   display: grid;
   gap: var(--space-5);

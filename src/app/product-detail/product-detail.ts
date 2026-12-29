@@ -413,6 +413,7 @@ export class ProductDetail {
         // (the gallery goes back to the first picture by itself)
         this.selectedOptions.set({}); // a new product starts with no choices
         this.quantity.set(1);
+        this.priceMayBeOld.set(false);
 
         window.scrollTo({ top: 0 });
         // After a "Try again" that worked, the button is gone: focus the product name
@@ -458,6 +459,9 @@ export class ProductDetail {
     first?.focus({ preventScroll: true });
   }
 
+  // True after a flash sale ended and the new price could not load: the price on the page may be old
+  readonly priceMayBeOld = signal(false);
+
   // The flash sale just ended: ask the server for the new prices.
   // Only the product data changes; the customer's choices and picture stay.
   refreshPrices(): void {
@@ -472,6 +476,11 @@ export class ProductDetail {
         if (this.product()?.slug === product.slug) {
           this.product.set(response.data);
           this.related.set(response.related);
+          if (this.priceMayBeOld()) {
+            this.priceMayBeOld.set(false);
+            // The warning and its button are gone: focus the product name
+            setTimeout(() => focusMainHeading());
+          }
         }
       },
       error: (err) => {
@@ -482,7 +491,7 @@ export class ProductDetail {
           this.product.set(null); // the shop hid the product meanwhile
           this.notFound.set(true);
         } else {
-          showToast('error', apiErrorMessage(err));
+          this.priceMayBeOld.set(true);
         }
       },
     });
