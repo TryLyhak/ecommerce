@@ -65,6 +65,15 @@ describe('Slider (home carousel)', () => {
       expect(slide.querySelector('.hero-photo img')).not.toBeNull();
     });
 
+    it('only pictures (their text is in the picture): shows them whole; one banner with text keeps the normal hero', () => {
+      const page = render([banner(1, { title: null }), banner(2, { title: null })]);
+      expect(page.querySelector('.hero')!.classList).toContain('hero--pictures');
+
+      fixture.componentRef.setInput('banners', [banner(1, { title: null }), banner(2)]);
+      fixture.detectChanges();
+      expect(page.querySelector('.hero')!.classList).not.toContain('hero--pictures');
+    });
+
     it('the page always has exactly one h1: the shop\'s own hidden heading, whatever the banner titles', () => {
       const page = render([banner(1, { title: null }), banner(2)]);
       const h1s = page.querySelectorAll('h1');
@@ -211,6 +220,65 @@ describe('Slider (home carousel)', () => {
     expect(picture.hidden).toBeTrue();
     expect(page.querySelector('.hero-title')?.textContent?.trim()).toBe('Banner 1');
     expect(page.querySelectorAll('.hero-trust li').length).toBe(3);
+  });
+
+  describe('a banner that is only a picture, and the picture cannot load', () => {
+    const picture = (id: number) => banner(id, { title: null });
+    const fail = (page: HTMLElement, part: string) => {
+      page.querySelector<HTMLImageElement>(`.hero-photo img[src*="${part}"]`)!.dispatchEvent(new Event('error'));
+      fixture.detectChanges();
+    };
+
+    it('leaves it out, so the visitor never sees an empty slide', () => {
+      const page = render([picture(1), picture(2)]);
+      fail(page, '/1/');
+      expect(page.querySelectorAll('.carousel-item').length).toBe(1);
+      expect(page.querySelector('.carousel-item.active img')?.getAttribute('src')).toContain('/2/');
+      expect(page.querySelector('.hero-controls')).toBeNull(); // one slide: no arrows
+    });
+
+    it('shows our own slide when no picture is left', () => {
+      const page = render([picture(1)]);
+      fail(page, '/1/');
+      expect(page.querySelector('.hero-title')?.textContent).toContain('Find something beautiful.');
+      expect(page.querySelectorAll('h1').length).toBe(1);
+      expect(page.querySelector('.hero')!.classList).not.toContain('hero--pictures');
+    });
+
+    it('keeps a slide on screen when the picture fails while it is sliding in', async () => {
+      const page = render([picture(1), picture(2)]);
+      const slide = page.querySelector<HTMLElement>('.carousel-item')!;
+      slide.style.transition = 'transform 0.05s';
+      page.querySelectorAll<HTMLButtonElement>('.hero-controls > .ui-icon-btn')[1].click();
+      fail(page, '/2/');
+      await new Promise((resolve) => setTimeout(resolve, 120));
+      fixture.detectChanges();
+      expect(page.querySelectorAll('.carousel-item.active').length).toBe(1);
+    });
+  });
+
+  it('shows the new picture when the shop replaces a broken one', () => {
+    const page = render([banner(1)]);
+    page.querySelector('.hero-photo img')!.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+    fixture.componentRef.setInput('banners', [banner(1, { image_url: 'http://localhost:8000/storage/banners/1/new.jpg' })]);
+    fixture.detectChanges();
+    expect(page.querySelector<HTMLImageElement>('.hero-photo img')!.hidden).toBeFalse();
+  });
+
+  it('a finger that scrolls the page down does not change the banner', () => {
+    const page = render([banner(1), banner(2)]);
+    const hero = page.querySelector<HTMLElement>('.hero')!;
+    const finger = (type: string, x: number, y: number) => {
+      const touch = new Touch({ identifier: 1, target: hero, clientX: x, clientY: y });
+      hero.dispatchEvent(new TouchEvent(type, { touches: type === 'touchstart' ? [touch] : [], changedTouches: [touch] }));
+    };
+    finger('touchstart', 200, 400);
+    finger('touchend', 150, 100); // 50 px sideways, but 300 px up
+    expect(fixture.componentInstance.current()).toBe(0);
+    finger('touchstart', 200, 400);
+    finger('touchend', 120, 390);
+    expect(fixture.componentInstance.current()).toBe(1);
   });
 
   describe('computers (768 px and wider): one full-width picture, the text on small cards on top', () => {

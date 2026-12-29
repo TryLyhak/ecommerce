@@ -22,7 +22,19 @@ export class Slider {
   // ---- The carousel (it used Bootstrap's carousel script; now these few lines) ----
   // Which banner shows. The arrows and dots wrap around; there is no auto-play.
   private readonly chosen = signal(0);
-  protected readonly count = computed(() => this.banners()?.length ?? 0);
+  // Pictures that could not load (their addresses)
+  protected readonly broken = signal<ReadonlySet<string>>(new Set());
+  // The banners to show. One that is only a picture has nothing left when its picture cannot load.
+  protected readonly visible = computed(() =>
+    (this.banners() ?? []).filter((banner) => this.hasText(banner) || !this.broken().has(banner.image_url)),
+  );
+  protected readonly count = computed(() => this.visible().length);
+  // Every banner is only a picture (its text is drawn inside it): show the pictures whole, never
+  // cropped, with the badges and arrows below them instead of on top
+  protected readonly picturesOnly = computed(() => {
+    const banners = this.visible();
+    return banners.length > 0 && banners.every((banner) => !this.hasText(banner));
+  });
   // Screen readers hear "Slide 2 of 3" after the visitor changes the slide, never on first load
   protected readonly announce = signal(false);
   // New banners (e.g. after a flash sale ends) are not the visitor's change: say nothing
@@ -34,7 +46,7 @@ export class Slider {
   readonly current = computed(() => (this.chosen() < this.count() ? this.chosen() : 0));
   private readonly track = viewChild<ElementRef<HTMLElement>>('track');
   private sliding = false; // one slide at a time, like before
-  private touchStartX: number | null = null;
+  private touchStart: { x: number; y: number } | null = null;
 
   next(): void {
     this.goTo((this.current() + 1) % this.count(), 'next');
@@ -63,19 +75,24 @@ export class Slider {
     }
   }
 
-  // Phones: a swipe of 40px or more changes the banner
+  // Phones: a swipe of 40px or more changes the banner (not a finger that scrolls the page)
   onTouchStart(event: TouchEvent): void {
-    this.touchStartX = event.touches[0]?.clientX ?? null;
+    const touch = event.touches[0];
+    this.touchStart = touch ? { x: touch.clientX, y: touch.clientY } : null;
   }
 
   onTouchEnd(event: TouchEvent): void {
-    const start = this.touchStartX;
-    this.touchStartX = null;
-    const end = event.changedTouches[0]?.clientX;
-    if (start === null || end === undefined || this.count() < 2 || Math.abs(end - start) <= 40) {
+    const start = this.touchStart;
+    this.touchStart = null;
+    const end = event.changedTouches[0];
+    if (!start || !end || this.count() < 2) {
       return;
     }
-    if (end < start) {
+    const sideways = end.clientX - start.x;
+    if (Math.abs(sideways) <= 40 || Math.abs(sideways) <= Math.abs(end.clientY - start.y)) {
+      return;
+    }
+    if (sideways < 0) {
       this.next();
     } else {
       this.prev();
@@ -105,6 +122,12 @@ export class Slider {
     to.classList.add(moving);
 
     const finish = () => {
+      // The new slide's picture could not load meanwhile, so the slide is gone: stay on the old one
+      if (!to.isConnected) {
+        from.classList.remove(moving);
+        this.sliding = false;
+        return;
+      }
       to.classList.remove(waiting, moving);
       to.classList.add('active');
       from.classList.remove('active', moving);
@@ -142,8 +165,14 @@ export class Slider {
 
   // A banner picture that cannot load (the file is missing): hide it, so the panel stays plain
   // instead of showing the browser's broken-picture box. The title and badges are unchanged.
-  hidePicture(event: Event): void {
-    (event.target as HTMLImageElement).hidden = true;
+  // We remember its address, so a new picture for the same banner shows again.
+  hidePicture(url: string): void {
+    this.broken.update((urls) => new Set(urls).add(url));
+  }
+
+  // True when the banner has its own title, text or button (in either language)
+  private hasText(banner: Banner): boolean {
+    return !!(banner.title || banner.title_km || banner.subtitle || banner.subtitle_km || this.linkFor(banner));
   }
 
   // "/product-page?category=phones" -> a link inside the shop. The server only accepts links

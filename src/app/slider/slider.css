@@ -225,6 +225,53 @@
   }
 }
 
+/* Only pictures (slider.ts picturesOnly): each picture is shown whole. 1920 x 550 is the usual
+   banner size; another shape gets a soft edge instead of being cropped. */
+.hero--pictures .hero-slide {
+  display: block;
+  min-height: 0;
+}
+
+.hero--pictures .hero-text {
+  display: none;
+}
+
+.hero--pictures .hero-photo {
+  position: static;
+  aspect-ratio: 1920 / 550;
+  border-radius: var(--r-lg);
+}
+
+.hero--pictures .hero-photo img {
+  object-fit: contain;
+}
+
+.hero--pictures .hero-trust {
+  padding-top: var(--space-4);
+}
+
+/* Computers: the badges on the left and the arrows on the right, in one row under the picture */
+@media (min-width: 768px) {
+  .hero--pictures {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    row-gap: var(--space-3);
+  }
+
+  .hero--pictures .carousel-inner {
+    grid-column: 1 / -1;
+  }
+
+  .hero--pictures .hero-trust,
+  .hero--pictures .hero-controls {
+    position: static;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+}
+
 /* After Logout the focus goes to the page heading. With banners it is only for screen readers
    (too small to show a ring), so keyboard users see the ring around the hero instead. */
 .hero:has(> h1.visually-hidden:focus-visible) {

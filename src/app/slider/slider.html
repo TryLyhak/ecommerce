@@ -6,17 +6,18 @@
   <div
     id="shopHero"
     class="carousel slide hero pointer-event"
+    [class.hero--pictures]="picturesOnly()"
     (keydown)="onKeydown($event)"
     (touchstart)="onTouchStart($event)"
     (touchend)="onTouchEnd($event)"
   >
-    @if (banners()!.length > 0) {
+    @if (count() > 0) {
       <!-- The page title for screen readers; the banner titles are below it -->
       <h1 class="visually-hidden">{{ 'home.titleStart' | transloco }} {{ 'home.titleEm' | transloco }}</h1>
     }
 
     <div class="carousel-inner" #track>
-      @for (banner of banners(); track banner.id; let i = $index, first = $first) {
+      @for (banner of visible(); track banner.id; let i = $index, first = $first) {
         <!-- A banner from the admin area: its title stays one colour (decision D4) -->
         <div class="carousel-item" [class.active]="i === current()">
           <div class="hero-slide">
@@ -41,7 +42,7 @@
               }
             </div>
             <div class="hero-photo">
-              <img [src]="banner.image_url" alt="" [attr.loading]="first ? null : 'lazy'" (error)="hidePicture($event)" />
+              <img [src]="banner.image_url" alt="" [attr.loading]="first ? null : 'lazy'" [hidden]="broken().has(banner.image_url)" (error)="hidePicture(banner.image_url)" />
             </div>
           </div>
         </div>
@@ -63,7 +64,7 @@
               </div>
             </div>
             <div class="hero-photo">
-              <img src="/pic2.jpg" alt="" (error)="hidePicture($event)" />
+              <img src="/pic2.jpg" alt="" [hidden]="broken().has('/pic2.jpg')" (error)="hidePicture('/pic2.jpg')" />
             </div>
           </div>
         </div>
@@ -77,7 +78,7 @@
       <li><i class="bi bi-truck" aria-hidden="true"></i>{{ 'home.trust.province' | transloco }}</li>
     </ul>
 
-    @if (banners()!.length > 1) {
+    @if (count() > 1) {
       <!-- Read out (politely) after a slide change; empty on first load, so nothing is said then -->
       <p class="visually-hidden" aria-live="polite" aria-atomic="true">
         @if (announce()) {
@@ -95,7 +96,7 @@
         </button>
         <!-- The dots. data-bs-target stays only for Bootstrap's dot CSS (and ours in slider.css). -->
         <div class="carousel-indicators">
-          @for (banner of banners(); track banner.id; let i = $index) {
+          @for (banner of visible(); track banner.id; let i = $index) {
             <button
               type="button"
               data-bs-target="#shopHero"
