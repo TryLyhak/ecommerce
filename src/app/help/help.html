@@ -1,0 +1,26 @@
+<main class="help-page ui-container">
+  <app-page-header [title]="'help.' + topic + '.title' | transloco" [subtitle]="'help.' + topic + '.intro' | transloco">
+    <app-breadcrumbs crumbs [items]="[{ label: 'common.home' | transloco, link: '/' }, { label: 'help.' + topic + '.title' | transloco }]" />
+  </app-page-header>
+
+  <div class="help-body">
+    @for (part of parts[topic]; track part) {
+      <section>
+        <h2>{{ 'help.' + topic + '.' + part + '.title' | transloco }}</h2>
+        <p>{{ 'help.' + topic + '.' + part + '.text' | transloco }}</p>
+      </section>
+    }
+
+    <section class="help-more">
+      <h2>{{ 'help.more' | transloco }}</h2>
+      <ul>
+        @for (other of topics; track other) {
+          @if (other !== topic) {
+            <li><a [routerLink]="'/' + other">{{ 'help.' + other + '.title' | transloco }}</a></li>
+          }
+        }
+        <li><a routerLink="/contact">{{ 'footer.contactUs' | transloco }}</a></li>
+      </ul>
+    </section>
+  </div>
+</main>

@@ -17,6 +17,7 @@ import { Compare } from './compare/compare';
 import { Contact } from './contact/contact';
 import { ForgotPassword } from './forgot-password/forgot-password';
 import { Home } from './home/home';
+import { Help } from './help/help';
 import { Login } from './login/login';
 import { LoyaltyPage } from './loyalty/loyalty';
 import { NotFound } from './not-found/not-found';
@@ -36,6 +37,9 @@ type Guard = 'auth' | 'guest' | 'none';
 const SHOP: [url: string, path: string, page: Type<unknown>, title: string, guard: Guard][] = [
   ['/', '', Home, 'titles.home', 'none'],
   ['/cart', 'cart', cart, 'titles.cart', 'none'],
+  ['/faq', 'faq', Help, 'help.faq.title', 'none'],
+  ['/returns', 'returns', Help, 'help.returns.title', 'none'],
+  ['/privacy', 'privacy', Help, 'help.privacy.title', 'none'],
   ['/contact', 'contact', Contact, 'titles.contact', 'none'],
   ['/product-page', 'product-page', ProductPage, 'titles.products', 'none'],
   ['/product/oxford-shirt', 'product/:slug', ProductDetail, 'titles.product', 'none'],

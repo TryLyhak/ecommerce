@@ -2,10 +2,13 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { signal } from '@angular/core';
 import { DeferBlockBehavior, TestBed, fakeAsync, tick } from '@angular/core/testing';
-import { Router, provideRouter } from '@angular/router';
+import { ActivatedRoute, Router, provideRouter } from '@angular/router';
+import en from '../../public/i18n/en.json';
+import km from '../../public/i18n/km.json';
 import { waitUntil } from '../testing/popup-testing';
 import { translocoTesting } from '../testing/transloco-testing';
 import { Footer } from './footer/footer';
+import { HELP_PARTS, Help, HelpTopic } from './help/help';
 import { Login } from './login/login';
 import { Navbar } from './navbar/navbar';
 import { Register } from './register/register';
@@ -13,7 +16,7 @@ import { AuthService } from './services/auth.service';
 import { ShopMenu } from './services/shop-menu.service';
 
 // The improvements from the "shop as a customer" review: search suggestions, the remembered menu,
-// the eye button
+// the eye button, and the help pages
 describe('Customer review improvements', () => {
   const visitor = {
     user: signal(null),
@@ -230,4 +233,22 @@ describe('Customer review improvements', () => {
     expect(text(page.querySelector('#register-password-hint'))).toContain('At least 8 characters');
     expect(page.querySelector('#register-password')?.getAttribute('aria-describedby')).toBe('register-password-hint');
   });
+
+  for (const topic of Object.keys(HELP_PARTS) as HelpTopic[]) {
+    it(`the help page "${topic}" has every text in English and Khmer`, () => {
+      TestBed.overrideProvider(ActivatedRoute, { useValue: { snapshot: { data: { topic } } } });
+      const fixture = TestBed.createComponent(Help);
+      fixture.detectChanges();
+      const page: HTMLElement = fixture.nativeElement;
+      type Texts = Record<string, Record<string, { title: string; text: string }>>;
+      for (const texts of [en.help, km.help] as unknown as Texts[]) {
+        for (const part of HELP_PARTS[topic]) {
+          expect(texts[topic][part]?.title && texts[topic][part]?.text).withContext(`${topic}.${part}`).toBeTruthy();
+        }
+      }
+      expect(text(page)).not.toContain('help.'); // no raw translation key
+      expect(page.querySelectorAll('.help-body > section').length).toBe(HELP_PARTS[topic].length + 1);
+      expect(page.querySelectorAll('h1').length).toBe(1);
+    });
+  }
 });

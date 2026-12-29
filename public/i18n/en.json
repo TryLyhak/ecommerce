@@ -886,5 +886,92 @@
     "steps": "Steps",
     "stepDone": "Done",
     "errorSummary": "Please check these fields"
+  },
+  "help": {
+    "more": "More help",
+    "faq": {
+      "title": "Questions and answers",
+      "intro": "The things customers ask most.",
+      "pay": {
+        "title": "How can I pay?",
+        "text": "With cash when your order arrives, or online with KHQR. ABA is a choice too when checkout offers it. ACLEDA is not available yet. Checkout always shows what you can use right now; the others say \"Not available\"."
+      },
+      "delivery": {
+        "title": "How much is delivery?",
+        "text": "It depends on your province. Every product page lists the fees under \"Delivery\", and checkout shows your exact fee before you order."
+      },
+      "account": {
+        "title": "Do I need an account?",
+        "text": "Not to look around or to fill your cart. You need a free account to place an order, so you can follow it. Your cart comes with you when you sign in."
+      },
+      "track": {
+        "title": "Where is my order?",
+        "text": "Sign in, open \"Track your order\" and choose the order. You see each step, from the moment you placed it until it is delivered."
+      },
+      "cancel": {
+        "title": "Can I cancel my order?",
+        "text": "Yes, while it is still \"Pending\" and not paid: open the order and press \"Cancel order\". After that, or while we are checking a payment, contact us."
+      },
+      "expired": {
+        "title": "I did not pay online in time. What now?",
+        "text": "You usually have 15 minutes to pay an online order; the order page shows the time left. If it is not paid in time, it is cancelled by itself. You can order again at any time."
+      },
+      "points": {
+        "title": "How do points work?",
+        "text": "You earn points when an order is delivered, and you can use them for a discount at checkout. If an order is returned, the points it earned are taken back, and the points you used on it come back to you. The rules and your balance are under \"My points\" in your account."
+      }
+    },
+    "returns": {
+      "title": "Returns and refunds",
+      "intro": "What to do when something is not right.",
+      "problem": {
+        "title": "Something is wrong with my order",
+        "text": "Contact us as soon as you can, with your order number, and tell us what is wrong. You can use chat, email or phone. Chat needs you to sign in and takes text messages only, so please send photos to our email address. You find it on the \"Contact us\" page."
+      },
+      "before": {
+        "title": "Before you send an item back",
+        "text": "Please contact us before you send anything back. We look at each request on its own and tell you what is possible. Asking for a return does not mean that it is accepted."
+      },
+      "policy": {
+        "title": "Our full return policy",
+        "text": "We are still working on our full return policy. We will show it on this page when it is ready. Until then, ask us if you have a question about returns."
+      },
+      "cancel": {
+        "title": "Cancelling before delivery",
+        "text": "You can cancel an order yourself while it is \"Pending\" and not paid. For any other order, contact us."
+      },
+      "refund": {
+        "title": "How refunds work",
+        "text": "When a refund is approved, your order page shows it. If you paid online (KHQR or ABA), it first says \"Refund approved\", because we still have to send the money, and then \"Refunded\" with the date. For an order paid in cash there is no waiting step: it says \"Refunded\" straight away."
+      }
+    },
+    "privacy": {
+      "title": "Your privacy",
+      "intro": "What this shop keeps about you, and why.",
+      "keep": {
+        "title": "What we keep in your account",
+        "text": "Your name, email, phone number and language, your delivery addresses, your orders with their payments and refunds, your points history, your notifications, your reviews, your chat messages with us, and the products you save, compare or look at while you are signed in."
+      },
+      "public": {
+        "title": "What other people can see",
+        "text": "Your reviews can be shown on the product page with a short form of your name, for example \"Dara S.\"."
+      },
+      "use": {
+        "title": "What we use it for",
+        "text": "To deliver your orders, to handle payments, refunds and points, to answer you, and to tell you how your order is going."
+      },
+      "password": {
+        "title": "Passwords and payments",
+        "text": "Your password is stored scrambled, so nobody can read it, not even us. We never ask for a bank card number: online payments happen in your own bank app."
+      },
+      "browser": {
+        "title": "What stays in your browser",
+        "text": "Your sign-in, your language, light or dark mode, and a copy of the shop menu. If you are not signed in, also your cart and the products you compare or looked at. Clearing your browser data removes these from this device, but not what is saved in your account."
+      },
+      "choices": {
+        "title": "Your choices",
+        "text": "Change your details and addresses in your account at any time. If you no longer want your account, contact us to talk about deactivating it and the options you have."
+      }
+    }
   }
 }

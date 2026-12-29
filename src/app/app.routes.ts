@@ -18,6 +18,9 @@ export const routes: Routes = [
   { path: 'cart', loadComponent: () => import('./cart/cart').then((m) => m.cart), title: 'titles.cart' },
   { path: '', loadComponent: () => import('./home/home').then((m) => m.Home), title: 'titles.home' },
   { path: 'contact', loadComponent: () => import('./contact/contact').then((m) => m.Contact), title: 'titles.contact' },
+  { path: 'faq', loadComponent: () => import('./help/help').then((m) => m.Help), title: 'help.faq.title', data: { topic: 'faq' } },
+  { path: 'returns', loadComponent: () => import('./help/help').then((m) => m.Help), title: 'help.returns.title', data: { topic: 'returns' } },
+  { path: 'privacy', loadComponent: () => import('./help/help').then((m) => m.Help), title: 'help.privacy.title', data: { topic: 'privacy' } },
   {
     path: 'product-page',
     loadComponent: () => import('./product-page/product-page').then((m) => m.ProductPage),
