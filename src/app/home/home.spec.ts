@@ -1,12 +1,13 @@
 import { Component, input } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { ViewportScroller } from '@angular/common';
+import { ActivatedRoute, provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { Observable, of, throwError } from 'rxjs';
+import { Observable, Subject, of, throwError } from 'rxjs';
 import { translocoTesting } from '../../testing/transloco-testing';
 import { environment } from '../../environments/environment';
-import { HomeSections, Product } from '../models/product.model';
+import { FlashSale, HomeSections, Product } from '../models/product.model';
 import { ProductCard } from '../product-card/product-card';
 import { CatalogService } from '../services/catalog.service';
 import { Home } from './home';
@@ -168,6 +169,74 @@ describe('Home: recently viewed', () => {
     fixture.detectChanges();
     expect(page.querySelector('section[aria-labelledby="home-recentlyViewed"]')).toBeNull();
     expect(localStorage.getItem(key)).toBeNull();
+  });
+});
+
+// "Top deals" (/#deals) and "Best sellers" (/#home-bestSellers) in the header and the footer
+describe('Home opened with a link to one of its sections', () => {
+  const setup = (fragment: string | null, scrolled = 0) => {
+    const home = new Subject<HomeSections>();
+    const sales = new Subject<FlashSale[]>();
+    TestBed.configureTestingModule({
+      imports: [Home, translocoTesting()],
+      providers: [
+        provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: ActivatedRoute, useValue: { snapshot: { fragment } } },
+        {
+          provide: CatalogService,
+          useValue: { getHome: () => home, getActiveFlashSales: () => sales, lookupProducts: () => of({ data: [], missing: [] }) },
+        },
+      ],
+    });
+    TestBed.overrideComponent(Home, { remove: { imports: [ProductCard] }, add: { imports: [FakeCard] } });
+    const scroller = TestBed.inject(ViewportScroller);
+    const jump = spyOn(scroller, 'scrollToAnchor');
+    spyOn(scroller, 'getScrollPosition').and.returnValue([0, scrolled]);
+    const fixture = TestBed.createComponent(Home);
+    fixture.detectChanges();
+    const answerHome = () => {
+      home.next({ banners: [], featured: [], new_arrivals: [], best_sellers: [product(1, 'Lamp')], categories: [] });
+      fixture.detectChanges();
+    };
+    const answerSales = () => {
+      sales.next([]);
+      fixture.detectChanges();
+    };
+    return { fixture, jump, sales, answerHome, answerSales };
+  };
+
+  it('jumps there once, after the sections AND the flash sales are on the page', () => {
+    const { jump, answerHome, answerSales } = setup('home-bestSellers');
+    answerHome();
+    expect(jump).not.toHaveBeenCalled(); // the flash sales can still move everything down
+    answerSales();
+    expect(jump.calls.allArgs()).toEqual([['home-bestSellers']]);
+
+    answerHome(); // a later reload does not pull the visitor back
+    expect(jump).toHaveBeenCalledTimes(1);
+  });
+
+  it('also jumps when the flash sales cannot be loaded', () => {
+    const { fixture, jump, sales, answerHome } = setup('home-bestSellers');
+    answerHome();
+    sales.error(new Error('500'));
+    fixture.detectChanges();
+    expect(jump).toHaveBeenCalledTimes(1);
+  });
+
+  it('stays where it is without a section in the address, or when the visitor already scrolled', () => {
+    const plain = setup(null);
+    plain.answerHome();
+    plain.answerSales();
+    expect(plain.jump).not.toHaveBeenCalled();
+
+    TestBed.resetTestingModule();
+    const { jump, answerHome, answerSales } = setup('deals', 300);
+    answerHome();
+    answerSales();
+    expect(jump).not.toHaveBeenCalled();
   });
 });
 

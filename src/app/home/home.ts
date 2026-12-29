@@ -1,6 +1,6 @@
-import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
-import { NgTemplateOutlet } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { Component, DestroyRef, ElementRef, Injector, afterNextRender, computed, effect, inject, signal, viewChild } from '@angular/core';
+import { NgTemplateOutlet, ViewportScroller } from '@angular/common';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 import { Slider } from '../slider/slider';
 import { ProductCard } from '../product-card/product-card';
 import { CatalogService } from '../services/catalog.service';
@@ -146,6 +146,43 @@ export class Home {
     row?.scrollBy({ left: direction * row.clientWidth * 0.8, behavior: scrollBehavior() });
   }
 
+  private readonly flashSalesAnswered = signal(false);
+
+  constructor() {
+    this.jumpToLinkedSection();
+  }
+
+  // "Top deals" (/#deals) and "Best sellers" (/#home-bestSellers) from another page: the router scrolls
+  // at once, but the sections are still loading then. So scroll again, once, when they are on the page.
+  private jumpToLinkedSection(): void {
+    const scroller = inject(ViewportScroller);
+    const injector = inject(Injector);
+    const section = inject(ActivatedRoute).snapshot.fragment;
+
+    // Stop below the sticky header (its height is the scroll-padding in styles.css)
+    scroller.setOffset(() => [0, parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0]);
+    inject(DestroyRef).onDestroy(() => scroller.setOffset([0, 0]));
+
+    if (!section) {
+      return;
+    }
+    const waiting = effect(() => {
+      if (this.loading() || !this.flashSalesAnswered()) {
+        return;
+      }
+      waiting.destroy();
+      afterNextRender(
+        () => {
+          // A visitor who already scrolled stays where they are
+          if (scroller.getScrollPosition()[1] === 0) {
+            scroller.scrollToAnchor(section);
+          }
+        },
+        { injector },
+      );
+    });
+  }
+
   ngOnInit(): void {
     this.loadProducts();
     this.loadFlashSales();
@@ -169,9 +206,15 @@ export class Home {
 
   loadFlashSales(): void {
     this.catalog.getActiveFlashSales().subscribe({
-      next: (sales) => this.flashSales.set(sales),
+      next: (sales) => {
+        this.flashSales.set(sales);
+        this.flashSalesAnswered.set(true);
+      },
       // The flash section is a bonus: if it fails, the rest of the page still works
-      error: () => this.flashSales.set([]),
+      error: () => {
+        this.flashSales.set([]);
+        this.flashSalesAnswered.set(true);
+      },
     });
   }
 
