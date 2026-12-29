@@ -13,7 +13,7 @@
       </p>
       <nav class="topbar-links" [attr.aria-label]="'nav.helpLinks' | transloco">
         <a routerLink="/orders">{{ 'nav.trackOrder' | transloco }}</a>
-        <a routerLink="/contact">{{ 'nav.help' | transloco }}</a>
+        <a routerLink="/faq">{{ 'nav.help' | transloco }}</a>
       </nav>
       <app-language-switcher />
       <app-theme-toggle />
@@ -299,7 +299,7 @@
       <ul class="phone-menu-list">
         <ng-container *ngTemplateOutlet="shopLinks" />
         <li><a routerLink="/orders">{{ 'nav.trackOrder' | transloco }}</a></li>
-        <li><a routerLink="/contact">{{ 'nav.help' | transloco }}</a></li>
+        <li><a routerLink="/faq">{{ 'nav.help' | transloco }}</a></li>
       </ul>
     </section>
 

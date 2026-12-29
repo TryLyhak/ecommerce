@@ -73,6 +73,11 @@ describe('Navbar', () => {
 
     const links = [...page.querySelectorAll('.topbar-links a')].map((link) => link.textContent!.trim());
     expect(links).toEqual(['Track your order', 'Help']);
+    // "Help" opens the questions and answers, in the top bar and in the phone menu
+    for (const place of ['.topbar-links', '.phone-menu']) {
+      const help = [...page.querySelectorAll(`${place} a`)].find((link) => link.textContent!.trim() === 'Help');
+      expect(help?.getAttribute('href')).withContext(place).toBe('/faq');
+    }
     expect(page.querySelector('.topbar-note')!.textContent).toContain('Cash on delivery and KHQR payments');
   });
 
