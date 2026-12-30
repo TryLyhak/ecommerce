@@ -130,6 +130,17 @@
   overflow-wrap: anywhere; /* long product names wrap too */
 }
 
+.item-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.2em;
+}
+
+.item-link:hover {
+  text-decoration-color: currentColor;
+}
+
 .item-row small,
 .variant-text {
   color: var(--muted);

@@ -54,6 +54,7 @@ export interface OrderItemOption {
 export interface OrderItem {
   id: number;
   product_id: number;
+  product_slug?: string | null; // for the link to the product page (null: the shop no longer shows it)
   variant_id?: number | null;
   product_name: string; // a copy taken when the order was placed
   product_sku: string | null; // for a variant: the SKU of the variant

@@ -73,6 +73,21 @@ describe('OrderDetail payment card', () => {
     http = TestBed.inject(HttpTestingController);
   });
 
+  it('links each item to its product page; a product the shop no longer shows is plain text', async () => {
+    const item = { product_id: 1, product_sku: null, unit_price: 5, quantity: 1, line_total: 5 };
+    const page = await open({
+      ...orderWith({}, 'paid'),
+      items: [
+        { ...item, id: 1, product_name: 'Wooden Plane', product_slug: 'wooden-plane' },
+        { ...item, id: 2, product_name: 'Old Mug', product_slug: null },
+      ],
+    });
+
+    const rows = Array.from(page.querySelectorAll('.item-row'));
+    expect(rows.map((row) => row.querySelector('a')?.getAttribute('href'))).toEqual(['/product/wooden-plane', undefined]);
+    expect(rows.map((row) => row.querySelector('strong')!.textContent!.trim())).toEqual(['Wooden Plane', 'Old Mug']);
+  });
+
   afterEach(() => http.verify());
 
   it('shows the ABA app link and the PayWay sandbox label, but no demo button', async () => {
