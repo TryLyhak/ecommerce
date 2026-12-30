@@ -1,11 +1,12 @@
 import { ApplicationInitStatus, ApplicationRef, Component, Type, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Router, RouterOutlet, provideRouter, withInMemoryScrolling } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { Observable, Subject, of } from 'rxjs';
+import { Observable, Subject, of, throwError } from 'rxjs';
 import Swal from 'sweetalert2';
 import { translocoTesting } from '../../testing/transloco-testing';
 import { AuthService } from '../services/auth.service';
@@ -29,6 +30,7 @@ import { AdminCoupons } from './admin-coupons/admin-coupons';
 import { AdminFlashSales } from './admin-flash-sales/admin-flash-sales';
 import { AdminCategories } from './admin-categories/admin-categories';
 import { AdminProductForm } from './admin-product-form/admin-product-form';
+import { AdminProductSpecs } from './admin-product-specs/admin-product-specs';
 import { unsavedChangesGuard } from './unsaved-changes.guard';
 
 // Batch 4 (admin): proof tests, written before the fixes
@@ -460,13 +462,16 @@ describe('FLOW-5: leaving the product form with unsaved changes asks first', () 
     is_featured: false, status: 'draft', images: [], has_variants: false,
   };
 
-  const open = async () => {
+  type Save = (input: Record<string, unknown>) => Observable<unknown>;
+  const open = async (url = '/edit/7', from = '', save: Save = (input) => of({ ...product, ...input })) => {
     TestBed.configureTestingModule({
       imports: [translocoTesting()],
       providers: [
         provideRouter([
           { path: 'edit/:id', component: AdminProductForm, canDeactivate: [unsavedChangesGuard] },
           { path: 'other', component: OtherPage },
+          { path: 'admin/products', component: OtherPage },
+          { path: 'admin/products/new', component: AdminProductForm, canDeactivate: [unsavedChangesGuard] },
         ]),
         provideHttpClient(),
         provideHttpClientTesting(),
@@ -479,13 +484,17 @@ describe('FLOW-5: leaving the product form with unsaved changes asks first', () 
           useValue: {
             get: () => of(product),
             getSpecs: () => of([]),
-            update: (_id: number, input: Record<string, unknown>): Observable<unknown> => of({ ...product, ...input }),
+            update: (_id: number, input: Record<string, unknown>): Observable<unknown> => save(input),
+            create: (input: Record<string, unknown>): Observable<unknown> => save(input),
           },
         },
       ],
     });
     const harness = await RouterTestingHarness.create();
-    const form = await harness.navigateByUrl('/edit/7', AdminProductForm);
+    if (from) {
+      await harness.navigateByUrl(from);
+    }
+    const form = await harness.navigateByUrl(url, AdminProductForm);
     harness.detectChanges();
     return { harness, form, router: TestBed.inject(Router) };
   };
@@ -560,5 +569,71 @@ describe('FLOW-5: leaving the product form with unsaved changes asks first', () 
     // No question: the navigation finishes by itself (a question would wait for a click)
     expect(await router.navigateByUrl('/other')).toBeTrue();
   });
-});
 
+  // ---- After saving, the page goes back to the products list ----
+
+  it('"Save changes" goes back to the list, with its filters and page', async () => {
+    const { harness, form, router } = await open('/edit/7', '/admin/products?status=draft&page=2');
+    form.form.controls.name.setValue('QA Mug changed');
+    form.form.markAsDirty();
+    form.save();
+    await harness.fixture.whenStable();
+    expect(router.url).toBe('/admin/products?status=draft&page=2');
+  });
+
+  it('opened from another page: goes to the plain list', async () => {
+    const { harness, form, router } = await open('/edit/7', '/other');
+    form.save();
+    await harness.fixture.whenStable();
+    expect(router.url).toBe('/admin/products');
+  });
+
+  it('"Create product" goes back to the list too', async () => {
+    const { harness, form, router } = await open('/admin/products/new', '/admin/products?page=3');
+    form.form.patchValue({ name: 'New mug', category_id: 1, price: 5 });
+    form.form.markAsDirty();
+    form.save();
+    await harness.fixture.whenStable();
+    expect(router.url).toBe('/admin/products?page=3');
+  });
+
+  it('a save that fails stays on the page and keeps what was typed', async () => {
+    const { harness, form, router } = await open('/edit/7', '', () => throwError(() => new HttpErrorResponse({ status: 500 })));
+    form.form.controls.name.setValue('QA Mug changed');
+    form.form.markAsDirty();
+    form.save();
+    await harness.fixture.whenStable();
+    expect(router.url).toBe('/edit/7');
+    expect(form.form.controls.name.value).toBe('QA Mug changed');
+    expect(form.formError()).not.toBe('');
+  });
+
+  it('left while it was saving: does not pull the staff member back', async () => {
+    const answer = new Subject<unknown>();
+    const { harness, form, router } = await open('/edit/7', '', () => answer);
+    form.save();
+    await router.navigateByUrl('/other');
+    answer.next(product);
+    await harness.fixture.whenStable();
+    expect(router.url).toBe('/other');
+  });
+
+  it('specifications that are not saved yet: asks before leaving, "Keep editing" keeps them', async () => {
+    const { harness, form, router } = await open();
+    const specs = harness.routeDebugElement!.query(By.directive(AdminProductSpecs)).componentInstance as AdminProductSpecs;
+    specs.addRow();
+    specs.rows.at(0).controls['name'].setValue('Color');
+    specs.rows.markAsDirty();
+    form.save();
+
+    const dialog = await dialogButtons();
+    expect(dialog.title).toBe('Leave without saving?');
+    // The "Product updated" message must not replace the question
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    expect(document.querySelector('.swal2-toast')).toBeNull();
+    dialog.cancel!.click();
+    await harness.fixture.whenStable();
+    expect(router.url).toBe('/edit/7');
+    expect(specs.rows.at(0).controls['name'].value).toBe('Color');
+  });
+});

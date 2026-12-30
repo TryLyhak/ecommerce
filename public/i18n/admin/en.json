@@ -716,7 +716,7 @@
     "onlyActive": "Only active products appear in the shop.",
     "featured": "Featured product",
     "pictures": "Pictures",
-    "saveFirst": "Save the product first, then add its pictures here.",
+    "saveFirst": "Create the product first. Then open it from the products list to add its pictures.",
     "picturesHint": "Pictures are saved as soon as you add, change or remove them. JPG, PNG or WebP, up to 4 MB each. The main picture is the one shown on product cards.",
     "pictureAlt": "Product picture",
     "main": "Main",

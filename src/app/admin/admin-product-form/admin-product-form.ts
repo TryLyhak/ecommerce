@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, inject, signal } from '@angular/core';
+import { Component, OnDestroy, inject, signal, viewChild } from '@angular/core';
 import {
   AbstractControl,
   FormControl,
@@ -55,7 +55,7 @@ function salePriceBelowPrice(group: AbstractControl): ValidationErrors | null {
   styleUrl: './admin-product-form.css',
   host: { class: 'admin-new admin-list' },
 })
-export class AdminProductForm {
+export class AdminProductForm implements OnDestroy {
   private fb = inject(FormBuilder);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
@@ -132,8 +132,33 @@ export class AdminProductForm {
   imageError = signal('');
 
   // Used by unsavedChangesGuard: leaving with changes that are not saved asks first
+  // (the specifications have their own Save button, so they are checked too)
   hasUnsavedChanges(): boolean {
-    return this.form.dirty;
+    return this.form.dirty || !!this.specs()?.rows.dirty;
+  }
+
+  private specs = viewChild(AdminProductSpecs);
+
+  // Where to go after saving: the products list, with the filters and page it had before
+  private readonly listUrl = this.listWeCameFrom();
+  private closed = false;
+
+  ngOnDestroy(): void {
+    this.closed = true;
+  }
+
+  private listWeCameFrom(): string {
+    const before = this.router.currentNavigation()?.previousNavigation?.finalUrl?.toString() ?? '';
+    return /^\/admin\/products(\?|$)/.test(before) ? before : '/admin/products';
+  }
+
+  private async backToList(message: string): Promise<void> {
+    // The staff member already left while it was saving: do not pull them back
+    if (!this.closed) {
+      await this.router.navigateByUrl(this.listUrl);
+    }
+    // Only now: leaving may ask about the specifications, and a message would replace that question
+    showToast('success', message);
   }
 
   ngOnInit(): void {
@@ -318,15 +343,12 @@ export class AdminProductForm {
     request.pipe(finalize(() => this.saving.set(false))).subscribe({
       next: (saved) => {
         if (id === null) {
-          // A new product: go to its edit page (images are added there in the next step)
-          showToast('success', translate('admin.productForm.created'));
-          this.form.markAsPristine(); // saved: leaving for the edit page asks nothing
-          this.router.navigate(['/admin/products', saved.id, 'edit']);
+          this.form.markAsPristine(); // saved: leaving asks nothing
         } else {
-          showToast('success', translate('admin.productForm.updated'));
           this.product.set(saved);
           this.fillForm(saved);
         }
+        this.backToList(translate(id === null ? 'admin.productForm.created' : 'admin.productForm.updated'));
       },
       error: (err) => this.handleSaveError(err),
     });
