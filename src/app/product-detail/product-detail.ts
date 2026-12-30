@@ -369,7 +369,7 @@ export class ProductDetail {
 
   ngOnInit(): void {
     // The delivery settings, for the Delivery section (a failure leaves only the general line)
-    this.deliveryService.getZones().subscribe({
+    this.deliveryService.getZones(true).subscribe({
       next: (zones) => this.zones.set(zones.filter((zone) => zone.is_active)),
       error: () => this.zones.set(null),
     });

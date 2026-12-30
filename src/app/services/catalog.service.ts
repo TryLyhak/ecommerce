@@ -16,6 +16,7 @@ import {
   ProductLookupResponse,
   ShopMenuData,
 } from '../models/product.model';
+import { RecentAnswer } from '../utils/recent-answer';
 import { ClockService } from './clock.service';
 
 @Injectable({
@@ -90,15 +91,18 @@ export class CatalogService {
   }
 
   // GET /flash-sales/active (the sales running right now, ending soonest first)
-  getActiveFlashSales(): Observable<FlashSale[]> {
-    return this.http
-      .get<ActiveFlashSalesResponse>(`${this.apiUrl}/flash-sales/active`)
-      .pipe(
-        // Use the server's time so every countdown is right, even on a phone with a wrong clock
-        tap((response) => this.clock.syncWithServer(response.meta.server_time)),
-        map((response) => response.data),
-      );
+  // justOpened: the page is opening, so it may share the question the header just asked
+  getActiveFlashSales(justOpened = false): Observable<FlashSale[]> {
+    return justOpened ? this.activeFlashSales.reuse() : this.activeFlashSales.ask();
   }
+
+  private activeFlashSales = new RecentAnswer(
+    this.http.get<ActiveFlashSalesResponse>(`${this.apiUrl}/flash-sales/active`).pipe(
+      // Use the server's time so every countdown is right, even on a phone with a wrong clock
+      tap((response) => this.clock.syncWithServer(response.meta.server_time)),
+      map((response) => response.data),
+    ),
+  );
 
   // GET /brands: the brands of the products the shop shows, with counts, sorted by name
   getBrands(): Observable<Brand[]> {

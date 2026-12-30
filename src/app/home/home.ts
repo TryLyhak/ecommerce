@@ -203,7 +203,7 @@ export class Home {
 
   ngOnInit(): void {
     this.loadProducts();
-    this.loadFlashSales();
+    this.loadFlashSales(true);
     this.recentlyViewedStore.load().subscribe();
   }
 
@@ -222,8 +222,9 @@ export class Home {
     });
   }
 
-  loadFlashSales(): void {
-    this.catalog.getActiveFlashSales().subscribe({
+  // justOpened: share the header's question. A sale that ended always asks again.
+  loadFlashSales(justOpened = false): void {
+    this.catalog.getActiveFlashSales(justOpened).subscribe({
       next: (sales) => {
         this.flashSales.set(sales);
         this.flashSalesAnswered.set(true);

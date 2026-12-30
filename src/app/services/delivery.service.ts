@@ -3,6 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { DeliveryQuote, DeliveryZone } from '../models/address.model';
+import { RecentAnswer } from '../utils/recent-answer';
 
 @Injectable({
   providedIn: 'root',
@@ -12,15 +13,18 @@ export class DeliveryService {
   private apiUrl = environment.apiUrl;
 
   // GET /delivery/zones (public): the zones we deliver to, with their fees
-  getZones(): Observable<DeliveryZone[]> {
-    return this.http
-      .get<{ data: DeliveryZone[] }>(`${this.apiUrl}/delivery/zones`)
-      .pipe(map((response) => response.data));
+  // justOpened: the page is opening, so it may share the question the header just asked
+  getZones(justOpened = false): Observable<DeliveryZone[]> {
+    return justOpened ? this.zones.reuse() : this.zones.ask();
   }
+
+  private zones = new RecentAnswer(
+    this.http.get<{ data: DeliveryZone[] }>(`${this.apiUrl}/delivery/zones`).pipe(map((response) => response.data)),
+  );
 
   // The provinces we deliver to, for the address form's dropdown (Phnom Penh first)
   getProvinces(): Observable<string[]> {
-    return this.getZones().pipe(
+    return this.getZones(true).pipe(
       map((zones) => {
         const provinces = zones.flatMap((zone) => zone.provinces ?? []);
         return [...new Set(provinces)].sort((a, b) => {
