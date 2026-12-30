@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnDestroy, inject, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, Injector, OnDestroy, afterNextRender, inject, signal, viewChild } from '@angular/core';
 import {
   AbstractControl,
   FormControl,
@@ -139,6 +139,27 @@ export class AdminProductForm implements OnDestroy {
 
   private specs = viewChild(AdminProductSpecs);
 
+  // "Create and add pictures" opens the edit page, so it needs the right to edit too
+  readonly canAddPictures = this.auth.hasPermission('products.update');
+  private thenPictures = false; // open the pictures after creating?
+
+  // The normal button (and the Enter key): back to the list after saving. A method, not
+  // (click)="thenPictures = false": a handler that gives false would cancel the click.
+  goToListNext(): void {
+    this.thenPictures = false;
+  }
+
+  createWithPictures(form: HTMLFormElement): void {
+    this.thenPictures = true;
+    form.requestSubmit(); // the same as pressing "Create product"
+  }
+
+  private addPicturesButton = viewChild<ElementRef<HTMLButtonElement>>('addPicturesButton');
+  private injector = inject(Injector);
+
+  // Set when this page was opened by "Create and add pictures"
+  private readonly opened = this.router.currentNavigation()?.extras.state as { pictures?: boolean; listUrl?: string } | undefined;
+
   // Where to go after saving: the products list, with the filters and page it had before
   private readonly listUrl = this.listWeCameFrom();
   private closed = false;
@@ -148,14 +169,21 @@ export class AdminProductForm implements OnDestroy {
   }
 
   private listWeCameFrom(): string {
-    const before = this.router.currentNavigation()?.previousNavigation?.finalUrl?.toString() ?? '';
+    const before =
+      this.opened?.listUrl ?? this.router.currentNavigation()?.previousNavigation?.finalUrl?.toString() ?? '';
     return /^\/admin\/products(\?|$)/.test(before) ? before : '/admin/products';
   }
 
-  private async backToList(message: string): Promise<void> {
+  private async leave(message: string, picturesFor: number | null): Promise<void> {
     // The staff member already left while it was saving: do not pull them back
     if (!this.closed) {
-      await this.router.navigateByUrl(this.listUrl);
+      await (picturesFor === null
+        ? this.router.navigateByUrl(this.listUrl)
+        : // replaceUrl: Back then goes to the list, not to an empty "new product" form
+          this.router.navigate(['/admin/products', picturesFor, 'edit'], {
+            state: { pictures: true, listUrl: this.listUrl },
+            replaceUrl: true,
+          }));
     }
     // Only now: leaving may ask about the specifications, and a message would replace that question
     showToast('success', message);
@@ -219,6 +247,9 @@ export class AdminProductForm implements OnDestroy {
             this.product.set(product);
             this.images.set(product.images ?? []);
             this.fillForm(product);
+            if (this.opened?.pictures) {
+              this.showPictures();
+            }
           } else {
             this.resetForm();
           }
@@ -231,6 +262,18 @@ export class AdminProductForm implements OnDestroy {
           }
         },
       });
+  }
+
+  // After "Create and add pictures": straight to the "Add pictures" button
+  private showPictures(): void {
+    afterNextRender(
+      () => {
+        const button = this.addPicturesButton()?.nativeElement;
+        button?.scrollIntoView({ block: 'center' });
+        button?.focus({ preventScroll: true });
+      },
+      { injector: this.injector },
+    );
   }
 
   // The empty form for a new product
@@ -348,7 +391,10 @@ export class AdminProductForm implements OnDestroy {
           this.product.set(saved);
           this.fillForm(saved);
         }
-        this.backToList(translate(id === null ? 'admin.productForm.created' : 'admin.productForm.updated'));
+        this.leave(
+          translate(id === null ? 'admin.productForm.created' : 'admin.productForm.updated'),
+          id === null && this.thenPictures ? saved.id : null,
+        );
       },
       error: (err) => this.handleSaveError(err),
     });

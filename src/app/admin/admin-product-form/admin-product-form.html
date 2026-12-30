@@ -29,7 +29,7 @@
     <div class="form-alert" role="alert">{{ formError() }}</div>
   }
 
-  <form class="admin-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <form #productForm class="admin-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
     <app-form-problems />
     <section class="form-section">
       <h2>{{ 'admin.productForm.basic' | transloco }}</h2>
@@ -173,6 +173,12 @@
 
       @if (productId() === null) {
         <p class="section-hint">{{ 'admin.productForm.saveFirst' | transloco }}</p>
+        @if (canAddPictures) {
+          <!-- type="button": the Enter key in a field must press "Create product", not this one -->
+          <button type="button" class="ui-btn ui-btn--secondary" [disabled]="saving()" (click)="createWithPictures(productForm)">
+            {{ 'admin.productForm.createWithPictures' | transloco }}
+          </button>
+        }
       } @else {
         <p class="section-hint">
           {{ 'admin.productForm.picturesHint' | transloco }}
@@ -219,7 +225,7 @@
             [disabled]="imageBusy()"
             (change)="onFilesSelected($event)"
           />
-          <button type="button" class="ui-btn ui-btn--secondary" [disabled]="imageBusy()" (click)="filePicker.click()">
+          <button #addPicturesButton type="button" class="ui-btn ui-btn--secondary" [disabled]="imageBusy()" (click)="filePicker.click()">
             <i class="bi bi-plus-lg" aria-hidden="true"></i>
             {{ (imageBusy() ? 'admin.productForm.working' : 'admin.productForm.addPictures') | transloco }}
           </button>
@@ -232,7 +238,7 @@
     </section>
 
     <div class="form-actions form-actions--sticky">
-      <button type="submit" class="ui-btn" [disabled]="saving()">
+      <button type="submit" class="ui-btn" [disabled]="saving()" (click)="goToListNext()">
         {{ (saving() ? 'common.saving' : productId() === null ? 'admin.productForm.create' : 'common.saveChanges') | transloco }}
       </button>
       <a routerLink="/admin/products" class="ui-btn ui-btn--secondary">{{ 'common.cancel' | transloco }}</a>

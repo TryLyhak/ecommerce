@@ -472,6 +472,7 @@ describe('FLOW-5: leaving the product form with unsaved changes asks first', () 
           { path: 'other', component: OtherPage },
           { path: 'admin/products', component: OtherPage },
           { path: 'admin/products/new', component: AdminProductForm, canDeactivate: [unsavedChangesGuard] },
+          { path: 'admin/products/:id/edit', component: AdminProductForm, canDeactivate: [unsavedChangesGuard] },
         ]),
         provideHttpClient(),
         provideHttpClientTesting(),
@@ -635,5 +636,46 @@ describe('FLOW-5: leaving the product form with unsaved changes asks first', () 
     await harness.fixture.whenStable();
     expect(router.url).toBe('/edit/7');
     expect(specs.rows.at(0).controls['name'].value).toBe('Color');
+  });
+
+  // The Enter key presses the FIRST submit button of a form: it must be the normal one
+  const createButtons = (harness: RouterTestingHarness) => {
+    const buttons = Array.from(harness.routeNativeElement!.querySelectorAll<HTMLButtonElement>('form.admin-form button'));
+    const create = buttons.find((button) => button.type === 'submit')!;
+    const withPictures = buttons.find((button) => button.textContent!.trim() === 'Create and add pictures')!;
+    expect(create.textContent!.trim()).toBe('Create product');
+    return { create, withPictures };
+  };
+
+  it('"Create and add pictures" opens the edit page at the pictures; saving there goes back to the list', async () => {
+    const { harness, form, router } = await open('/admin/products/new', '/admin/products?page=3');
+    document.body.appendChild(harness.fixture.nativeElement);
+    form.form.patchValue({ name: 'New mug', category_id: 1, price: 5 });
+    form.form.markAsDirty();
+    createButtons(harness).withPictures.click();
+    await harness.fixture.whenStable();
+    harness.detectChanges();
+    expect(router.url).toBe('/admin/products/7/edit');
+    expect(document.activeElement?.textContent?.trim()).toBe('Add pictures');
+
+    const editPage = harness.routeDebugElement!.componentInstance as AdminProductForm;
+    editPage.save();
+    await harness.fixture.whenStable();
+    expect(router.url).toBe('/admin/products?page=3');
+    harness.fixture.nativeElement.remove();
+  });
+
+  it('after a refused "Create and add pictures", the normal button goes to the list', async () => {
+    let refuse = true;
+    const { harness, router, form } = await open('/admin/products/new', '', (input) =>
+      refuse ? throwError(() => new HttpErrorResponse({ status: 500 })) : of({ ...product, ...input }));
+    form.form.patchValue({ name: 'New mug', category_id: 1, price: 5 });
+    const { create, withPictures } = createButtons(harness);
+    withPictures.click();
+    harness.detectChanges();
+    refuse = false;
+    create.click();
+    await harness.fixture.whenStable();
+    expect(router.url).toBe('/admin/products');
   });
 });
