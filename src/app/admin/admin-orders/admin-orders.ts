@@ -38,6 +38,7 @@ export class AdminOrders {
 
   // The choices for the filter menus (their names come from orders.status.* and so on)
   readonly statuses = ORDER_STATUSES;
+  readonly returnFilters = ['requested', 'approved'] as const; // delivered orders with a return request
   readonly paymentStatuses = PAYMENT_STATUSES;
   readonly methods = PAYMENT_METHODS;
 
@@ -106,7 +107,7 @@ export class AdminOrders {
       return allowed.includes(value) ? value : '';
     };
     this.search.set(params.get('search')?.trim() ?? '');
-    this.status.set(pick('status', this.statuses));
+    this.status.set(pick('status', [...this.statuses, ...this.returnFilters.map((value) => `return_${value}`)]));
     this.paymentStatus.set(pick('payment_status', this.paymentStatuses));
     this.paymentMethod.set(pick('payment_method', this.methods));
     this.sort.set(pick('sort', this.sorts) || 'newest');
@@ -135,10 +136,14 @@ export class AdminOrders {
       this.errorMessage.set('');
     }
 
+    // "return_requested" and "return_approved" sit in the status menu, but are their own filter in the API
+    const returns = this.returnFilters.find((value) => this.status() === `return_${value}`) ?? '';
+
     this.orderService
       .list({
         search: this.search(),
-        status: this.status(),
+        status: returns ? '' : this.status(),
+        return_request: returns,
         payment_status: this.paymentStatus(),
         payment_method: this.paymentMethod(),
         sort: this.sort(),
@@ -180,6 +185,12 @@ export class AdminOrders {
   // (Order::scopeNeedsAttention in the API). An unpaid online order still waits for the customer.
   isNew(order: AdminOrder): boolean {
     return order.status === 'pending' && (order.payment_method === 'cod' || order.payment_status === 'paid');
+  }
+
+  // The customer still has the order and asked to send it back ('' = no open request)
+  openReturn(order: AdminOrder): 'requested' | 'approved' | '' {
+    const status = order.return_request?.status;
+    return order.status === 'delivered' && status && status !== 'refused' ? status : '';
   }
 
   // Each change writes the address; the queryParamMap subscription above then loads the list

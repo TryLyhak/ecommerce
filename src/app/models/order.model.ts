@@ -115,6 +115,19 @@ export type PaymentGateway = 'simulated' | 'payway';
 // The server's payment mode. Anything but production shows a "sandbox" label.
 export type PaymentMode = 'simulated' | 'sandbox' | 'production';
 
+// Why a customer wants to send an order back (the same list as the server)
+export const RETURN_REASONS = ['damaged', 'wrong_item', 'not_as_described', 'changed_mind'] as const;
+export type ReturnReason = (typeof RETURN_REASONS)[number];
+
+// The customer's question "may I send this order back?" and the shop's answer
+export interface ReturnRequest {
+  reason: ReturnReason;
+  note: string | null;
+  status: 'requested' | 'approved' | 'refused';
+  staff_message: string | null;
+  created_at: string;
+}
+
 export interface Order {
   id: number;
   order_number: string;
@@ -134,6 +147,10 @@ export interface Order {
   shipping: OrderShipping;
   customer_note: string | null;
   created_at: string;
+  // Only on one order's own page: may the customer ask for a return, until when, and what they asked
+  can_request_return?: boolean;
+  return_until?: string | null;
+  return_request?: ReturnRequest | null;
   // Only present on some endpoints
   items?: OrderItem[];
   status_history?: OrderStatusEntry[];

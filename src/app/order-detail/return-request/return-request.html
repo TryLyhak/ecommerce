@@ -1,0 +1,71 @@
+<section class="ui-card" aria-labelledby="return-title">
+  <h2 id="return-title" tabindex="-1">{{ 'orders.return.title' | transloco }}</h2>
+
+  @if (request(); as asked) {
+    <p>
+      <span
+        class="ui-status"
+        [class.ui-status--warning]="asked.status === 'requested'"
+        [class.ui-status--success]="asked.status === 'approved'"
+        [class.ui-status--danger]="asked.status === 'refused'"
+      >{{ ('orders.return.status.' + asked.status) | transloco }}</span>
+    </p>
+    <p>{{ ('orders.return.next.' + asked.status) | transloco }}</p>
+    @if (asked.staff_message) {
+      <p class="typed"><strong>{{ 'orders.return.shopMessage' | transloco }}</strong> {{ asked.staff_message }}</p>
+    }
+    <p class="ui-field-hint typed">
+      {{ asked.created_at | localDate: 'medium' }} · {{ ('orders.return.reason.' + asked.reason) | transloco }}@if (asked.note) {: {{ asked.note }}}
+    </p>
+  } @else if (!order().can_request_return) {
+    <p>
+      {{ 'orders.return.ended' | transloco: { date: (order().return_until | localDate) } }}
+      <a routerLink="/contact">{{ 'orders.review.contact' | transloco }}</a>
+    </p>
+  } @else {
+    <p>{{ 'orders.return.intro' | transloco: { date: (order().return_until | localDate) + ', ' + (order().return_until | localDate: 'shortTime') } }}</p>
+
+    @if (!open()) {
+      <button type="button" class="ui-btn ui-btn--secondary" (click)="openForm()">
+        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> {{ 'orders.return.ask' | transloco }}
+      </button>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <ul class="rules">
+          <li>{{ 'orders.return.ruleWhole' | transloco }}</li>
+          <li>{{ 'orders.return.ruleCondition' | transloco }}</li>
+          <li>{{ 'orders.return.ruleShipping' | transloco }}</li>
+          <li>{{ 'orders.return.ruleWait' | transloco }}</li>
+        </ul>
+
+        <div class="ui-field">
+          <label for="return-reason">{{ 'orders.return.reasonLabel' | transloco }}</label>
+          <select id="return-reason" formControlName="reason">
+            <option value="" disabled>{{ 'orders.return.chooseReason' | transloco }}</option>
+            @for (reason of reasons; track reason) {
+              <option [value]="reason">{{ ('orders.return.reason.' + reason) | transloco }}</option>
+            }
+          </select>
+          @if (tried() && form.controls.reason.invalid) {
+            <p class="ui-field-error field-error"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ 'orders.return.reasonMissing' | transloco }}</p>
+          }
+        </div>
+
+        <div class="ui-field">
+          <label for="return-note">{{ 'orders.return.noteLabel' | transloco }}</label>
+          <textarea id="return-note" formControlName="note" rows="4" maxlength="1000"></textarea>
+          @if (tried() && noteNeeded) {
+            <p class="ui-field-error field-error"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ 'orders.return.noteMissing' | transloco }}</p>
+          }
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="ui-btn" [disabled]="saving()">
+            {{ (saving() ? 'orders.return.sending' : 'orders.return.send') | transloco }}
+          </button>
+          <button type="button" class="ui-btn ui-btn--secondary" [disabled]="saving()" (click)="closeForm()">{{ 'common.cancel' | transloco }}</button>
+        </div>
+      </form>
+    }
+  }
+</section>

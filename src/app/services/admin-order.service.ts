@@ -53,6 +53,13 @@ export class AdminOrderService {
       .pipe(map((response) => response.data));
   }
 
+  // PATCH /admin/orders/{id}/return-request (needs orders.update_status). The customer sees the message.
+  answerReturn(id: number, decision: 'approved' | 'refused', message: string): Observable<AdminOrder> {
+    return this.http
+      .patch<{ data: AdminOrder }>(`${this.apiUrl}/admin/orders/${id}/return-request`, { decision, message })
+      .pipe(map((response) => response.data));
+  }
+
   // POST /admin/orders/{id}/payments/cod (needs payments.verify)
   recordCodPayment(
     id: number,

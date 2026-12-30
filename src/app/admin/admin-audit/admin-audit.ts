@@ -44,6 +44,8 @@ export const ACTIONS = [
   'category.deleted',
   'order.status_changed',
   'order.cod_recorded',
+  'order.return_approved',
+  'order.return_refused',
   'payment.refunded',
   'payment.refund_completed',
   'payment.flag_reviewed',

@@ -62,6 +62,10 @@ describe('Help pages', () => {
       expect(faq.cancel.text).toContain(`"${all.orders.cancel}"`);
       expect(faq.points.text).toContain(`"${all.account.pointsLink}"`);
       expect(returns.problem.text).toContain(`"${all.footer.contactUs}"`);
+      expect(returns.problem.text).toContain(`"${all.orders.title}"`);
+      expect(returns.problem.text).toContain(`"${all.orders.return.ask}"`);
+      expect(returns.before.text).toContain(`"${all.orders.return.status.approved}"`);
+      expect(returns.before.text).toContain(`"${all.orders.return.status.refused}"`);
       expect(returns.refund.text).toContain(`"${all.orders.timeline.refundApproved}"`);
       expect(returns.refund.text).toContain(`"${all.orders.timeline.refunded}"`);
     }
@@ -72,7 +76,9 @@ describe('Help pages', () => {
     expect(returns.problem.text).toContain('text messages only'); // the chat has no picture upload
     expect(returns.problem.text).toContain('photos to our email address');
     expect(returns.before.text).toContain('does not mean that it is accepted');
-    expect(returns.policy.text).toContain('still working on our full return policy');
+    expect(returns.policy.text).toContain('within 7 days'); // the API's shop.return_days
+    expect(km.help.returns.policy.text).toContain('7 ថ្ងៃ');
+    expect(returns.policy.text).toContain('for the whole order'); // the shop has no partial refunds
     expect(privacy.choices.text).toContain('deactivating');
     expect(privacy.choices.text).not.toMatch(/delet|eras/i); // nothing in the shop deletes an account
     expect(faq.expired.text).toContain('15 minutes');

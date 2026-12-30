@@ -145,6 +145,10 @@
       </div>
 
       <div class="column">
+        @if (o.return_request) {
+          <app-return-answer [order]="o" (updated)="applyOrder($event)" (outdated)="load(o.id, false)" />
+        }
+
         <!-- "admin-form" gives the note and cash boxes the shared field look -->
         <section class="card admin-form actions-card">
           <h2>{{ 'admin.common.actions' | transloco }}</h2>

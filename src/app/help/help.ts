@@ -9,7 +9,7 @@ export type HelpTopic = 'faq' | 'returns' | 'privacy';
 // The parts of each help page, in order. The texts are in public/i18n: help.<topic>.<part>.title / .text
 export const HELP_PARTS: Record<HelpTopic, string[]> = {
   faq: ['pay', 'delivery', 'account', 'track', 'cancel', 'expired', 'points'],
-  returns: ['problem', 'before', 'policy', 'cancel', 'refund'],
+  returns: ['problem', 'policy', 'before', 'refund', 'cancel'],
   privacy: ['keep', 'public', 'use', 'password', 'browser', 'choices'],
 };
 

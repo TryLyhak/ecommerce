@@ -17,6 +17,9 @@ export function notificationIcon(notification: AppNotification): string {
       return 'bi-coin';
     case 'refund.approved':
     case 'refund.completed':
+    case 'staff.order.return_requested':
+    case 'return.approved':
+    case 'return.refused':
       return 'bi-arrow-counterclockwise';
     case 'staff.stock.low':
       return 'bi-exclamation-triangle';
@@ -41,6 +44,7 @@ export function notificationLink(notification: AppNotification): string | null {
   switch (notification.key) {
     case 'staff.order.new':
     case 'staff.order.cancelled':
+    case 'staff.order.return_requested':
     case 'staff.payment.received':
       return p.order_id ? `/admin/orders/${p.order_id}` : null;
     case 'staff.review.new':

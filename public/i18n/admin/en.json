@@ -388,7 +388,9 @@
       },
       "order": {
         "status_changed": "Order status changed",
-        "cod_recorded": "Cash payment recorded"
+        "cod_recorded": "Cash payment recorded",
+        "return_approved": "Return approved",
+        "return_refused": "Return refused"
       },
       "coupon": {
         "created": "Coupon created",
@@ -856,6 +858,7 @@
     "msg": {
       "staff_order_new": "New order {{ order_number }} from {{ customer_name }}: {{ total }} ({{ method }}).",
       "staff_order_cancelled": "Order {{ order_number }} from {{ customer_name }} ({{ total }}) was cancelled by the customer.",
+      "staff_order_return_requested": "{{ customer_name }} asks to return order {{ order_number }}.",
       "staff_review_new": "A new review of {{ product }} waits for your approval.",
       "staff_payment_received": "Payment received for order {{ order_number }}: {{ amount }} by {{ method }}.",
       "staff_stock_low": "Low stock: {{ product }}, only {{ stock }} left.",
@@ -986,6 +989,22 @@
       "variant_created": "Starting stock (new option)",
       "variant_deleted": "Option deleted"
     }
+  },
+  "returns": {
+    "title": "Return request",
+    "askedOn": "Asked on {{ date }}",
+    "messageLabel": "Message to the customer",
+    "messageHint": "If you approve: say how to send it back. If you refuse: say why.",
+    "messageMissing": "Write a message to the customer first.",
+    "approve": "Approve return",
+    "refuse": "Refuse return",
+    "approveTitle": "Approve this return?",
+    "refuseTitle": "Refuse this return?",
+    "confirmText": "Order {{ number }}. The customer gets your answer now, and you cannot change it later.",
+    "yourMessage": "Message to the customer:",
+    "answered": "Answer sent to the customer",
+    "nextRefund": "When the products are back, use the Refund button. The order then becomes Returned.",
+    "nextRecordCash": "Record the cash you collected first. When the products are back, you can then refund it. Do not only mark the order as Returned: that gives no money back."
   },
   "refund": {
     "button": "Refund {{ money }}",

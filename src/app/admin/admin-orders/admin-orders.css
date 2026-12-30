@@ -1,6 +1,6 @@
 /* Orders list: the shared list rules are in admin-list.css */
 
-/* A new order that nobody confirmed yet: a "New" mark and a coloured edge (the menu badge's colour) */
+/* An order that waits for the staff: a coloured edge (the menu badge's colour), and "New" on a new one */
 .new-order td:first-child {
   box-shadow: inset 3px 0 0 var(--sale);
   white-space: nowrap; /* the mark stays beside the order number */

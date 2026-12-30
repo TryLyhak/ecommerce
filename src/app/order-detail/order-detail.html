@@ -160,6 +160,11 @@
         }
       </section>
 
+      <!-- Return and refund: only for an order the customer has received -->
+      @if (o.status === 'delivered' && o.return_until) {
+      <app-return-request [order]="o" (updated)="applyOrder($event)" (outdated)="load(o.id)" />
+      }
+
       <section class="order-card">
         <h2>{{ 'orders.progress' | transloco }}</h2>
         <!-- Status changes, payments and refunds, oldest first -->

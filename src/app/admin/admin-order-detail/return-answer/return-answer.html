@@ -1,0 +1,49 @@
+@if (request(); as asked) {
+  <section class="card admin-form" aria-labelledby="return-answer-title">
+    <h2 #title id="return-answer-title" tabindex="-1">{{ 'admin.returns.title' | transloco }}</h2>
+
+    <span
+      class="ui-status"
+      [class.ui-status--warning]="asked.status === 'requested'"
+      [class.ui-status--success]="asked.status === 'approved'"
+      [class.ui-status--danger]="asked.status === 'refused'"
+    >{{ ('orders.return.status.' + asked.status) | transloco }}</span>
+
+    <!-- What the customer wrote (their own words, shown as plain text) -->
+    <p class="typed"><strong>{{ ('orders.return.reason.' + asked.reason) | transloco }}</strong>@if (asked.note) {<br />{{ asked.note }}}</p>
+    <p class="hint">{{ 'admin.returns.askedOn' | transloco: { date: (asked.created_at | localDate: 'medium') } }}</p>
+
+    @if (asked.decided_at) {
+      @if (asked.staff_message) {
+        <p class="typed"><strong>{{ 'admin.returns.yourMessage' | transloco }}</strong><br />{{ asked.staff_message }}</p>
+      }
+      <p class="hint">
+        {{ asked.decided_at | localDate: 'medium' }}
+        @if (asked.decided_by) { · {{ 'admin.order.by' | transloco: { name: asked.decided_by } }} }
+      </p>
+    }
+    @if (nextStep()) {
+      <p class="next-step">{{ nextStep() | transloco }}</p>
+    }
+
+    @if (canAnswer()) {
+      <div class="ui-field">
+        <label for="return-message">{{ 'admin.returns.messageLabel' | transloco }}</label>
+        <textarea
+          #messageBox
+          id="return-message"
+          rows="3"
+          maxlength="500"
+          [value]="message()"
+          (input)="onInput($event)"
+          [attr.aria-invalid]="missing() ? 'true' : null"
+          aria-describedby="return-message-hint return-message-error"
+        ></textarea>
+        <small class="ui-field-hint" id="return-message-hint">{{ 'admin.returns.messageHint' | transloco }}</small>
+        <p class="ui-field-error" id="return-message-error" role="alert">@if (missing()) {<i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ 'admin.returns.messageMissing' | transloco }}}</p>
+      </div>
+      <button type="button" class="ui-btn ui-btn--block" [disabled]="busy()" (click)="answer('approved')">{{ 'admin.returns.approve' | transloco }}</button>
+      <button type="button" class="ui-btn ui-btn--danger ui-btn--block" [disabled]="busy()" (click)="answer('refused')">{{ 'admin.returns.refuse' | transloco }}</button>
+    }
+  </section>
+}

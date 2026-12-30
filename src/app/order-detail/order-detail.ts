@@ -25,6 +25,7 @@ import { ClockService } from '../services/clock.service';
 import { apiErrorMessage } from '../utils/api-error';
 import { moneyText, orderTimeline } from '../utils/order-timeline';
 import { KhqrCard } from './khqr-card/khqr-card';
+import { ReturnRequestCard } from './return-request/return-request';
 import { showToast } from '../utils/toast';
 import { showMergeNotice } from '../utils/merge-notice';
 import { CartStore } from '../services/cart-store.service';
@@ -37,7 +38,7 @@ import { focusMainHeading } from '../utils/focus-main-heading';
 
 @Component({
   selector: 'app-order-detail',
-  imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, LocalizedPipe, KhqrCard, ProvinceNamePipe, EmptyState, LoadError],
+  imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, LocalizedPipe, KhqrCard, ReturnRequestCard, ProvinceNamePipe, EmptyState, LoadError],
   templateUrl: './order-detail.html',
   styleUrl: './order-detail.css',
 })
@@ -254,7 +255,7 @@ export class OrderDetail {
     this.load(this.orderId);
   }
 
-  private load(id: number): void {
+  load(id: number): void {
     this.orderId = id;
     this.loading.set(true);
     this.notFound.set(false);
@@ -284,7 +285,7 @@ export class OrderDetail {
   }
 
   // Shows a new version of the order, and tells the customer if something important changed
-  private applyOrder(next: Order): void {
+  applyOrder(next: Order): void {
     const before = this.order();
     this.order.set(next);
     this.updateQrImage();

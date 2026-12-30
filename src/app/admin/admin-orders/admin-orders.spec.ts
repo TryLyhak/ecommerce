@@ -158,6 +158,19 @@ describe('AdminOrders list', () => {
       expect(list).toHaveBeenCalledTimes(2);
     });
 
+    it('"Return requested" is a choice in the status menu, and the row says it', async () => {
+      const { harness, page, send } = await open('/list?status=return_requested');
+      expect(list.calls.mostRecent().args[0]).toEqual(jasmine.objectContaining({ status: '', return_request: 'requested' }));
+
+      const asked = (id: number, status: string) => ({ ...order(id, 'delivered'), return_request: { status } }) as unknown as AdminOrder;
+      send(answer([asked(1, 'requested'), asked(2, 'approved'), asked(3, 'refused'), order(4, 'delivered')]));
+      harness.detectChanges();
+      const rows = Array.from(page.querySelectorAll('tbody tr'));
+      expect(rows.map((row) => row.textContent!.match(/Return (requested|approved|refused)/)?.[0])).toEqual(['Return requested', 'Return approved', undefined, undefined]);
+      expect(rows.map((row) => row.classList.contains('new-order'))).toEqual([true, false, false, false]); // waits for the staff
+      expect(page.querySelector<HTMLSelectElement>('app-admin-filters select')!.value).toBe('return_requested');
+    });
+
     it('a quiet load that fails keeps the list and shows no error', async () => {
       const { harness, page, send, newNumbers, numbers } = await open('/list');
       send(answer([order(1, 'pending')]));

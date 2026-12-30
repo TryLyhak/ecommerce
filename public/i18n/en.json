@@ -510,6 +510,41 @@
       "refunded": "Refunded",
       "refundedNote": "{{ money }} was returned to you."
     },
+    "return": {
+      "title": "Return and refund",
+      "intro": "Is something wrong with your order? You can ask to return it until {{ date }}.",
+      "ended": "The time to ask for a return ended on {{ date }}.",
+      "ask": "Request a return",
+      "ruleWhole": "A return is for the whole order, and the refund is the full amount you paid.",
+      "ruleCondition": "Please keep everything unused and in its original packaging.",
+      "ruleShipping": "If it is our mistake, we pay to send it back. If you changed your mind, you pay.",
+      "ruleWait": "Please do not send anything back yet. We check your request first.",
+      "reasonLabel": "Why do you want to return it?",
+      "chooseReason": "Choose a reason",
+      "reasonMissing": "Please choose a reason.",
+      "reason": {
+        "damaged": "It arrived damaged or does not work",
+        "wrong_item": "I received the wrong product",
+        "not_as_described": "It is not as described",
+        "changed_mind": "I changed my mind"
+      },
+      "noteLabel": "Tell us more",
+      "noteMissing": "Please tell us what is wrong.",
+      "send": "Send request",
+      "sending": "Sending...",
+      "sent": "Return request sent",
+      "status": {
+        "requested": "Return requested",
+        "approved": "Return approved",
+        "refused": "Return refused"
+      },
+      "next": {
+        "requested": "We are checking your request and will tell you our answer. Please do not send anything back yet.",
+        "approved": "Please send the order back. We refund your money when we have received it.",
+        "refused": "We cannot accept this return."
+      },
+      "shopMessage": "Message from the shop:"
+    },
     "timelineNote": {
       "placed": "Order placed",
       "cancelled_by_customer": "Cancelled by you",
@@ -768,6 +803,8 @@
       "loyalty_reversed": "{{ points }} points were taken back because order {{ order_number }} was returned. Balance: {{ balance }}.",
       "loyalty_adjusted_add": "The store added {{ points }} points to your account. Balance: {{ balance }}.",
       "loyalty_adjusted_remove": "The store removed {{ points }} points from your account. Balance: {{ balance }}.",
+      "return_approved": "The return of your order {{ order_number }} is approved. Open the order to see what to do next.",
+      "return_refused": "We cannot accept the return of your order {{ order_number }}. Open the order to see why.",
       "refund_approved": "Your refund of {{ amount }} for order {{ order_number }} is approved. We will tell you when the money is returned.",
       "refund_completed": "Your refund of {{ amount }} for order {{ order_number }} was returned to you."
     }
@@ -926,15 +963,15 @@
       "intro": "What to do when something is not right.",
       "problem": {
         "title": "Something is wrong with my order",
-        "text": "Contact us as soon as you can, with your order number, and tell us what is wrong. You can use chat, email or phone. Chat needs you to sign in and takes text messages only, so please send photos to our email address. You find it on the \"Contact us\" page."
+        "text": "Open the order under \"My orders\" and click \"Request a return\". Choose the reason and tell us what is wrong. You can also contact us by chat, email or phone, with your order number. Chat needs you to sign in and takes text messages only, so please send photos to our email address. You find it on the \"Contact us\" page."
       },
       "before": {
         "title": "Before you send an item back",
-        "text": "Please contact us before you send anything back. We look at each request on its own and tell you what is possible. Asking for a return does not mean that it is accepted."
+        "text": "Please wait for our answer before you send anything back. We look at each request on its own. Asking for a return does not mean that it is accepted. Your order page shows \"Return approved\" with a message that says how to send it back, or \"Return refused\" with the reason."
       },
       "policy": {
-        "title": "Our full return policy",
-        "text": "We are still working on our full return policy. We will show it on this page when it is ready. Until then, ask us if you have a question about returns."
+        "title": "Our return policy",
+        "text": "You can ask to return an order within 7 days after it was delivered. A return is for the whole order, not for single products. Please keep everything unused and in its original packaging. If it is our mistake (the product is damaged, wrong or not as described), we pay to send it back. If you changed your mind, you pay. After 7 days, please contact us."
       },
       "cancel": {
         "title": "Cancelling before delivery",
@@ -942,7 +979,7 @@
       },
       "refund": {
         "title": "How refunds work",
-        "text": "When a refund is approved, your order page shows it. If you paid online (KHQR or ABA), it first says \"Refund approved\", because we still have to send the money, and then \"Refunded\" with the date. For an order paid in cash there is no waiting step: it says \"Refunded\" straight away."
+        "text": "After a return, we refund the full amount you paid when we have received the products. Your order page shows it. If you paid online (KHQR or ABA), it first says \"Refund approved\", because we still have to send the money, and then \"Refunded\" with the date. For an order paid in cash there is no waiting step: it says \"Refunded\" straight away."
       }
     },
     "privacy": {
@@ -950,7 +987,7 @@
       "intro": "What this shop keeps about you, and why.",
       "keep": {
         "title": "What we keep in your account",
-        "text": "Your name, email, phone number and language, your delivery addresses, your orders with their payments and refunds, your points history, your notifications, your reviews, your chat messages with us, and the products you save, compare or look at while you are signed in."
+        "text": "Your name, email, phone number and language, your delivery addresses, your orders with their payments, refunds and return requests, your points history, your notifications, your reviews, your chat messages with us, and the products you save, compare or look at while you are signed in."
       },
       "public": {
         "title": "What other people can see",

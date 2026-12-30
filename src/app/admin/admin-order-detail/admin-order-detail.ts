@@ -13,6 +13,7 @@ import { AuthService } from '../../services/auth.service';
 import { apiErrorMessage } from '../../utils/api-error';
 import { showToast } from '../../utils/toast';
 import { TranslatedTitleStrategy } from '../../i18n/translated-title.strategy';
+import { ReturnAnswer } from './return-answer/return-answer';
 import { openCompleteRefundDialog, openRefundDialog } from '../refund-dialog';
 import { ProvinceNamePipe } from '../../pipes/province-name.pipe';
 import { LocalizedPipe } from '../../pipes/localized.pipe';
@@ -21,7 +22,7 @@ import { orderStatusTone, paymentStatusTone } from '../../utils/status-tone';
 @Component({
   selector: 'app-admin-order-detail',
   host: { class: 'admin-new admin-list admin-detail' },
-  imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, ProvinceNamePipe, LocalizedPipe],
+  imports: [CurrencyPipe, LocalDatePipe, RouterLink, TranslocoPipe, ProvinceNamePipe, LocalizedPipe, ReturnAnswer],
   templateUrl: './admin-order-detail.html',
   styleUrl: './admin-order-detail.css',
 })
@@ -133,7 +134,7 @@ export class AdminOrderDetail {
     });
   }
 
-  private load(id: number, showLoading: boolean): void {
+  load(id: number, showLoading: boolean): void {
     if (showLoading) {
       this.loading.set(true);
     }
@@ -156,7 +157,7 @@ export class AdminOrderDetail {
   }
 
   // Shows a new version of the order, with the cash amount prefilled with the total
-  private applyOrder(order: AdminOrder): void {
+  applyOrder(order: AdminOrder): void {
     this.order.set(order);
     this.cashAmount.set(
       order.can_record_cod_payment ? order.total.toFixed(2) : '',

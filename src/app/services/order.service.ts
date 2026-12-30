@@ -3,7 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { PaginatedResponse } from '../models/product.model';
-import { CheckoutRequest, Order, OrderResponse } from '../models/order.model';
+import { CheckoutRequest, Order, OrderResponse, ReturnReason } from '../models/order.model';
 
 @Injectable({
   providedIn: 'root',
@@ -46,6 +46,13 @@ export class OrderService {
   cancel(id: number): Observable<Order> {
     return this.http
       .post<{ data: Order }>(`${this.apiUrl}/orders/${id}/cancel`, {})
+      .pipe(map((response) => response.data));
+  }
+
+  // POST /orders/{id}/return-request: ask to send a delivered order back (staff decide)
+  requestReturn(id: number, reason: ReturnReason, note: string): Observable<Order> {
+    return this.http
+      .post<{ data: Order }>(`${this.apiUrl}/orders/${id}/return-request`, { reason, note })
       .pipe(map((response) => response.data));
   }
 

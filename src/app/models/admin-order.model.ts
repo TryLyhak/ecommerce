@@ -4,6 +4,7 @@ import {
   OrderStatus,
   PaymentMethod,
   PaymentStatus,
+  ReturnRequest,
   TimelineNoteKey,
 } from './order.model';
 
@@ -67,6 +68,12 @@ export interface AdminOrderPayment {
   refund: AdminRefund | null;
 }
 
+// The customer's return request, with who answered it (the name only on the order page)
+export interface AdminReturnRequest extends ReturnRequest {
+  decided_at: string | null;
+  decided_by: string | null;
+}
+
 // An order as the admin API returns it
 export interface AdminOrder {
   id: number;
@@ -89,6 +96,7 @@ export interface AdminOrder {
   customer_note: string | null;
   created_at: string;
   // Only present on some endpoints
+  return_request?: AdminReturnRequest | null; // null = the customer never asked
   items_count?: number; // the list
   items?: OrderItem[]; // the order page
   status_history?: AdminOrderStatusEntry[];
@@ -102,6 +110,7 @@ export interface AdminOrderFilters {
   status?: string;
   payment_status?: string;
   payment_method?: string;
+  return_request?: string;
   sort?: string;
   page?: number;
   per_page?: number;

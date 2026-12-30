@@ -1,0 +1,29 @@
+.card {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.card > * {
+  margin: 0;
+}
+
+.ui-field,
+.ui-btn {
+  width: 100%;
+}
+
+/* Words typed by a person: keep the line breaks, wrap long words */
+.typed {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.next-step {
+  font-weight: 600;
+}
+
+/* The empty message line is always there for screen readers, but takes no room */
+.ui-field-error:empty {
+  display: none;
+}

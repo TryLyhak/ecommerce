@@ -22,6 +22,9 @@
       @for (value of statuses; track value) {
         <option [value]="value" [selected]="status() === value">{{ ('orders.status.' + value) | transloco }}</option>
       }
+      @for (value of returnFilters; track value) {
+        <option [value]="'return_' + value" [selected]="status() === 'return_' + value">{{ ('orders.return.status.' + value) | transloco }}</option>
+      }
     </select>
   </label>
 
@@ -80,7 +83,7 @@
       </thead>
       <tbody>
         @for (order of orders(); track order.id) {
-          <tr [class.new-order]="isNew(order)">
+          <tr [class.new-order]="isNew(order) || openReturn(order) === 'requested'">
             <td>
               <a [routerLink]="['/admin/orders', order.id]" class="row-link">{{ order.order_number }}</a>
               @if (isNew(order)) {
@@ -98,6 +101,9 @@
             <td>{{ order.items_count }}</td>
             <td>
               <span class="ui-status ui-status--{{ statusTone(order.status) }}">{{ ('orders.status.' + order.status) | transloco }}</span>
+              @if (openReturn(order); as asked) {
+                <small>{{ ('orders.return.status.' + asked) | transloco }}</small>
+              }
             </td>
             <td>
               {{ ('orders.method.' + order.payment_method) | transloco }}
