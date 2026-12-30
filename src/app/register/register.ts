@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, viewChild } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -10,7 +10,7 @@ import { LanguageService } from '../services/language.service';
 import { showMergeNotice } from '../utils/merge-notice';
 import { showToast } from '../utils/toast';
 import { newPasswordValidators, passwordsMatch } from '../utils/password-rules';
-import { FORM_ERRORS } from '../directives/field-error.directive';
+import { FORM_ERRORS, FocusFirstErrorDirective } from '../directives/field-error.directive';
 import { PasswordEye } from '../ui/password-eye/password-eye';
 
 // The look of this page is shared by the 4 sign-in pages: src/app/ui/auth-page.css
@@ -39,6 +39,8 @@ export class Register {
     },
     { validators: passwordsMatch },
   );
+
+  private errorFocus = viewChild(FocusFirstErrorDirective);
 
   submitting = signal(false);
   // Our own error, as a translation key (so it follows a language switch)
@@ -93,6 +95,8 @@ export class Register {
         if (err.status === 422 && err.error?.errors) {
           // Validation errors from Laravel, grouped by field name
           this.serverErrors.set(err.error.errors);
+          // The wrong box can be off the screen (the button is at the bottom): go there
+          this.errorFocus()?.focusFirstError();
         } else if (err.status === 0) {
           this.errorKey.set('common.errors.network');
         } else {

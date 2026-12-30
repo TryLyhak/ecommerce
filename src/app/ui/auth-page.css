@@ -32,12 +32,6 @@
   margin-top: var(--space-6);
 }
 
-/* The list of problems (its own box keeps a gap below it) */
-.auth-page app-error-summary:not(:empty) {
-  display: block;
-  margin-top: var(--space-5);
-}
-
 /* "Forgot password?" under the password field, on the right */
 .auth-page .forgot-link {
   margin: calc(-1 * var(--space-3)) 0 0;

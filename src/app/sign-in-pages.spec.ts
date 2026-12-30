@@ -1,9 +1,9 @@
 import { ApplicationRef, signal } from '@angular/core';
-import { provideHttpClient } from '@angular/common/http';
+import { HttpErrorResponse, provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
-import { Observable, of } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import Swal from 'sweetalert2';
 import en from '../../public/i18n/en.json';
 import km from '../../public/i18n/km.json';
@@ -21,7 +21,7 @@ import { PostSignIn } from './services/post-sign-in.service';
 import { WishlistStore } from './services/wishlist-store.service';
 import { Wishlist } from './wishlist/wishlist';
 
-// Part 8: the sign-in pages (shared fields + error summary), the 404 page,
+// Part 8: the sign-in pages (shared fields and their messages), the 404 page,
 // and where the keyboard focus goes after a wishlist item is removed
 describe('Sign-in pages and small pages', () => {
   const text = (element: Element | null) => element?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
@@ -49,16 +49,7 @@ describe('Sign-in pages and small pages', () => {
     return page;
   }
 
-  // Every link in the summary must jump to a real field of the page
-  function summaryTargets(page: HTMLElement): string[] {
-    return Array.from(page.querySelectorAll<HTMLAnchorElement>('.error-summary a')).map((link) => {
-      const id = link.getAttribute('href')!.slice(1);
-      expect(page.querySelector(`#${id}`)?.matches('input')).withContext(id).toBeTrue();
-      return id;
-    });
-  }
-
-  // Login and register have no list above the form: the message is under each wrong box
+  // These pages have no list above the form: the message is under each wrong box
   function wrongFields(page: HTMLElement): string[] {
     expect(page.querySelector('.error-summary')).toBeNull();
     return Array.from(page.querySelectorAll('input[aria-invalid="true"]')).map((input) => {
@@ -87,15 +78,43 @@ describe('Sign-in pages and small pages', () => {
     page.remove();
   });
 
-  it('reset password: the summary points to both fields, and an empty confirm field says why', async () => {
+  it('reset password: the messages are under both fields, and an empty confirm field says why', async () => {
     TestBed.overrideProvider(ActivatedRoute, {
       useValue: { snapshot: { queryParamMap: convertToParamMap({ token: 't', email: 'dara@test.com' }) } },
     });
     const page = await sendEmpty(TestBed.createComponent(ResetPassword));
 
-    expect(summaryTargets(page)).toEqual(['reset-password', 'reset-confirm']);
+    expect(wrongFields(page)).toEqual(['reset-password', 'reset-confirm']);
+    expect(document.activeElement?.id).toBe('reset-password');
     const confirmField = page.querySelector('#reset-confirm')!.closest('.ui-field');
     expect(text(confirmField?.querySelector('.field-error') ?? null)).toBe('Please type your new password again.');
+    page.remove();
+  });
+
+  it('register: when the server refuses the email, the page goes to that box', async () => {
+    const refused = () => throwError(() => new HttpErrorResponse({ status: 422, error: { errors: { email: ['The email has already been taken.'] } } }));
+    const fixture = TestBed.createComponent(Register);
+    (TestBed.inject(AuthService) as unknown as { register: unknown }).register = refused;
+    fixture.componentInstance.form.setValue({ name: 'Dara', email: 'dara@test.com', phone: '', password: 'Abcdefg1', password_confirmation: 'Abcdefg1' });
+    const page = await sendEmpty(fixture);
+
+    expect(wrongFields(page)).toEqual(['register-email']);
+    expect(document.activeElement?.id).toBe('register-email');
+    page.remove();
+  });
+
+  it('reset password: when the server refuses the password, the page goes to that box', async () => {
+    TestBed.overrideProvider(ActivatedRoute, {
+      useValue: { snapshot: { queryParamMap: convertToParamMap({ token: 't', email: 'dara@test.com' }) } },
+    });
+    const refused = () => throwError(() => new HttpErrorResponse({ status: 422, error: { errors: { password: ['Choose another password.'] } } }));
+    const fixture = TestBed.createComponent(ResetPassword);
+    (TestBed.inject(AuthService) as unknown as { resetPassword: unknown }).resetPassword = refused;
+    fixture.componentInstance.form.setValue({ password: 'Abcdefg1', password_confirmation: 'Abcdefg1' });
+    const page = await sendEmpty(fixture);
+
+    expect(wrongFields(page)).toEqual(['reset-password']);
+    expect(document.activeElement?.id).toBe('reset-password');
     page.remove();
   });
 
