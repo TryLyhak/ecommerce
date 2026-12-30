@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { ActivatedRoute, ParamMap, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -11,6 +11,7 @@ import {
 } from '../../models/order.model';
 import { LocalDatePipe } from '../../pipes/local-date.pipe';
 import { AdminOrderService } from '../../services/admin-order.service';
+import { AdminAttentionService } from '../../services/admin-attention.service';
 import { apiErrorMessage } from '../../utils/api-error';
 
 import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
@@ -66,9 +67,27 @@ export class AdminOrders {
 
   // Used to ignore an old answer when the filters change quickly
   private requestNumber = 0;
+  private wantedPage = 1; // the page in the address
 
   // The sorts the API knows; anything else in the address means the default
   private readonly sorts = ['newest', 'oldest', 'total_desc', 'total_asc'];
+
+  constructor() {
+    // The server sent new menu numbers (a new order, or another staff member changed one):
+    // load the same list again, quietly. The first numbers come while the list loads anyway.
+    const counts = inject(AdminAttentionService).counts;
+    let first = true;
+    effect(() => {
+      if (Object.keys(counts()).length === 0) {
+        return; // no numbers yet, or not allowed
+      }
+      if (first) {
+        first = false;
+        return;
+      }
+      untracked(() => this.load(this.wantedPage, true));
+    });
+  }
 
   ngOnInit(): void {
     // The filters live in the address (?status=shipped&page=2...), so Back, refresh
@@ -107,10 +126,14 @@ export class AdminOrders {
     });
   }
 
-  load(page: number): void {
+  // quietly: the list stays on the screen until the new one is there, and a failure changes nothing
+  load(page: number, quietly = false): void {
     const requestNumber = ++this.requestNumber;
-    this.loading.set(true);
-    this.errorMessage.set('');
+    this.wantedPage = page;
+    if (!quietly) {
+      this.loading.set(true);
+      this.errorMessage.set('');
+    }
 
     this.orderService
       .list({
@@ -133,13 +156,20 @@ export class AdminOrders {
           if (requestNumber !== this.requestNumber) {
             return;
           }
+          this.errorMessage.set('');
           this.orders.set(response.data);
           this.currentPage.set(response.meta.current_page);
           this.lastPage.set(response.meta.last_page);
           this.total.set(response.meta.total);
+
+          // This page became empty meanwhile (its last orders moved out of the filter): go to the last page
+          if (quietly && response.data.length === 0 && page > response.meta.last_page) {
+            this.goToPage(response.meta.last_page);
+          }
         },
         error: (err) => {
-          if (requestNumber === this.requestNumber) {
+          // (a quiet load may have taken over from one the staff member is waiting for)
+          if (requestNumber === this.requestNumber && (!quietly || this.loading())) {
             this.errorMessage.set(apiErrorMessage(err));
           }
         },

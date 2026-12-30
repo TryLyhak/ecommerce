@@ -6,6 +6,18 @@
   white-space: nowrap; /* the mark stays beside the order number */
 }
 
+/* The date on one line, the time under it */
+.date-col {
+  white-space: nowrap;
+}
+
+/* Tablets: no cell wraps (a date took 5 lines); the box scrolls sideways, as on phones */
+@media (max-width: 1199.98px) {
+  .orders-table td {
+    white-space: nowrap;
+  }
+}
+
 .new-mark {
   background: var(--sale);
   border-radius: var(--r-pill);

@@ -91,7 +91,10 @@
               {{ order.customer?.name }}
               <small>{{ order.customer?.email }}</small>
             </td>
-            <td>{{ order.created_at | localDate: 'medium' }}</td>
+            <td class="date-col">
+              {{ order.created_at | localDate }}
+              <small>{{ order.created_at | localDate: 'shortTime' }}</small>
+            </td>
             <td>{{ order.items_count }}</td>
             <td>
               <span class="ui-status ui-status--{{ statusTone(order.status) }}">{{ ('orders.status.' + order.status) | transloco }}</span>
