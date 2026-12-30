@@ -145,15 +145,9 @@
   text-align: center;
 }
 
-/* Work that waits for the staff (orders, payments, reviews): red */
-.menu-badge--work,
+/* The dot on the phone menu button: the same colour as the badges */
 .menu-dot {
-  background: var(--danger-text);
-  color: var(--on-danger);
-}
-
-/* The red dot on the phone menu button */
-.menu-dot {
+  background: var(--sale);
   border: 2px solid var(--surface);
   border-radius: 50%;
   height: 14px;

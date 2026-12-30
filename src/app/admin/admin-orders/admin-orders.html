@@ -3,23 +3,6 @@
   <span class="count-text">{{ 'admin.dashboard.ordersCount' | pluralKey: total() | transloco: { count: total() } }}</span>
 </div>
 
-<!-- Orders that wait for the staff. One button for both directions, so the keyboard focus stays on it. -->
-@if (onlyWaiting() || waiting() > 0) {
-  <div class="reminder">
-    <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
-    <span role="status">
-      @if (onlyWaiting()) {
-        {{ 'admin.orders.onlyWaiting' | transloco }}
-      } @else {
-        {{ 'admin.orders.waiting' | pluralKey: waiting() | transloco: { count: waiting() } }}
-      }
-    </span>
-    <button type="button" class="ui-btn ui-btn--sm reminder-button" (click)="toggleWaiting(searchBox)">
-      {{ (onlyWaiting() ? 'admin.orders.showAll' : 'admin.orders.showWaiting') | transloco }}
-    </button>
-  </div>
-}
-
 <app-admin-filters [count]="total()" [active]="hasFilters()" (clear)="clearFilters(searchBox)">
   <label class="search-box">
     <span>{{ 'admin.common.search' | transloco }}</span>

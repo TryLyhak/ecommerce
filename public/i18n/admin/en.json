@@ -64,14 +64,6 @@
     "salesHint": "All orders except cancelled and returned",
     "orders": "Orders",
     "pendingCount": "{{ count }} pending, including unpaid online orders",
-    "attention": {
-      "title": "Needs attention",
-      "allClear": "Nothing is waiting right now.",
-      "nothing": "Nothing waiting",
-      "orders": "New orders to confirm",
-      "payments": "Payments to check or refunds to send",
-      "reviews": "Reviews to approve or hide"
-    },
     "customers": "Customers",
     "customersHint": "Registered customers",
     "products": "Products",
@@ -169,14 +161,7 @@
     "loading": "Loading orders...",
     "noMatch": "No orders match these filters.",
     "order": "Order",
-    "items": "Items",
-    "waiting": {
-      "one": "{{ count }} order is waiting for you.",
-      "other": "{{ count }} orders are waiting for you."
-    },
-    "showWaiting": "Show them",
-    "onlyWaiting": "Showing only the orders that are waiting.",
-    "showAll": "Show all orders"
+    "items": "Items"
   },
   "order": {
     "loading": "Loading the order...",

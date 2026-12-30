@@ -83,7 +83,7 @@ export class AdminLayout {
   // Unread customer chat messages: the badge on the "Support chat" menu item
   readonly chatUnread = this.adminChat.unreadTotal;
 
-  // Work that waits for the staff: the red badges on Orders, Payments and Reviews
+  // Work that waits for the staff: the badges on Orders, Payments and Reviews
   private attention = inject(AdminAttentionService);
   readonly hasWork = this.attention.hasWork;
 

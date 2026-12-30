@@ -124,8 +124,7 @@ export class AdminAttentionService {
     this.counts.set({});
   }
 
-  // Asks the server now (also used by the dashboard's Refresh button)
-  refresh(): void {
+  private refresh(): void {
     if (!this.running || document.hidden) {
       return;
     }

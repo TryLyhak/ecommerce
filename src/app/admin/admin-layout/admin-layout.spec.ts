@@ -360,11 +360,15 @@ describe('AdminLayout badges for waiting work', () => {
     expect(button.querySelector('.menu-dot')).toBeNull();
   });
 
-  it('keeps the chat badge as it was, beside the new ones', () => {
+  it('the chat badge stays, and the other badges look exactly like it', () => {
     const { badges, label, page } = setup({ orders: 1 }, 4);
     expect(badges()).toEqual({ '/admin/orders': '1', '/admin/chat': '4' });
     expect(label('/admin/chat')).toBe('4 unread');
-    expect(page.querySelector('a[href="/admin/chat"] .menu-badge--work')).toBeNull();
+    const look = (path: string) => {
+      const badge = page.querySelector<HTMLElement>(`a[href="${path}"] .menu-badge`)!;
+      return [badge.className, getComputedStyle(badge).backgroundColor, getComputedStyle(badge).color];
+    };
+    expect(look('/admin/orders')).toEqual(look('/admin/chat'));
   });
 
   it('asks for the counts only while the admin area is open', () => {

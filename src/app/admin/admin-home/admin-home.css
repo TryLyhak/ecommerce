@@ -95,45 +95,6 @@ h2 {
   color: var(--terra);
 }
 
-/* ---- "Needs attention": cards that are links ---- */
-.attention {
-  margin-bottom: var(--space-5);
-}
-
-.attention-list {
-  list-style: none;
-  margin-bottom: 0;
-  padding: 0;
-}
-
-.attention-card {
-  color: var(--ink);
-  height: 100%; /* the cards of one row are equally tall */
-  text-decoration: none;
-}
-
-.attention-card:hover {
-  background: var(--surface-2);
-}
-
-.attention-card:focus-visible {
-  outline: var(--focus-outline);
-  outline-offset: 2px;
-}
-
-/* Something waits: a red edge and number, like the menu badge. A zero stays quiet and grey. */
-.attention-card.has-work {
-  box-shadow: inset 3px 0 0 var(--danger-text);
-}
-
-.attention-card.has-work .stat-value {
-  color: var(--danger-text);
-}
-
-.attention-card:not(.has-work) .stat-value {
-  color: var(--muted);
-}
-
 /* ---- The 7-day chart ---- */
 .bars {
   align-items: end;

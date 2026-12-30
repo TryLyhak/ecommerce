@@ -11,9 +11,7 @@ import {
 } from '../../models/order.model';
 import { LocalDatePipe } from '../../pipes/local-date.pipe';
 import { AdminOrderService } from '../../services/admin-order.service';
-import { AdminAttentionService } from '../../services/admin-attention.service';
 import { apiErrorMessage } from '../../utils/api-error';
-import { focusMainHeading } from '../../utils/focus-main-heading';
 
 import { PluralKeyPipe } from '../../pipes/plural-key.pipe';
 import { orderStatusTone } from '../../utils/status-tone';
@@ -33,10 +31,6 @@ export class AdminOrders {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
 
-  // How many orders wait for the staff: the same number as the menu badge (0 without permission)
-  private attention = inject(AdminAttentionService);
-  readonly waiting = computed(() => this.attention.counts().orders ?? 0);
-
   // The colour of a status chip
   readonly statusTone = orderStatusTone;
 
@@ -51,7 +45,6 @@ export class AdminOrders {
   status = signal('');
   paymentStatus = signal('');
   paymentMethod = signal('');
-  onlyWaiting = signal(false); // ?attention=1: only the orders that wait for the staff
   sort = signal('newest');
   currentPage = signal(1);
   lastPage = signal(1);
@@ -66,7 +59,6 @@ export class AdminOrders {
         this.status() ||
         this.paymentStatus() ||
         this.paymentMethod() ||
-        this.onlyWaiting() ||
         this.sort() !== 'newest'
       ),
   );
@@ -97,7 +89,6 @@ export class AdminOrders {
     this.status.set(pick('status', this.statuses));
     this.paymentStatus.set(pick('payment_status', this.paymentStatuses));
     this.paymentMethod.set(pick('payment_method', this.methods));
-    this.onlyWaiting.set(pick('attention', ['1']) === '1');
     this.sort.set(pick('sort', this.sorts) || 'newest');
   }
 
@@ -126,7 +117,6 @@ export class AdminOrders {
         status: this.status(),
         payment_status: this.paymentStatus(),
         payment_method: this.paymentMethod(),
-        attention: this.onlyWaiting() ? '1' : '',
         sort: this.sort(),
         page,
       })
@@ -173,27 +163,13 @@ export class AdminOrders {
     this.updateUrl({ sort: sort === 'newest' ? null : sort });
   }
 
-  // The bar's one button. "Show them" clears the other filters, so the list has exactly the orders
-  // the bar counted. "Show all orders" only takes this filter away.
-  toggleWaiting(searchBox: HTMLInputElement): void {
-    if (!this.onlyWaiting()) {
-      searchBox.value = '';
-      this.updateUrl({ attention: '1', search: null, status: null, payment_status: null, payment_method: null });
-      return;
-    }
-    this.updateUrl({ attention: null });
-    if (this.waiting() === 0) {
-      focusMainHeading(); // the bar and its button disappear: keep the keyboard focus on the page
-    }
-  }
-
   applySearch(text: string): void {
     this.updateUrl({ search: text.trim() });
   }
 
   clearFilters(searchBox: HTMLInputElement): void {
     searchBox.value = '';
-    this.updateUrl({ search: null, status: null, payment_status: null, payment_method: null, attention: null, sort: null });
+    this.updateUrl({ search: null, status: null, payment_status: null, payment_method: null, sort: null });
   }
 
   goToPage(page: number): void {

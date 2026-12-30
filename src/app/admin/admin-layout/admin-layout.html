@@ -47,7 +47,7 @@
                   <!-- Work that waits for the staff. Screen readers hear the exact number in words. -->
                   @if (waiting(item); as count) {
                     <span
-                      class="menu-badge menu-badge--work"
+                      class="menu-badge"
                       role="img"
                       [attr.aria-label]="'admin.menu.waiting.' + item.attention | pluralKey: count | transloco: { count: count }"
                     >{{ count > 99 ? '99+' : count }}</span>
