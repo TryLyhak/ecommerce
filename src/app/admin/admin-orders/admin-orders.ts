@@ -25,6 +25,7 @@ import { keepScrollPlace } from '../list-url';
   // The shared admin page styles (admin-shared.css, admin-list.css...: see AdminSharedStyles)
   host: { class: 'admin-new admin-list' },
   templateUrl: './admin-orders.html',
+  styleUrl: './admin-orders.css',
 })
 export class AdminOrders {
   private orderService = inject(AdminOrderService);
@@ -143,6 +144,12 @@ export class AdminOrders {
           }
         },
       });
+  }
+
+  // A new order: the shop must confirm it now. The same rule as the number in the menu
+  // (Order::scopeNeedsAttention in the API). An unpaid online order still waits for the customer.
+  isNew(order: AdminOrder): boolean {
+    return order.status === 'pending' && (order.payment_method === 'cod' || order.payment_status === 'paid');
   }
 
   // Each change writes the address; the queryParamMap subscription above then loads the list

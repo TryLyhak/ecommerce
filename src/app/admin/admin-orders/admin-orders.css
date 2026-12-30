@@ -1,0 +1,17 @@
+/* Orders list: the shared list rules are in admin-list.css */
+
+/* A new order that nobody confirmed yet: a "New" mark and a coloured edge (the menu badge's colour) */
+.new-order td:first-child {
+  box-shadow: inset 3px 0 0 var(--sale);
+  white-space: nowrap; /* the mark stays beside the order number */
+}
+
+.new-mark {
+  background: var(--sale);
+  border-radius: var(--r-pill);
+  color: var(--on-sale);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  margin-inline-start: var(--space-2);
+  padding: 2px var(--space-2);
+}

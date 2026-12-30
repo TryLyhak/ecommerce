@@ -161,7 +161,8 @@
     "loading": "Loading orders...",
     "noMatch": "No orders match these filters.",
     "order": "Order",
-    "items": "Items"
+    "items": "Items",
+    "new": "New"
   },
   "order": {
     "loading": "Loading the order...",

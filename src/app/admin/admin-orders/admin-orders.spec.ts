@@ -68,4 +68,21 @@ describe('AdminOrders list', () => {
     expect(page.querySelector('app-admin-filters select')).not.toBeNull();
     expect(page.querySelector('app-pagination [aria-current="page"]')?.textContent?.trim()).toBe('1');
   });
+
+  it('marks only the orders that the shop must confirm now as "New"', () => {
+    const fixture = setup();
+    const make = (id: number, change: Partial<AdminOrder>) => ({ ...order(id, 'pending'), ...change }) as AdminOrder;
+    fixture.componentInstance.orders.set([
+      make(1, { payment_method: 'cod', payment_status: 'pending' }), // cash: new
+      make(2, { payment_status: 'paid' }), // paid online: new
+      make(3, { payment_status: 'pending' }), // online, not paid yet: waits for the customer
+      make(4, { payment_method: 'cod', payment_status: 'pending', status: 'confirmed' }), // already confirmed
+      make(5, { status: 'cancelled' }),
+    ]);
+    fixture.detectChanges();
+
+    const rows = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('tbody tr'));
+    expect(rows.map((row) => row.querySelector('.new-mark')?.textContent)).toEqual(['New', 'New', undefined, undefined, undefined]);
+    expect(rows.map((row) => row.classList.contains('new-order'))).toEqual([true, true, false, false, false]);
+  });
 });

@@ -80,9 +80,12 @@
       </thead>
       <tbody>
         @for (order of orders(); track order.id) {
-          <tr>
+          <tr [class.new-order]="isNew(order)">
             <td>
               <a [routerLink]="['/admin/orders', order.id]" class="row-link">{{ order.order_number }}</a>
+              @if (isNew(order)) {
+                <span class="new-mark">{{ 'admin.orders.new' | transloco }}</span>
+              }
             </td>
             <td>
               {{ order.customer?.name }}
